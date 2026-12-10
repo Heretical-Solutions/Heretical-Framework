@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Bags.DI</AssemblyName>
+    <RootNamespace>HereticalSolutions.Bags.DI</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Bags.DI</PackageId>
+    <Description>Dependency-injection binder for Heretical Framework bags.</Description>
+    <PackageTags>heretical;bags;dependency-injection;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Bags/src/HereticalSolutions.Bags/HereticalSolutions.Bags.csproj" />
+    <ProjectReference Include="../../../Bags.Interfaces/src/HereticalSolutions.Bags.Interfaces/HereticalSolutions.Bags.Interfaces.csproj" />
+    <ProjectReference Include="../../../DI.Interfaces/src/HereticalSolutions.DI.Interfaces/HereticalSolutions.DI.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "hereticalsolutions.bidirectionalmaps": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.BidirectionalMaps.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Stateful.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.bidirectionalmaps.async.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.bidirectionalmaps.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.lifetimemanagement.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.logging": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.logging.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.stateful.interfaces": {
+        "type": "Project"
+      }
+    }
+  }
+}

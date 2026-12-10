@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Collections/HereticalSolutions.Collections.csproj" />
+    <ProjectReference Include="../../../Collections.Interfaces/src/HereticalSolutions.Collections.Interfaces/HereticalSolutions.Collections.Interfaces.csproj" />
+    <ProjectReference Include="../../../Collections.DI/src/HereticalSolutions.Collections.DI/HereticalSolutions.Collections.DI.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Collections.Concurrent/HereticalSolutions.Collections.Concurrent.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Collections.Unmanaged/HereticalSolutions.Collections.Unmanaged.csproj" />
+    <ProjectReference Include="../../../Allocations/src/HereticalSolutions.Allocations/HereticalSolutions.Allocations.csproj" />
+    <ProjectReference Include="../../../LifetimeManagement.Interfaces/src/HereticalSolutions.LifetimeManagement.Interfaces/HereticalSolutions.LifetimeManagement.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

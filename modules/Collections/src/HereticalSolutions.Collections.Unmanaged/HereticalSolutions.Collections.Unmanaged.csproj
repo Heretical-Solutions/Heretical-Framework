@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Collections.Unmanaged</AssemblyName>
+    <RootNamespace>HereticalSolutions.Collections.Unmanaged</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Collections.Unmanaged</PackageId>
+    <Description>Engine-independent pointer-backed collections over caller-owned unmanaged memory: a memory pool with allocation descriptors, unmanaged arrays and packed arrays, and unmanaged circular buffers.</Description>
+    <PackageTags>collections;unmanaged;pointer;memory-pool;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

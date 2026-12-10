@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Readline/HereticalSolutions.Readline.csproj" />
+    <ProjectReference Include="../../../Readline.Interfaces/src/HereticalSolutions.Readline.Interfaces/HereticalSolutions.Readline.Interfaces.csproj" />
+    <ProjectReference Include="../../../Readline.DI/src/HereticalSolutions.Readline.DI/HereticalSolutions.Readline.DI.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Collections</AssemblyName>
+    <RootNamespace>HereticalSolutions.Collections</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Collections</PackageId>
+    <Description>Engine-independent collections: a pooled-node B+ tree set and map with struct enumerators, and a bounded circular buffer.</Description>
+    <PackageTags>collections;b-plus-tree;circular-buffer;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Collections.Interfaces/src/HereticalSolutions.Collections.Interfaces/HereticalSolutions.Collections.Interfaces.csproj" />
+    <ProjectReference Include="../../../Allocations/src/HereticalSolutions.Allocations/HereticalSolutions.Allocations.csproj" />
+    <ProjectReference Include="../../../LifetimeManagement.Interfaces/src/HereticalSolutions.LifetimeManagement.Interfaces/HereticalSolutions.LifetimeManagement.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging/src/HereticalSolutions.Logging/HereticalSolutions.Logging.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

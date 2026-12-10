@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Collections.Concurrent</AssemblyName>
+    <RootNamespace>HereticalSolutions.Collections.Concurrent</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Collections.Concurrent</PackageId>
+    <Description>Engine-independent thread-safe collections: reader/writer-locked B+ tree set and map wrappers over the core tree contracts, and a multi-producer multi-consumer bounded ring buffer.</Description>
+    <PackageTags>collections;b-plus-tree;circular-buffer;concurrency;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Collections.Interfaces/src/HereticalSolutions.Collections.Interfaces/HereticalSolutions.Collections.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging/src/HereticalSolutions.Logging/HereticalSolutions.Logging.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

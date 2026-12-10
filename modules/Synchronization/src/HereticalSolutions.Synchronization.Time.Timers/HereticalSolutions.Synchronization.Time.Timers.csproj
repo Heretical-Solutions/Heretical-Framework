@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Synchronization.Time.Timers</AssemblyName>
+    <RootNamespace>HereticalSolutions.Synchronization.Time.Timers</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Synchronization.Time.Timers</PackageId>
+    <Description>Engine-independent timer implementations for Heretical Framework: the four-state value-timer core and the float, tick, and wall-clock facades and their factories.</Description>
+    <PackageTags>heretical;synchronization;timers;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve the imported implementation without requiring source-only comment changes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Synchronization.Time.Timers.Interfaces/src/HereticalSolutions.Synchronization.Time.Timers.Interfaces/HereticalSolutions.Synchronization.Time.Timers.Interfaces.csproj" />
+    <ProjectReference Include="../../../Synchronization.Interfaces/src/HereticalSolutions.Synchronization.Interfaces/HereticalSolutions.Synchronization.Interfaces.csproj" />
+    <ProjectReference Include="../HereticalSolutions.Synchronization.Time.Timers.Persistence/HereticalSolutions.Synchronization.Time.Timers.Persistence.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../LifetimeManagement.Interfaces/src/HereticalSolutions.LifetimeManagement.Interfaces/HereticalSolutions.LifetimeManagement.Interfaces.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math.Helpers/HereticalSolutions.Math.Helpers.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

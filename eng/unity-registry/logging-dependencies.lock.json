@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tfm": "net10.0",
+  "unity": "7000.0",
+  "packages": [
+    {
+      "id": "HereticalSolutions.Logging.Interfaces",
+      "version": "0.1.0-alpha.1",
+      "nupkg": "HereticalSolutions.Logging.Interfaces.0.1.0-alpha.1.nupkg",
+      "sha256": "86c762a66f7899557619bc52681c479d694ee22c2c1c4e543f6363e863accb0b",
+      "upmName": "com.hereticalsolutions.dependencies.logging-interfaces",
+      "upmVersion": "0.1.0-alpha.1",
+      "dependencies": [],
+      "rids": []
+    },
+    {
+      "id": "HereticalSolutions.Logging",
+      "version": "0.1.0-alpha.1",
+      "nupkg": "HereticalSolutions.Logging.0.1.0-alpha.1.nupkg",
+      "sha256": "d4de112edaebf81e6485ddbab951fc671e7264c37b15022d53ef19f86edb26eb",
+      "upmName": "com.hereticalsolutions.dependencies.logging",
+      "upmVersion": "0.1.0-alpha.1",
+      "dependencies": [
+        "HereticalSolutions.Logging.Interfaces"
+      ],
+      "rids": []
+    }
+  ]
+}

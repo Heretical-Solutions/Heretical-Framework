@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.IK</AssemblyName>
+    <RootNamespace>HereticalSolutions.IK</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.IK</PackageId>
+    <Description>Engine-independent inverse kinematics for Heretical Framework: FABRIK, cyclic coordinate descent, damped least squares (Levenberg-Marquardt), gradient descent, and analytic two-bone solvers over a shared System.Numerics chain state with hinge/ball-and-socket constraints, pole hints, and an optional end-effector rotation goal.</Description>
+    <PackageTags>heretical;inverse-kinematics;ik;fabrik;ccd;damped-least-squares;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve imported source without requiring source-only comment changes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../IK.Interfaces/src/HereticalSolutions.IK.Interfaces/HereticalSolutions.IK.Interfaces.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math/HereticalSolutions.Math.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

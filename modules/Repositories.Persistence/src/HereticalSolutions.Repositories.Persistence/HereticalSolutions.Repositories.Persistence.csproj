@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Repositories.Persistence</AssemblyName>
+    <RootNamespace>HereticalSolutions.Repositories.Persistence</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Repositories.Persistence</PackageId>
+    <Description>Engine-independent persistence visitor for repositories: decomposes a repository into the shared RepositoryDTO and reconstructs it, with populate semantics that clear and re-add into an existing target repository.</Description>
+    <PackageTags>repositories;persistence;serialization;visitor;dto;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Repositories/src/HereticalSolutions.Repositories/HereticalSolutions.Repositories.csproj" />
+    <ProjectReference Include="../../../Repositories.Interfaces/src/HereticalSolutions.Repositories.Interfaces/HereticalSolutions.Repositories.Interfaces.csproj" />
+    <ProjectReference Include="../../../Persistence.Interfaces/src/HereticalSolutions.Persistence.Interfaces/HereticalSolutions.Persistence.Interfaces.csproj" />
+    <ProjectReference Include="../../../Persistence.Codegen.Interfaces/src/HereticalSolutions.Persistence.Codegen.Interfaces/HereticalSolutions.Persistence.Codegen.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.TypeConversion</AssemblyName>
+    <RootNamespace>HereticalSolutions.TypeConversion</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.TypeConversion</PackageId>
+    <Description>Engine-independent type-conversion implementations for Heretical Framework: the string-target StringConverter and the serializer-backed TypeConverterWithSerializer&lt;TTarget&gt; conversion channel.</Description>
+    <PackageTags>heretical;typeconversion;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../TypeConversion.Interfaces/src/HereticalSolutions.TypeConversion.Interfaces/HereticalSolutions.TypeConversion.Interfaces.csproj" />
+    <ProjectReference Include="../../../TypeConversion.JSON.Interfaces/src/HereticalSolutions.TypeConversion.JSON.Interfaces/HereticalSolutions.TypeConversion.JSON.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Persistence.Interfaces/src/HereticalSolutions.Persistence.Interfaces/HereticalSolutions.Persistence.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.FloatingOrigin.DI</AssemblyName>
+    <RootNamespace>HereticalSolutions.FloatingOrigin.DI</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.FloatingOrigin.DI</PackageId>
+    <Description>Optional DI composition for Heretical Framework floating-origin services.</Description>
+    <PackageTags>floating-origin;dependency-injection;rebasing;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../FloatingOrigin/src/HereticalSolutions.FloatingOrigin/HereticalSolutions.FloatingOrigin.csproj" />
+    <ProjectReference Include="../../../FloatingOrigin.Interfaces/src/HereticalSolutions.FloatingOrigin.Interfaces/HereticalSolutions.FloatingOrigin.Interfaces.csproj" />
+    <ProjectReference Include="../../../DI.Interfaces/src/HereticalSolutions.DI.Interfaces/HereticalSolutions.DI.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

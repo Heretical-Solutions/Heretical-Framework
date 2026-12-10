@@ -1,0 +1,17 @@
+{
+    "name": "Heretical.Logging.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Logging",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Logging.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

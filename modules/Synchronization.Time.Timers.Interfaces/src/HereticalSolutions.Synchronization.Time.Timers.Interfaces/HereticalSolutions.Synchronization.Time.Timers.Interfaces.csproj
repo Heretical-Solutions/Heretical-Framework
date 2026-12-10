@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Synchronization.Time.Timers.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.Synchronization.Time.Timers</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Synchronization.Time.Timers.Interfaces</PackageId>
+    <Description>Engine-independent timer contracts for Heretical Framework: the reusable timer state surface (float, tick, and wall-clock timers) and its value-math contract.</Description>
+    <PackageTags>heretical;synchronization;timers;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve the imported contracts without requiring source-only comment changes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Synchronization.Interfaces/src/HereticalSolutions.Synchronization.Interfaces/HereticalSolutions.Synchronization.Interfaces.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

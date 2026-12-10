@@ -1,0 +1,14 @@
+{
+  "name": "com.hereticalsolutions.logging.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Logging.Unity (Unity 7 CoreCLR)",
+  "description": "Unity console debug sink, rich-text enricher, and Unity logger factories for the Heretical Framework logging stack. Unity 7 CoreCLR profile; self-contained: the agnostic logging core (HereticalSolutions.Logging and HereticalSolutions.Logging.Interfaces, net10.0) is vendored as precompiled DLLs under Runtime/Plugins/Managed, with no UPM or NuGet dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "logging",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

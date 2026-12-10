@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Synchronization.Time.TimerManagers</AssemblyName>
+    <RootNamespace>HereticalSolutions.Synchronization.Time.TimerManagers</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Synchronization.Time.TimerManagers</PackageId>
+    <Description>Engine-independent timer-manager implementation for Heretical Framework: a pool-backed manager that attaches pooled timers to a time updater on start and detaches them on finish or abort, plus its factory.</Description>
+    <PackageTags>heretical;synchronization;timers;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Synchronization.Time.TimerManagers.Interfaces/src/HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces/HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.Interfaces/src/HereticalSolutions.Synchronization.Time.Interfaces/HereticalSolutions.Synchronization.Time.Interfaces.csproj" />
+    <ProjectReference Include="../HereticalSolutions.Synchronization.Time/HereticalSolutions.Synchronization.Time.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.Timers.Interfaces/src/HereticalSolutions.Synchronization.Time.Timers.Interfaces/HereticalSolutions.Synchronization.Time.Timers.Interfaces.csproj" />
+    <ProjectReference Include="../HereticalSolutions.Synchronization.Time.Timers/HereticalSolutions.Synchronization.Time.Timers.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+    <ProjectReference Include="../../../Allocations.Interfaces/src/HereticalSolutions.Allocations.Interfaces/HereticalSolutions.Allocations.Interfaces.csproj" />
+    <ProjectReference Include="../../../Allocations/src/HereticalSolutions.Allocations/HereticalSolutions.Allocations.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging/src/HereticalSolutions.Logging/HereticalSolutions.Logging.csproj" />
+    <ProjectReference Include="../../../LifetimeManagement.Interfaces/src/HereticalSolutions.LifetimeManagement.Interfaces/HereticalSolutions.LifetimeManagement.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

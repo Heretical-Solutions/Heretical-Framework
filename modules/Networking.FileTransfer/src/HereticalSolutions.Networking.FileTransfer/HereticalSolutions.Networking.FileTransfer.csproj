@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Networking.FileTransfer</AssemblyName>
+    <RootNamespace>HereticalSolutions.Networking.FileTransfer</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Networking.FileTransfer</PackageId>
+    <Description>Engine-independent file-transfer core: the HTTP range/stream pipelines, the atomic versioned .ftxmeta checkpoint store with its deterministic JSON codec, pure resume rules, streaming checksum verification, positional file storage, buffer pool, chunk-window scheduler, and transfer client/runner.</Description>
+    <PackageTags>networking;filetransfer;download;http;range;checkpoint;resume;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Networking.FileTransfer.Interfaces/src/HereticalSolutions.Networking.FileTransfer.Interfaces/HereticalSolutions.Networking.FileTransfer.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Frustum</AssemblyName>
+    <RootNamespace>HereticalSolutions.Frustum</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Frustum</PackageId>
+    <Description>Engine-independent frustum extraction, classification, closest-point queries, and geometric operations.</Description>
+    <PackageTags>frustum;geometry;culling;spatial;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Frustum.Interfaces/src/HereticalSolutions.Frustum.Interfaces/HereticalSolutions.Frustum.Interfaces.csproj" />
+    <ProjectReference Include="../../../SpacePartitioning.Interfaces/src/HereticalSolutions.SpacePartitioning.Interfaces/HereticalSolutions.SpacePartitioning.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

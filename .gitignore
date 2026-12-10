@@ -1,0 +1,54 @@
+# Generated .NET, test, package, and Unity output.
+artifacts/
+[Bb]in/
+[Oo]bj/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.nupkg
+*.snupkg
+*.trx
+*.coverage
+coverage*.xml
+coverage*.json
+
+# Restored tooling and dependencies that are not source.
+.dotnet/
+.nuget/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Unity project state. Source-based UPM packages track their own .meta files.
+[Ll]ibrary/
+[Tt]emp/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Bb]uild/
+[Bb]uilds/
+*.csproj.user
+*.pidb
+*.booproj
+*.svd
+sysinfo.txt
+
+# Local credentials and machine configuration.
+.env
+.env.*
+*.local.json
+secrets/
+NuGet.config.local
+nuget.config.local
+
+# IDE and operating-system noise.
+.vs/
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Deliberately tracked: SDK-style .csproj, solutions, lock files, UPM package
+# manifests, source .meta files under Unity packages, and third-party manifests.

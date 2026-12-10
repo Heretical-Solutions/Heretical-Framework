@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.TypeDatabases</AssemblyName>
+    <RootNamespace>HereticalSolutions.TypeDatabases</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.TypeDatabases</PackageId>
+    <Description>Engine-independent type databases for Heretical Framework: an integer hash-keyed type database, a system-full-name-keyed type database, and a factory that indexes every type loaded in the current application domain.</Description>
+    <PackageTags>type-database;reflection;registry;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../TypeDatabases.Interfaces/src/HereticalSolutions.TypeDatabases.Interfaces/HereticalSolutions.TypeDatabases.Interfaces.csproj" />
+    <ProjectReference Include="../../../Repositories.Interfaces/src/HereticalSolutions.Repositories.Interfaces/HereticalSolutions.Repositories.Interfaces.csproj" />
+    <ProjectReference Include="../../../Repositories/src/HereticalSolutions.Repositories/HereticalSolutions.Repositories.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

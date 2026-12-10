@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Repositories.Async.Interfaces/src/HereticalSolutions.Repositories.Async.Interfaces/HereticalSolutions.Repositories.Async.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Repositories.Async/HereticalSolutions.Repositories.Async.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Repositories.Concurrent/HereticalSolutions.Repositories.Concurrent.csproj" />
+    <ProjectReference Include="../../../Repositories.DI/src/HereticalSolutions.Repositories.DI/HereticalSolutions.Repositories.DI.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Repositories/HereticalSolutions.Repositories.csproj" />
+    <ProjectReference Include="../../../Repositories.Interfaces/src/HereticalSolutions.Repositories.Interfaces/HereticalSolutions.Repositories.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Repositories.TypeExtensions/HereticalSolutions.Repositories.TypeExtensions.csproj" />
+    <ProjectReference Include="../../../Collections/src/HereticalSolutions.Collections/HereticalSolutions.Collections.csproj" />
+    <ProjectReference Include="../../../Collections.Interfaces/src/HereticalSolutions.Collections.Interfaces/HereticalSolutions.Collections.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+    <ProjectReference Include="../../../LifetimeManagement.Interfaces/src/HereticalSolutions.LifetimeManagement.Interfaces/HereticalSolutions.LifetimeManagement.Interfaces.csproj" />
+    <ProjectReference Include="../../../Stateful.Interfaces/src/HereticalSolutions.Stateful.Interfaces/HereticalSolutions.Stateful.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "hereticalsolutions.allocations.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.bags.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.lifetimemanagement.interfaces": {
+        "type": "Project"
+      }
+    }
+  }
+}

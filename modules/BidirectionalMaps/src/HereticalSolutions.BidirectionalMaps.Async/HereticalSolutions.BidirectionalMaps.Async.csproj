@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.BidirectionalMaps.Async</AssemblyName>
+    <RootNamespace>HereticalSolutions.BidirectionalMaps.Async</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.BidirectionalMaps.Async</PackageId>
+    <Description>Engine-independent asynchronous bidirectional maps for Heretical Framework.</Description>
+    <PackageTags>heretical;bidirectional-maps;collections;asynchronous;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HereticalSolutions.BidirectionalMaps/HereticalSolutions.BidirectionalMaps.csproj" />
+    <ProjectReference Include="../../../BidirectionalMaps.Interfaces/src/HereticalSolutions.BidirectionalMaps.Interfaces/HereticalSolutions.BidirectionalMaps.Interfaces.csproj" />
+    <ProjectReference Include="../../../BidirectionalMaps.Async.Interfaces/src/HereticalSolutions.BidirectionalMaps.Async.Interfaces/HereticalSolutions.BidirectionalMaps.Async.Interfaces.csproj" />
+    <ProjectReference Include="../../../LifetimeManagement.Interfaces/src/HereticalSolutions.LifetimeManagement.Interfaces/HereticalSolutions.LifetimeManagement.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

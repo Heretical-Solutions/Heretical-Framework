@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Synchronization.DI</AssemblyName>
+    <RootNamespace>HereticalSolutions.Synchronization.DI</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Synchronization.DI</PackageId>
+    <Description>Optional DI composition for the Heretical Framework Synchronization timer, time-updater, and timer-manager factories.</Description>
+    <PackageTags>synchronization;timers;dependency-injection;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Synchronization/src/HereticalSolutions.Synchronization.Time.Timers/HereticalSolutions.Synchronization.Time.Timers.csproj" />
+    <ProjectReference Include="../../../Synchronization/src/HereticalSolutions.Synchronization.Time/HereticalSolutions.Synchronization.Time.csproj" />
+    <ProjectReference Include="../../../Synchronization/src/HereticalSolutions.Synchronization.Time.TimerManagers/HereticalSolutions.Synchronization.Time.TimerManagers.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../Delegates.DI/src/HereticalSolutions.Delegates.DI/HereticalSolutions.Delegates.DI.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools.DI/src/HereticalSolutions.ObjectPools.DI/HereticalSolutions.ObjectPools.DI.csproj" />
+    <ProjectReference Include="../../../DI.Interfaces/src/HereticalSolutions.DI.Interfaces/HereticalSolutions.DI.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

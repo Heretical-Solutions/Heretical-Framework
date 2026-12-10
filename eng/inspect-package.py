@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Inspect a Framework package's contents and nuspec without any provenance record.
+
+This is the public-repository variant of the per-module inspector. The package's id,
+version, and target frameworks are derived from the matching module `.csproj`, and the
+nuspec is validated against them. Source/target hash provenance lives in the private
+development repository and is intentionally not checked here.
+"""
+import hashlib
+from collections import Counter
+import os
+from pathlib import Path
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def fail(message):
+    raise RuntimeError(message)
+
+
+package_path = Path(sys.argv[1]).resolve()
+module = Path(sys.argv[2]).resolve()
+
+
+def project_for(package_id):
+    for project in sorted(module.glob("src/*/*.csproj")):
+        text = project.read_text(encoding="utf-8")
+        declared = next(
+            (line.split(">")[1].split("<")[0]
+             for line in text.splitlines() if "<PackageId>" in line),
+            project.stem,
+        )
+        if declared == package_id:
+            return project, text
+    fail(f"No module project declares package {package_id} under {module}")
+
+
+with zipfile.ZipFile(package_path) as package:
+    names = set(package.namelist())
+    nuspec_name = next((name for name in names if name.endswith(".nuspec")), None)
+    if nuspec_name is None:
+        fail("Missing nuspec")
+    nuspec = ET.fromstring(package.read(nuspec_name))
+    ns = {"n": nuspec.tag[1:].split("}", 1)[0]}
+    metadata = nuspec.find("n:metadata", ns)
+    if metadata is None:
+        fail("Missing nuspec metadata")
+    package_id = metadata.findtext("n:id", namespaces=ns)
+    version = metadata.findtext("n:version", namespaces=ns)
+    project, project_text = project_for(package_id)
+    tfms = next(
+        (line.split(">")[1].split("<")[0].split(";")
+         for line in project_text.splitlines() if "<TargetFrameworks>" in line),
+        None,
+    )
+    if not tfms:
+        fail(f"Could not read target frameworks from {project}")
+    tfms = [tfm.strip() for tfm in tfms if tfm.strip()]
+
+    required = {"LICENSE", "README.md"}
+    for tfm in tfms:
+        required.add(f"lib/{tfm}/{package_id}.dll")
+        required.add(f"lib/{tfm}/{package_id}.xml")
+    if missing := required - names:
+        fail(f"Missing package contents: {sorted(missing)}")
+
+    allowed_lib = {
+        f"lib/{tfm}/{package_id}{suffix}"
+        for tfm in tfms
+        for suffix in (".dll", ".xml")
+    }
+    forbidden = [
+        name
+        for name in names
+        if name.endswith((".meta", ".asmdef", ".pdb", ".exe", ".so", ".dylib", ".a", ".lib", ".node"))
+        or ".Tests" in name
+        or "/runtimes/" in name
+    ]
+    if forbidden:
+        fail(f"Forbidden Unity/test/symbol/native files in package: {sorted(forbidden)}")
+    unexpected = [
+        name
+        for name in names
+        if not (
+            name in {"[Content_Types].xml", "_rels/.rels", "LICENSE", "README.md"}
+            or name == f"{package_id}.nuspec"
+            or name in allowed_lib
+            or (name.startswith("package/services/metadata/core-properties/") and name.endswith(".psmdcp"))
+            or name == "THIRD_PARTY_NOTICES.md"
+            or name.startswith("licenses/")
+        )
+    ]
+    if unexpected:
+        fail(f"Unexpected package content: {sorted(unexpected)}")
+
+    expected = {
+        "id": package_id,
+        "version": version,
+        "repository": "https://github.com/Heretical-Solutions/Heretical-Framework",
+        "license": "LICENSE",
+    }
+    for key, value in expected.items():
+        element = metadata.find(f"n:{key}", ns)
+        if element is None:
+            fail(f"Missing nuspec {key}")
+        actual = element.get("url") if key == "repository" else element.text
+        if actual != value:
+            fail(f"Unexpected {key}: {actual!r}")
+        if key == "license" and element.get("type") != "file":
+            fail("License must use NuGet file metadata")
+
+    # Every first-party dependency must be at the coordinated version, and every
+    # dependency group must name one of the package's declared target frameworks.
+    def normalize_framework(value):
+        return value.replace(".", "").lower()
+
+    declared_tfms = {normalize_framework(tfm) for tfm in tfms}
+    groups = metadata.findall("n:dependencies/n:group", ns)
+    if groups:
+        for group in groups:
+            framework = normalize_framework(group.get("targetFramework") or "")
+            if framework not in declared_tfms:
+                fail(f"Unexpected dependency group target framework: {group.get('targetFramework')}")
+            for dependency in group.findall("n:dependency", ns):
+                dependency_id = dependency.get("id")
+                dependency_version = dependency.get("version")
+                if dependency_id.startswith("HereticalSolutions.") and dependency_version != version:
+                    fail(
+                        f"First-party dependency {dependency_id} version {dependency_version} is "
+                        f"not the coordinated version {version}"
+                    )
+    else:
+        for dependency in metadata.findall("n:dependencies/n:dependency", ns):
+            dependency_id = dependency.get("id")
+            dependency_version = dependency.get("version")
+            if dependency_id.startswith("HereticalSolutions.") and dependency_version != version:
+                fail(
+                    f"First-party dependency {dependency_id} version {dependency_version} is "
+                    f"not the coordinated version {version}"
+                )
+
+    if module.name == "SpacePartitioning" and package_id == "HereticalSolutions.SpacePartitioning":
+        required_notices = {
+            "THIRD_PARTY_NOTICES.md",
+            "licenses/BepuPhysics2-LICENSE.txt",
+            "licenses/Box2D-LICENSE.txt",
+        }
+        if missing := required_notices - names:
+            fail(f"Missing adapted-source notices: {sorted(missing)}")
+        notice_text = package.read("THIRD_PARTY_NOTICES.md").decode("utf-8")
+        for attribution in ("BepuPhysics v2", "Box2D v3"):
+            if attribution not in notice_text:
+                fail(f"Missing third-party attribution: {attribution}")
+        expected_license_hashes = {
+            "licenses/BepuPhysics2-LICENSE.txt":
+                "4cd13f7a31e98f51c4fb960a115e9a9ab9c42284ca5d5c9b5ccbcf322de45bfd",
+            "licenses/Box2D-LICENSE.txt":
+                "68a3e676d7e94093b102d5cba0d4e04af812040d6f230c3db67a6664574e43d2",
+        }
+        for file_name, expected_hash in expected_license_hashes.items():
+            if hashlib.sha256(package.read(file_name)).hexdigest() != expected_hash:
+                fail(f"Third-party license hash mismatch: {file_name}")
+
+    if os.environ.get("CI"):
+        expected_commit = os.environ.get("CI_COMMIT_SHA") or subprocess.check_output(
+            ["git", "-c", f"safe.directory={ROOT}", "-C", str(ROOT), "rev-parse", "HEAD"],
+            text=True,
+        ).strip()
+        if metadata.find("n:repository", ns).get("commit") != expected_commit:
+            fail(
+                "CI package RepositoryCommit must exactly match CI_COMMIT_SHA: "
+                f"package={metadata.find('n:repository', ns).get('commit')!r}, "
+                f"expected={expected_commit!r}"
+            )
+
+print(
+    f"Package verified: {package_path.name}; {len(tfms)} TFM(s), "
+    f"{len(names)} payload files, license/readme included."
+)

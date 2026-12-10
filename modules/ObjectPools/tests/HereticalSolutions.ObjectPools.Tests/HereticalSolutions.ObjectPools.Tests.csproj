@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../ObjectPools.DI/src/HereticalSolutions.ObjectPools.DI/HereticalSolutions.ObjectPools.DI.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.ObjectPools.Decorators/HereticalSolutions.ObjectPools.Decorators.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.ObjectPools.Decorators.Adoption/HereticalSolutions.ObjectPools.Decorators.Adoption.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.ObjectPools.Decorators.Cleanup/HereticalSolutions.ObjectPools.Decorators.Cleanup.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.ObjectPools.Decorators.Timers/HereticalSolutions.ObjectPools.Decorators.Timers.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.ObjectPools.Decorators.Variants/HereticalSolutions.ObjectPools.Decorators.Variants.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.ObjectPools.Decorators.Address/HereticalSolutions.ObjectPools.Decorators.Address.csproj" />
+    <ProjectReference Include="../../../Repositories/src/HereticalSolutions.Repositories/HereticalSolutions.Repositories.csproj" />
+    <ProjectReference Include="../../../UUID.Mapping/src/HereticalSolutions.UUID.Mapping/HereticalSolutions.UUID.Mapping.csproj" />
+    <ProjectReference Include="../../../UUID.Generation/src/HereticalSolutions.UUID.Generation/HereticalSolutions.UUID.Generation.csproj" />
+    <ProjectReference Include="../../../Random.Interfaces/src/HereticalSolutions.Random.Interfaces/HereticalSolutions.Random.Interfaces.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.TimerManagers.Interfaces/src/HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces/HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.Interfaces/src/HereticalSolutions.Synchronization.Time.Interfaces/HereticalSolutions.Synchronization.Time.Interfaces.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.Timers.Interfaces/src/HereticalSolutions.Synchronization.Time.Timers.Interfaces/HereticalSolutions.Synchronization.Time.Timers.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+    <ProjectReference Include="../../../Allocations/src/HereticalSolutions.Allocations/HereticalSolutions.Allocations.csproj" />
+    <ProjectReference Include="../../../Allocations/src/HereticalSolutions.Allocations.Async/HereticalSolutions.Allocations.Async.csproj" />
+    <ProjectReference Include="../../../Allocations.Async.Interfaces/src/HereticalSolutions.Allocations.Async.Interfaces/HereticalSolutions.Allocations.Async.Interfaces.csproj" />
+    <ProjectReference Include="../../../Allocations.Interfaces/src/HereticalSolutions.Allocations.Interfaces/HereticalSolutions.Allocations.Interfaces.csproj" />
+    <ProjectReference Include="../../../Asynchronous/src/HereticalSolutions.Asynchronous/HereticalSolutions.Asynchronous.csproj" />
+    <ProjectReference Include="../../../Builders/src/HereticalSolutions.Builders/HereticalSolutions.Builders.csproj" />
+    <ProjectReference Include="../../../LifetimeManagement.Interfaces/src/HereticalSolutions.LifetimeManagement.Interfaces/HereticalSolutions.LifetimeManagement.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Metadata.Interfaces/src/HereticalSolutions.Metadata.Interfaces/HereticalSolutions.Metadata.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,249 @@
+using System;
+using System.Threading.Tasks;
+
+using HereticalSolutions.Asynchronous;
+using HereticalSolutions.Bags;
+using HereticalSolutions.LifetimeManagement;
+using HereticalSolutions.Logging;
+using HereticalSolutions.ObjectPools;
+
+namespace HereticalSolutions.Delegates.Async
+{
+	/// <summary>
+	/// Concrete async two-argument publisher. Created via
+	/// <c>IAsyncPublisherFactory</c>.
+	/// </summary>
+	/// <typeparam name="T1">First argument type.</typeparam>
+	/// <typeparam name="T2">Second argument type.</typeparam>
+	/// <remarks>
+	/// Publishing copies the invocation list to a pooled snapshot, awaits
+	/// each active handler one by one in subscription order, then returns
+	/// the snapshot to the pool (<c>try/finally</c>). Not thread-safe.
+	/// </remarks>
+	public class AsyncBroadcasterTwoArgs<T1, T2>
+		: IAsyncBroadcasterTwoArgs<T1, T2>
+	{
+		private readonly IBag<IAsyncSubscriptionTwoArgs<T1, T2>> subscriptionBag;
+
+		private readonly IPool<IBag<IAsyncSubscriptionTwoArgs<T1, T2>>> contextPool;
+
+		private readonly ILogger logger;
+
+		internal AsyncBroadcasterTwoArgs(
+			IBag<IAsyncSubscriptionTwoArgs<T1, T2>> subscriptionBag,
+			IPool<IBag<IAsyncSubscriptionTwoArgs<T1, T2>>> contextPool,
+			ILogger logger)
+		{
+			this.subscriptionBag = subscriptionBag;
+
+			this.contextPool = contextPool;
+
+			this.logger = logger;
+		}
+
+		#region IAsyncSubscribableTwoArgs
+
+		/// <inheritdoc/>
+		public bool Subscribe(
+			IAsyncSubscriptionTwoArgs<T1, T2> subscription)
+		{
+			if (subscription == null)
+			{
+				logger.LogError(
+					GetType(),
+					$"ATTEMPT TO SUBSCRIBE A NULL SUBSCRIPTION: {GetHashCode()}");
+
+				return false;
+			}
+
+			if (subscription is ISubscriptionLifecycle lifecycle)
+			{
+				if (!lifecycle.ValidateAttachment(this))
+				{
+					return false;
+				}
+
+				if (!subscriptionBag.Push(subscription))
+				{
+					return false;
+				}
+
+				try
+				{
+					lifecycle.Attach(this);
+				}
+				catch
+				{
+					// A subscription whose attachment failed must not be left
+					// stored while inactive: undo the insertion so the
+					// publisher's subscription set is exactly as it was before
+					// the attempt. The failure still propagates to the caller.
+					subscriptionBag.Pop(subscription);
+
+					throw;
+				}
+
+				return true;
+			}
+
+			// Foreign subscription implementation: no lifecycle control.
+			return subscriptionBag.Push(subscription);
+		}
+
+		/// <inheritdoc/>
+		public bool Unsubscribe(
+			IAsyncSubscriptionTwoArgs<T1, T2> subscription)
+		{
+			if (subscription == null)
+			{
+				logger.LogError(
+					GetType(),
+					$"ATTEMPT TO UNSUBSCRIBE A NULL SUBSCRIPTION: {GetHashCode()}");
+
+				return false;
+			}
+
+			if (subscription is ISubscriptionLifecycle lifecycle)
+			{
+				if (!lifecycle.ValidateDetachment(this))
+				{
+					return false;
+				}
+
+				if (!subscriptionBag.Pop(subscription))
+				{
+					return false;
+				}
+
+				lifecycle.Detach();
+
+				return true;
+			}
+
+			return subscriptionBag.Pop(subscription);
+		}
+
+		#endregion
+
+		#region ISubscribable
+
+		/// <inheritdoc/>
+		public int SubscriptionCount => subscriptionBag.Count;
+
+		/// <inheritdoc/>
+		public LinkedListEnumerable<IAsyncSubscriptionTwoArgs<T1, T2>> AllSubscriptions => subscriptionBag.All;
+
+		/// <inheritdoc/>
+		public void UnsubscribeAll()
+		{
+			while (subscriptionBag.Count > 0)
+			{
+				if (!subscriptionBag.Peek(out var subscription))
+				{
+					break;
+				}
+
+				if (!Unsubscribe(subscription))
+				{
+					subscriptionBag.Pop(subscription);
+
+					if (subscription is ISubscriptionLifecycle lifecycle)
+					{
+						lifecycle.Detach();
+					}
+				}
+			}
+
+			subscriptionBag.Clear();
+		}
+
+		#endregion
+
+		#region IAsyncPublisherTwoArgs
+
+		/// <inheritdoc/>
+		public async Task PublishAsync(
+			T1 arg1,
+			T2 arg2,
+			AsyncExecutionContext asyncContext)
+		{
+			if (subscriptionBag.Count == 0)
+			{
+				return;
+			}
+
+			var context = contextPool.Pop();
+
+			try
+			{
+				foreach (var subscription in subscriptionBag.All)
+				{
+					context.Push(subscription);
+				}
+
+				foreach (var subscription in context.All)
+				{
+					if (subscription == null)
+					{
+						continue;
+					}
+
+					if (!subscription.Active)
+					{
+						continue;
+					}
+
+					await subscription.InvokeAsync(arg1, arg2, asyncContext);
+				}
+			}
+			finally
+			{
+				context.Clear();
+
+				contextPool.Push(context);
+			}
+		}
+
+		#endregion
+
+		#region ICleanuppable
+
+		/// <inheritdoc/>
+		public void Cleanup()
+		{
+			UnsubscribeAll();
+
+			if (subscriptionBag is ICleanuppable cleanuppableBag)
+			{
+				cleanuppableBag.Cleanup();
+			}
+
+			if (contextPool is ICleanuppable cleanuppablePool)
+			{
+				cleanuppablePool.Cleanup();
+			}
+		}
+
+		#endregion
+
+		#region IDisposable
+
+		/// <inheritdoc/>
+		public void Dispose()
+		{
+			UnsubscribeAll();
+
+			if (subscriptionBag is IDisposable disposableBag)
+			{
+				disposableBag.Dispose();
+			}
+
+			if (contextPool is IDisposable disposablePool)
+			{
+				disposablePool.Dispose();
+			}
+		}
+
+		#endregion
+	}
+}

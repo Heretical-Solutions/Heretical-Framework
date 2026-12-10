@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.ObjectPools.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.ObjectPools</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.ObjectPools.Interfaces</PackageId>
+    <Description>Engine-independent contracts for Heretical Framework object pools: policies, storage, leases, factories, and exceptions.</Description>
+    <PackageTags>heretical;objectpools;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve the imported contracts without requiring source-only comment changes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Allocations.Async.Interfaces/src/HereticalSolutions.Allocations.Async.Interfaces/HereticalSolutions.Allocations.Async.Interfaces.csproj" />
+    <ProjectReference Include="../../../Allocations.Interfaces/src/HereticalSolutions.Allocations.Interfaces/HereticalSolutions.Allocations.Interfaces.csproj" />
+    <ProjectReference Include="../../../Asynchronous/src/HereticalSolutions.Asynchronous/HereticalSolutions.Asynchronous.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Metadata.Interfaces/src/HereticalSolutions.Metadata.Interfaces/HereticalSolutions.Metadata.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

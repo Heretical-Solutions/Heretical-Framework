@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Synchronization.Time</AssemblyName>
+    <RootNamespace>HereticalSolutions.Synchronization.Time</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Synchronization.Time</PackageId>
+    <Description>Engine-independent time-updater implementations for Heretical Framework: the float time updater and pulse tick updater with toggle/scale/negative-clamp/epsilon gating, bounded fixed-step quantization, and their factory.</Description>
+    <PackageTags>heretical;synchronization;time;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Synchronization.Time.Interfaces/src/HereticalSolutions.Synchronization.Time.Interfaces/HereticalSolutions.Synchronization.Time.Interfaces.csproj" />
+    <ProjectReference Include="../../../Synchronization.Interfaces/src/HereticalSolutions.Synchronization.Interfaces/HereticalSolutions.Synchronization.Interfaces.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.Timers.Interfaces/src/HereticalSolutions.Synchronization.Time.Timers.Interfaces/HereticalSolutions.Synchronization.Time.Timers.Interfaces.csproj" />
+    <ProjectReference Include="../HereticalSolutions.Synchronization.Time.Timers/HereticalSolutions.Synchronization.Time.Timers.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../LifetimeManagement.Interfaces/src/HereticalSolutions.LifetimeManagement.Interfaces/HereticalSolutions.LifetimeManagement.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging/src/HereticalSolutions.Logging/HereticalSolutions.Logging.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math.Helpers/HereticalSolutions.Math.Helpers.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

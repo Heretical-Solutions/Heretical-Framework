@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Bags/HereticalSolutions.Bags.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Bags.NonAlloc/HereticalSolutions.Bags.NonAlloc.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Bags.Concurrent/HereticalSolutions.Bags.Concurrent.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Bags.Async/HereticalSolutions.Bags.Async.csproj" />
+    <ProjectReference Include="../../../Bags.DI/src/HereticalSolutions.Bags.DI/HereticalSolutions.Bags.DI.csproj" />
+  </ItemGroup>
+</Project>

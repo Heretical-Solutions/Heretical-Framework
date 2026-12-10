@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.FloatingOrigin/HereticalSolutions.FloatingOrigin.csproj" />
+    <ProjectReference Include="../../../FloatingOrigin.Interfaces/src/HereticalSolutions.FloatingOrigin.Interfaces/HereticalSolutions.FloatingOrigin.Interfaces.csproj" />
+    <ProjectReference Include="../../../FloatingOrigin.DI/src/HereticalSolutions.FloatingOrigin.DI/HereticalSolutions.FloatingOrigin.DI.csproj" />
+    <ProjectReference Include="../../../DI.Interfaces/src/HereticalSolutions.DI.Interfaces/HereticalSolutions.DI.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

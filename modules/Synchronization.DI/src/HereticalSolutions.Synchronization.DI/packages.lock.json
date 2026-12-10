@@ -1,0 +1,215 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "hereticalsolutions.allocations": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Allocations.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.allocations.async.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Allocations.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Asynchronous": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.allocations.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.asynchronous": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.bags.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.bags.nonalloc": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Allocations.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Bags.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.builders": {
+        "type": "Project"
+      },
+      "hereticalsolutions.delegates": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Allocations": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Bags.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Delegates.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.delegates.di": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Bags.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Bags.NonAlloc": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.DI.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Delegates": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Delegates.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools.DI": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.delegates.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Bags.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.di.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.lifetimemanagement.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.logging": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.logging.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.math.helpers": {
+        "type": "Project"
+      },
+      "hereticalsolutions.metadata": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Metadata.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.metadata.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.objectpools": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Allocations": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Allocations.Async.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Allocations.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Asynchronous": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Builders": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Metadata": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Metadata.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.objectpools.di": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.DI.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.objectpools.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Allocations.Async.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Allocations.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Asynchronous": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Metadata.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.synchronization.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Delegates.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.synchronization.time": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Delegates.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Math.Helpers": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Timers": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Timers.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.synchronization.time.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Synchronization.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Timers.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.synchronization.time.timermanagers": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Allocations": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Allocations.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Delegates.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.ObjectPools.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Timers": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Timers.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.synchronization.time.timermanagers.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Synchronization.Time.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Timers.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.synchronization.time.timers": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Delegates.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Math.Helpers": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Timers.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Time.Timers.Persistence": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.synchronization.time.timers.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Delegates.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Synchronization.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.synchronization.time.timers.persistence": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Synchronization.Time.Timers.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      }
+    }
+  }
+}

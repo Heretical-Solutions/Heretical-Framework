@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Persistence</AssemblyName>
+    <RootNamespace>HereticalSolutions.Persistence</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Persistence</PackageId>
+    <Description>Engine-independent persistence core for Heretical Framework: the fluent serialization command builder, visitor chain, typed/string mediums, and the hand-rolled sequential-binary format with Base64/UTF-8 data conversion. Optional Zlib/LZ4/AES/RSA converters are present but inert.</Description>
+    <PackageTags>heretical;persistence;serialization;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS0419;CS1580</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Persistence.Interfaces/src/HereticalSolutions.Persistence.Interfaces/HereticalSolutions.Persistence.Interfaces.csproj" />
+    <ProjectReference Include="../../../Persistence.Codegen.Interfaces/src/HereticalSolutions.Persistence.Codegen.Interfaces/HereticalSolutions.Persistence.Codegen.Interfaces.csproj" />
+    <ProjectReference Include="../../../Metadata.Interfaces/src/HereticalSolutions.Metadata.Interfaces/HereticalSolutions.Metadata.Interfaces.csproj" />
+    <ProjectReference Include="../../../Metadata/src/HereticalSolutions.Metadata/HereticalSolutions.Metadata.csproj" />
+    <ProjectReference Include="../../../Repositories/src/HereticalSolutions.Repositories/HereticalSolutions.Repositories.csproj" />
+    <ProjectReference Include="../../../Repositories.Interfaces/src/HereticalSolutions.Repositories.Interfaces/HereticalSolutions.Repositories.Interfaces.csproj" />
+    <ProjectReference Include="../../../Repositories/src/HereticalSolutions.Repositories.TypeExtensions/HereticalSolutions.Repositories.TypeExtensions.csproj" />
+    <ProjectReference Include="../../../TypeConversion.Interfaces/src/HereticalSolutions.TypeConversion.Interfaces/HereticalSolutions.TypeConversion.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Asynchronous/src/HereticalSolutions.Asynchronous/HereticalSolutions.Asynchronous.csproj" />
+    <ProjectReference Include="../../../Builders/src/HereticalSolutions.Builders/HereticalSolutions.Builders.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

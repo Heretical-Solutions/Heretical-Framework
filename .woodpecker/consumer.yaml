@@ -1,0 +1,27 @@
+# Manually verify the published GitHub Packages feed with read-only credentials.
+when:
+  - event: manual
+
+variables:
+  RELEASE_VERSION: 0.1.0-alpha.1
+
+steps:
+  verify-github-consumer:
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    when:
+      - evaluate: 'RELEASE_VERSION != ""'
+    environment:
+      RELEASE_VERSION: 0.1.0-alpha.1
+      GITHUB_TOKEN:
+        from_secret: GITHUB_TOKEN
+      GITHUB_ACTOR:
+        from_secret: GITHUB_ACTOR
+    commands:
+      - eng/configure-github-nuget-ci.sh
+      - eng/verify-github-consumer.sh
+
+labels:
+  platform: linux/amd64
+  backend: docker
+  zone: local-checks

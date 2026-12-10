@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../FSM.Interfaces/src/HereticalSolutions.FSM.Interfaces/HereticalSolutions.FSM.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.FSM/HereticalSolutions.FSM.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.FSM.Concurrent/HereticalSolutions.FSM.Concurrent.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../Delegates/src/HereticalSolutions.Delegates/HereticalSolutions.Delegates.csproj" />
+    <ProjectReference Include="../../../Asynchronous/src/HereticalSolutions.Asynchronous/HereticalSolutions.Asynchronous.csproj" />
+    <ProjectReference Include="../../../Bags/src/HereticalSolutions.Bags.NonAlloc/HereticalSolutions.Bags.NonAlloc.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.BidirectionalMaps/HereticalSolutions.BidirectionalMaps.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.BidirectionalMaps.Concurrent/HereticalSolutions.BidirectionalMaps.Concurrent.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.BidirectionalMaps.Async/HereticalSolutions.BidirectionalMaps.Async.csproj" />
+    <ProjectReference Include="../../../BidirectionalMaps.DI/src/HereticalSolutions.BidirectionalMaps.DI/HereticalSolutions.BidirectionalMaps.DI.csproj" />
+  </ItemGroup>
+</Project>

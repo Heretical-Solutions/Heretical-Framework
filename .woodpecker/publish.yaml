@@ -1,0 +1,29 @@
+# Manually authorized publication to GitHub Packages.
+# This workflow is never a consequence of validation, pushes, or PRs.
+# Create repository-scoped secrets restricted to the manual event.
+when:
+  - event: manual
+
+variables:
+  RELEASE_VERSION: 0.1.0-alpha.1
+
+steps:
+  publish-framework:
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    when:
+      - evaluate: 'CI_COMMIT_BRANCH == "master" && RELEASE_VERSION != ""'
+    environment:
+      RELEASE_VERSION: 0.1.0-alpha.1
+      GITHUB_TOKEN:
+        from_secret: GITHUB_TOKEN
+      GITHUB_ACTOR:
+        from_secret: GITHUB_ACTOR
+    commands:
+      - eng/configure-github-nuget-ci.sh
+      - eng/publish-github-packages.sh "$RELEASE_VERSION" --confirm-publish
+
+labels:
+  platform: linux/amd64
+  backend: docker
+  zone: local-checks

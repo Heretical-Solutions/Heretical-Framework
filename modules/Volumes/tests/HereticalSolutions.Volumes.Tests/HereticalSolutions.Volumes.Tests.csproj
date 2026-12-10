@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Volumes/HereticalSolutions.Volumes.csproj" />
+    <ProjectReference Include="../../../Volumes.Interfaces/src/HereticalSolutions.Volumes.Interfaces/HereticalSolutions.Volumes.Interfaces.csproj" />
+    <ProjectReference Include="../../../SpacePartitioning/src/HereticalSolutions.SpacePartitioning/HereticalSolutions.SpacePartitioning.csproj" />
+    <ProjectReference Include="../../../SpacePartitioning.Interfaces/src/HereticalSolutions.SpacePartitioning.Interfaces/HereticalSolutions.SpacePartitioning.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Synchronization.Interfaces/src/HereticalSolutions.Synchronization.Interfaces/HereticalSolutions.Synchronization.Interfaces.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.Interfaces/src/HereticalSolutions.Synchronization.Time.Interfaces/HereticalSolutions.Synchronization.Time.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Synchronization.Time/HereticalSolutions.Synchronization.Time.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.TimerManagers.Interfaces/src/HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces/HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Synchronization.Time.TimerManagers/HereticalSolutions.Synchronization.Time.TimerManagers.csproj" />
+    <ProjectReference Include="../../../Synchronization.DI/src/HereticalSolutions.Synchronization.DI/HereticalSolutions.Synchronization.DI.csproj" />
+    <ProjectReference Include="../../../Synchronization.Time.Timers.Interfaces/src/HereticalSolutions.Synchronization.Time.Timers.Interfaces/HereticalSolutions.Synchronization.Time.Timers.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Synchronization.Time.Timers/HereticalSolutions.Synchronization.Time.Timers.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Synchronization.Time.Timers.Persistence/HereticalSolutions.Synchronization.Time.Timers.Persistence.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../Delegates/src/HereticalSolutions.Delegates/HereticalSolutions.Delegates.csproj" />
+    <ProjectReference Include="../../../Bags/src/HereticalSolutions.Bags.NonAlloc/HereticalSolutions.Bags.NonAlloc.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+  </ItemGroup>
+</Project>

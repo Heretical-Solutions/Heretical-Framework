@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Culling/HereticalSolutions.Culling.csproj" />
+    <ProjectReference Include="../../../Culling.Interfaces/src/HereticalSolutions.Culling.Interfaces/HereticalSolutions.Culling.Interfaces.csproj" />
+    <ProjectReference Include="../../../Frustum/src/HereticalSolutions.Frustum/HereticalSolutions.Frustum.csproj" />
+    <ProjectReference Include="../../../Frustum.Interfaces/src/HereticalSolutions.Frustum.Interfaces/HereticalSolutions.Frustum.Interfaces.csproj" />
+    <ProjectReference Include="../../../SpacePartitioning/src/HereticalSolutions.SpacePartitioning/HereticalSolutions.SpacePartitioning.csproj" />
+    <ProjectReference Include="../../../SpacePartitioning.Interfaces/src/HereticalSolutions.SpacePartitioning.Interfaces/HereticalSolutions.SpacePartitioning.Interfaces.csproj" />
+    <ProjectReference Include="../../../Volumes/src/HereticalSolutions.Volumes/HereticalSolutions.Volumes.csproj" />
+    <ProjectReference Include="../../../Volumes.Interfaces/src/HereticalSolutions.Volumes.Interfaces/HereticalSolutions.Volumes.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

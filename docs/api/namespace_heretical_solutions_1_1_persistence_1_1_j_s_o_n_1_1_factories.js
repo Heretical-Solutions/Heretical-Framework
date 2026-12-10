@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_persistence_1_1_j_s_o_n_1_1_factories =
+[
+    [ "JSONPersistenceFactory", "class_heretical_solutions_1_1_persistence_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_persistence_factory.html", "class_heretical_solutions_1_1_persistence_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_persistence_factory" ]
+];

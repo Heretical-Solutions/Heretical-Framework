@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- The XML format package lands with this core scope; its fixture compiles behind the same define. -->
+    <DefineConstants>XML_SUPPORT</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Persistence.Interfaces/src/HereticalSolutions.Persistence.Interfaces/HereticalSolutions.Persistence.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Persistence/HereticalSolutions.Persistence.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Persistence.XML/HereticalSolutions.Persistence.XML.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Persistence.JSON/HereticalSolutions.Persistence.JSON.csproj" />
+    <ProjectReference Include="../../../TypeConversion/src/HereticalSolutions.TypeConversion/HereticalSolutions.TypeConversion.csproj" />
+    <ProjectReference Include="../../../TypeConversion/src/HereticalSolutions.TypeConversion.JSON/HereticalSolutions.TypeConversion.JSON.csproj" />
+    <ProjectReference Include="../../../Repositories/src/HereticalSolutions.Repositories/HereticalSolutions.Repositories.csproj" />
+    <ProjectReference Include="../../../Logging/src/HereticalSolutions.Logging/HereticalSolutions.Logging.csproj" />
+  </ItemGroup>
+</Project>

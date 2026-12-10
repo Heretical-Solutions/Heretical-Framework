@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_timers_1_1_factories =
+[
+    [ "TimerDecoratorPoolFactory", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_timers_1_1_factories_1_1_timer_decorator_pool_factory.html", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_timers_1_1_factories_1_1_timer_decorator_pool_factory" ]
+];
