@@ -175,7 +175,7 @@ For local publication instead, after full preflight:
 eng/publish-github-packages.sh 0.1.0-alpha.1 --confirm-publish
 ```
 
-Use `--dry-run` to inspect the upload set without uploading. A dry run produces missing packages locally and reports `Would push`, never sends them to GitHub. **Do not rerun the existing 41 immutable package versions as a duplicate upload.** Publishing only new module IDs at the same coordinated version requires a separately reviewed delta-publication procedure; automatic/delta publication is not implemented in this PR.
+Use `--dry-run` to inspect the exact upload set without uploading. Publication is **version-aware and idempotent**: `eng/feed_versions.py` pre-checks the GitHub Packages feed and the run publishes only versions that are not already present, skipping versions already published (GitHub Packages versions are immutable, so an existing version is never overwritten). A dry run prints per-package `would publish` / `would skip` lines plus a `would-publish=N would-skip=M failed=K` summary, and never sends anything to GitHub. It queries the live feed with a `read:packages` credential; without one it warns and marks the summary `(feed state unverified)`. Because of this, after bumping the coordinated version a single manual run publishes everything that changed, and re-running the same version is safe—already-published versions are skipped rather than re-uploaded.
 
 ## 8. Verify the real feed
 
@@ -210,12 +210,13 @@ python3 eng/set-release-version.py 0.1.0-alpha.2         # preview
 python3 eng/set-release-version.py 0.1.0-alpha.2 --write # apply
 ```
 
-Then review, validate, commit, and publish with the new `RELEASE_VERSION`. Dependency version constraints are separate from package versions: plain `Version="x"` is a minimum inclusive constraint, while `[x]` is exact-only. Floating/latest is not enabled by default. See [package versioning](package-versioning.md).
+Then review, validate, commit, and publish with the new `RELEASE_VERSION`. The publish run is feed-aware: it publishes the new version for each package that does not already have it and skips packages whose exact version is already published, so a single manual run covers the whole changed train and a re-run is safe. Dependency version constraints are separate from package versions: plain `Version="x"` is a minimum inclusive constraint, while `[x]` is exact-only. Floating/latest is not enabled by default. See [package versioning](package-versioning.md).
 
 ## 10. Corrected failure modes and where to look
 
 | Symptom | Actual cause / correct response |
 |---|---|
+| Publish shows only a `clone` step | The publish step was silently skipped by a step-level `when`/`evaluate` gate (branch/version mismatch) or failed before printing anything. The step now always runs on the manual event and prints a `Publish pipeline: …` banner; the `master`/version guard is a loud, explicit error. Fix the branch/version/secret and re-run the current `master` revision. |
 | `python3: command not found` | SDK image did not contain Python; use the prebuilt CI image, not repeated step installation. |
 | `woodpecker-cli: command not found` | CLI exists in the workspace but is not on PATH; use its absolute path above. |
 | `Type PUBLISH to confirm` hangs | Non-interactive job must use `--confirm-publish`; current publish workflow already supplies it. |

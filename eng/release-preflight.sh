@@ -22,8 +22,12 @@ fi
 
 # Refuse accidental publication of a non-master or dirty/untracked tree.
 BRANCH="$(git -C "$ROOT" branch --show-current)"
+# A CI checkout can be detached; prefer the pipeline branch when git reports none.
+if [[ -z "$BRANCH" && -n "${CI_COMMIT_BRANCH:-}" ]]; then
+  BRANCH="$CI_COMMIT_BRANCH"
+fi
 if [[ "$BRANCH" != "master" ]]; then
-  printf 'error: coordinated publication must run from master, found %s\n' "$BRANCH" >&2
+  printf 'error: coordinated publication must run from master, found %s\n' "${BRANCH:-<detached>}" >&2
   exit 2
 fi
 if [[ -n "$(git -C "$ROOT" status --porcelain)" ]]; then

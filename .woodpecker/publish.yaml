@@ -1,6 +1,15 @@
 # Manually authorized publication to GitHub Packages.
 # This workflow is never a consequence of validation, pushes, or PRs.
 # Create repository-scoped secrets restricted to the manual event.
+#
+# Version-aware and idempotent: eng/feed_versions.py pre-checks the feed and
+# publishes only versions that are not already present, skipping versions already
+# published (GitHub Packages versions are immutable). A re-run is therefore safe,
+# and one manual run publishes everything that changed in a single swoop.
+#
+# The step always runs on a manual trigger and enforces the master-branch guard
+# loudly in eng/publish-github-packages.sh, so a publication attempt surfaces its
+# context and failures instead of silently showing only the clone step.
 when:
   - event: manual
 
@@ -11,8 +20,6 @@ steps:
   publish-framework:
     image: heretical-framework-ci:0.2.0
     pull: false
-    when:
-      - evaluate: 'CI_COMMIT_BRANCH == "master" && RELEASE_VERSION != ""'
     environment:
       RELEASE_VERSION: 0.1.0-alpha.1
       GITHUB_TOKEN:
@@ -20,6 +27,9 @@ steps:
       GITHUB_ACTOR:
         from_secret: GITHUB_ACTOR
     commands:
+      - |
+        printf 'Publish pipeline: event=manual version=%s branch=%s commit=%s\n' \
+          "$RELEASE_VERSION" "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
       - eng/configure-github-nuget-ci.sh
       - eng/publish-github-packages.sh "$RELEASE_VERSION" --confirm-publish
 
