@@ -85,6 +85,8 @@ eng/check-ci-image.sh
 
 The build script uses the pinned SDK base image and installs Python **at image-build time**. The check verifies the cached image ID, exact SDK/Python versions, and the Python modules used by verification scripts. Rebuild only for a deliberate toolchain change, then review/commit the new image manifest.
 
+The same check runs in two contexts and distinguishes them automatically. On the **agent/host** (Docker CLI present) it compares the cached image's immutable ID against `packaging/ci-image.json` and exercises the image through `docker run`. Inside a **pipeline step** the step *is* the image, so there is no Docker CLI, daemon, or socket; there the check verifies the running environment against the same committed manifest (exact .NET and Python versions, the .NET 8 reference packs, the Python tooling imports, the SDK policy, and the reviewed `Dockerfile` hash) instead of calling `docker image inspect`. This is why the publish preflight passes inside `heretical-framework-ci:0.2.0` without a Docker daemon. See [CI image and toolchain](ci-image.md) for the full detail.
+
 Do not run the build as a pipeline step. `eng/install-prerequisites.sh` is only a manual host fallback, not a CI step and not a replacement for this image.
 
 ## 5. Validate on master
@@ -218,6 +220,7 @@ Then review, validate, commit, and publish with the new `RELEASE_VERSION`. The p
 |---|---|
 | Publish shows only a `clone` step | The publish step was silently skipped by a step-level `when`/`evaluate` gate (branch/version mismatch) or failed before printing anything. The step now always runs on the manual event and prints a `Publish pipeline: …` banner; the `master`/version guard is a loud, explicit error. Fix the branch/version/secret and re-run the current `master` revision. |
 | `python3: command not found` | SDK image did not contain Python; use the prebuilt CI image, not repeated step installation. |
+| `docker: command not found` during preflight | Expected inside a publish/validate step, which runs *inside* the CI image and has no Docker CLI, daemon, or socket. The CI-image check verifies the environment in-container instead of calling `docker image inspect`; a failure here means the cached image or the check script is stale. |
 | `woodpecker-cli: command not found` | CLI exists in the workspace but is not on PATH; use its absolute path above. |
 | `Type PUBLISH to confirm` hangs | Non-interactive job must use `--confirm-publish`; current publish workflow already supplies it. |
 | `Unrecognized option '--configfile'` | `dotnet nuget push` does not support it; use the user-level NuGet config and API key. |

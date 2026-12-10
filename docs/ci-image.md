@@ -46,7 +46,18 @@ For a different local tag, set `HERETICAL_CI_IMAGE` before building and update `
 eng/check-ci-image.sh
 ```
 
-This checks that the cached image ID matches `packaging/ci-image.json`, verifies the exact SDK/Python versions, and exercises the Python modules used by the verification tooling. `eng/release-preflight.sh` invokes the same check before workflow linting. On a new agent, run `eng/build-ci-image.sh` once before starting the pipeline.
+`eng/check-ci-image.sh` runs `eng/build-ci-image.sh --check`. `eng/release-preflight.sh` invokes the same check before workflow linting. On a new agent, run `eng/build-ci-image.sh` once before starting the pipeline.
+
+### How the image is verified: agent/host vs in-container
+
+The check verifies the same toolchain in both contexts, but it cannot use `docker image inspect` from inside the image, because a pipeline step **is** the image:
+
+- **Agent/host (Docker CLI present).** `build-ci-image.sh --check` compares the cached image's immutable ID (`docker image inspect`) against `packaging/ci-image.json`, then runs the toolchain assertions through `docker run` on that image. This is the strict, ID-pinned check and is unchanged.
+- **In-container (publish/validate steps, no Docker CLI).** Workflows run `image: heretical-framework-ci:0.2.0` with `pull: false`, so the step's own environment is the image and there is **no Docker CLI, daemon, or socket** inside the step container. The check detects the missing Docker CLI and verifies the running environment against the committed manifest instead: the exact .NET version, exact Python version, the seeded .NET 8 reference pack folders, the Python modules used by the tooling, the SDK policy (`check-sdk-policy.py --ci`), and the reviewed `packaging/ci/Dockerfile` hash. This is a real identity check, not a skip: the pipeline pins the tag and `pull: false`, and the environment must match every pinned value or the preflight fails.
+
+The two modes run the identical assertion set. Only the image-ID `docker image inspect` comparison is conditional on a Docker CLI being available; the in-container mode replaces that single, impossible-in-container check with the manifest-pinned environment identity above. The Docker **build** path (`docker build …`) is unaffected and still runs only on the agent/host.
+
+Because the environment check reads `packaging/ci-image.json`, the manifest must remain the reviewed source of truth: a rebuilt image whose toolchain changed must be committed here so in-container steps detect and reject a mismatched cached image.
 
 ## What is and is not shared
 
