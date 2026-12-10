@@ -48,6 +48,8 @@ eng/check-ci-image.sh
 
 `eng/check-ci-image.sh` runs `eng/build-ci-image.sh --check`. `eng/release-preflight.sh` invokes the same check before workflow linting. On a new agent, run `eng/build-ci-image.sh` once before starting the pipeline.
 
+The same host/agent-vs-in-container split applies to the workflow lint that follows. After `eng/check-workflow.py` validates the step structure and dependency-graph acyclicity, the preflight runs `woodpecker-cli lint`. The Woodpecker CLI is a host/agent-side tool and is **not** in this image (which installs only .NET and Python), so in-container the CLI lint is **skipped with a loud warning** when no CLI is reachable via `WOODPECKER_CLI`, `PATH`, or the workspace fallback — the preflight proceeds and the rest of the checks still fail closed. The CLI lint is not equivalent to `check-workflow.py`: it additionally validates Woodpecker's own workflow schema/semantics, so the in-container path validates less; run the CLI lint on the host/agent. See the [CI and publication quickstart](ci-publication-quickstart.md) §3.
+
 ### How the image is verified: agent/host vs in-container
 
 The check verifies the same toolchain in both contexts, but it cannot use `docker image inspect` from inside the image, because a pipeline step **is** the image:

@@ -59,6 +59,14 @@ cd "/SSD1/Repositories/Heretical Development/products/Heretical-Framework-Dev"
 
 The following commands also assume that absolute CLI path. A personal alias is optional; it is not required. For a different workspace layout, use the corresponding absolute path to that workspace's `infrastructure/woodpecker/artifacts/bin/woodpecker-cli` executable.
 
+### The CLI lint is host/agent-side and skipped in-container
+
+`woodpecker-cli` is a **host/agent-side** tool; it is not in the CI image (which installs only .NET and Python). `eng/release-preflight.sh` detects the CLI in three places — `WOODPECKER_CLI`, `PATH`, or the workspace fallback path above — and runs `woodpecker-cli lint` on `publish.yaml` and `consumer.yaml` when it finds one. On the host/agent it always finds it and the lint runs and gates, unchanged.
+
+Inside a publish or validate step the process *is* the CI image, so none of the three exist (there is no Docker or Woodpecker CLI, and the fallback host path is unreachable in the step container). There the CLI lint is **skipped with a loud warning** (never a silent skip) and the preflight proceeds; the final line then reads `Public release preflight passed with the Woodpecker CLI lint SKIPPED`. This is **not** an equivalence claim: `eng/check-workflow.py` has already validated, in-container, the step structure and dependency-graph acyclicity (missing/duplicate steps, `install-prerequisites` ordering, cycles), but the CLI lint additionally validates Woodpecker's own workflow schema/semantics that `check-workflow.py` does **not** cover, so the in-container path validates **less**. Run the CLI lint on the host/agent before an authorized publication. A `WOODPECKER_CLI` that is set but not executable is an operator error and still fails closed.
+
+This mirrors the CI-image check, which likewise branches on tool availability: a missing Docker CLI in-container is expected and verified by toolchain identity instead of `docker image inspect`, while the host/agent path keeps the strict image-ID check.
+
 The CI agent is separate from this CLI. A GitHub PAT is not a Woodpecker user API token, and an agent token is not a user session. For CLI-driven pipeline creation, export a **Woodpecker user API token** from your user profile:
 
 ```sh
@@ -105,7 +113,7 @@ The current validation workflow contains **46 steps**: the existing module verif
 eng/release-preflight.sh
 ```
 
-It verifies the release manifest, clean `master` and origin synchronization, credentials, tracked artifacts, all 45 module suites (plus the `unity-packaging` step), and workflow definitions, then inspects all 127 coordinated packages (contents, nuspec dependency metadata, license/notices, payload hygiene, and provenance). It publishes nothing, and there is no `--skip-preflight` bypass.
+It verifies the release manifest, clean `master` and origin synchronization, credentials, tracked artifacts, all 45 module suites (plus the `unity-packaging` step), and workflow definitions, then inspects all 127 coordinated packages (contents, nuspec dependency metadata, license/notices, payload hygiene, and provenance). It publishes nothing, and there is no `--skip-preflight` bypass. The workflow-definition check runs `eng/check-workflow.py` (graph acyclicity and step structure) plus a `woodpecker-cli lint`; the CLI lint is host/agent-side and is skipped with a loud warning when no CLI is reachable in-container (see §3), while every other preflight check still fails closed.
 
 Local Docker-backend reproduction for one step, useful when a server revision is stale:
 
@@ -222,6 +230,8 @@ Then review, validate, commit, and publish with the new `RELEASE_VERSION`. The p
 | `python3: command not found` | SDK image did not contain Python; use the prebuilt CI image, not repeated step installation. |
 | `docker: command not found` during preflight | Expected inside a publish/validate step, which runs *inside* the CI image and has no Docker CLI, daemon, or socket. The CI-image check verifies the environment in-container instead of calling `docker image inspect`; a failure here means the cached image or the check script is stale. |
 | `woodpecker-cli: command not found` | CLI exists in the workspace but is not on PATH; use its absolute path above. |
+| `WARNING: Woodpecker CLI not found … SKIPPING the Woodpecker CLI lint` during preflight | Expected inside a publish/validate step: the CI image has no Woodpecker CLI and the fallback host path is unreachable. The graph was already validated in-container by `eng/check-workflow.py`; the skipped CLI lint validates Woodpecker-specific schema/semantics that `check-workflow.py` does not. Run the CLI lint on the host/agent, then continue. Not a failure. |
+| `error: WOODPECKER_CLI is set but not executable` | `WOODPECKER_CLI` points at a non-executable path; fix or unset it. This is an operator error and fails closed. |
 | `Type PUBLISH to confirm` hangs | Non-interactive job must use `--confirm-publish`; current publish workflow already supplies it. |
 | `Unrecognized option '--configfile'` | `dotnet nuget push` does not support it; use the user-level NuGet config and API key. |
 | `explicit SemVer required` | `RELEASE_VERSION` must be exported to the step and match the coordinated manifest. |
