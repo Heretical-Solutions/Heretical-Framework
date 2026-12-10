@@ -131,6 +131,7 @@ using HereticalSolutions.Bags.Factories;
 using HereticalSolutions.Collections;
 using HereticalSolutions.Collections.DI;
 using HereticalSolutions.Collections.Factories;
+using HereticalSolutions.Collections.Concurrent;
 using HereticalSolutions.Collections.Concurrent.Factories;
 using HereticalSolutions.Collections.Unmanaged;
 using HereticalSolutions.Culling;
@@ -689,10 +690,10 @@ if (!githubRouter.RemoveChild(0) || githubRouter.ChildPools.Count != 0)
 // unmanaged pool allocates and frees over a caller-owned Marshal.AllocHGlobal
 // block released in finally (the pool never owns the memory). Real-feed
 // verification of this block requires the published coordinated release.
-var githubConcurrentFactory = new ConcurrentCollectionFactory(
+var githubCollectionConcurrentFactory = new ConcurrentCollectionFactory(
     new CollectionFactory(new PoolCoreFactory(), null),
     null);
-IBPlusTree<int> githubConcurrentTree = githubConcurrentFactory.BuildConcurrentBPlusTree<int>();
+IBPlusTree<int> githubConcurrentTree = githubCollectionConcurrentFactory.BuildConcurrentBPlusTree<int>();
 for (var githubConcurrentKey = 0; githubConcurrentKey < 64; githubConcurrentKey++)
     githubConcurrentTree.Insert(githubConcurrentKey);
 if (!githubConcurrentTree.Search(42) || githubConcurrentTree.Count != 64)
@@ -708,11 +709,11 @@ foreach (var githubConcurrentSnapshotKey in githubConcurrentTree.All)
 }
 if (githubConcurrentSeen != 63 || githubConcurrentSum != 2016 - 42)
     throw new Exception("GitHub Collections.Concurrent snapshot failed.");
-IBPlusTreeMap<int, string> githubConcurrentMap = githubConcurrentFactory.BuildConcurrentBPlusTreeMap<int, string>();
+IBPlusTreeMap<int, string> githubConcurrentMap = githubCollectionConcurrentFactory.BuildConcurrentBPlusTreeMap<int, string>();
 githubConcurrentMap.TryInsert(5, "five");
 if (!githubConcurrentMap.Search(5, out var githubConcurrentMapped) || githubConcurrentMapped != "five")
     throw new Exception("GitHub Collections.Concurrent map failed.");
-IConcurrentCircularBuffer<int> githubConcurrentBuffer = githubConcurrentFactory.BuildMPMCCircularBuffer<int>(4);
+IConcurrentCircularBuffer<int> githubConcurrentBuffer = githubCollectionConcurrentFactory.BuildMPMCCircularBuffer<int>(4);
 if (!githubConcurrentBuffer.TryProduce(7)
     || !githubConcurrentBuffer.TryConsume(out var githubConcurrentConsumed)
     || githubConcurrentConsumed != 7)
