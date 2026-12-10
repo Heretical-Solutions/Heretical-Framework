@@ -33,81 +33,10 @@ if [[ -z "$REQUESTED_VERSION" && -n "${CI:-}" ]]; then
     "$VERSION" >&2
   exit 2
 fi
-EXPECTED_PACKAGES=(
-  HereticalSolutions.Allocations
-  HereticalSolutions.Allocations.Async
-  HereticalSolutions.Allocations.Async.Interfaces
-  HereticalSolutions.Allocations.Interfaces
-  HereticalSolutions.Asynchronous
-  HereticalSolutions.Builders
-  HereticalSolutions.Logging.Interfaces
-  HereticalSolutions.Metadata.Interfaces
-  HereticalSolutions.MVVM
-  HereticalSolutions.MVVM.Interfaces
-  HereticalSolutions.LifetimeManagement.Interfaces
-  HereticalSolutions.Logging
-  HereticalSolutions.SpacePartitioning
-  HereticalSolutions.SpacePartitioning.Interfaces
-  HereticalSolutions.FloatingOrigin
-  HereticalSolutions.FloatingOrigin.Interfaces
-  HereticalSolutions.FloatingOrigin.DI
-  HereticalSolutions.DI.Interfaces
-  HereticalSolutions.Frustum
-  HereticalSolutions.Frustum.Interfaces
-  HereticalSolutions.Volumes
-  HereticalSolutions.Volumes.Interfaces
-  HereticalSolutions.Grid
-  HereticalSolutions.Grid.Interfaces
-  HereticalSolutions.Culling
-  HereticalSolutions.Culling.Interfaces
-  HereticalSolutions.Particles
-  HereticalSolutions.Particles.Interfaces
-  HereticalSolutions.Networking.FileTransfer
-  HereticalSolutions.Networking.FileTransfer.Interfaces
-  HereticalSolutions.ObjectPools
-  HereticalSolutions.ObjectPools.Interfaces
-  HereticalSolutions.ObjectPools.DI
-  HereticalSolutions.ObjectPools.Decorators
-  HereticalSolutions.ObjectPools.Decorators.Adoption
-  HereticalSolutions.ObjectPools.Decorators.Cleanup
-  HereticalSolutions.ObjectPools.Decorators.Timers
-  HereticalSolutions.Collections
-  HereticalSolutions.Collections.Interfaces
-  HereticalSolutions.Collections.DI
-  HereticalSolutions.Collections.Concurrent
-  HereticalSolutions.Collections.Unmanaged
-  HereticalSolutions.Readline
-  HereticalSolutions.Readline.Interfaces
-  HereticalSolutions.Readline.DI
-  HereticalSolutions.Repositories
-  HereticalSolutions.Repositories.Interfaces
-  HereticalSolutions.Repositories.DI
-  HereticalSolutions.Repositories.Async
-  HereticalSolutions.Repositories.Async.Interfaces
-  HereticalSolutions.Repositories.Concurrent
-  HereticalSolutions.Repositories.TypeExtensions
-  HereticalSolutions.Stateful.Interfaces
-  HereticalSolutions.Delegates
-  HereticalSolutions.Delegates.Interfaces
-  HereticalSolutions.Delegates.Async.Interfaces
-  HereticalSolutions.Delegates.Async
-  HereticalSolutions.Delegates.Concurrent
-  HereticalSolutions.Delegates.DI
-  HereticalSolutions.Bags.NonAlloc
-  HereticalSolutions.Bags.Interfaces
-  HereticalSolutions.Synchronization.DI
-  HereticalSolutions.Synchronization.Interfaces
-  HereticalSolutions.Synchronization.Time
-  HereticalSolutions.Synchronization.Time.Interfaces
-  HereticalSolutions.Synchronization.Time.TimerManagers
-  HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces
-  HereticalSolutions.Synchronization.Time.Timers
-  HereticalSolutions.Synchronization.Time.Timers.Interfaces
-  HereticalSolutions.Synchronization.Time.Timers.Persistence
-  HereticalSolutions.FSM.Interfaces
-)
-printf 'Consumer verification: version=%s selected-packages=%d config=%s\n' \
-  "$VERSION" "${#EXPECTED_PACKAGES[@]}" "$CONFIG"
+# The expected consumer closure is DERIVED from the real dependency graph (the
+# consumer's PackageReferences walked through the modules' ProjectReference
+# edges), not hard-coded, so it cannot drift when the graph changes. It is
+# computed by eng/consumer-closure.py once the consumer project exists below.
 rm -rf -- "$CONSUMER"
 mkdir -p -- "$CONSUMER"
 cp -- "$CONFIG" "$CONSUMER/NuGet.config"
@@ -174,6 +103,19 @@ cat > "$CONSUMER/PackageConsumer.csproj" <<EOF
   </ItemGroup>
 </Project>
 EOF
+# Derive the expected first-party closure from the consumer's PackageReferences
+# walked through the modules' ProjectReference graph, so it tracks the real
+# edges (e.g. ObjectPools -> Metadata, Synchronization.Time -> Math.Helpers)
+# instead of a hand-maintained list that drifts when the graph changes.
+python3 "$ROOT/eng/consumer-closure.py" "$CONSUMER/PackageConsumer.csproj" \
+  > "$CONSUMER/expected-package-closure.txt"
+mapfile -t EXPECTED_PACKAGES < "$CONSUMER/expected-package-closure.txt"
+if [[ ${#EXPECTED_PACKAGES[@]} -eq 0 ]]; then
+  printf 'error: derived an empty consumer package closure\n' >&2
+  exit 2
+fi
+printf 'Consumer verification: version=%s selected-packages=%d config=%s\n' \
+  "$VERSION" "${#EXPECTED_PACKAGES[@]}" "$CONFIG"
 cat > "$CONSUMER/Program.cs" <<'EOF'
 using System;
 using System.Collections.Generic;
