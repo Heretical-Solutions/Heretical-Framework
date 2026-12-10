@@ -113,7 +113,7 @@ All three are **manual-only** workflows in `.woodpecker/`. The `validate` workfl
 |---|---|---|---|
 | `.woodpecker/validate.yaml` | All current builds/tests/package inspections/local consumers | None | Manual/cron, normal scoped checks agent |
 | `.woodpecker/publish.yaml` | Publish the coordinated package train (version-aware, skips already-published versions) | `GITHUB_TOKEN`, `GITHUB_ACTOR` | Manual only; the step always runs and enforces `master` and a non-empty `RELEASE_VERSION` that matches the manifest (loud failure, never a silent skip) |
-| `.woodpecker/consumer.yaml` | Restore/test real GitHub feed with read-only credentials | Same variable names, but use a `read:packages` PAT | Manual only; explicit release version required |
+| `.woodpecker/consumer.yaml` | Restore/test real GitHub feed with read-only credentials | Same variable names, but use a `read:packages` PAT | Manual only; the step always runs and prints a `Consumer pipeline: …` banner, and `eng/verify-github-consumer.sh` enforces a non-empty `RELEASE_VERSION` that matches the manifest as a loud failure (never a silent skip) |
 
 The immutable base SDK provenance is recorded in `packaging/ci/Dockerfile` and `packaging/ci-image.json`:
 
@@ -182,7 +182,7 @@ With a local ignored config containing a `read:packages` PAT:
 eng/verify-github-consumer.sh
 ```
 
-This restores from the actual GitHub feed (no local package source), validates the selected **34-package** closure for Allocations.Async, MVVM, SpacePartitioning, FloatingOrigin.DI, Frustum, Volumes, Grid, Culling, Particles, Networking.FileTransfer, ObjectPools.Interfaces, Collections, and Readline (with Readline.DI), and exercises their APIs. All twenty-three selected post-milestone IDs must already be published. The script verifies the exact package set in the consumer assets file; no `api.nuget.org` fallback is configured.
+This restores from the actual GitHub feed (no local package source), validates the selected **34-package** closure for Allocations.Async, MVVM, SpacePartitioning, FloatingOrigin.DI, Frustum, Volumes, Grid, Culling, Particles, Networking.FileTransfer, ObjectPools.Interfaces, Collections, and Readline (with Readline.DI), and exercises their APIs. All twenty-three selected post-milestone IDs must already be published. The script verifies the exact package set in the consumer assets file; no `api.nuget.org` fallback is configured. The Woodpecker consumer step always runs on the manual event and prints a `Consumer pipeline: …` banner, and `eng/verify-github-consumer.sh` requires an explicit `RELEASE_VERSION` that matches the coordinated manifest — a mismatch, or a missing version in CI, is a loud error, and the script prints a `Consumer verification: …` start banner and a `Consumer summary: …` pass line. Consumer verification is read-only and needs no host-side tools.
 
 Also open the organization package page:
 

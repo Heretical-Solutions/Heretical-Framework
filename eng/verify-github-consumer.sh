@@ -18,6 +18,21 @@ if [[ ! -f "$CONFIG" ]]; then
 fi
 python3 "$ROOT/eng/release-manifest.py" --verify
 VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8"))["version"])' "$MANIFEST")"
+# Enforce the version guard loudly instead of via a silent step-level evaluate gate:
+# the coordinated manifest is the source of truth, and any explicit RELEASE_VERSION
+# must match it. In CI an explicit version is required, so a consumer run cannot
+# pass by having been silently skipped.
+REQUESTED_VERSION="${RELEASE_VERSION:-}"
+if [[ -n "$REQUESTED_VERSION" && "$REQUESTED_VERSION" != "$VERSION" ]]; then
+  printf 'error: RELEASE_VERSION=%s does not match the coordinated manifest version %s\n' \
+    "$REQUESTED_VERSION" "$VERSION" >&2
+  exit 2
+fi
+if [[ -z "$REQUESTED_VERSION" && -n "${CI:-}" ]]; then
+  printf 'error: consumer verification requires an explicit RELEASE_VERSION (manifest version %s)\n' \
+    "$VERSION" >&2
+  exit 2
+fi
 EXPECTED_PACKAGES=(
   HereticalSolutions.Allocations
   HereticalSolutions.Allocations.Async
@@ -91,6 +106,8 @@ EXPECTED_PACKAGES=(
   HereticalSolutions.Synchronization.Time.Timers.Persistence
   HereticalSolutions.FSM.Interfaces
 )
+printf 'Consumer verification: version=%s selected-packages=%d config=%s\n' \
+  "$VERSION" "${#EXPECTED_PACKAGES[@]}" "$CONFIG"
 rm -rf -- "$CONSUMER"
 mkdir -p -- "$CONSUMER"
 cp -- "$CONFIG" "$CONSUMER/NuGet.config"
@@ -1315,3 +1332,5 @@ python3 "$ROOT/eng/verify-feed-consumer.py" \
 for tfm in net10.0; do
   dotnet run --project "$CONSUMER/PackageConsumer.csproj" --configuration Release --no-restore --framework "$tfm"
 done
+printf 'Consumer summary: %d selected packages verified at %s against %s (passed)\n' \
+  "${#EXPECTED_PACKAGES[@]}" "$VERSION" "Heretical-Solutions"
