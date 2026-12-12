@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "tfm": "net10.0",
+  "unity": "7000.0",
+  "packages": [
+    {
+      "id": "HereticalSolutions.Math",
+      "version": "0.1.0-alpha.1",
+      "nupkg": "HereticalSolutions.Math.0.1.0-alpha.1.nupkg",
+      "sha256": "617be0e67dab84233f0955ba1c15f2f01353acaac53d9a1d9cdab14ae5951f86",
+      "upmName": "com.hereticalsolutions.dependencies.math",
+      "upmVersion": "0.1.0-alpha.1",
+      "dependencies": [],
+      "rids": []
+    }
+  ]
+}
