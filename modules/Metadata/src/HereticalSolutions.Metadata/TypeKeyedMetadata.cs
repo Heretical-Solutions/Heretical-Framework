@@ -46,11 +46,23 @@ namespace HereticalSolutions.Metadata
 
 		public bool TryGet<T>(out T value)
 		{
+			// First, try exact type match
 			if (map.TryGetValue(typeof(T), out var valueObject))
 			{
 				value = (T)valueObject;
 
 				return true;
+			}
+
+			// Then, try interface assignability: find any stored value that implements T
+			foreach (var kvp in map)
+			{
+				if (typeof(T).IsAssignableFrom(kvp.Key))
+				{
+					value = (T)kvp.Value;
+
+					return true;
+				}
 			}
 
 			value = default;
