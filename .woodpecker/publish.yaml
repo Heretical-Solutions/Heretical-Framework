@@ -2,6 +2,9 @@
 # This workflow is never a consequence of validation, pushes, or PRs.
 # Create repository-scoped secrets restricted to the manual event.
 #
+# Automated version bumping: eng/auto-publish.sh determines the next version from
+# git tags, updates all manifests, commits, tags, and publishes in one step.
+#
 # Version-aware and idempotent: eng/feed_versions.py pre-checks the feed and
 # publishes only versions that are not already present, skipping versions already
 # published (GitHub Packages versions are immutable). A re-run is therefore safe,
@@ -13,25 +16,21 @@
 when:
   - event: manual
 
-variables:
-  RELEASE_VERSION: 0.1.0-alpha.1
-
 steps:
   publish-framework:
     image: heretical-framework-ci:0.2.0
     pull: false
     environment:
-      RELEASE_VERSION: 0.1.0-alpha.1
       GITHUB_TOKEN:
         from_secret: GITHUB_TOKEN
       GITHUB_ACTOR:
         from_secret: GITHUB_ACTOR
     commands:
       - |
-        printf 'Publish pipeline: event=manual version=%s branch=%s commit=%s\n' \
-          "$RELEASE_VERSION" "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
+        printf 'Publish pipeline: event=manual branch=%s commit=%s\n' \
+          "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
       - eng/configure-github-nuget-ci.sh
-      - eng/publish-github-packages.sh "$RELEASE_VERSION" --confirm-publish
+      - eng/auto-publish.sh
 
 labels:
   platform: linux/amd64
