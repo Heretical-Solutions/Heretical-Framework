@@ -2,17 +2,14 @@
 # This workflow is never a consequence of validation, pushes, or PRs.
 # Create repository-scoped secrets restricted to the manual event.
 #
-# Automated version bumping: eng/auto-publish.sh determines the next version from
-# git tags, updates all manifests, commits, tags, and publishes in one step.
+# Per-package versioning: only packages whose source files changed since the
+# last git tag are rebuilt and published, each with its own version bump.
+# Unchanged packages stay at their previous versions on the feed.
 #
-# Version-aware and idempotent: eng/feed_versions.py pre-checks the feed and
-# publishes only versions that are not already present, skipping versions already
-# published (GitHub Packages versions are immutable). A re-run is therefore safe,
-# and one manual run publishes everything that changed in a single swoop.
+# Version-aware and idempotent: --skip-duplicate prevents re-uploading versions
+# that are already on the feed (GitHub Packages versions are immutable).
 #
-# The step always runs on a manual trigger and enforces the master-branch guard
-# loudly in eng/publish-github-packages.sh, so a publication attempt surfaces its
-# context and failures instead of silently showing only the clone step.
+# The step always runs on a manual trigger.
 when:
   - event: manual
 
@@ -30,7 +27,7 @@ steps:
         printf 'Publish pipeline: event=manual branch=%s commit=%s\n' \
           "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
       - eng/configure-github-nuget-ci.sh
-      - eng/auto-publish.sh
+      - eng/publish-changed-packages.sh
 
 labels:
   platform: linux/amd64
