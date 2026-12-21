@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Messaging.Concurrent</AssemblyName>
+    <RootNamespace>HereticalSolutions.Messaging.Concurrent</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Messaging.Concurrent</PackageId>
+    <Description>Engine-independent thread-safe messaging: the lock-synchronized concurrent message bus over concurrent delegate factories, the concurrent channel factory, and the main-thread command surface for marshaling work back to the main thread for Heretical Framework.</Description>
+    <PackageTags>heretical;messaging;events;message-bus;pubsub;concurrency;thread-safe;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HereticalSolutions.Messaging/HereticalSolutions.Messaging.csproj" />
+    <ProjectReference Include="../../../Messaging.Interfaces/src/HereticalSolutions.Messaging.Interfaces/HereticalSolutions.Messaging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../Delegates/src/HereticalSolutions.Delegates.Concurrent/HereticalSolutions.Delegates.Concurrent.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+    <ProjectReference Include="../../../Allocations.Interfaces/src/HereticalSolutions.Allocations.Interfaces/HereticalSolutions.Allocations.Interfaces.csproj" />
+    <ProjectReference Include="../../../Allocations/src/HereticalSolutions.Allocations/HereticalSolutions.Allocations.csproj" />
+    <ProjectReference Include="../../../Repositories.Interfaces/src/HereticalSolutions.Repositories.Interfaces/HereticalSolutions.Repositories.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Asynchronous/src/HereticalSolutions.Asynchronous/HereticalSolutions.Asynchronous.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

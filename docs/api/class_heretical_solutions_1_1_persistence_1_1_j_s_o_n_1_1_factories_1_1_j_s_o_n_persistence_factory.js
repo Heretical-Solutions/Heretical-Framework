@@ -1,4 +1,0 @@
-var class_heretical_solutions_1_1_persistence_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_persistence_factory =
-[
-    [ "BuildJSONSerializer", "class_heretical_solutions_1_1_persistence_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_persistence_factory.html#afbb1e9ff210a2ab8fe69d8620d2ec2eb", null ]
-];

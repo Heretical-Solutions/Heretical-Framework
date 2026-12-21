@@ -1,0 +1,18 @@
+{
+    "name": "Heretical.Particles.Sample.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Particles.Unity.Samples",
+    "references": [
+        "Heretical.Particles.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Particles.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -2,11 +2,8 @@
   "name": "com.hereticalsolutions.math.unity.coreclr",
   "version": "0.1.0-alpha.1",
   "displayName": "HereticalSolutions.Math.Unity (Unity 7 CoreCLR)",
-  "description": "Conversions between System.Numerics, Unity.Mathematics and UnityEngine types for the Heretical Framework math stack. Unity 7 CoreCLR profile. Depends on com.hereticalsolutions.dependencies.math, an exact build-time projection of the framework NuGet package HereticalSolutions.Math.",
+  "description": "Conversions between System.Numerics, Unity.Mathematics and UnityEngine types for the Heretical Framework math stack. Unity 7 CoreCLR profile; the consuming project installs the HereticalSolutions.Math NuGet package at the project level first (native MSBuild NuGet), then this adapter; the asmdef precompiledReferences resolve against the project-provided DLL via the generated ReferencePath bridge (docs/migration/upm-distribution.md \u00a79). No UPM dependencies; no vendored DLLs.",
   "unity": "7000.0",
-  "dependencies": {
-    "com.hereticalsolutions.dependencies.math": "0.1.0-alpha.1"
-  },
   "keywords": [
     "math",
     "numerics",

@@ -5,7 +5,7 @@ namespace HereticalSolutions.Persistence
 	/// Windows separators to forward slashes, collapses duplicate separators,
 	/// and trims a trailing separator.
 	/// </summary>
-	internal static class PersistencePathExtensions
+	public static class PersistencePathExtensions
 	{
 		private const char PATH_WINDOWS_SEPARATOR_CHAR = '\\';
 

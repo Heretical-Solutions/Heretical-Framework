@@ -1,0 +1,26 @@
+{
+    "name": "Heretical.BlockoutBrush.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.BlockoutBrush.Unity.Editor",
+    "references": [
+        "Heretical.BlockoutBrush.Unity.CoreCLR",
+        "Heretical.Math.Unity.CoreCLR",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.BlockoutBrush.Interfaces.dll",
+        "HereticalSolutions.BlockoutBrush.dll",
+        "HereticalSolutions.BlockoutBrush.IO.dll",
+        "HereticalSolutions.BlockoutBrush.IO.glTF.dll",
+        "HereticalSolutions.Math.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

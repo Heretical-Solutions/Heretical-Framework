@@ -114,6 +114,15 @@
       "hereticalsolutions.persistence.codegen.interfaces": {
         "type": "Project"
       },
+      "hereticalsolutions.persistence.csv": {
+        "type": "Project",
+        "dependencies": {
+          "CsvHelper": "[33.1.0, 33.1.0]",
+          "HereticalSolutions.Asynchronous": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Persistence.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
       "hereticalsolutions.persistence.interfaces": {
         "type": "Project",
         "dependencies": {
@@ -141,6 +150,15 @@
           "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Persistence": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Persistence.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.persistence.yaml": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Asynchronous": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Persistence.Interfaces": "[0.1.0-alpha.1, )",
+          "YamlDotNet": "[18.1.1, 18.1.1]"
         }
       },
       "hereticalsolutions.repositories": {
@@ -191,11 +209,57 @@
       "hereticalsolutions.typeconversion.json.interfaces": {
         "type": "Project"
       },
+      "CsvHelper": {
+        "type": "CentralTransitive",
+        "requested": "[33.1.0, 33.1.0]",
+        "resolved": "33.1.0",
+        "contentHash": "kqfTOZGrn7NarNeXgjh86JcpTHUoeQDMB8t9NVa/ZtlSYiV1rxfRnQ49WaJsob4AiGrbK0XDzpyKkBwai4F8eg=="
+      },
       "Newtonsoft.Json": {
         "type": "CentralTransitive",
         "requested": "[13.0.3, 13.0.3]",
         "resolved": "13.0.3",
         "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
+      },
+      "YamlDotNet": {
+        "type": "CentralTransitive",
+        "requested": "[18.1.1, 18.1.1]",
+        "resolved": "18.1.1",
+        "contentHash": "K/mJp2XLo+4WXQqCIQmY1wBg5rUOq/sNcVUqF5jukMswYKVVzOPMVMDTBfTCOvyLIk9CXSVemJBaIMu2aDHQIg=="
+      },
+      "hereticalsolutions.persistence.protobuf": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Asynchronous": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Persistence.Interfaces": "[0.1.0-alpha.1, )",
+          "protobuf-net": "[2.4.9, 2.4.9]"
+        }
+      },
+      "protobuf-net": {
+        "type": "CentralTransitive",
+        "requested": "[2.4.9, 2.4.9]",
+        "resolved": "2.4.9",
+        "contentHash": "zyWhSHe6ekdhtpODDSFuBJsHrCarGTncLkI3TmHBRnHH1jVjiwYcK/G1nLHT14CuKq5d3Du2uKWo1zrmuwS7yw==",
+        "dependencies": {
+          "System.ServiceModel.Primitives": "4.5.3"
+        }
+      },
+      "System.ServiceModel.Primitives": {
+        "type": "Transitive",
+        "resolved": "4.5.3",
+        "contentHash": "Wc9Hgg4Cmqi416zvEgq2sW1YYCGuhwWzspDclJWlFZqY6EGhFUPZU+kVpl5z9kAgrSOQP7/Uiik+PtSQtmq+5A==",
+        "dependencies": {
+          "System.Private.ServiceModel": "4.5.3"
+        }
+      },
+      "System.Private.ServiceModel": {
+        "type": "Transitive",
+        "resolved": "4.5.3",
+        "contentHash": "ancrQgJagx+yC4SZbuE+eShiEAUIF0E1d21TRSoy1C/rTwafAVcBr/fKibkq5TQzyy9uNil2tx2/iaUxsy0S9g==",
+        "dependencies": {
+          "Microsoft.NETCore.Platforms": "2.1.0"
+        }
       }
     }
   }

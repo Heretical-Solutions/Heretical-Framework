@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.ScreenRecording.Encoder.Raw</AssemblyName>
+    <RootNamespace>HereticalSolutions.ScreenRecording.Encoder.Raw</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.ScreenRecording.Encoder.Raw</PackageId>
+    <Description>Gate-free, engine-independent screen-recording encoder backend for Heretical Framework: an uncompressed RIFF/AVI container writer with raw video frames and interleaved PCM audio, implementing the screen-recording encoder contracts with BCL-only code and no native or third-party codec dependency.</Description>
+    <PackageTags>heretical;screen-recording;encoding;avi;riff;uncompressed;rawvideo;pcm;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../ScreenRecording.Interfaces/src/HereticalSolutions.ScreenRecording.Interfaces/HereticalSolutions.ScreenRecording.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

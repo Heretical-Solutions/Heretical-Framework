@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.BlockoutBrush.IO.glTF/HereticalSolutions.BlockoutBrush.IO.glTF.csproj" />
+    <ProjectReference Include="../../../BlockoutBrush/src/HereticalSolutions.BlockoutBrush/HereticalSolutions.BlockoutBrush.csproj" />
+    <!-- The registration fixture consumes the landed IO package's
+         ExporterRegistry — the host's registration path for document exporters.
+         The glTF package itself does not depend on IO (body-level census; the
+         IDocumentExporter contract lives in the BlockoutBrush core); this is a
+         test-only edge. -->
+    <ProjectReference Include="../../../BlockoutBrush.IO/src/HereticalSolutions.BlockoutBrush.IO/HereticalSolutions.BlockoutBrush.IO.csproj" />
+  </ItemGroup>
+
+</Project>

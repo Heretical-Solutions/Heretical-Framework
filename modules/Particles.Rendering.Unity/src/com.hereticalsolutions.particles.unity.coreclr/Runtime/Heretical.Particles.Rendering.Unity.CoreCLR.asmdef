@@ -1,0 +1,16 @@
+{
+    "name": "Heretical.Particles.Rendering.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Particles.Rendering.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Particles.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

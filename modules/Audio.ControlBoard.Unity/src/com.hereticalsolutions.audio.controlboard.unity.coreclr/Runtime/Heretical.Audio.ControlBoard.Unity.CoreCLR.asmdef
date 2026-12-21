@@ -1,0 +1,27 @@
+{
+    "name": "Heretical.Audio.ControlBoard.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Audio.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Audio.Interfaces.dll",
+        "HereticalSolutions.Audio.Core.dll",
+        "HereticalSolutions.Audio.ControlBoard.Interfaces.dll",
+        "HereticalSolutions.Audio.ControlBoard.dll",
+        "HereticalSolutions.Audio.Drivers.Null.dll",
+        "HereticalSolutions.Audio.Drivers.OpenALSoft.dll",
+        "HereticalSolutions.Audio.Drivers.MiniAudio.dll",
+        "HereticalSolutions.Audio.Drivers.SDL2.dll",
+        "HereticalSolutions.Audio.Drivers.SoLoud.dll",
+        "HereticalSolutions.Audio.Drivers.SteamAudio.dll",
+        "HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

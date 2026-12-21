@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.MusicPlayer</AssemblyName>
+    <RootNamespace>HereticalSolutions.MusicPlayer</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.MusicPlayer</PackageId>
+    <Description>Engine-independent music player for Heretical Framework: the IAudioPlayer playback contract with waveform/FFT visualization data, the MathNet.Numerics FFT analyzer, WAV/OGG/MP3 PCM decoding, and the OpenAL-Soft-backed player implementation.</Description>
+    <PackageTags>heretical;music;audio;player;fft;openal;decoding;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS0168</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MathNet.Numerics" />
+    <PackageReference Include="NLayer" />
+    <PackageReference Include="NVorbis" />
+    <PackageReference Include="Silk.NET.OpenAL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

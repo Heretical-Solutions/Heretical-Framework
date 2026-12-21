@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.objectpools.decorators.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.ObjectPools.Decorators.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework object-pool decorator stack: the GameObject decorator pools (plain and lease) that apply transform pop arguments and activation state around pooled GameObjects, the shared transform applier, the pop-argument types, and the Unity decorator pool builder extensions and factory over the engine-independent ObjectPools decorator bases. The agnostic HereticalSolutions.ObjectPools.Decorators, HereticalSolutions.ObjectPools, and HereticalSolutions.ObjectPools.Interfaces NuGet packages (plus the HereticalSolutions.Builders base assembly the builder context resolves through) are consumed at project level first (Option-C); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "object-pools",
+    "decorators",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {}
+}

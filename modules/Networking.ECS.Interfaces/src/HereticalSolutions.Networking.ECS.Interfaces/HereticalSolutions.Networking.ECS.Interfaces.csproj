@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Networking.ECS.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.Networking.ECS</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Networking.ECS.Interfaces</PackageId>
+    <Description>Engine-independent contracts for ECS-oriented networking: the network entity manager and runtime/mode facades, transport peer/connection/raw-packet contracts with channel and delivery-intent enums, the batched/fragmented packet builder and compressor, component serialization with the bit writer/reader surface, the game-state snapshot model with dirty tracking and the net-entity identity map, the handshake protocol and packets, server discovery and reconnection tickets, PVS and prediction contracts, and the replication server/client and session contracts.</Description>
+    <PackageTags>heretical;networking;netcode;ecs;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves many public types undocumented; the
+         imported sources are preserved without rewriting (the
+         Networking.Interfaces and InputManagement.Interfaces precedents),
+         so the missing-documentation diagnostic is suppressed. See the
+         module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

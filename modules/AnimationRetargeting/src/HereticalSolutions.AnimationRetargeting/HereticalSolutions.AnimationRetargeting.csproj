@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.AnimationRetargeting</AssemblyName>
+    <RootNamespace>HereticalSolutions.AnimationRetargeting</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.AnimationRetargeting</PackageId>
+    <Description>Engine-independent skeletal animation retargeting for the Heretical Framework: skeleton and pose models with topological rest caches, automatic bone mapping with confidence and validation, rest-delta rotation transfer and hips translation scaling, a deterministic correction pass pipeline (FK transfer, N-bone IK chain fills, twist follow, locator correction, grip alignment, foot plants, layer masking, curve build), bone layers with additive baking, batch baking with validation reports, and JSON/YAML configuration round-trips.</Description>
+    <PackageTags>heretical;animation;retargeting;skeleton;ik;pass-pipeline;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Animation.Interfaces/src/HereticalSolutions.Animation.Interfaces/HereticalSolutions.Animation.Interfaces.csproj" />
+    <ProjectReference Include="../../../Animation/src/HereticalSolutions.Animation/HereticalSolutions.Animation.csproj" />
+    <ProjectReference Include="../../../AnimationRetargeting.Interfaces/src/HereticalSolutions.AnimationRetargeting.Interfaces/HereticalSolutions.AnimationRetargeting.Interfaces.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math/HereticalSolutions.Math.csproj" />
+    <ProjectReference Include="../../../IK.Interfaces/src/HereticalSolutions.IK.Interfaces/HereticalSolutions.IK.Interfaces.csproj" />
+    <ProjectReference Include="../../../IK/src/HereticalSolutions.IK/HereticalSolutions.IK.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

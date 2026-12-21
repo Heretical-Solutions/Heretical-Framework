@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.msdf.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.MSDFV2.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework MSDF text stack: the MSDFFontAsset/MSDFSpriteAtlasAsset ScriptableObjects, the MSDFTextComponent world-space text renderer with its factory, the pooled mesh writer, the per-font/per-atlas material caches, and the shared material/shader resources. The agnostic HereticalSolutions.MSDF.Interfaces and HereticalSolutions.MSDF NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies. No UPM dependencies; no vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "msdf",
+    "text",
+    "font",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

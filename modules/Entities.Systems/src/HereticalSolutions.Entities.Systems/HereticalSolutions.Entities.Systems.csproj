@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Entities.Systems</AssemblyName>
+    <RootNamespace>HereticalSolutions.Entities.Systems</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Entities.Systems</PackageId>
+    <Description>Frame-systems composition for Heretical Framework entities: ISystem context ticking composed into a FlowPipeline graph (named stages, registration-order systems with exception guards, compiled once), a sync-native wave executor that runs frozen graphs as strictly sequential dependency-ordered waves without Task machinery, and a fixed/variable timestep frame-loop driver. Depends on HereticalSolutions.FlowPipeline and HereticalSolutions.FlowPipeline.Interfaces.</Description>
+    <PackageTags>heretical;entities;systems;frame-loop;flowpipeline;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../FlowPipeline/src/HereticalSolutions.FlowPipeline/HereticalSolutions.FlowPipeline.csproj" />
+    <ProjectReference Include="../../../FlowPipeline.Interfaces/src/HereticalSolutions.FlowPipeline.Interfaces/HereticalSolutions.FlowPipeline.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

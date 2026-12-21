@@ -1,0 +1,27 @@
+{
+    "name": "Heretical.Volumes.Unity.CoreCLR.Tests",
+    "rootNamespace": "",
+    "references": [
+        "Heretical.Volumes.Unity.CoreCLR",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "HereticalSolutions.Volumes.Interfaces.dll",
+        "HereticalSolutions.Volumes.dll",
+        "HereticalSolutions.SpacePartitioning.Interfaces.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

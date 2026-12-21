@@ -1,0 +1,18 @@
+{
+  "name": "com.hereticalsolutions.assetpipeline.unity.editor",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.AssetPipeline.Unity.Editor (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR editor tooling for the Heretical Framework asset pipeline: the editor pipeline host (tracker root discovery, importer registry, standard recipe set, derived cache), the project settings and Project Settings page, build deduplication (audit, exclusion stash, build hook), the manifest-drift and untracked-content auditors, the bake/tracker/archive/audit browser windows, and the menu items. Editor-platform-only assembly. The engine-independent HereticalSolutions.AssetPipeline.Interfaces, HereticalSolutions.AssetPipeline.Archives, HereticalSolutions.AssetPipeline.Tracking, HereticalSolutions.AssetPipeline.Processing, and HereticalSolutions.AssetPipeline.Baking NuGet packages are consumed at project level first (Option-C); this adapter declares no UPM dependencies \u2014 the source folder's runtime-adapter assembly reference has zero editor-body references (declare-what-you-use).",
+  "unity": "7000.0",
+  "keywords": [
+    "asset-pipeline",
+    "editor",
+    "baking",
+    "tracking",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {}
+}

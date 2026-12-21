@@ -1,0 +1,19 @@
+{
+    "name": "Heretical.SpatialAudio.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.SpatialAudio.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.SpatialAudio.dll",
+        "HereticalSolutions.Audio.Interfaces.dll",
+        "HereticalSolutions.Audio.Core.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

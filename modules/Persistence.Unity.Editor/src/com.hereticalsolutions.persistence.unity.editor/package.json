@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.persistence.unity.editor",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Persistence.Unity.Editor (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR editor-only adapter for the Heretical Framework persistence stack: the Unity editor persistence factory (EditorPrefs / EditorPrefs-with-UUID medium builders over the injected logger resolver), the two EditorPrefs serialization mediums, and the builder extensions for Unity editor mediums. Standalone: the bodies reference no runtime-adapter types (the source asmdef's runtime-adapter reference is excluded per declare-what-you-use), so no UPM co-install is declared. The engine-independent HereticalSolutions.Persistence.Interfaces, HereticalSolutions.Persistence, HereticalSolutions.Builders (the ABuilder base of the landed SerializationCommandBuilder - needed for compiler type-hierarchy resolution), and HereticalSolutions.Logging.Interfaces NuGet packages are consumed at project level first (Option-C); a UPM package cannot resolve its own NuGet dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "persistence",
+    "serialization",
+    "editorprefs",
+    "editor",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

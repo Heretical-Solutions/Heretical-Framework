@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.ProceduralEnums</AssemblyName>
+    <RootNamespace>HereticalSolutions.ProceduralEnums</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.ProceduralEnums</PackageId>
+    <Description>Engine-independent procedural enums for Heretical Framework: immutable singleton members, contiguous-index registries, a zero-allocation ulong-backed flag set, and an assembly-scanning registry factory, over the BCL-only contracts package.</Description>
+    <PackageTags>procedural-enums;flags;bitmask;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../ProceduralEnums.Interfaces/src/HereticalSolutions.ProceduralEnums.Interfaces/HereticalSolutions.ProceduralEnums.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

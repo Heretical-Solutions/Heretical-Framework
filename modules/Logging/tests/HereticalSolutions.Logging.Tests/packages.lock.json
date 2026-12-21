@@ -59,6 +59,24 @@
           "Microsoft.NETCore.Platforms": "1.1.0"
         }
       },
+      "hereticalsolutions.asynchronous": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.builders": {
+        "type": "Project"
+      },
+      "hereticalsolutions.collections.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.lifetimemanagement.interfaces": {
+        "type": "Project"
+      },
       "hereticalsolutions.logging": {
         "type": "Project",
         "dependencies": {
@@ -66,6 +84,79 @@
         }
       },
       "hereticalsolutions.logging.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.logging.persistence": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Persistence": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Persistence.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.metadata": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Metadata.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.metadata.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.persistence": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Asynchronous": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Builders": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Metadata": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Metadata.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Persistence.Codegen.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Persistence.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Repositories": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Repositories.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Repositories.TypeExtensions": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.TypeConversion.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.persistence.codegen.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.persistence.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Asynchronous": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Metadata.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.repositories": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Collections.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Repositories.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Stateful.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.repositories.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Collections.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.repositories.typeextensions": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Repositories.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.stateful.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.typeconversion.interfaces": {
         "type": "Project"
       },
       "Newtonsoft.Json": {

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Audio.Drivers.SteamAudio</AssemblyName>
+    <RootNamespace>HereticalSolutions.Audio.Drivers.SteamAudio</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Audio.Drivers.SteamAudio</PackageId>
+    <Description>Steam Audio (phonon) driver for Heretical Framework: the SteamAudioDriver (IAudioDriver + ISpatialAudioDriver + IHRTFDriver) rendering every playing voice through phonon distance attenuation and binaural HRTF (SADIE II) into a private SDL2 output sink, with driver-owned mono-downmixed/resampled buffers, sources, voices with native-effect lifecycle, listener pose, and driver-catalog registration. Degrades cleanly where the phonon native or an audio device is absent.</Description>
+    <PackageTags>heretical;audio;steamaudio;phonon;hrtf;spatial;binaural;driver;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CA2255 (documented exception): the module's phonon native resolver must register
+         before the first P/Invoke in this assembly; [ModuleInitializer] is the standard
+         library mechanism for that, and CA2255's "application code" guidance does not fit
+         a resolver-registration initializer. Same class of documented NoWarn exception as
+         SoLoud's MSB3246 suppression. -->
+    <NoWarn>$(NoWarn);CS1591;CA2255</NoWarn>
+    <IsPackable>true</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Silk.NET.SDL" />
+    <PackageReference Include="SteamAudio.NET" />
+    <PackageReference Include="SteamAudio.NET.Natives" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Audio.Core/src/HereticalSolutions.Audio.Core/HereticalSolutions.Audio.Core.csproj" />
+    <ProjectReference Include="../../../Audio.Interfaces/src/HereticalSolutions.Audio.Interfaces/HereticalSolutions.Audio.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

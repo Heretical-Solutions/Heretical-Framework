@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Networking</AssemblyName>
+    <RootNamespace>HereticalSolutions.Networking</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Networking</PackageId>
+    <Description>Engine-independent protocol-graph-driven netcode core for the Heretical Framework: the network engine (engine lifecycle, restrictive/permissive global guard, packet router, per-subsystem finite-state-machine executors, handler registry), the fluent engine builder with JSON protocol-config loading and graph validation, the named state base and FSM state-name extensions retargeted onto the accepted FSM contracts, and the serializable protocol-graph DTOs.</Description>
+    <PackageTags>heretical;networking;netcode;engine;protocol-graph;fsm;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves the imported types undocumented; the
+         imported sources are preserved without rewriting (the
+         Networking.Interfaces and Audio.Drivers.SDL2 precedents), so the
+         missing-documentation diagnostic is suppressed. See the module
+         dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Networking.Interfaces/src/HereticalSolutions.Networking.Interfaces/HereticalSolutions.Networking.Interfaces.csproj" />
+    <ProjectReference Include="../../../FSM.Interfaces/src/HereticalSolutions.FSM.Interfaces/HereticalSolutions.FSM.Interfaces.csproj" />
+    <ProjectReference Include="../../../FSM/src/HereticalSolutions.FSM/HereticalSolutions.FSM.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Asynchronous/src/HereticalSolutions.Asynchronous/HereticalSolutions.Asynchronous.csproj" />
+    <ProjectReference Include="../../../Delegates.Interfaces/src/HereticalSolutions.Delegates.Interfaces/HereticalSolutions.Delegates.Interfaces.csproj" />
+    <ProjectReference Include="../../../Delegates/src/HereticalSolutions.Delegates/HereticalSolutions.Delegates.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+    <ProjectReference Include="../../../Bags/src/HereticalSolutions.Bags.NonAlloc/HereticalSolutions.Bags.NonAlloc.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

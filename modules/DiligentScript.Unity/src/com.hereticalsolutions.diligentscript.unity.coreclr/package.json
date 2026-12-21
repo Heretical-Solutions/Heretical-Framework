@@ -1,0 +1,19 @@
+{
+  "name": "com.hereticalsolutions.diligentscript.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.DiligentScript.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework DiligentScript stack: the DiligentBindingsAsset inspector-authorable sandbox whitelist (host methods/variables/events bound onto a DiligentHostBinder) and the DiligentScriptHostBehaviour MonoBehaviour that hosts one DiligentVM process on a GameObject (compiles DiligentLang source or assembles a .dsbc listing on Start, ticks it every Update/FixedUpdate with a configurable instruction budget, and surfaces faults/logs through the framework logger). The engine-independent HereticalSolutions.DiligentScript.VM (bundling the HereticalSolutions.DiligentScript.Bytecode data model and the VM contracts), HereticalSolutions.DiligentScript.Lang, and HereticalSolutions.Logging.Interfaces NuGet packages are consumed at project level first (Option-C); the com.hereticalsolutions.logging.unity.coreclr runtime adapter is a declared co-install dependency (the LoggerFactoryUnity host logger factory); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "diligentscript",
+    "scripting",
+    "virtual-machine",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

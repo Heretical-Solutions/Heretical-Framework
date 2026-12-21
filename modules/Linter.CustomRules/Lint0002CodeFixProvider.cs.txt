@@ -1,0 +1,270 @@
+// ============================================================================
+// LINT0002 CODE FIX PROVIDER: Chained Expression Formatter
+// ============================================================================
+//
+// PURPOSE:
+//   Automatically fixes LINT0002 violations by completely rebuilding the
+//   trivia of chained member access expressions so that each dot and its
+//   following member are on their own line, indented with one tab.
+//
+// TRIVIA REBUILD STRATEGY:
+//   1. Find the outermost expression in the chain
+//   2. Collect all dot tokens AND their paired name tokens in the chain
+//   3. Find the leftmost leaf expression (first operand) in the chain
+//   4. Strip trailing trivia from the leftmost expression's last token
+//   5. Strip ALL existing leading trivia from dots
+//   6. Replace each dot with newline + indent as LEADING trivia
+//   7. Preserve meaningful trivia (comments) from dots' trailing trivia
+//   8. Strip ALL trailing trivia from name tokens (prevents blank lines)
+//
+// TRANSFORMATION EXAMPLE:
+//
+//   BEFORE (violates LINT0002):
+//       obj.Method1().Method2().Property.Method3();
+//
+//   AFTER (fixed by this provider):
+//       obj
+//           .Method1()
+//           .Method2()
+//           .Property
+//           .Method3();
+//
+// ============================================================================
+
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Composition;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CodeActions;
+using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Provides automatic code fixes for LINT0002 (Chained Expressions).
+	/// </summary>
+	[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Lint0002CodeFixProvider))]
+	[Shared]
+	public class Lint0002CodeFixProvider : CodeFixProvider
+	{
+		public override ImmutableArray<string> FixableDiagnosticIds
+			=> ImmutableArray.Create(Lint0002ChainedExpressionAnalyzer.DiagnosticId);
+
+		public override FixAllProvider GetFixAllProvider()
+			=> WellKnownFixAllProviders.BatchFixer;
+
+		public override async Task RegisterCodeFixesAsync(CodeFixContext context)
+		{
+			var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
+			var diagnostic = context.Diagnostics.First();
+			var memberAccess = root.FindToken(diagnostic.Location.SourceSpan.Start).Parent.AncestorsAndSelf()
+				.OfType<MemberAccessExpressionSyntax>().LastOrDefault();
+			if (memberAccess == null) return;
+
+			context.RegisterCodeFix(
+				CodeAction.Create("Place chained members on separate lines",
+					c => FixChainedExpressionAsync(context.Document, memberAccess, c),
+					"LINT0002"),
+				diagnostic);
+		}
+
+		private static async Task<Document> FixChainedExpressionAsync(Document document, MemberAccessExpressionSyntax memberAccess, CancellationToken cancellationToken)
+		{
+			var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+
+			// Use the document's existing line ending so we don't inject
+			// mixed CRLF/LF terminators (which can surface as blank lines).
+			var eol = LinterTriviaHelpers.GetEndOfLine(root);
+
+			// Find the outermost expression in the chain
+			ExpressionSyntax topExpression = memberAccess;
+			while (true)
+			{
+				if (topExpression.Parent is MemberAccessExpressionSyntax parentMa && parentMa.Expression == topExpression)
+				{
+					topExpression = parentMa;
+				}
+				else if (topExpression.Parent is InvocationExpressionSyntax parentInv && parentInv.Expression == topExpression)
+				{
+					topExpression = parentInv;
+				}
+				else
+				{
+					break;
+				}
+			}
+
+		// Collect all dot tokens AND their paired Name tokens in the chain.
+		// We need the Name tokens too so we can strip their trailing trivia
+		// and prevent blank lines between chain elements.
+		var tokensToFix = new List<(SyntaxToken Dot, SyntaxToken Name)>();
+		CollectChainTokens(topExpression, tokensToFix);
+
+		if (tokensToFix.Count == 0) return document;
+
+		// Get the last token of the leftmost leaf expression (the first
+		// expression in the chain). Strip its trailing trivia to prevent
+		// blank lines between it and the first dot.
+		var firstExpression = GetLeftmostExpression(topExpression);
+		var firstExpressionLastToken = firstExpression.GetLastToken();
+
+		// Calculate base indentation from the top expression's line
+		var topLine = topExpression.GetLocation().GetLineSpan().StartLinePosition.Line;
+		var topLineText = GetLineText(root, topLine);
+		var baseIndent = GetLeadingWhitespace(topLineText);
+		var chainIndent = baseIndent + "\t";
+
+		// Flatten all tokens into one list for ReplaceTokens.
+		//
+		// In addition to the dots and their Name tokens, we also strip the
+		// trailing trivia of the token IMMEDIATELY PRECEDING each dot. For a
+		// chain like a.Where(x).Where(y), the token before the second dot is
+		// the CLOSE PAREN of the first .Where(x) invocation — not a Name token.
+		// That close paren carries a trailing newline; combined with the
+		// newline we add to the dot's leading trivia it produces a spurious
+		// BLANK LINE between chain members. Stripping the preceding token's
+		// trailing trivia (preserving comments) removes that blank line.
+		var allTokens = new List<SyntaxToken>();
+		var precedingTokens = new HashSet<SyntaxToken>();
+
+		allTokens.Add(firstExpressionLastToken);
+
+		foreach (var (dot, name) in tokensToFix)
+		{
+			allTokens.Add(dot);
+			allTokens.Add(name);
+
+			var prev = dot.GetPreviousToken();
+
+			// Only strip if it's a real token that isn't already being
+			// rewritten as a dot/name/first-expression token. ReplaceTokens
+			// requires the input token set to be distinct.
+			if (prev != default
+				&& !prev.IsKind(SyntaxKind.DotToken)
+				&& prev != firstExpressionLastToken
+				&& !allTokens.Contains(prev)
+				&& precedingTokens.Add(prev))
+			{
+				allTokens.Add(prev);
+			}
+		}
+
+		// Replace each dot with newline + indent, each name with stripped trailing trivia
+		var newRoot = root.ReplaceTokens(allTokens, (oldToken, _) =>
+		{
+			if (oldToken == firstExpressionLastToken)
+			{
+				// First expression's last token — strip trailing trivia
+				// to prevent blank lines before the first dot.
+				return oldToken.WithTrailingTrivia();
+			}
+			else if (oldToken.IsKind(SyntaxKind.DotToken))
+			{
+				var meaningfulTrailing = ExtractMeaningfulTrivia(oldToken.TrailingTrivia);
+				return SyntaxFactory.Token(SyntaxKind.DotToken)
+					.WithLeadingTrivia(
+						eol,
+						SyntaxFactory.Whitespace(chainIndent))
+					.WithTrailingTrivia(meaningfulTrailing);
+			}
+			else if (precedingTokens.Contains(oldToken))
+			{
+				// Token immediately before a dot (e.g. a close paren of a
+				// preceding invocation). Strip its trailing trivia, preserving
+				// comments, to prevent a blank line before the next dot.
+				var meaningfulTrailing = ExtractMeaningfulTrivia(oldToken.TrailingTrivia);
+				return oldToken.WithTrailingTrivia(meaningfulTrailing);
+			}
+			else
+			{
+				// Name token — strip trailing trivia to prevent blank lines
+				// before the next dot in the chain.
+				return oldToken.WithTrailingTrivia();
+			}
+		});
+
+		return document.WithSyntaxRoot(newRoot);
+	}
+
+	/// <summary>
+	/// Walks down the left side of a chained expression to find the
+	/// leftmost leaf expression (the first operand in the chain).
+	/// </summary>
+	private static ExpressionSyntax GetLeftmostExpression(ExpressionSyntax expression)
+	{
+		var current = expression;
+		while (true)
+		{
+			if (current is MemberAccessExpressionSyntax ma)
+			{
+				current = ma.Expression;
+			}
+			else if (current is InvocationExpressionSyntax invocation)
+			{
+				current = invocation.Expression;
+			}
+			else
+			{
+				break;
+			}
+		}
+		return current;
+	}
+
+	/// <summary>
+	/// Collects dot-name token pairs from a chained expression.
+	/// Each pair is (DotToken, NameToken) for a member access in the chain.
+	/// Order: innermost pair first, outermost last (matching AST walk order).
+	/// </summary>
+	private static void CollectChainTokens(ExpressionSyntax expression, List<(SyntaxToken Dot, SyntaxToken Name)> tokens)
+	{
+		if (expression is InvocationExpressionSyntax invocation)
+		{
+			CollectChainTokens(invocation.Expression, tokens);
+		}
+		else if (expression is MemberAccessExpressionSyntax ma)
+		{
+			if (ma.Expression is MemberAccessExpressionSyntax || ma.Expression is InvocationExpressionSyntax)
+			{
+				CollectChainTokens(ma.Expression, tokens);
+			}
+			tokens.Add((ma.OperatorToken, ma.Name.Identifier));
+		}
+	}
+
+	/// <summary>
+	/// Extracts meaningful trivia (comments) from a trivia list.
+	/// </summary>
+	private static IEnumerable<SyntaxTrivia> ExtractMeaningfulTrivia(IEnumerable<SyntaxTrivia> trivia)
+	{
+		return trivia.Where(t => t.IsKind(SyntaxKind.SingleLineCommentTrivia)
+		                      || t.IsKind(SyntaxKind.MultiLineCommentTrivia)
+		                      || t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia)
+		                      || t.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia));
+	}
+
+	private static string GetLineText(SyntaxNode root, int lineNumber)
+	{
+		var text = root.SyntaxTree.GetText();
+		var textLines = text.Lines;
+		if (lineNumber >= 0 && lineNumber < textLines.Count)
+		{
+			return textLines[lineNumber].ToString();
+		}
+		return string.Empty;
+	}
+
+	private static string GetLeadingWhitespace(string lineText)
+	{
+		int i = 0;
+		while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' ')) i++;
+		return lineText.Substring(0, i);
+	}
+	}
+}

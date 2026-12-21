@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.AssetPipeline.ResourceHandling/HereticalSolutions.AssetPipeline.ResourceHandling.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces/HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+    <ProjectReference Include="../../../Repositories.Interfaces/src/HereticalSolutions.Repositories.Interfaces/HereticalSolutions.Repositories.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

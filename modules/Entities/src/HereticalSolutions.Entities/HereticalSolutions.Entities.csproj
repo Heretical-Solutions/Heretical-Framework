@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Entities</AssemblyName>
+    <RootNamespace>HereticalSolutions.Entities</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Entities</PackageId>
+    <Description>Engine-independent entity core implementation for Heretical Framework: the abstract entity descriptor with prototype, ownership, and reusable surfaces, the core entity manager with generation-counter ref allocation and the staged spawn pipeline with transactional rollback, the prototype repository, spawn-pipeline stage and view-binding hooks, and the pooled spawn-request runtime.</Description>
+    <PackageTags>heretical;entities;ecs;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools.Interfaces/src/HereticalSolutions.ObjectPools.Interfaces/HereticalSolutions.ObjectPools.Interfaces.csproj" />
+    <ProjectReference Include="../../../ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj" />
+    <ProjectReference Include="../../../Allocations/src/HereticalSolutions.Allocations/HereticalSolutions.Allocations.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

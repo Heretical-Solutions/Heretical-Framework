@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.Navmesh.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Navmesh.Unity.Editor",
+    "references": [
+        "Heretical.Navmesh.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Navmesh.dll",
+        "HereticalSolutions.Pathfinding.Navmesh.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

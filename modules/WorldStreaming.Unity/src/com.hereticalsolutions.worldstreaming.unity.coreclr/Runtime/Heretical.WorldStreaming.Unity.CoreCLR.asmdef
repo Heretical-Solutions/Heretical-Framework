@@ -1,0 +1,23 @@
+{
+    "name": "Heretical.WorldStreaming.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.WorldStreaming.Unity",
+    "references": [
+        "Heretical.Frustum.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.WorldStreaming.Interfaces.dll",
+        "HereticalSolutions.WorldStreaming.dll",
+        "HereticalSolutions.SpacePartitioning.Interfaces.dll",
+        "HereticalSolutions.AssetPipeline.Interfaces.dll",
+        "HereticalSolutions.Frustum.Interfaces.dll",
+        "HereticalSolutions.Volumes.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

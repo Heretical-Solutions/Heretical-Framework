@@ -1,0 +1,120 @@
+// ============================================================================
+// LINT0005 CODE FIX PROVIDER: Statement Blank Lines Fixer
+// ============================================================================
+//
+// PURPOSE:
+//   Automatically fixes LINT0005 violations by adding a blank line after
+//   statements that are not separated from the next statement.
+//
+// TRIVIA REBUILD STRATEGY:
+//   1. Find the last token of the statement (semicolon, close paren, etc.)
+//   2. Insert one extra EndOfLine after the first existing EndOfLine in
+//      the token's trailing trivia, preserving all other trivia intact
+//      (whitespace, indentation, comments).
+//   3. If no EndOfLine exists, prepend two EndOfLines.
+//
+// TRANSFORMATION EXAMPLE:
+//
+//   BEFORE (violates LINT0005):
+//       var x = 1;
+//       var y = 2;
+//
+//   AFTER (fixed by this provider):
+//       var x = 1;
+//
+//       var y = 2;
+//
+// ============================================================================
+
+using System.Collections.Immutable;
+using System.Composition;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CodeActions;
+using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Provides automatic code fixes for LINT0005 (Statement Blank Lines).
+	/// </summary>
+	[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Lint0005CodeFixProvider))]
+	[Shared]
+	public class Lint0005CodeFixProvider : CodeFixProvider
+	{
+		public override ImmutableArray<string> FixableDiagnosticIds
+			=> ImmutableArray.Create(Lint0005StatementBlankLinesAnalyzer.DiagnosticId);
+
+		public override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
+
+		public override async Task RegisterCodeFixesAsync(CodeFixContext context)
+		{
+			var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
+			var diagnostic = context.Diagnostics.First();
+			var token = root.FindToken(diagnostic.Location.SourceSpan.Start);
+
+			// The diagnostic may be on a StatementSyntax (inside a block) or a
+			// MemberDeclarationSyntax (inside a class/struct/interface/record).
+			SyntaxNode targetNode = token.Parent.AncestorsAndSelf().OfType<StatementSyntax>().FirstOrDefault()
+				?? (SyntaxNode)token.Parent.AncestorsAndSelf().OfType<MemberDeclarationSyntax>().FirstOrDefault();
+
+			if (targetNode == null) return;
+
+			context.RegisterCodeFix(
+				CodeAction.Create("Add blank line after statement",
+					c => AddBlankLineAsync(context.Document, targetNode, c),
+					"LINT0005"), diagnostic);
+		}
+
+		private static async Task<Document> AddBlankLineAsync(Document doc, SyntaxNode node, CancellationToken ct)
+		{
+			var root = await doc.GetSyntaxRootAsync(ct).ConfigureAwait(false);
+
+			// Use the document's existing line ending so we don't inject
+			// mixed CRLF/LF terminators (which can surface as blank lines).
+			var eol = LinterTriviaHelpers.GetEndOfLine(root);
+
+			// Get the last token of the statement. It may be a semicolon,
+			// a close paren, a close brace, or any other token — we add
+			// the blank line regardless of what terminates the statement.
+			var lastToken = node.GetLastToken();
+			if (lastToken == default)
+				return doc;
+
+			// Insert one extra EndOfLine after the FIRST existing EndOfLine
+			// in the token's trailing trivia, preserving all other trivia
+			// (indentation whitespace, comments, etc.) intact.
+			var originalTrailing = lastToken.TrailingTrivia;
+			var newTrailing = new System.Collections.Generic.List<SyntaxTrivia>();
+
+			var blankLineInserted = false;
+
+			foreach (var trivia in originalTrailing)
+			{
+				newTrailing.Add(trivia);
+
+				if (!blankLineInserted && trivia.IsKind(SyntaxKind.EndOfLineTrivia))
+				{
+					newTrailing.Add(eol);
+					blankLineInserted = true;
+				}
+			}
+
+			if (!blankLineInserted)
+			{
+				newTrailing.Add(eol);
+				newTrailing.Add(eol);
+			}
+
+			var newLastToken = lastToken.WithTrailingTrivia(newTrailing);
+			var newRoot = root.ReplaceToken(lastToken, newLastToken);
+			return doc.WithSyntaxRoot(newRoot);
+		}
+
+	}
+}

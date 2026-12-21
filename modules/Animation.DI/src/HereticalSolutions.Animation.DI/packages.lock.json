@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "hereticalsolutions.animation": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Animation.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Math": "[0.1.0-alpha.1, )",
+          "YamlDotNet": "[18.1.1, 18.1.1]"
+        }
+      },
+      "hereticalsolutions.animation.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.di.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.math": {
+        "type": "Project"
+      },
+      "YamlDotNet": {
+        "type": "CentralTransitive",
+        "requested": "[18.1.1, 18.1.1]",
+        "resolved": "18.1.1",
+        "contentHash": "K/mJp2XLo+4WXQqCIQmY1wBg5rUOq/sNcVUqF5jukMswYKVVzOPMVMDTBfTCOvyLIk9CXSVemJBaIMu2aDHQIg=="
+      }
+    }
+  }
+}

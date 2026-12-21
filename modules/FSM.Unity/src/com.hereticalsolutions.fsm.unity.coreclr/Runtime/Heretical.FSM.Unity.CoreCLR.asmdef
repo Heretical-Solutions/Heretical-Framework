@@ -1,0 +1,19 @@
+{
+    "name": "Heretical.FSMV2.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.FSM.V2.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.FSM.Interfaces.dll",
+        "HereticalSolutions.FSM.dll",
+        "HereticalSolutions.Asynchronous.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

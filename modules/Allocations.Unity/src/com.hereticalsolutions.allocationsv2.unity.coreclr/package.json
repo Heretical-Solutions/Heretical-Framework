@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.allocationsv2.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.AllocationsV2.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework AllocationsV2 allocation stack: the Unity-specific allocation delegate adapters for method-group conversion (prefab and component instantiation delegates with and without parent). The adapter is Unity-only: the landed bodies reference no framework package (UnityEngine GameObject/Transform/Component/Object.Instantiate are supplied by the editor), so it declares no NuGet-backed dependencies, no UPM dependencies, and carries no asmdef precompiledReferences. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "allocations",
+    "allocationsv2",
+    "allocation-delegates",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

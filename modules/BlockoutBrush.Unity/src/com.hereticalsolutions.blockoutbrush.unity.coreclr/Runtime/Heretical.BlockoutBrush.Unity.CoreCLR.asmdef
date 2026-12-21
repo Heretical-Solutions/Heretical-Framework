@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.BlockoutBrush.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.BlockoutBrush.Unity",
+    "references": [
+        "Heretical.MeshGeneration.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.BlockoutBrush.Interfaces.dll",
+        "HereticalSolutions.BlockoutBrush.dll",
+        "HereticalSolutions.BlockoutBrush.IO.dll",
+        "HereticalSolutions.MeshGeneration.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

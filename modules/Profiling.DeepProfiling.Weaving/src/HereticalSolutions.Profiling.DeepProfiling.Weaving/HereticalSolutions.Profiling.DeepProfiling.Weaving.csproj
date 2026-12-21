@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Profiling.DeepProfiling.Weaving</AssemblyName>
+    <RootNamespace>HereticalSolutions.Profiling.DeepProfiling.Weaving</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Profiling.DeepProfiling.Weaving</PackageId>
+    <Description>Engine-independent IL weaving engine for Heretical Framework deep profiling: rewrites eligible method bodies to open and close a profiling range through the deep-profiling runtime, driven by a host (Unity ILPostProcessor or an MSBuild task). Mono.Cecil only; deliberately host-independent and dependency-free of other first-party modules.</Description>
+    <PackageTags>heretical;profiling;deep-profiling;weaving;cecil;il;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

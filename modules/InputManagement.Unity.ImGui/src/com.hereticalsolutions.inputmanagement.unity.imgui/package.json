@@ -1,0 +1,21 @@
+{
+  "name": "com.hereticalsolutions.inputmanagement.unity.imgui",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.InputManagement.Unity.ImGui (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR Dear ImGui debug UI for the Heretical Framework input-management stack: the InputDebugWindow drawable (Actions, Devices, Contexts, Bindings, Playground and Outputs tabs over the manager read model and live profile DTOs, live rebinding capture, LED/haptic/adaptive-trigger output controls, stick graphs, and the vendor:product device-mode indicator) and the InputDebugOverlay screenspace-overlay host that resolves the scene InputManagerHost and shows the window at runtime. The HereticalSolutions.InputManagement.Interfaces, HereticalSolutions.InputManagement and HereticalSolutions.DearImGui NuGet packages are consumed at project level first (Option-C); the com.hereticalsolutions.dearimgui.unity.coreclr and com.hereticalsolutions.inputmanagement.unity.coreclr adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "input",
+    "imgui",
+    "debug",
+    "dearimgui",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.inputmanagement.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

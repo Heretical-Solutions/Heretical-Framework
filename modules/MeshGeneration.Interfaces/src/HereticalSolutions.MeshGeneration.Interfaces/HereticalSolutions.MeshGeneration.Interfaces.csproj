@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.MeshGeneration.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.MeshGeneration</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.MeshGeneration.Interfaces</PackageId>
+    <Description>Engine-independent mesh generation contracts for Heretical Framework: the mesh factory and lattice interfaces, the 2D profile contract with built-in circle, rectangle, and polyline profiles, the fluent mesh builder, and the engine-agnostic mesh data interchange.</Description>
+    <PackageTags>heretical;mesh-generation;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve the imported contracts without requiring source-only comment changes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math/HereticalSolutions.Math.csproj" />
+    <ProjectReference Include="../../../Splines.Interfaces/src/HereticalSolutions.Splines.Interfaces/HereticalSolutions.Splines.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

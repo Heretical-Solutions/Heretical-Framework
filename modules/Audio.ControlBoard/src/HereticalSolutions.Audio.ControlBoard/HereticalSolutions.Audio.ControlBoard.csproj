@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Audio.ControlBoard</AssemblyName>
+    <RootNamespace>HereticalSolutions.Audio.ControlBoard</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Audio.ControlBoard</PackageId>
+    <Description>Engine-independent audio control board implementation for the Heretical Framework: bus hierarchy with central mute/solo coordination, audio events with RTPC-driven playback settings, ducking (sidechain) rules, mixer snapshots with linear blending, bar/beat-synced music tracks with segment transitions, voice management with polyphony limits and stealing policies, procedural PCM sources, reference-counted soundbanks, and the middleware control-board façade over an AudioEngine.</Description>
+    <PackageTags>heretical;audio;control-board;mixing;ducking;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Audio.ControlBoard.Interfaces/src/HereticalSolutions.Audio.ControlBoard.Interfaces/HereticalSolutions.Audio.ControlBoard.Interfaces.csproj" />
+    <ProjectReference Include="../../../Audio.Interfaces/src/HereticalSolutions.Audio.Interfaces/HereticalSolutions.Audio.Interfaces.csproj" />
+    <ProjectReference Include="../../../Audio.Core/src/HereticalSolutions.Audio.Core/HereticalSolutions.Audio.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

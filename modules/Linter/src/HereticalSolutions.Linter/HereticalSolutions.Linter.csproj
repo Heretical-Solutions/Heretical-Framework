@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Linter</AssemblyName>
+    <RootNamespace>HereticalSolutions.Linter</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Linter</PackageId>
+    <Description>Engine-independent C# linting and formatting pipeline for Heretical Framework: drives dotnet format over source or generated files in diagnose and fix modes with StyleCop.Analyzers rulesets, optional custom analyzer assemblies, multi-pass convergence, ruleset templating, and automatic temporary-project cleanup.</Description>
+    <PackageTags>heretical;linter;dotnet-format;stylecop;code-quality</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves most public members undocumented (the whole
+         ILinter interface, the DotnetLinter class/constructor/public methods,
+         the LinterResult and LinterSettings property surfaces); the imported
+         sources are preserved without rewriting (the Audio.Drivers.SDL2
+         precedent), so the missing-documentation diagnostic is suppressed.
+         See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+  <!-- Embedded lint templates (owner-approved 2026-12-17): shipped inside the
+       assembly so consumers always have the defaults and can tweak their own
+       copies (CopyRulesets accepts an explicit override directory). -->
+  <ItemGroup>
+    <EmbeddedResource Include="Templates/.editorconfig" />
+    <EmbeddedResource Include="Templates/stylecop.ruleset" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,17 @@
+{
+    "name": "Heretical.MSDFV2.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.MSDF.V2.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.MSDF.Interfaces.dll",
+        "HereticalSolutions.MSDF.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

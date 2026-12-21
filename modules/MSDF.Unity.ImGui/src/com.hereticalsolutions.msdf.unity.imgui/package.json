@@ -1,0 +1,21 @@
+{
+  "name": "com.hereticalsolutions.msdf.unity.imgui",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.MSDF.Unity.ImGui (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework MSDF text stack: the engine-free Dear ImGui atlas inspector content (a POCO over IReadOnlyMSDFFont — atlas info, filterable glyph grid, live layout preview) and its editor window host over the MSDF font asset. The agnostic HereticalSolutions.MSDF.Interfaces and HereticalSolutions.MSDF NuGet packages and the ImGui.NET binding are consumed at project level first (Option-C; ImGui.NET arrives through the HereticalSolutions.DearImGui dependency closure); the com.hereticalsolutions.msdf.unity.coreclr and com.hereticalsolutions.dearimgui.unity.coreclr UPM adapters are declared co-install dependencies (the font asset and the Dear ImGui drawable/editor-window hosts); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "msdf",
+    "imgui",
+    "inspector",
+    "text",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.msdf.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

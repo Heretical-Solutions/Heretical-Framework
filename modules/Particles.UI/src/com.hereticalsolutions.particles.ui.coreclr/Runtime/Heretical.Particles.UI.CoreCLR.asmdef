@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.Particles.UI.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Particles.UI",
+    "references": [
+        "Heretical.Particles.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Particles.Interfaces.dll",
+        "ImGuiNET.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

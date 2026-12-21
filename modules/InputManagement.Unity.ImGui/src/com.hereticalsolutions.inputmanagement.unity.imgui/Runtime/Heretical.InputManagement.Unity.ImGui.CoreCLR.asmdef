@@ -1,0 +1,22 @@
+{
+    "name": "Heretical.InputManagement.Unity.ImGui.CoreCLR",
+    "rootNamespace": "HereticalSolutions.InputManagement.Debug",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR",
+        "Heretical.InputManagement.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.InputManagement.Interfaces.dll",
+        "HereticalSolutions.InputManagement.dll",
+        "HereticalSolutions.DearImGui.dll",
+        "ImGuiNET.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

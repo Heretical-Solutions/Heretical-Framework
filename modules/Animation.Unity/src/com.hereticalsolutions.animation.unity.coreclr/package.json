@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.animation.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Animation.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework animation bridges: runtime AnimationClipData-to-AnimationClip conversion (AnimationClipConverter), curve interop between the engine-agnostic curve types and AnimationCurve including euler-unrolled rotation export (AnimationCurveInterop), and the Transform-bound clip output sink (UnityClipSink); plus the editor-side AnimationClip asset writer (AnimationClipAssetWriter), the AnimationMode and PlayableGraph samplers, the humanoid clip importer, and the rotation export mode enum. The consuming project installs the HereticalSolutions.Animation.Interfaces, HereticalSolutions.Animation, and HereticalSolutions.Math NuGet packages at the project level first (native MSBuild NuGet), then this adapter; the asmdef precompiledReferences resolve against the project-provided DLLs via the generated ReferencePath bridge (docs/migration/upm-distribution.md \\u00a79). The com.hereticalsolutions.math.unity.coreclr runtime adapter is a declared co-install dependency (the Unity <-> System.Numerics conversions); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "animation",
+    "animation-clip",
+    "curves",
+    "retargeting",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.math.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

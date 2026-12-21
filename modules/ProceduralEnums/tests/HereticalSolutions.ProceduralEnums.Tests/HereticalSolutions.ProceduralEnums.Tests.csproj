@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../ProceduralEnums.Interfaces/src/HereticalSolutions.ProceduralEnums.Interfaces/HereticalSolutions.ProceduralEnums.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.ProceduralEnums/HereticalSolutions.ProceduralEnums.csproj" />
+  </ItemGroup>
+</Project>

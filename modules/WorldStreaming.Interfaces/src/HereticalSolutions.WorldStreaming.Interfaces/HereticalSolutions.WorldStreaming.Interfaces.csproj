@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.WorldStreaming.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.WorldStreaming</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.WorldStreaming.Interfaces</PackageId>
+    <Description>Engine-independent contracts for Heretical Framework world streaming: streaming anchors and world-offset providers, cell states and baked cell descriptors, the read-only manifest facade over its spatial region index, load handles and pluggable cell-content loaders, HLOD control and LOD metrics, memory budget and estimation, eviction and scheduling policies, integrity and stats diagnostics, and pipeline events.</Description>
+    <PackageTags>heretical;worldstreaming;streaming;hlod;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../SpacePartitioning.Interfaces/src/HereticalSolutions.SpacePartitioning.Interfaces/HereticalSolutions.SpacePartitioning.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

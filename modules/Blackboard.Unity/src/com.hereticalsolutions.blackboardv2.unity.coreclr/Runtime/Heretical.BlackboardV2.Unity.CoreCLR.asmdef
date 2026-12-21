@@ -1,0 +1,17 @@
+{
+    "name": "Heretical.BlackboardV2.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Blackboard.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Blackboard.Interfaces.dll",
+        "HereticalSolutions.Blackboard.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

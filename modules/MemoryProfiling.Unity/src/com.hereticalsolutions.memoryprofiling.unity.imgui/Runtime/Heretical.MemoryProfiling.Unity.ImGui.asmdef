@@ -1,0 +1,20 @@
+{
+    "name": "Heretical.MemoryProfiling.Unity.ImGui",
+    "rootNamespace": "HereticalSolutions.MemoryProfiling",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.DearImGui.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "ImGuiNET.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,22 @@
+{
+    "name": "Heretical.Quests.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Quests",
+    "references": [
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Quests.dll",
+        "HereticalSolutions.Repositories.Interfaces.dll",
+        "HereticalSolutions.Repositories.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Logging.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

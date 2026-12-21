@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.gridv2.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.GridV2.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework GridV2 stack: the Unity <-> System.Numerics placement conversions (Vector2/Vector3/Quaternion and Transform-based GridPlacement construction) and the grid/connection gizmo debug drawer. The agnostic HereticalSolutions.Grid.Interfaces NuGet package is consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies. The source Samples/ folder is a separate-module candidate and is not part of this adapter. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "grid",
+    "gridv2",
+    "conversions",
+    "gizmos",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.particles.sample.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "Heretical Solutions Particles Unity Sample (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR sample package for the Heretical Framework particle system stack: ParticleDemoBehaviour, a minimal runtime demo that creates three particle systems through the public ParticleSystemBehaviour API — a rising cone fountain, a slow drifting sphere field, and a scheduled burst emitter — and drives them with explicit transport controls (Play/Pause/Stop/Rewind) and number-key toggles (1/2/3). Drop the component on an empty GameObject in a scene with a camera and press Play. The package co-installs the behaviour adapter com.hereticalsolutions.particles.unity.coreclr, which declares no NuGet-backed UPM dependencies because UPM packages cannot resolve their own dependencies; the HereticalSolutions.Particles and HereticalSolutions.Particles.Interfaces NuGet packages are consumed at project level first (Option-C). No vendored DLLs, no natives, ImGui-free.",
+  "unity": "7000.0",
+  "keywords": [
+    "particles",
+    "particle-system",
+    "sample",
+    "demo",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.particles.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

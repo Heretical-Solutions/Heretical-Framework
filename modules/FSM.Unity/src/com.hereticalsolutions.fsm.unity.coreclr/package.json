@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.fsm.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.FSMV2.Unity (Unity 7 CoreCLR)",
+  "description": "Unity scene, coroutine, updateable, and animated states for the Heretical Framework finite state machine stack (the complete FSMV2.Unity adapter: states plus the IAnimationHandler/IAnimatedState animation layer and the AnimatedTransitionController). Unity 7 CoreCLR profile; the consuming project installs the HereticalSolutions.FSM.Interfaces, HereticalSolutions.FSM, HereticalSolutions.Asynchronous, and HereticalSolutions.Logging.Interfaces NuGet packages at the project level first (native MSBuild NuGet), then this adapter; the asmdef precompiledReferences resolve against the project-provided DLLs via the generated ReferencePath bridge (docs/migration/upm-distribution.md \u00a79). No UPM dependencies; no vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "fsm",
+    "state-machine",
+    "animation",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

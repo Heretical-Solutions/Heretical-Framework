@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.navmesh.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Navmesh.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework navmesh stack: the NavmeshSurface baked-navmesh component (geometry collection, bake-space handling, lazy queryable navmesh, gizmos), the NavmeshBaker bake orchestration (sync/async runtime bakes), the NavmeshAsset persisted Detour tile-data asset, the bake-settings surrogate, off-mesh link authoring, area sources, and the editor bake/path-test tooling. The consuming project installs the HereticalSolutions.Navmesh.Interfaces, HereticalSolutions.Navmesh, HereticalSolutions.Pathfinding.Navmesh.Interfaces, and HereticalSolutions.Logging.Interfaces NuGet packages at the project level first (native MSBuild NuGet), then this adapter. The adapter is Silk-free and needs no Silk.NET.Maths install (the vestigial SilkConversions converter, its only Silk user, was removed as dead code on 2026-12-20); the asmdef precompiledReferences resolve against the project-provided DLLs via the generated ReferencePath bridge (docs/migration/upm-distribution.md \u00a79). The com.hereticalsolutions.logging.unity.coreclr runtime adapter is a declared co-install dependency (the Unity debug logger factory); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "navmesh",
+    "pathfinding",
+    "baking",
+    "detour",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

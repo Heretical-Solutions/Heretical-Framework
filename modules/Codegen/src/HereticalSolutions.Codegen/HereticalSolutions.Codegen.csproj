@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Codegen</AssemblyName>
+    <RootNamespace>HereticalSolutions.Codegen</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Codegen</PackageId>
+    <Description>Engine-independent Scriban-templated code-generation toolkit for Heretical Framework: attribute-driven template generation with multi-path include loading, optional dotnet-format lint integration via the Linter module, SHA-256 .gmeta incremental-generation tracking, and a Roslyn incremental source generator that renders .scriban templates to .g.cs files beside the source.</Description>
+    <PackageTags>heretical;codegen;scriban;templating;source-generator</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves most public members undocumented
+         (ICodeGenerator and its five members, the ScribanCodeGenerator
+         class/constructor, CodegenResult, CodegenSettings, ClassData, the
+         two generation attributes, and TemplateBasedSourceGenerator); the
+         imported sources are preserved without rewriting (the Linter and
+         Audio.Drivers.SDL2 precedents), so the missing-documentation
+         diagnostic is suppressed. FileIncludeLoader, GeneratedFileMetadata,
+         and GenerationMetadata are fully documented at source. See the
+         module dossier for the record. -->
+    <!-- RS1041/RS1036 are Roslyn analyzer-authoring rules: RS1041 objects to
+         the [Generator]-attributed TemplateBasedSourceGenerator living in a
+         net10.0 assembly (the rule wants netstandard2.0 for host-independent
+         compiler loading; net10.0-only is D-103), and RS1036 asks for the
+         EnforceExtendedAnalyzerRules opt-in, which would activate RS1035
+         (no file I/O in analyzers) — the source generator does file I/O by
+         design (.g.cs/.gmeta written beside the source). Suppressing both
+         keeps the source surface intact; the host-compatibility consequence
+         is recorded as a known limitation in the module dossier. -->
+    <NoWarn>$(NoWarn);CS1591;RS1041;RS1036</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Linter/src/HereticalSolutions.Linter/HereticalSolutions.Linter.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="Scriban" />
+    <PackageReference Include="Newtonsoft.Json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

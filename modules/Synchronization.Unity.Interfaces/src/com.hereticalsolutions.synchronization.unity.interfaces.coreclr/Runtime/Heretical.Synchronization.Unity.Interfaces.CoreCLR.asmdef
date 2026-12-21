@@ -1,0 +1,16 @@
+{
+    "name": "Heretical.Synchronization.Unity.Interfaces.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Synchronization.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Synchronization.Time.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.spatialaudio.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.SpatialAudio.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework spatial audio stack: a fresh design over the landed engine-independent HereticalSolutions.SpatialAudio core. Provides the SpatialAudioUnityBootstrap MonoBehaviour (serialized audio settings into an AudioEngine injected into the SpatialAudioEngine facade, driver-catalog guard, per-frame tick, dispose), the SpatialAudioListenerUnity and SpatialAudioSourceUnity MonoBehaviours (pose/velocity sync over the engine tick), the SpatialAudioVector3Extensions conversions, and the AudioClipPcmConverter (AudioClip to interleaved PCM with a 16-bit default). The HereticalSolutions.SpatialAudio, HereticalSolutions.Audio.Interfaces, HereticalSolutions.Audio.Core, and HereticalSolutions.Logging.Interfaces NuGet packages plus the chosen HereticalSolutions.Audio.Drivers.* package are consumed at project level first (Option-C); drivers register themselves from project code — this adapter references no driver assembly and ships no natives. This adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "spatial-audio",
+    "audio",
+    "3d-audio",
+    "listener",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

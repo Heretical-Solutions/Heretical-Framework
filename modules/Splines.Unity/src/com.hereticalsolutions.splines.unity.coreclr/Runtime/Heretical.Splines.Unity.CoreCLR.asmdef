@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.Splines.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Splines.Unity",
+    "references": [
+        "Heretical.Math.Unity.CoreCLR",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Splines.Interfaces.dll",
+        "HereticalSolutions.Splines.dll",
+        "HereticalSolutions.Math.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

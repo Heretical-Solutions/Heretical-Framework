@@ -1,0 +1,19 @@
+{
+    "name": "Heretical.AssetPipeline.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.AssetPipeline.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.AssetPipeline.Interfaces.dll",
+        "HereticalSolutions.AssetPipeline.Archives.dll",
+        "HereticalSolutions.AssetPipeline.Runtime.dll",
+        "HereticalSolutions.AssetPipeline.Processing.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

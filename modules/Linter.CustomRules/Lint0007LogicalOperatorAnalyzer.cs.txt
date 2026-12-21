@@ -1,0 +1,217 @@
+// ============================================================================
+// LINT0007: Logical Operator Analyzer
+// ============================================================================
+//
+// PURPOSE:
+//   Ensures that logical operators (&& and ||) in binary expressions are
+//   placed on their own line, not on the same line as the left operand.
+//
+// RULE:
+//   - When a binary expression with && or || spans multiple lines, the
+//     operator must be on a new line, indented one tab more than the
+//     left operand.
+//
+// EXAMPLES:
+//
+//   ❌ BAD - Operator on same line as left operand:
+//       if (condition1
+//           && condition2)
+//
+//   ✅ GOOD - Operator on its own line:
+//       if (condition1
+//           && condition2)
+//
+//   ❌ BAD - Multiple operators on same line:
+//       if (condition1 && condition2 || condition3)
+//
+//   ✅ GOOD - Each operator on its own line:
+//       if (condition1
+//           && condition2
+//           || condition3)
+//
+//   ✅ OK - Simple expression on one line (no violation):
+//       if (condition1 && condition2)
+//
+// DETECTION LOGIC:
+//   The analyzer compares the END line of the left operand with the START
+//   line of the operator token. If they're on the same line, no violation
+//   is reported (the expression is on one line, which is fine). If they're
+//   on different lines but the operator is NOT on a new line relative to
+//   the left operand's END, a violation is reported.
+//
+//   Actually, the current logic only checks if left operand's END line
+//   equals the operator's line. If they're equal, it means the operator
+//   is on the same line as where the left operand ends, which is fine
+//   for single-line expressions. The violation is when the expression
+//   spans multiple lines but the operator hasn't been moved to its own line.
+//
+// ============================================================================
+
+using System.Collections.Immutable;
+using System.Linq;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Analyzes binary expressions with logical operators (&& and ||)
+	/// to ensure the operator is placed on its own line when the
+	/// expression spans multiple lines.
+	/// </summary>
+	[DiagnosticAnalyzer(LanguageNames.CSharp)]
+	public class Lint0007LogicalOperatorAnalyzer : DiagnosticAnalyzer
+	{
+		/// <summary>
+		/// Unique identifier for this diagnostic.
+		/// </summary>
+		public const string DiagnosticId = "LINT0007";
+
+		private static readonly string Title = "Logical operators should be on separate lines";
+		private static readonly string Message = "Binary expressions with && or || must place the operator on a new line";
+		private const string Category = "Formatting";
+
+		/// <summary>
+		/// Defines the diagnostic: its ID, title, message, severity, etc.
+		/// </summary>
+		private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+			DiagnosticId, Title, Message, Category,
+			DiagnosticSeverity.Warning, isEnabledByDefault: true,
+			description: "Ensures && and || operators in multi-line expressions are placed on their own line.");
+
+		/// <summary>
+		/// Returns the list of diagnostics this analyzer can produce.
+		/// </summary>
+		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
+
+		/// <summary>
+		/// Entry point for the analyzer. Registers for binary expression nodes.
+		/// </summary>
+		public override void Initialize(AnalysisContext context)
+		{
+			// Don't analyze generated code
+			context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+
+			// Allow concurrent analysis for better performance
+			context.EnableConcurrentExecution();
+
+			// Register to analyze logical AND expressions: a && b
+			context.RegisterSyntaxNodeAction(AnalyzeBinary, SyntaxKind.LogicalAndExpression);
+
+			// Register to analyze logical OR expressions: a || b
+			context.RegisterSyntaxNodeAction(AnalyzeBinary, SyntaxKind.LogicalOrExpression);
+		}
+
+		/// <summary>
+		/// Analyzes a binary expression (e.g., a && b or a || b).
+		/// Called by Roslyn for every BinaryExpressionSyntax of the registered kinds.
+		/// 
+		/// Detection logic:
+		///   1. Get the END line of the left operand
+		///   2. Get the START line of the operator token
+		///   3. If they're on the same line, the expression is single-line (OK)
+		///   4. If they're on different lines, check if operator needs its own line
+		/// </summary>
+		private static void AnalyzeBinary(SyntaxNodeAnalysisContext ctx)
+		{
+			// Skip binary expressions inside string interpolation — splitting
+			// them would break the interpolated string literal.
+			if (ctx.Node.Ancestors().Any(a => a.IsKind(SyntaxKind.Interpolation)))
+				return;
+
+			// Skip binary expressions inside for-loop headers
+			if (IsInsideForLoopHeader(ctx.Node))
+				return;
+
+			var binary = (BinaryExpressionSyntax)ctx.Node;
+
+			// Get the line where the left operand ENDS.
+			// We use EndLinePosition because the left operand might span multiple
+			// lines (e.g., a chained expression that LINT0002 has already split).
+			//
+			// Example:
+			//   obj
+			//       .Method1()    <-- left operand ends here (line 2)
+			//       && condition2 <-- operator is here (line 3)
+			var leftLine = binary.Left.GetLocation().GetLineSpan().EndLinePosition.Line;
+
+			// Get the line where the operator token (&& or ||) STARTS.
+			var opLine = binary.OperatorToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+		// If the left operand's END line is the same as the operator's line,
+		// the operator should be moved to a new line.
+		//
+		// If they're on DIFFERENT lines, check if the operator's indentation
+		// is correct (should be one tab more than the left operand's start line).
+		if (leftLine == opLine)
+		{
+			// Operator is on the same line as where the left operand ends.
+			// This means the expression needs formatting — the operator
+			// should be moved to a new line.
+			ctx.ReportDiagnostic(Diagnostic.Create(Rule, binary.GetLocation()));
+		}
+		else
+		{
+			// Operator is on a different line, but check if indentation is correct.
+			// The operator should be indented one tab more than the left operand's start line.
+			var leftStartLine = binary.Left.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var leftStartLineText = GetLineText(ctx.Node, leftStartLine);
+			var leftStartIndent = GetLeadingWhitespace(leftStartLineText);
+			var expectedOpIndent = leftStartIndent + "\t";
+
+			var opLineText = GetLineText(ctx.Node, opLine);
+			var actualOpIndent = GetLeadingWhitespace(opLineText);
+
+			if (actualOpIndent != expectedOpIndent)
+			{
+				ctx.ReportDiagnostic(Diagnostic.Create(Rule, binary.GetLocation()));
+			}
+		}
+	}
+
+	/// <summary>
+	/// Gets the full text of a specific line from the syntax tree's source code.
+	/// </summary>
+	private static string GetLineText(SyntaxNode node, int lineNumber)
+	{
+		var text = node.SyntaxTree.GetText();
+		var textLines = text.Lines;
+
+		if (lineNumber >= 0 && lineNumber < textLines.Count)
+		{
+			return textLines[lineNumber].ToString();
+		}
+
+		return string.Empty;
+	}
+
+	/// <summary>
+	/// Extracts the leading whitespace (spaces and tabs) from a line of text.
+	/// </summary>
+	private static string GetLeadingWhitespace(string lineText)
+	{
+		int i = 0;
+
+		while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' '))
+		{
+			i++;
+		}
+
+		return lineText.Substring(0, i);
+	}
+
+	/// <summary>
+	/// Returns true if the node is inside a for-loop header (declaration,
+	/// condition, or incrementor), as opposed to the loop body.
+	/// </summary>
+	private static bool IsInsideForLoopHeader(SyntaxNode node)
+	{
+		var forStatement = node.Ancestors().OfType<ForStatementSyntax>().FirstOrDefault();
+		if (forStatement == null) return false;
+		return node.Span.End <= forStatement.CloseParenToken.Span.End;
+	}
+	}
+}

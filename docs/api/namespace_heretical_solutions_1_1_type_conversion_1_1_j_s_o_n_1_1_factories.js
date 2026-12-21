@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_type_conversion_1_1_j_s_o_n_1_1_factories =
-[
-    [ "JSONTypeConversionFactory", "class_heretical_solutions_1_1_type_conversion_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_type_conversion_factory.html", "class_heretical_solutions_1_1_type_conversion_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_type_conversion_factory" ]
-];

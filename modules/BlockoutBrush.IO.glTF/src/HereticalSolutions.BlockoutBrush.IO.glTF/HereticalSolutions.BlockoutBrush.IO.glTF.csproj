@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.BlockoutBrush.IO.glTF</AssemblyName>
+    <!-- The source file declares namespace HereticalSolutions.BlockoutBrush.IO
+         (the same namespace as the landed BlockoutBrush.IO package); the
+         '.glTF' suffix belongs to the canonical package/folder/assembly IDs
+         only (D-015 / family-inventory B.11), not to the namespace. -->
+    <RootNamespace>HereticalSolutions.BlockoutBrush.IO</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.BlockoutBrush.IO.glTF</PackageId>
+    <Description>Engine-independent glTF binary (.glb) export for the Heretical Framework BlockoutBrush family: one mesh per brush with one primitive per material group, a development-material fallback for untagged faces, and a Y-up glTF 2.0 container that needs no axis flip.</Description>
+    <PackageTags>heretical;blockoutbrush;io;gltf;glb;sharpgltf;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves the three public exporter members
+         (Id, FileExtension, Export) undocumented and the imported source is
+         preserved without rewriting (the Audio.Drivers.SDL2 / Navmesh /
+         BlockoutBrush / MeshGeneration.IO / BlockoutBrush.IO precedent), so
+         the missing-documentation diagnostic is suppressed. See the module
+         dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../BlockoutBrush/src/HereticalSolutions.BlockoutBrush/HereticalSolutions.BlockoutBrush.csproj" />
+    <ProjectReference Include="../../../BlockoutBrush.Interfaces/src/HereticalSolutions.BlockoutBrush.Interfaces/HereticalSolutions.BlockoutBrush.Interfaces.csproj" />
+    <!-- Exact-only pins (Directory.Packages.props): the maintained upstream
+         SharpGLTF 1.0.7 packages. The body directly consumes SharpGLTF.Core
+         (ModelRoot.WriteGLB) and SharpGLTF.Toolkit (SceneBuilder/MeshBuilder/
+         MaterialBuilder/VertexPositionNormal); SharpGLTF.Runtime resolves
+         transitively via Toolkit and is not declared (body-level census —
+         see the module dossier). -->
+    <PackageReference Include="SharpGLTF.Core" />
+    <PackageReference Include="SharpGLTF.Toolkit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

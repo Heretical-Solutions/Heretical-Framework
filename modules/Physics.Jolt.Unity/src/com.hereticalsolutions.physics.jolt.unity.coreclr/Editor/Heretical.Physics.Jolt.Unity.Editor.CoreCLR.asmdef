@@ -1,0 +1,20 @@
+{
+    "name": "Heretical.Physics.Jolt.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Physics.Jolt.Unity.Editor",
+    "references": [
+        "Heretical.Physics.Jolt.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "JoltPhysicsSharp.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

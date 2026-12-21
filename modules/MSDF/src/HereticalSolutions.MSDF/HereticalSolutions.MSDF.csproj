@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.MSDF</AssemblyName>
+    <RootNamespace>HereticalSolutions.MSDF</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.MSDF</PackageId>
+    <Description>Engine-independent MSDF text core for Heretical Framework: bake-integrity hashing, charset construction, astral-safe kerning keys, immutable runtime font data with its mutable builder, the default text layouter (wrap, alignment, overflow, sprites, missing-glyph policy), the default rich-text parser, and the default text mesh builder.</Description>
+    <PackageTags>heretical;msdf;text;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves several public members undocumented (the
+         MSDFFontBuilder metric properties/TryGetGlyph/Clear, the MSDFFontData
+         metric properties/counts/serialization members, BakeHash.Compute, the
+         TextLayouter Layout overloads, RichTextParser.TryParse, and the
+         TextMeshBuilder count properties); the imported sources are preserved
+         without rewriting (the Audio.Drivers.SDL2/InputManagement precedent),
+         so the missing-documentation diagnostic is suppressed. See the module
+         dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../MSDF.Interfaces/src/HereticalSolutions.MSDF.Interfaces/HereticalSolutions.MSDF.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

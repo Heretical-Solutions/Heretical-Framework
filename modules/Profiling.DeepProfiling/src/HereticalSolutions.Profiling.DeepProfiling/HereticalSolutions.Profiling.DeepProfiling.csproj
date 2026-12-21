@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Profiling.DeepProfiling</AssemblyName>
+    <RootNamespace>HereticalSolutions.Profiling.DeepProfiling</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Profiling.DeepProfiling</PackageId>
+    <Description>Engine-independent deep-profiling runtime for Heretical Framework profiling: the source-generator runtime entry point (DeepProfileRuntime) and the IL-weaver runtime entry point (DeepProfileWeaverRuntime) that report woven method ranges through a profiling session as lightweight scopes.</Description>
+    <PackageTags>heretical;profiling;deep-profiling;runtime;weaving;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Profiling.Interfaces/src/HereticalSolutions.Profiling.Interfaces/HereticalSolutions.Profiling.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+{
+    "name": "Heretical.Audio.ControlBoard.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Audio.Unity.Editor",
+    "references": [
+        "Heretical.Audio.ControlBoard.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Audio.Interfaces.dll",
+        "HereticalSolutions.Audio.Core.dll",
+        "HereticalSolutions.Audio.ControlBoard.Interfaces.dll",
+        "HereticalSolutions.Audio.ControlBoard.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

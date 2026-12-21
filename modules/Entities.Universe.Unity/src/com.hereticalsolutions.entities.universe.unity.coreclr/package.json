@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.entities.universe.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Entities.Universe.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework entity universe: the UniverseHost bootstrap/composition root (universe creation, host-owned Arch-backed domain managers, disposal coherence), the UniverseTickBehaviour fixed-rate tick driver (bounded catch-up; the universe's tick-aligned structural drain and scheduled operations run in their declared sequential order — composition only), and the projection/host binding surface a Unity game composes through the universe. The engine-independent framework NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "entities",
+    "universe",
+    "multiworld",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

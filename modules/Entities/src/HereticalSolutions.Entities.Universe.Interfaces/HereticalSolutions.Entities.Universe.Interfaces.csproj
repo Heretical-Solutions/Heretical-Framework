@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Entities.Universe.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.Entities.Universe</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Entities.Universe.Interfaces</PackageId>
+    <Description>Engine-independent contracts for the entity universe layer: the canonical universe entity reference (a generation-safe logical identity separate from backend-native, domain-entity, and network identities), the domain membership record with lifecycle state and operation token, and the domain membership state vocabulary. Depends on HereticalSolutions.Entities.Interfaces only.</Description>
+    <PackageTags>entities;universe;contracts;domain-membership;heretical</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

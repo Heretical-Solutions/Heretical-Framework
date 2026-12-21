@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Networking.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.Networking</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Networking.Interfaces</PackageId>
+    <Description>Engine-independent transport-agnostic netcode contracts: the network engine lifecycle and runtime context, transport adapter/connection/event contracts, the handler registry, packet handling and the packet-id codec, subsystem state, the protocol-graph configuration, and the delivery-intent and transport-event enums.</Description>
+    <PackageTags>heretical;networking;netcode;transport;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves all 15 public types (13 interfaces and
+         2 enums) undocumented; the imported sources are preserved verbatim
+         without rewriting (the InputManagement.Interfaces and
+         Audio.Drivers.SDL2 precedents), so the missing-documentation
+         diagnostic is suppressed. See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

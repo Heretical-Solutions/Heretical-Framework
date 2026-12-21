@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.screenrecording.ui.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.ScreenRecording.UI (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework screen recording stack: the Dear ImGui recording overlay (state header, start/stop/pause/resume controls, output-path / audio / frame-rate / resolution / codec settings, live telemetry, and the last completed recording result — a POCO over ScreenRecorderBehaviour hosted via any IImGuiWindowDrawable host) and its worldspace GPU renderer component that ensures and wires the overlay to a ScreenRecorderBehaviour. The agnostic HereticalSolutions.ScreenRecording.Interfaces NuGet package and the ImGui.NET binding are consumed at project level first (Option-C; ImGui.NET arrives through the HereticalSolutions.DearImGui dependency closure); the com.hereticalsolutions.screenrecording.unity.coreclr (the composition-root behaviour the overlay drives) and com.hereticalsolutions.dearimgui.unity.coreclr (the Dear ImGui drawable and worldspace renderer hosts) UPM adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "screenrecording",
+    "imgui",
+    "ui",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.screenrecording.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

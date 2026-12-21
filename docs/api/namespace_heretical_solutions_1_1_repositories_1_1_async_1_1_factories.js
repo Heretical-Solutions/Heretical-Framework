@@ -1,5 +1,0 @@
-var namespace_heretical_solutions_1_1_repositories_1_1_async_1_1_factories =
-[
-    [ "AsyncRepositoryFactory", "class_heretical_solutions_1_1_repositories_1_1_async_1_1_factories_1_1_async_repository_factory.html", "class_heretical_solutions_1_1_repositories_1_1_async_1_1_factories_1_1_async_repository_factory" ],
-    [ "IAsyncRepositoryFactory", "interface_heretical_solutions_1_1_repositories_1_1_async_1_1_factories_1_1_i_async_repository_factory.html", "interface_heretical_solutions_1_1_repositories_1_1_async_1_1_factories_1_1_i_async_repository_factory" ]
-];

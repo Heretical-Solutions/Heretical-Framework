@@ -1,0 +1,23 @@
+{
+    "name": "Heretical.WebBrowser.Unity.ImGui.CoreCLR",
+    "rootNamespace": "HereticalSolutions.WebBrowser.UI",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.WebBrowser.Interfaces.dll",
+        "HereticalSolutions.WebBrowser.dll",
+        "HereticalSolutions.Blitz.Native.dll",
+        "HereticalSolutions.DearImGui.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "ImGuiNET.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

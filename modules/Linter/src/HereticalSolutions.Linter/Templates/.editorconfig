@@ -1,0 +1,115 @@
+# EditorConfig for generated files
+root = false
+
+# All C# files
+[*.cs]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Indentation
+indent_style = tab
+indent_size = 4
+
+# Newline preferences
+end_of_line = lf
+max_line_length = 2048 # 120
+
+# C# formatting rules
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# Spacing rules
+csharp_space_after_cast = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+
+# Wrapping preferences
+csharp_preserve_single_line_blocks = true
+csharp_preserve_single_line_statements = false
+
+# Organize usings
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# Blank line rules (with severity to enforce)
+dotnet_diagnostic.IDE2000.severity = warning
+dotnet_diagnostic.IDE2001.severity = warning
+dotnet_diagnostic.IDE2002.severity = warning
+dotnet_diagnostic.IDE2003.severity = warning
+dotnet_diagnostic.IDE2004.severity = warning
+
+dotnet_style_allow_multiple_blank_lines_experimental = false:warning
+csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false:warning
+csharp_style_allow_blank_line_after_colon_in_constructor_initializer_experimental = false:warning
+
+# Disabled rules (conflict with project conventions)
+dotnet_diagnostic.IDE0044.severity = none # This one makes fields readonly, but it does so with false positives like fields that are later read with ref modifier
+dotnet_diagnostic.IDE0055.severity = none # This one does erroneous warps
+dotnet_diagnostic.IDE0066.severity = none # Disable switch statement to switch expression conversion
+
+##
+## Custom Rules (Linter.CustomRules)
+##
+dotnet_diagnostic.LINT0001.severity = warning       # Method arguments should be placed on separate lines
+dotnet_diagnostic.LINT0002.severity = warning       # Chained expressions should be placed on separate lines
+dotnet_diagnostic.LINT0003.severity = warning       # Method parameters should be placed on separate lines
+dotnet_diagnostic.LINT0004.severity = warning       # Base types and constraints should be on separate lines
+dotnet_diagnostic.LINT0005.severity = warning       # Statements should be separated by blank lines
+dotnet_diagnostic.LINT0006.severity = warning       # Lambda body should be indented after =>
+dotnet_diagnostic.LINT0007.severity = warning       # Logical operators should be on separate lines
+dotnet_diagnostic.LINT0008.severity = warning       # Ternary operators should be on separate lines
+
+##
+## StyleCop.Analyzers
+##
+##  IMPORTANT: dotnet format (SDK 6+) does NOT read <CodeAnalysisRuleSet> from .csproj.
+##  All analyzer severities must be configured here in .editorconfig instead.
+##
+
+# Layout
+dotnet_diagnostic.SA1507.severity = error           # Code should not contain multiple blank lines in a row
+
+# Naming
+dotnet_diagnostic.SA1300.severity = warning         # Element should begin with upper-case letter
+dotnet_diagnostic.SA1302.severity = warning         # Interface names should begin with I
+dotnet_diagnostic.SA1303.severity = warning         # Const field names should begin with upper-case letter
+dotnet_diagnostic.SA1304.severity = warning         # Non-private readonly fields should begin with upper-case letter
+dotnet_diagnostic.SA1307.severity = warning         # Accessible fields should begin with upper-case letter
+dotnet_diagnostic.SA1308.severity = warning         # Variable names should not be prefixed
+dotnet_diagnostic.SA1309.severity = error           # Field names should not begin with underscore
+dotnet_diagnostic.SA1311.severity = warning         # Static readonly fields should begin with upper-case letter
+dotnet_diagnostic.SA1312.severity = warning         # Variable names should begin with lower-case letter
+dotnet_diagnostic.SA1313.severity = warning         # Parameter names should begin with lower-case letter
+dotnet_diagnostic.SA1314.severity = warning         # Type parameter names should begin with T
+
+# Ordering
+dotnet_diagnostic.SA1201.severity = warning         # Elements should appear in the correct order
+dotnet_diagnostic.SA1202.severity = warning         # Elements should be ordered by access
+dotnet_diagnostic.SA1203.severity = warning         # Constants should appear before fields
+dotnet_diagnostic.SA1204.severity = warning         # Static elements should appear before instance elements
+dotnet_diagnostic.SA1206.severity = warning         # Declaration keywords should follow order
+dotnet_diagnostic.SA1207.severity = warning         # Protected should come before internal
+dotnet_diagnostic.SA1208.severity = warning         # System using directives should be placed before other using directives
+dotnet_diagnostic.SA1209.severity = warning         # Using alias directives should be placed after other using directives
+dotnet_diagnostic.SA1210.severity = warning         # Using directives should be ordered alphabetically by namespace
+dotnet_diagnostic.SA1211.severity = warning         # Using alias directives should be ordered alphabetically by alias name
+dotnet_diagnostic.SA1212.severity = warning         # Property accessors should follow order
+dotnet_diagnostic.SA1213.severity = warning         # Event accessors should follow order
+dotnet_diagnostic.SA1214.severity = warning         # Readonly fields should appear before non-readonly fields
+dotnet_diagnostic.SA1216.severity = warning         # Using static directives should be placed at the correct location
+dotnet_diagnostic.SA1217.severity = warning         # Using static directives should be ordered alphabetically
+
+# Layout
+dotnet_diagnostic.SA1516.severity = warning         # Adjacent using directives must be separated by a blank line
+
+# Disabled rules (conflict with project conventions)
+dotnet_diagnostic.SA1633.severity = none            # File header not required
+dotnet_diagnostic.SA1634.severity = none            # Copyright text not required
+dotnet_diagnostic.SA1101.severity = none            # this. prefix not required
+dotnet_diagnostic.SA1123.severity = none            # #region within elements allowed
+dotnet_diagnostic.SA1124.severity = none            # #region allowed
+dotnet_diagnostic.SA1310.severity = none         	# Field names can not contain underscore

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="Microsoft.Build.Framework" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild/HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild.csproj" />
+    <ProjectReference Include="../../../Profiling.DeepProfiling/src/HereticalSolutions.Profiling.DeepProfiling/HereticalSolutions.Profiling.DeepProfiling.csproj" />
+  </ItemGroup>
+</Project>

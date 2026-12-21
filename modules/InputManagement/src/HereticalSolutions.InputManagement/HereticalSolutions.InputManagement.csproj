@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.InputManagement</AssemblyName>
+    <RootNamespace>HereticalSolutions.InputManagement</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.InputManagement</PackageId>
+    <Description>Engine-independent input management core for Heretical Framework: the input manager (backend lifecycle, device registry, per-frame event drain, normalized clock), the compiled binding graph (activation sets, composites, processors), the interaction evaluators, the context stack, profile service and presets, live rebinding, and optional threaded polling.</Description>
+    <PackageTags>heretical;input;inputmanagement;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves many public members undocumented (the
+         InputDeviceState surface, the interaction Kind/Evaluate members,
+         the processor Process/axis members, several constructors, and the
+         ResolvedSource/RuntimeComposite/SourcePath/RebindingOperation
+         constructors); the imported sources are preserved without rewriting
+         (the Audio.Drivers.SDL2 precedent), so the missing-documentation
+         diagnostic is suppressed. See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../InputManagement.Interfaces/src/HereticalSolutions.InputManagement.Interfaces/HereticalSolutions.InputManagement.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

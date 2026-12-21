@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_persistence_1_1_codegen =
-[
-    [ "GenerateVariantsAttribute", "class_heretical_solutions_1_1_persistence_1_1_codegen_1_1_generate_variants_attribute.html", "class_heretical_solutions_1_1_persistence_1_1_codegen_1_1_generate_variants_attribute" ]
-];

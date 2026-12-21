@@ -1,0 +1,105 @@
+// ============================================================================
+// LINTER TRIVIA HELPERS
+// ============================================================================
+//
+// PURPOSE:
+//   Shared utilities used by every LINT code fix provider for building
+//   trivia that respects the document's existing line ending.
+//
+// WHY THIS EXISTS:
+//   Previously every fix provider hardcoded SyntaxFactory.CarriageReturnLineFeed
+//   ("\r\n") when rebuilding trivia. When the file being formatted uses LF
+//   ("\n") line endings (as configured by .editorconfig end_of_line = lf),
+//   this injected mixed line endings into the file. Across multiple fix
+//   passes the stray carriage-return characters could survive on tokens
+//   that other providers did not strip, and would surface as spurious blank
+//   lines (e.g. between a ternary condition and its '?' operator, or between
+//   chained .Where(...) members).
+//
+//   To avoid this, fix providers must emit the SAME end-of-line that the
+//   document already uses. GetEndOfLine inspects the document's source text,
+//   determines the dominant line ending, and returns the matching trivia.
+//
+// ============================================================================
+
+using System.Linq;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Text;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Shared helpers for LINT code fix providers.
+	/// </summary>
+	internal static class LinterTriviaHelpers
+	{
+		/// <summary>
+		/// Determines the end-of-line trivia that matches the document's
+		/// existing line endings, so generated trivia does not introduce
+		/// mixed CRLF/LF line terminators.
+		///
+		/// Detection strategy:
+		///   - Scan the source text's line breaks.
+		///   - If any line uses CRLF ("\r\n"), prefer CRLF.
+		///   - Otherwise default to LF ("\n").
+		///
+		/// We bias toward LF when no CRLF is present because the linter's
+		/// .editorconfig templates configure end_of_line = lf, and a file
+		/// with no detectable line breaks should not be forced to CRLF.
+		/// </summary>
+		public static SyntaxTrivia GetEndOfLine(SyntaxNode node)
+		{
+			var text = node.SyntaxTree?.GetText();
+
+			return GetEndOfLine(text);
+		}
+
+		/// <summary>
+		/// Determines the end-of-line trivia that matches the supplied
+		/// source text's existing line endings.
+		/// </summary>
+		public static SyntaxTrivia GetEndOfLine(SourceText text)
+		{
+			if (text == null)
+			{
+				return SyntaxFactory.LineFeed;
+			}
+
+			// Inspect each line's trailing line-break characters. The first
+			// concrete line break we find determines the file's convention.
+			foreach (var line in text.Lines)
+			{
+				var breakLength = line.EndIncludingLineBreak - line.End;
+
+				if (breakLength <= 0)
+				{
+					continue;
+				}
+
+				var lineBreak = text.ToString(
+					TextSpan.FromBounds(line.End, line.EndIncludingLineBreak));
+
+				if (lineBreak == "\r\n")
+				{
+					return SyntaxFactory.CarriageReturnLineFeed;
+				}
+
+				if (lineBreak == "\n")
+				{
+					return SyntaxFactory.LineFeed;
+				}
+
+				if (lineBreak == "\r")
+				{
+					return SyntaxFactory.CarriageReturn;
+				}
+			}
+
+			// No line breaks detected — default to LF to honor the linter's
+			// end_of_line = lf .editorconfig convention.
+			return SyntaxFactory.LineFeed;
+		}
+	}
+}

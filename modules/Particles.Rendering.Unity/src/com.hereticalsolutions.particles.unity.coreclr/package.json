@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.particles.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "Heretical Solutions Particles Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework particle system stack: the CPU-expand render driver, the Unity authoring/inspector surface, and the editor tooling, ported from the source Particles.Rendering.Unity, Particles.Unity, and Particles.Unity.Editor families over the landed engine-independent HereticalSolutions.Particles core. The render driver (UnityParticleMeshRenderer + UnityParticleMaterialRegistry) implements the core's IParticleRenderCommandBuffer seam and resolves the engine-agnostic material/texture/mesh handles; the behaviour (ParticleSystemBehaviour) owns a ParticleSystemInstance, pumps Tick from Update, and emits render commands each frame, with the MinMaxCurve/MinMaxGradient parameter mirrors and converter as its inspector-facing serialized surface; the editor adds a custom inspector transport/stats bar and an edit-mode Scene-view preview. The HereticalSolutions.Particles and HereticalSolutions.Particles.Interfaces NuGet packages are consumed at project level first (Option-C). This adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies. The package is ImGui-free — the Dear ImGui debug UI is a separate satellite in a later batch. No vendored DLLs, no natives.",
+  "unity": "7000.0",
+  "keywords": [
+    "particles",
+    "particle-system",
+    "rendering",
+    "vfx",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

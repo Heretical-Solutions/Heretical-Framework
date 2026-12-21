@@ -1,0 +1,18 @@
+{
+  "name": "com.hereticalsolutions.profiling.deepprofiling.weaver.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Profiling.DeepProfiling.Weaver (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework deep-profiling IL weaver: the Editor-only Unity ILPostProcessor host that drives the engine-independent HereticalSolutions.Profiling.DeepProfiling.Weaving engine, plus the Project Settings page that writes its configuration. The asmdef name Unity.HereticalSolutions.Profiling.DeepProfiling.CodeGen is load-bearing (Unity detects IL post-processors by asmdef-name heuristic). Option-C recipe: the consuming project installs the engine NuGet package at the project level first; Mono.Cecil is SDK-injected into ILPP projects and is deliberately not bridged; no UPM dependencies; no vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "profiling",
+    "deep-profiling",
+    "il-weaving",
+    "ilpp",
+    "cecil",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

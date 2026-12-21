@@ -1,0 +1,22 @@
+{
+    "name": "Heretical.Profiling.Unity.Visualization",
+    "rootNamespace": "HereticalSolutions.Profiling.Unity.Visualization",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR",
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.DearImGui.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Profiling.Interfaces.dll",
+        "ImGuiNET.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

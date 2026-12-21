@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.AssetPipeline.Baking</AssemblyName>
+    <RootNamespace>HereticalSolutions.AssetPipeline.Baking</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.AssetPipeline.Baking</PackageId>
+    <Description>Baking layer for the HereticalSolutions Asset Pipeline: the headless bake entry point (tracked sources → import → recipes → derived cache → deterministic asset-pipeline archive, atomic no-partial-archive file emission), the deterministic archive manifest builder (fragment merge with duplicate/guid/chainlink/dependency validation), the bake request/report records, and the typed bake exceptions. net10.0.</Description>
+    <PackageTags>heretical;assetpipeline;asset-pipeline;baking;archive-manifest;recipes;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../AssetPipeline.Interfaces/src/HereticalSolutions.AssetPipeline.Interfaces/HereticalSolutions.AssetPipeline.Interfaces.csproj" />
+    <ProjectReference Include="../../../AssetPipeline.Archives/src/HereticalSolutions.AssetPipeline.Archives/HereticalSolutions.AssetPipeline.Archives.csproj" />
+    <ProjectReference Include="../../../AssetPipeline.Processing/src/HereticalSolutions.AssetPipeline.Processing/HereticalSolutions.AssetPipeline.Processing.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

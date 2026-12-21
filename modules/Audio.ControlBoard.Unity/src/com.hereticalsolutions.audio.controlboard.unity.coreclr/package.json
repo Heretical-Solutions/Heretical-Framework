@@ -1,0 +1,18 @@
+{
+  "name": "com.hereticalsolutions.audio.controlboard.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Audio.ControlBoard.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework audio ControlBoard stack: the AudioBootstrap singleton (registers all seven bundled drivers at startup), the Event/Bus/RTPC/Snapshot ScriptableObject assets that materialize into the runtime board, the listener/source MonoBehaviours, the AudioClip-to-PCM16 driver-buffer converter, the Vector3 conversions, and the four editor windows (control board, event tree, RTPC editor, snapshots). The agnostic HereticalSolutions.Audio.Interfaces, HereticalSolutions.Audio.Core, HereticalSolutions.Audio.ControlBoard.Interfaces, HereticalSolutions.Audio.ControlBoard and the seven HereticalSolutions.Audio.Drivers.* NuGet packages are consumed at project level first (Option-C); the optional Dear ImGui debug renderer lives in the separate com.hereticalsolutions.audio.controlboard.unity.imgui satellite so this core adapter stays ImGui-free. This adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "audio",
+    "controlboard",
+    "mixer",
+    "rtpc",
+    "snapshot",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

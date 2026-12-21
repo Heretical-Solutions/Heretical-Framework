@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.MSDF.Baking.MsdfSharp</AssemblyName>
+    <RootNamespace>HereticalSolutions.MSDF.Baking.MsdfSharp</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.MSDF.Baking.MsdfSharp</PackageId>
+    <Description>Engine-independent MSDF atlas baking backend: bakes a font file plus a resolved charset into an RGBA8 multi-channel signed-distance-field atlas and immutable runtime font data over the landed HereticalSolutions.MSDF baking contracts. FreeType glyph loading through the FreeTypeSharp 3.0.1 binding, msdfgen geometry/packing/generation through MSDF-Sharp.Core 1.0.2 plus the pinned MsdfAtlasGen/FontLoader sources, deterministic edge coloring, auto-fitting square atlas packing, astral-safe capped kerning extraction, and bake-integrity hashing.</Description>
+    <PackageTags>heretical;msdf;baking;atlas;msdfgen;freetype;text;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The vendored MsdfAtlasGen/FontLoader sources (ExtraBinoss/MSDFGen-Sharp commit
+         1a3ab3d, MIT) leave many public members undocumented and carry nullable reference
+         annotations that predate the product-wide Nullable-disabled policy
+         (Directory.Build.props); the sources are preserved without rewriting them, so the
+         missing-documentation and annotation diagnostics are suppressed. See the module
+         dossier for the full record. -->
+    <NoWarn>$(NoWarn);CS1591;CS8632</NoWarn>
+    <IsPackable>true</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../MSDF.Interfaces/src/HereticalSolutions.MSDF.Interfaces/HereticalSolutions.MSDF.Interfaces.csproj" />
+    <ProjectReference Include="../../../MSDF/src/HereticalSolutions.MSDF/HereticalSolutions.MSDF.csproj" />
+    <PackageReference Include="MSDF-Sharp.Core" />
+    <PackageReference Include="FreeTypeSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+    <None Include="../../../../THIRD_PARTY_NOTICES.md" Pack="true" PackagePath="" Link="THIRD_PARTY_NOTICES.md" />
+    <None Include="../../../../licenses/MSDF-Sharp-1.0.2-LICENSE.txt" Pack="true" PackagePath="licenses/" Link="licenses/MSDF-Sharp-1.0.2-LICENSE.txt" />
+    <None Include="../../../../licenses/FreeTypeSharp-3.0.1-LICENSE.txt" Pack="true" PackagePath="licenses/" Link="licenses/FreeTypeSharp-3.0.1-LICENSE.txt" />
+    <None Include="../../../../licenses/libfreetype-2.13.2-FTL.txt" Pack="true" PackagePath="licenses/" Link="licenses/libfreetype-2.13.2-FTL.txt" />
+    <None Include="../../../../licenses/zlib-1.2.13-LICENSE.txt" Pack="true" PackagePath="licenses/" Link="licenses/zlib-1.2.13-LICENSE.txt" />
+  </ItemGroup>
+
+</Project>

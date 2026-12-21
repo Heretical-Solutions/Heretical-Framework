@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.AnimationRetargeting.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.AnimationRetargeting</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.AnimationRetargeting.Interfaces</PackageId>
+    <Description>Contracts and the data model for the Heretical Framework Animation retargeting family: the skeleton-factory, bone-mapper, pass-pipeline, locator-resolver, and animation-sampler seams, plus the skeleton/pose/track models, mapping profile and report types, pass context and metrics, and retarget context/settings that the contract signatures speak in. The implementation package (HereticalSolutions.AnimationRetargeting) references this package.</Description>
+    <PackageTags>heretical;animation;retargeting;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../IK.Interfaces/src/HereticalSolutions.IK.Interfaces/HereticalSolutions.IK.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

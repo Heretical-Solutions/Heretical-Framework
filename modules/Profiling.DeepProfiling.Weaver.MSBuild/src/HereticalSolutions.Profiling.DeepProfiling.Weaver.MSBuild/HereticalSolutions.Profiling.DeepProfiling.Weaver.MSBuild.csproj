@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild</AssemblyName>
+    <RootNamespace>HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild</PackageId>
+    <Description>MSBuild host task for the DeepProfiling IL weaving engine: weaves profiling ranges into an already compiled net10.0 assembly in place after CopyFilesToOutputDirectory, packaged as a build-time tool package (buildTransitive/ task assembly, .targets, and the engine + Mono.Cecil closure) so consumers auto-wire it with a plain PackageReference and no lib reference.</Description>
+    <PackageTags>heretical;profiling;deep-profiling;msbuild;weaving;task</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Build-time tool package (owner decision D-A/D-B/D-C, 2026-12-20): the
+         task DLL targets net10.0 (the .NET 10 SDK MSBuild 18.6 and Unity 7's
+         .NET 10 Core MSBuild both host it; no netstandard2.0 fallback is
+         needed), the task assembly + its build-time closure (the weaving
+         engine and Mono.Cecil) and the .targets are packed into
+         buildTransitive/ via the TfmSpecificPackageFile/None hooks below
+         (evaluated per target framework, so the plural TargetFrameworks form
+         resolves $(TargetPath)/$(TargetDir) correctly), and
+         IncludeBuildOutput=false suppresses the SDK's default lib/ inclusion
+         — an MSBuild task is a build-time tool, not a library reference.
+         MSBuild loads the task assembly from its own directory, so the engine
+         + Cecil closure must ride beside it; the engine package is also a
+         declared dependency, so the consuming restore installs it (Mono.Cecil
+         rides with it). Microsoft.Build.Framework/Utilities.Core are
+         PrivateAssets="all" (build-only; the host MSBuild supplies them), so
+         the nuspec conveys only the first-party engine dependency. See the
+         module dossier for the record. -->
+    <!-- CS1591 as the Generator module does (documentation is generated for
+         the shipped task surface; the rule is suppressed defensively).
+         NU5128: NuGet's "add lib or ref assemblies" warning is a known false
+         positive for build-only tool packages (the payload is the
+         buildTransitive/ task + targets + closure, deliberately not a lib). -->
+    <NoWarn>$(NoWarn);CS1591;NU5128</NoWarn>
+    <IsPackable>true</IsPackable>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <!-- The pack target gathers the task's build-time closure (the engine and
+         Mono.Cecil) from the project's own output directory; library projects
+         do not copy package assets there by default, so opt in explicitly. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <TargetsForTfmSpecificContentInPackage>_AddWeaverToolsToPackage</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+    <!-- The package bundles the Mono.Cecil binaries (Cecil/Rocks/Pdb) in its
+         build-time closure, so the upstream MIT notice rides with them
+         (AGENTS §11: preserve required notices when copying binaries). The
+         engine DLL is first-party and covered by the product LICENSE. -->
+    <None Include="../../../../licenses/Mono.Cecil-0.11.4-LICENSE.txt" Pack="true" PackagePath="licenses/" Link="licenses/Mono.Cecil-0.11.4-LICENSE.txt" />
+    <None Include="buildTransitive/HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild.targets" Pack="true" PackagePath="buildTransitive" Link="buildTransitive/HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild.targets" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Profiling.DeepProfiling.Weaving/src/HereticalSolutions.Profiling.DeepProfiling.Weaving/HereticalSolutions.Profiling.DeepProfiling.Weaving.csproj" />
+    <PackageReference Include="Microsoft.Build.Framework" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" PrivateAssets="all" />
+  </ItemGroup>
+  <Target Name="_AddWeaverToolsToPackage">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(TargetPath)" PackagePath="buildTransitive" />
+      <TfmSpecificPackageFile Include="$(TargetDir)HereticalSolutions.Profiling.DeepProfiling.Weaving.dll" PackagePath="buildTransitive" />
+      <TfmSpecificPackageFile Include="$(TargetDir)Mono.Cecil.dll" PackagePath="buildTransitive" />
+      <TfmSpecificPackageFile Include="$(TargetDir)Mono.Cecil.Rocks.dll" PackagePath="buildTransitive" />
+      <TfmSpecificPackageFile Include="$(TargetDir)Mono.Cecil.Pdb.dll" PackagePath="buildTransitive" />
+    </ItemGroup>
+  </Target>
+</Project>

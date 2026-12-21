@@ -1,0 +1,19 @@
+{
+  "name": "com.hereticalsolutions.synchronization.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Synchronization.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework Synchronization V2 time stack: the SynchronizationManagerBehaviour MonoBehaviour that pumps the six root synchronization updaters (FixedUpdate/Update/LateUpdate tick + float-delta time updaters) from Unity's unscaled update loops. The engine-independent HereticalSolutions.Synchronization.Time NuGet package and its contract packages are consumed at project level first (Option C); the com.hereticalsolutions.synchronization.unity.interfaces.coreclr runtime companion is a declared co-install dependency (the ISynchronizationManager contract this behaviour implements); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "synchronization",
+    "time",
+    "updater",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.synchronization.unity.interfaces.coreclr": "0.1.0-alpha.1"
+  }
+}

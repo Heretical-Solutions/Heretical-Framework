@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.SilkNETExtensions.Linux</AssemblyName>
+    <RootNamespace>HereticalSolutions.SilkNETExtensions.Linux</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.SilkNETExtensions.Linux</PackageId>
+    <Description>Linux-native SDL proxy loader for Silk.NET: an SDL2 context factory that resolves candidate SDL2 library names through Silk.NET.SDL's library-name container and loads them through a proxy LibraryLoader that reuses the process's already-loaded shared objects.</Description>
+    <PackageTags>heretical;silknet;sdl;linux;native-loader;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Silk.NET.Core" />
+    <PackageReference Include="Silk.NET.SDL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Native.Linux/src/HereticalSolutions.Native.Linux/HereticalSolutions.Native.Linux.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

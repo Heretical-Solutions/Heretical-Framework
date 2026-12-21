@@ -1,0 +1,22 @@
+{
+  "name": "com.hereticalsolutions.animationretargeting.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.AnimationRetargeting.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework animation retargeting workbench: the scene-component runtime (LocatorComponent, RetargetSkeletonComponent, RetargetTrackComponent, PoseApplier) and the editor workbench (the AnimationRetargetingWindow host over DearImGui.Unity, the WorkbenchCommands bridge implementing the engine-free IWorkbenchCommands, the WorkbenchSession pass composition with the IK solver factory, the RetargetBaker pipeline bake, the TrackSamplerAdapter over the Animation.Unity samplers, the Curves-tab scene handles, the PreviewSession non-destructive preview, and the RetargetSceneOverlay SceneView surface), plus the UnityLayer EditMode test suite. The consuming project installs the HereticalSolutions.AnimationRetargeting(.Interfaces), HereticalSolutions.Animation(.Interfaces), HereticalSolutions.AnimationRetargeting.ImGui, HereticalSolutions.IK(.Interfaces/.DI), and HereticalSolutions.Math NuGet packages at the project level first (native MSBuild NuGet), then this adapter; the asmdef precompiledReferences resolve against the project-provided DLLs via the generated ReferencePath bridge (docs/migration/upm-distribution.md \u00a79). The com.hereticalsolutions.animation.unity.coreclr, com.hereticalsolutions.math.unity.coreclr, and com.hereticalsolutions.dearimgui.unity.coreclr runtime adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "animation-retargeting",
+    "retargeting",
+    "workbench",
+    "animation",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.animation.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.math.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

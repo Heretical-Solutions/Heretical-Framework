@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Entities.ArchECS</AssemblyName>
+    <RootNamespace>HereticalSolutions.Entities.ArchECS</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Entities.ArchECS</PackageId>
+    <Description>Arch ECS entity backend for Heretical Framework entities: an archetype-backed entity manager (one Arch world per manager, backend-truth liveness, native-entity hooks over the core spawn pipeline, prototype and clone component application) and its entity descriptor (typed and Type-based component access through Arch's non-generic object-based API, debug component enumeration). Depends on HereticalSolutions.Entities, HereticalSolutions.Entities.Interfaces, and Arch 2.1.0 (exact).</Description>
+    <PackageTags>heretical;entities;ecs;arch;backend;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities/HereticalSolutions.Entities.csproj" />
+    <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
+    <PackageReference Include="Arch" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

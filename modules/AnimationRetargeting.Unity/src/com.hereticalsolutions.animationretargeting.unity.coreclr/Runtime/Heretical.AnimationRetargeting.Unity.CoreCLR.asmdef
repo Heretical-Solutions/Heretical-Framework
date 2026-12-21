@@ -1,0 +1,24 @@
+{
+    "name": "Heretical.AnimationRetargeting.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.AnimationRetargeting.Unity",
+    "references": [
+        "Heretical.Animation.Unity.CoreCLR",
+        "Heretical.Math.Unity.CoreCLR",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Animation.Interfaces.dll",
+        "HereticalSolutions.Animation.dll",
+        "HereticalSolutions.AnimationRetargeting.Interfaces.dll",
+        "HereticalSolutions.AnimationRetargeting.dll",
+        "HereticalSolutions.Math.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

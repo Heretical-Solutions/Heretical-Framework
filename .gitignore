@@ -52,3 +52,11 @@ Thumbs.db
 
 # Deliberately tracked: SDK-style .csproj, solutions, lock files, UPM package
 # manifests, source .meta files under Unity packages, and third-party manifests.
+# Source folders whose name collides with the build-output ignores above
+# (gitignore matching is case-sensitive; MSBuild emits lowercase obj/):
+# the BlockoutBrush.IO Obj/ exporter source folder.
+!modules/BlockoutBrush.IO/src/HereticalSolutions.BlockoutBrush.IO/Obj/
+# UPM source-package sample folders colliding with the `*~` backup-file ignore
+# above (Unity's hidden `Samples~` opt-in-sample convention): the
+# WorldStreaming.Unity Monorail sample.
+!modules/WorldStreaming.Unity/src/com.hereticalsolutions.worldstreaming.unity.coreclr/Samples~/

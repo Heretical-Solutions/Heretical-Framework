@@ -1,0 +1,16 @@
+{
+    "name": "Heretical.Profiling.Backends.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Profiling.Backends.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Profiling.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_factories =
-[
-    [ "TimerManagerFactory", "class_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_factories_1_1_timer_manager_factory.html", "class_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_factories_1_1_timer_manager_factory" ]
-];

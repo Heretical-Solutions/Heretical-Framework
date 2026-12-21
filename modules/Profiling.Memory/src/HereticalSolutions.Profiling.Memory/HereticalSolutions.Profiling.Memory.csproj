@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Profiling.Memory</AssemblyName>
+    <RootNamespace>HereticalSolutions.Profiling</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Profiling.Memory</PackageId>
+    <Description>Engine-independent memory profiler for Heretical Framework: a BCL garbage-collection-backed implementation of the IMemoryProfiler memory-profiling contracts — allocation and generation statistics, heap snapshot capture, and snapshot comparison.</Description>
+    <PackageTags>profiling;memory;gc;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Profiling.Interfaces/src/HereticalSolutions.Profiling.Interfaces/HereticalSolutions.Profiling.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.DiligentScript.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.DiligentScript.Unity",
+    "references": [
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.DiligentScript.VM.dll",
+        "HereticalSolutions.DiligentScript.Bytecode.dll",
+        "HereticalSolutions.DiligentScript.Lang.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

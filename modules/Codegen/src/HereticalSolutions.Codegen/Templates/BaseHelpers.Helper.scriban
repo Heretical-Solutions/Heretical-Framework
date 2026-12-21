@@ -1,0 +1,54 @@
+{{~ # BaseHelpers.Helper.scriban - General-purpose helper functions for code generation ~}}
+{{~ # Define indentation character (tab or spaces) ~}}
+{{~ indent_char = "\t" ~}}
+
+{{~ # Helper function to add indentation to every line of a string ~}}
+{{~ func indent(text, additive_indent) ~}}
+{{~ lines = text | string.split "\n" ~}}
+{{~ for line in lines ~}}
+{{~ for x in 1..additive_indent ~}}{{indent_char}}{{~ end ~}}{{line}}
+{{~ end ~}}
+{{~ end ~}}
+
+{{~ func log_error ~}}
+logger
+	?.Prepare()
+	?.SetSeverity(ESeverity.ERROR)
+	?.SetSource(GetType())
+	?.LogError(
+		$"{{ error_msg }}");
+{{~ end ~}}
+
+{{~ func log_error_indent (additive_indent) ~}}
+{{~ capture result ~}}{{ log_error }}{{~ end ~}}
+{{ indent result additive_indent }}
+{{~ end ~}}
+
+{{~
+# Generate class inheritance line
+# Parameters: inherits_from_base (bool), base_type (string), interfaces (array)
+func generate_inheritance
+	inherits = $0
+	base = $1
+	ifaces = $2
+
+	has_inheritance = inherits || (ifaces.size > 0)
+
+	if !has_inheritance
+		ret ""
+	end
+
+	capture output
+~}}
+	: {{~ if inherits ~}}{{ base }}{{~ if ifaces.size > 0 ~}},
+{{~ end ~}}
+{{~ end ~}}
+{{~ for iface in ifaces ~}}
+{{~ if for.first && !inherits ~}}{{ iface }}{{~ else ~}}{{ indent_char }}  {{ iface }}{{~ end ~}}{{~ if !for.last ~}},
+{{~ end ~}}
+{{~ end ~}}
+{{~
+	end
+	ret output
+end
+~}}

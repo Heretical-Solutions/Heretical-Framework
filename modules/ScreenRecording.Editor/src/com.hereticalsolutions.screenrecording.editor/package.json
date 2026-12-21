@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.screenrecording.editor",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.ScreenRecording.Editor (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR editor-only adapter for the Heretical Framework screen recording stack: the FFmpeg bootstrapper menu (install/verify/validate the pinned attachable FFmpeg bundle), the PluginImporter configuration utility for the attached native binaries, and the ScreenRecorderBehaviour inspector with FFmpeg environment status. The engine-independent HereticalSolutions.ScreenRecording.Encoder.FFmpeg NuGet package and Newtonsoft.Json are consumed at project level first (Option-C); the com.hereticalsolutions.screenrecording.unity.coreclr runtime adapter is co-installed at the consumer level (the inspector edits its ScreenRecorderBehaviour). No UPM dependencies declared; no vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "screenrecording",
+    "ffmpeg",
+    "editor",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

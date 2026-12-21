@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Networking.Relevance</AssemblyName>
+    <RootNamespace>HereticalSolutions.Networking.Relevance</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Networking.Relevance</PackageId>
+    <Description>Default relevance enforcement engine for Heretical Framework: evaluates a consumer IRelevancePolicy per (player, entity) pair on the replication tick and enforces the resulting tiers through the LiteEntitySystem adapter's available levers — per-player interest (sync-group field visibility), replicated-field update throttling, and network existence (spawn/destroy). Composes the LiteEntitySystem adapter; replication-library types stay confined to this package.</Description>
+    <PackageTags>heretical;networking;relevance;visibility;interest-management;liteentitysystem;entities;universe;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Networking.LiteEntitySystem/src/HereticalSolutions.Networking.LiteEntitySystem/HereticalSolutions.Networking.LiteEntitySystem.csproj" />
+    <ProjectReference Include="../../../Networking.Relevance.Interfaces/src/HereticalSolutions.Networking.Relevance.Interfaces/HereticalSolutions.Networking.Relevance.Interfaces.csproj" />
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Universe.Interfaces/HereticalSolutions.Entities.Universe.Interfaces.csproj" />
+    <PackageReference Include="LiteEntitySystem" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

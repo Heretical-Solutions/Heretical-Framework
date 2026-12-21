@@ -1,0 +1,23 @@
+{
+    "name": "Heretical.Audio.ControlBoard.Unity.ImGui.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Audio.Unity",
+    "references": [
+        "Heretical.Audio.ControlBoard.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Audio.Interfaces.dll",
+        "HereticalSolutions.Audio.Core.dll",
+        "HereticalSolutions.Audio.ControlBoard.Interfaces.dll",
+        "ImGuiNET.dll",
+        "Silk.NET.SDL.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

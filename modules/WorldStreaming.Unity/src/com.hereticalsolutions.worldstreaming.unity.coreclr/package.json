@@ -1,0 +1,23 @@
+{
+  "name": "com.hereticalsolutions.worldstreaming.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.WorldStreaming.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework world streaming stack: the WorldStreamerBehaviour host driver and its serialized budgets/policies settings, the camera streaming anchor and streaming debug draw, the direct-prefab and Resources cell-content loaders, the pooled/composite/additive-scene instance adapters and the LODGroup HLOD presentation adapter, the bake-time prefab registry, Unity <-> core value conversions, the Monorail sample rig, and EditMode settings tests. The agnostic HereticalSolutions.WorldStreaming.Interfaces and HereticalSolutions.WorldStreaming NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "samples": [
+    {
+      "displayName": "Monorail Streaming Sample",
+      "description": "Procedurally generated placeholder world streamed through the direct-prefab backend with an orbiting camera streaming anchor.",
+      "path": "Samples~/Monorail"
+    }
+  ],
+  "keywords": [
+    "worldstreaming",
+    "streaming",
+    "hlod",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

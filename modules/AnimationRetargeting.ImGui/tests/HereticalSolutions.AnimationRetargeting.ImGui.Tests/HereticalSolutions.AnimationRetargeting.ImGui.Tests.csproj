@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.AnimationRetargeting.ImGui/HereticalSolutions.AnimationRetargeting.ImGui.csproj" />
+    <!-- The retargeting core + contracts flow transitively through the package project: the re-hosted fixture
+         consumes no core types directly (its .Mapping usings resolve to AnimationRetargeting.Interfaces, and the
+         IWorkbenchCommands seam lives in the package itself). -->
+  </ItemGroup>
+
+</Project>

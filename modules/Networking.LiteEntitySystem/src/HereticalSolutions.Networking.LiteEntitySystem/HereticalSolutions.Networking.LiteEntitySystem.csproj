@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Networking.LiteEntitySystem</AssemblyName>
+    <RootNamespace>HereticalSolutions.Networking.LiteEntitySystem</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Networking.LiteEntitySystem</PackageId>
+    <Description>Engine-independent LiteEntitySystem replication adapter over the entity universe: the generation-safe network identity mapping store, the server publication adapter binding canonical entities to replicated network objects and routing change records to declared replication handlers at tick phase boundaries, the client projection adapter spawning and despawning projection-domain entities from replicated network-object lifecycle through the universe's spawn pipeline, the tick-driver composition aligning the replication manager update with the universe's declared tick phases, and the LiteNetLib session composition hosting a server or client session over loopback transport with connection approval and deterministic inbound packet impairment.</Description>
+    <PackageTags>heretical;networking;liteentitysystem;replication;entities;universe;netcode;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Universe.Interfaces/HereticalSolutions.Entities.Universe.Interfaces.csproj" />
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Multiworld/HereticalSolutions.Entities.Multiworld.csproj" />
+    <PackageReference Include="LiteEntitySystem" />
+    <!-- The session composition binds the LiteNetLib API directly (transport host,
+         listener, packet reader); the direct declaration also applies the repo's
+         exact [2.1.5] floor — central package management does not floor transitives,
+         so a transitive-only consumer would resolve LiteEntitySystem's declared
+         2.0.1. No new version is elected: 2.1.5 is the landed floor. -->
+    <PackageReference Include="LiteNetLib" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

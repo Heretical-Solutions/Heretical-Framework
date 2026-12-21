@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.splines.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Splines.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework spline stack: the SplineComponent MonoBehaviour (serializable nodes with tangent modes, roll, and scale over the engine-independent Spline runtime surface, world-space helpers, and gizmo drawing) and the Spline2DComponent plane-constrained wrapper (XY/XZ), plus the scene-view SplineComponent editor (node/tangent/roll handles, insert/delete, full Undo support). The agnostic HereticalSolutions.Splines.Interfaces, HereticalSolutions.Splines, and HereticalSolutions.Math NuGet packages are consumed at project level first (Option-C; Math is a transitive dependency of Splines); the com.hereticalsolutions.math.unity.coreclr runtime adapter is a declared co-install dependency (the Unity <-> System.Numerics conversions); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "splines",
+    "spline",
+    "bezier",
+    "hermite",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.math.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

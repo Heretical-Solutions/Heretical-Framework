@@ -1,0 +1,25 @@
+{
+  "name": "com.hereticalsolutions.physics.jolt.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Physics.Jolt.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework Jolt physics stack: the JoltPhysicsScene simulation host with serialized simulation settings and layer configuration, the rigid-body/collider/trigger MonoBehaviour components over the engine-independent Jolt wrappers, the Unity-facing narrow-phase query facade over the engine-independent query surface, the constraint joint family (point, fixed, hinge, slider, cone, distance, gear, six-DOF, and swing-twist) with a shared realization base, the virtual character controller with an optional keyboard driver, and the sensor contact reporter with enter/exit counting. The editor side adds the collider inspector, scene-handle drawer, and joltc P/Invoke test board. The agnostic HereticalSolutions.Physics.Jolt.Interfaces, HereticalSolutions.Physics.Jolt.Primitives, HereticalSolutions.Physics.Jolt.Queries, and JoltPhysicsSharp NuGet packages are consumed at project level first (Option-C); the com.hereticalsolutions.logging.unity.coreclr runtime adapter is a declared co-install dependency (the Unity debug logger factory); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "physics",
+    "jolt",
+    "rigidbody",
+    "collider",
+    "trigger",
+    "joint",
+    "character",
+    "sensor",
+    "query",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

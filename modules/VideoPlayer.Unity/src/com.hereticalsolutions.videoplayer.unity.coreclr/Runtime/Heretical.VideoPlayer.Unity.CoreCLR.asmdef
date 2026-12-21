@@ -1,0 +1,20 @@
+{
+    "name": "Heretical.VideoPlayer.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.VideoPlayer.Unity",
+    "references": [
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.VideoPlayer.Interfaces.dll",
+        "HereticalSolutions.VideoPlayer.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

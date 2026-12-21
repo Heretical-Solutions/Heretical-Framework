@@ -5,11 +5,21 @@ This is the public-repository variant of the per-module inspector. The package's
 version, and target frameworks are derived from the matching module `.csproj`, and the
 nuspec is validated against them. Source/target hash provenance lives in the private
 development repository and is intentionally not checked here.
+
+Analyzer and MSBuild build-file payloads are declared by the module tree instead of a
+migration manifest: an analyzer-only or build-only package (IncludeBuildOutput=false)
+declares its payload through its csproj packaging hooks (TfmSpecificPackageFile/None
+PackagePath) and, for build files, the .targets/.props placed beside the project under
+build/ or buildTransitive/. Every declared build file (the task assembly, its
+engine/Cecil closure DLLs, and the .targets/.props) is required at its exact declared
+path; only exactly-declared contents are permitted, so undeclared, renamed, or nested
+build content is still rejected, keeping the public check fail-closed.
 """
 import hashlib
 from collections import Counter
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -61,10 +71,73 @@ with zipfile.ZipFile(package_path) as package:
         fail(f"Could not read target frameworks from {project}")
     tfms = [tfm.strip() for tfm in tfms if tfm.strip()]
 
+    # Derive the payload declarations from the module csproj (the public tree
+    # deliberately carries no migration.json): packaging hooks declare analyzer
+    # and build-file payloads, and build files placed beside the project under
+    # build/ or buildTransitive/ are required in the package at the same
+    # relative path.
+    def project_property(name):
+        match = re.search(rf"<{name}>([^<]*)</{name}>", project_text)
+        return match.group(1).strip() if match else None
+
+    include_build_output = project_property("IncludeBuildOutput")
+    build_only = include_build_output is not None and include_build_output.lower() == "false"
+    assembly_name = project_property("AssemblyName") or project.stem
+
+    analyzer_files = set()
+    build_files = set()
+    item_pattern = re.compile(r"<(TfmSpecificPackageFile|None)\b([^>]*)>")
+    include_pattern = re.compile(r'Include="([^"]*)"')
+    package_path_pattern = re.compile(r'PackagePath="([^"]*)"')
+    for match in item_pattern.finditer(project_text):
+        attributes = match.group(2)
+        path_match = package_path_pattern.search(attributes)
+        if not path_match:
+            continue
+        path = path_match.group(1).replace("\\", "/").strip().rstrip("/")
+        if path.startswith("analyzers/"):
+            analyzer_files.add(f"{path}/{assembly_name}.dll")
+            continue
+        if path in {"build", "buildTransitive"} or path.startswith(("build/", "buildTransitive/")):
+            include = include_pattern.search(attributes)
+            if not include:
+                continue
+            declared = include.group(1).replace("\\", "/").strip()
+            if declared == "$(TargetPath)":
+                file_name = f"{assembly_name}.dll"
+            elif declared.startswith("$(TargetDir)"):
+                file_name = declared[len("$(TargetDir)"):]
+            else:
+                file_name = declared.rsplit("/", 1)[-1]
+            if not file_name.endswith((".targets", ".props", ".dll")):
+                fail(
+                    "Declared build files must be MSBuild .targets/.props files or "
+                    f"task-assembly .dll files: {declared}"
+                )
+            build_files.add(f"{path}/{file_name}")
+
+    for build_directory in ("build", "buildTransitive"):
+        for candidate in sorted(project.parent.glob(f"{build_directory}/**/*.targets")) + sorted(
+            project.parent.glob(f"{build_directory}/**/*.props")
+        ):
+            build_files.add(candidate.relative_to(project.parent).as_posix())
+
+    # The pack target names the complete build closure literally (the task
+    # assembly via $(TargetPath), the engine/Cecil closure DLLs via
+    # $(TargetDir), the .targets/.props), so every declared file is required
+    # in the package at its exact declared path — symmetric with the product
+    # inspector's required.update(build_files) over the declared set. No other
+    # build content is permitted: a nested or renamed path under build/ or
+    # buildTransitive/ that no declaration names literally is rejected as
+    # unexpected content, matching the product inspector's exact-path
+    # discipline.
     required = {"LICENSE", "README.md"}
-    for tfm in tfms:
-        required.add(f"lib/{tfm}/{package_id}.dll")
-        required.add(f"lib/{tfm}/{package_id}.xml")
+    required.update(analyzer_files)
+    required.update(build_files)
+    if not build_only:
+        for tfm in tfms:
+            required.add(f"lib/{tfm}/{package_id}.dll")
+            required.add(f"lib/{tfm}/{package_id}.xml")
     if missing := required - names:
         fail(f"Missing package contents: {sorted(missing)}")
 
@@ -89,6 +162,8 @@ with zipfile.ZipFile(package_path) as package:
             name in {"[Content_Types].xml", "_rels/.rels", "LICENSE", "README.md"}
             or name == f"{package_id}.nuspec"
             or name in allowed_lib
+            or name in analyzer_files
+            or name in build_files
             or (name.startswith("package/services/metadata/core-properties/") and name.endswith(".psmdcp"))
             or name == "THIRD_PARTY_NOTICES.md"
             or name.startswith("licenses/")

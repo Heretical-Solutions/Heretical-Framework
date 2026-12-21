@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.Persistence.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Persistence.Unity.Editor",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Persistence.Interfaces.dll",
+        "HereticalSolutions.Persistence.dll",
+        "HereticalSolutions.Builders.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

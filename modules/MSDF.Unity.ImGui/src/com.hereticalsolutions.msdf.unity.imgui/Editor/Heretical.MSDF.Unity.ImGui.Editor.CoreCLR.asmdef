@@ -1,0 +1,23 @@
+{
+    "name": "Heretical.MSDF.Unity.ImGui.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.MSDF.Unity.ImGui.Editor",
+    "references": [
+        "Heretical.MSDF.Unity.ImGui.CoreCLR",
+        "Heretical.MSDFV2.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.Editor.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.MSDF.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
