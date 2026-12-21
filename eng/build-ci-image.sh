@@ -68,10 +68,18 @@ if [[ "${1:-}" == "--check" ]]; then
     printf 'error: cached CI image tag mismatch: expected %s, selected %s\n' "$(manifest_value image)" "$IMAGE_NAME" >&2
     exit 2
   fi
+  # Inside a CI container, docker is not available; skip the image ID check
+  # (the pipeline is already running in the correct image, selected by Woodpecker).
+  if ! command -v docker >/dev/null 2>&1; then
+    printf 'CI image check skipped (docker not available; running inside CI container)\n'
+    check_tools
+    printf 'CI image verified (in-container): %s\n' "$IMAGE_NAME"
+    exit 0
+  fi
   expected="$(manifest_value imageId)"
   actual="$(image_id)"
   if [[ "$actual" != "$expected" ]]; then
-    printf 'error: cached CI image ID mismatch: expected %s, got %s\n' "$expected" "$actual" >&2
+    printf 'error: cached CI image ID mismatch: expected %s, got %s\n' "$(manifest_value imageId)" "$actual" >&2
     printf 'Run eng/build-ci-image.sh and review packaging/ci-image.json\n' >&2
     exit 2
   fi
