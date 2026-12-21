@@ -1,13 +1,20 @@
 #!/usr/bin/env bash
-# Per-package publication based on feed state.
+# Per-package publication driven by feed state + source hashes. No git tags.
+#
 # For each package in the manifest:
-#   - Not on feed → build and publish at manifest version
-#   - On feed + source changed → bump patch, build, publish
-#   - On feed + unchanged → skip
+#   - Not published on the feed            -> publish at the manifest version (alpha.1)
+#   - Published and source unchanged       -> skip
+#   - Published and source changed         -> bump its version, publish
+#
+# "Published" is verified against the actual feed (flat-container download
+# endpoint). "Source changed" is decided by comparing the project's current
+# source hash against packaging/feed-state.json, a committed record of the
+# source hash at each package's last publish. The script updates that record.
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 MANIFEST="$ROOT/packaging/release-manifest.json"
+FEED_STATE="$ROOT/packaging/feed-state.json"
 VERSION=$(python3 -c "import json; print(json.load(open('$MANIFEST'))['version'])")
 TOKEN="${GITHUB_TOKEN:-${HERETICAL_GITHUB_TOKEN:-}}"
 
@@ -16,12 +23,12 @@ if [[ -z "$TOKEN" ]]; then
   exit 1
 fi
 
-printf 'Publish pipeline: checking %s packages against feed at version %s\n' \
+printf 'Publish pipeline: %s packages, manifest version %s\n' \
   "$(python3 -c "import json; print(len(json.load(open('$MANIFEST'))['packages']))")" \
   "$VERSION"
 
-# Build the full package list with their project paths and current source hash
-python3 - "$ROOT" "$VERSION" "$TOKEN" <<'PY'
+# --- Plan phase: decide publish / skip / bump for every package ---
+python3 - "$ROOT" "$VERSION" <<'PY'
 import hashlib
 import json
 import os
@@ -31,80 +38,72 @@ from pathlib import Path
 
 root = Path(sys.argv[1])
 version = sys.argv[2]
-token = sys.argv[3]
 manifest = json.loads((root / "packaging" / "release-manifest.json").read_text())
-feed_url = "https://nuget.pkg.github.com/Heretical-Solutions/index.json"
-output_dir = root / "artifacts" / "packages"
-output_dir.mkdir(parents=True, exist_ok=True)
+state_file = root / "packaging" / "feed-state.json"
+state = json.loads(state_file.read_text()) if state_file.exists() else {}
+check = root / "eng" / "check-feed-version.py"
 
 def source_hash(project_path):
-    """SHA-256 of all .cs files under the project directory."""
     h = hashlib.sha256()
     for f in sorted(project_path.rglob("*.cs")):
         h.update(f.read_bytes())
     return h.hexdigest()
 
 def on_feed(pkg_id, ver):
-    """Check if a specific package version exists on the feed."""
-    result = subprocess.run(
-        ["dotnet", "package", "search", pkg_id, "--source", feed_url, "--take", "1"],
-        capture_output=True, text=True,
+    r = subprocess.run(
+        ["python3", str(check), "Heretical-Solutions", pkg_id, ver],
+        capture_output=True, text=True, env=os.environ,
     )
-    return ver in result.stdout
+    return r.stdout.strip() == "exists"
 
-def last_published_version(pkg_id):
-    """Get the latest published version of a package from the feed."""
-    result = subprocess.run(
-        ["dotnet", "package", "search", pkg_id, "--source", feed_url, "--take", "1"],
-        capture_output=True, text=True,
-    )
-    # Parse version from output like "PackageId 1.2.3 | ..."
-    for line in result.stdout.split('\n'):
-        parts = line.split()
-        if len(parts) >= 2 and parts[0] == pkg_id:
-            return parts[1]
-    return None
-
-to_publish = []
-to_skip = []
-to_bump = []
+plan = {"publish": [], "skip": [], "bump": [], "state": {}}
 
 for i, pkg in enumerate(manifest["packages"], 1):
     pkg_id = pkg["id"]
     project = root / pkg["project"]
-    
-    print(f"[{i}/{len(manifest['packages'])}] {pkg_id}", end=" ... ", flush=True)
-    
-    published_ver = last_published_version(pkg_id)
-    src_hash = source_hash(project)
-    
-    if published_ver is None:
-        # Not on feed at all
-        print("NEW → publish")
-        to_publish.append({"id": pkg_id, "project": pkg["project"], "version": version, "hash": src_hash})
-    elif published_ver == version:
-        # Same version on feed — check if source changed since we'd need to know
-        # For now, if it's already published at this version, skip
-        print(f"SKIP (already at {version})")
-        to_skip.append(pkg_id)
-    else:
-        # Different version on feed — check if source changed
-        # Store the hash; the caller will compare
-        print(f"ON FEED at {published_ver} → check changes")
-        to_bump.append({"id": pkg_id, "project": pkg["project"], "current_feed_version": published_ver, "hash": src_hash})
+    cur_hash = source_hash(project)
+    rec = state.get(pkg_id, {})
+    rec_ver = rec.get("version")
+    rec_hash = rec.get("hash")
 
-# Write the plan
-plan = {"publish": to_publish, "skip": to_skip, "bump": to_bump}
+    print(f"[{i}/{len(manifest['packages'])}] {pkg_id}", end=" ... ", flush=True)
+
+    if rec_ver and on_feed(pkg_id, rec_ver):
+        # Published before per our record. Compare source hash.
+        if rec_hash == cur_hash:
+            print(f"SKIP (unchanged, at {rec_ver})")
+            plan["skip"].append(pkg_id)
+            plan["state"][pkg_id] = {"version": rec_ver, "hash": cur_hash}
+        else:
+            # Source changed -> bump the published version's patch.
+            parts = rec_ver.split(".")
+            new_ver = ".".join(parts[:2]) + "." + str(int(parts[2]) + 1) if len(parts) >= 3 and parts[2].isdigit() else rec_ver + ".1"
+            print(f"BUMP ({rec_ver} -> {new_ver}, source changed)")
+            plan["bump"].append({"id": pkg_id, "project": pkg["project"], "from": rec_ver, "to": new_ver})
+            plan["state"][pkg_id] = {"version": new_ver, "hash": cur_hash}
+    elif on_feed(pkg_id, version):
+        # No record, but the manifest version is already on the feed (e.g. from a
+        # prior run). Establish the baseline without rebuilding.
+        print(f"SKIP (already on feed at {version}, establishing baseline)")
+        plan["skip"].append(pkg_id)
+        plan["state"][pkg_id] = {"version": version, "hash": cur_hash}
+    else:
+        # Not published at all -> publish at the manifest version.
+        print(f"NEW (publish at {version})")
+        plan["publish"].append({"id": pkg_id, "project": pkg["project"], "version": version})
+        plan["state"][pkg_id] = {"version": version, "hash": cur_hash}
+
 plan_file = root / "artifacts" / "publish-plan.json"
+plan_file.parent.mkdir(parents=True, exist_ok=True)
 plan_file.write_text(json.dumps(plan, indent=2))
 
-print(f"\nPlan: {len(to_publish)} new, {len(to_bump)} to bump, {len(to_skip)} skip")
-print(f"Written to {plan_file}")
+print(f"\nPlan: {len(plan['publish'])} new, {len(plan['bump'])} bump, {len(plan['skip'])} skip")
 PY
 
-# Execute the plan
+# --- Execute phase: build + push per the plan, then update feed-state.json ---
 python3 - "$ROOT" "$TOKEN" <<'PY'
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -114,98 +113,71 @@ token = sys.argv[2]
 plan = json.loads((root / "artifacts" / "publish-plan.json").read_text())
 feed_url = "https://nuget.pkg.github.com/Heretical-Solutions/index.json"
 output_dir = root / "artifacts" / "packages"
+output_dir.mkdir(parents=True, exist_ok=True)
 commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
 
-published = 0
-skipped = len(plan["skip"])
-failed = 0
+published = failed = 0
 
-# Publish new packages
-for item in plan["publish"]:
-    pkg_id = item["id"]
-    ver = item["version"]
-    print(f"\n=== NEW: {pkg_id} v{ver} ===")
-    
-    result = subprocess.run(
-        ["dotnet", "pack", str(root / item["project"]),
-         "--configuration", "Release", "--output", str(output_dir),
-         f"-p:RepositoryCommit={commit}", "-p:RestoreForceEvaluate=true"],
+def build_and_push(pkg_id, project_rel, ver):
+    global published, failed
+    csproj = root / project_rel
+    r = subprocess.run(
+        ["dotnet", "pack", str(csproj), "--configuration", "Release",
+         "--output", str(output_dir), f"-p:RepositoryCommit={commit}",
+         "-p:RestoreForceEvaluate=true"],
         capture_output=True, text=True,
     )
-    if result.returncode != 0:
-        print(f"  BUILD FAILED: {result.stderr[:300]}")
+    if r.returncode != 0:
+        print(f"  BUILD FAILED {pkg_id}: {r.stderr[:300]}")
         failed += 1
-        continue
-    
-    result = subprocess.run(
+        return
+    r = subprocess.run(
         ["dotnet", "nuget", "push", str(output_dir / f"{pkg_id}.{ver}.nupkg"),
          "--source", feed_url, "--api-key", token, "--skip-duplicate"],
         capture_output=True, text=True,
     )
-    if result.returncode == 0:
-        print(f"  ✓ Published")
+    if r.returncode == 0:
+        print(f"  ✓ published {pkg_id} v{ver}")
         published += 1
-    elif "409" in result.stderr or "already exists" in result.stderr.lower():
-        print(f"  ⊘ Already on feed")
-        skipped += 1
+    elif "409" in r.stderr or "already exists" in r.stderr.lower():
+        print(f"  ⊘ already on feed {pkg_id} v{ver}")
+        published += 1
     else:
-        print(f"  ✗ Push failed: {result.stderr[:200]}")
+        print(f"  ✗ push failed {pkg_id}: {r.stderr[:200]}")
         failed += 1
 
-# Bump and publish changed packages
+for item in plan["publish"]:
+    print(f"\n=== NEW: {item['id']} v{item['version']} ===")
+    build_and_push(item["id"], item["project"], item["version"])
+
 for item in plan["bump"]:
-    pkg_id = item["id"]
-    current = item["current_feed_version"]
-    print(f"\n=== BUMP: {pkg_id} {current} → ? ===")
-    
-    # Parse and bump the feed version
-    parts = current.split('.')
-    if len(parts) >= 3:
-        new_ver = f"{parts[0]}.{parts[1]}.{int(parts[2]) + 1}"
-    else:
-        new_ver = current + ".1"
-    
-    # Update csproj
-    import re
-    csproj_path = root / item["project"]
-    content = csproj_path.read_text()
-    content = re.sub(r'<Version>[^<]*</Version>', f'<Version>{new_ver}</Version>', content)
-    csproj_path.write_text(content)
-    print(f"  Bumped to {new_ver}")
-    
-    result = subprocess.run(
-        ["dotnet", "pack", str(csproj_path),
-         "--configuration", "Release", "--output", str(output_dir),
-         f"-p:RepositoryCommit={commit}", "-p:RestoreForceEvaluate=true"],
-        capture_output=True, text=True,
-    )
-    if result.returncode != 0:
-        print(f"  BUILD FAILED: {result.stderr[:300]}")
-        failed += 1
-        continue
-    
-    result = subprocess.run(
-        ["dotnet", "nuget", "push", str(output_dir / f"{pkg_id}.{new_ver}.nupkg"),
-         "--source", feed_url, "--api-key", token, "--skip-duplicate"],
-        capture_output=True, text=True,
-    )
-    if result.returncode == 0:
-        print(f"  ✓ Published")
-        published += 1
-    elif "409" in result.stderr or "already exists" in result.stderr.lower():
-        print(f"  ⊘ Already on feed")
-        skipped += 1
-    else:
-        print(f"  ✗ Push failed: {result.stderr[:200]}")
-        failed += 1
+    print(f"\n=== BUMP: {item['id']} {item['from']} -> {item['to']} ===")
+    csproj = root / item["project"]
+    content = csproj.read_text()
+    content = re.sub(r"<Version>[^<]*</Version>", f"<Version>{item['to']}</Version>", content)
+    csproj.write_text(content)
+    build_and_push(item["id"], item["project"], item["to"])
+
+# Update the committed feed-state record.
+state_file = root / "packaging" / "feed-state.json"
+state_file.write_text(json.dumps(plan["state"], indent=2) + "\n")
 
 print(f"\n=== Summary ===")
 print(f"Published: {published}")
-print(f"Skipped: {skipped}")
-print(f"Failed: {failed}")
+print(f"Skipped:   {len(plan['skip'])}")
+print(f"Failed:    {failed}")
+print(f"feed-state.json updated ({len(plan['state'])} packages)")
 
 if failed > 0:
     sys.exit(1)
 PY
+
+# Commit the updated feed-state record so the next run sees it.
+if [[ -n "$(git -C "$ROOT" status --porcelain packaging/feed-state.json modules)" ]]; then
+  git -C "$ROOT" add packaging/feed-state.json modules
+  git -C "$ROOT" -c user.name="Heretical Framework CI" -c user.email="ci@heretical-solutions.com" \
+    commit -m "chore: update feed-state.json after publication" || true
+  git -C "$ROOT" push origin "HEAD:${CI_COMMIT_BRANCH:-master}" || true
+fi
 
 printf '\nDone.\n'
