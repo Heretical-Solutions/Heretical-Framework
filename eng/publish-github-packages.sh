@@ -78,14 +78,21 @@ for item in manifest["packages"]:
     if stale.exists():
         stale.unlink()
 for item in manifest["packages"]:
-    subprocess.run(
+    result = subprocess.run(
         [
             "dotnet", "pack", str(root / item["project"]),
             "--configuration", "Release", "--output", str(output),
             f"-p:RepositoryCommit={commit}",
         ],
-        check=True,
+        capture_output=True,
+        text=True,
     )
+    if result.returncode != 0:
+        print(f"error: failed to pack {item['id']}", file=sys.stderr)
+        print(f"  project: {item['project']}", file=sys.stderr)
+        print(f"  stdout: {result.stdout}", file=sys.stderr)
+        print(f"  stderr: {result.stderr}", file=sys.stderr)
+        sys.exit(result.returncode)
 print(f"Fresh-packed {len(manifest['packages'])} packages at {version} from {commit}")
 PY
 python3 "$ROOT/eng/release-manifest.py" --verify
