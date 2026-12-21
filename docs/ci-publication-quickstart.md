@@ -59,6 +59,14 @@ cd "/SSD1/Repositories/Heretical Development/products/Heretical-Framework-Dev"
 
 The following commands also assume that absolute CLI path. A personal alias is optional; it is not required. For a different workspace layout, use the corresponding absolute path to that workspace's `infrastructure/woodpecker/artifacts/bin/woodpecker-cli` executable.
 
+### The CLI lint is host/agent-side and skipped in-container
+
+`woodpecker-cli` is a **host/agent-side** tool; it is not in the CI image (which installs only .NET and Python). `eng/release-preflight.sh` detects the CLI in three places — `WOODPECKER_CLI`, `PATH`, or the workspace fallback path above — and runs `woodpecker-cli lint` on `publish.yaml` and `consumer.yaml` when it finds one. On the host/agent it always finds it and the lint runs and gates, unchanged.
+
+Inside a publish or validate step the process *is* the CI image, so none of the three exist (there is no Docker or Woodpecker CLI, and the fallback host path is unreachable in the step container). There the CLI lint is **skipped with a loud warning** (never a silent skip) and the preflight proceeds; the final line then reads `Public release preflight passed with the Woodpecker CLI lint SKIPPED`. This is **not** an equivalence claim: `eng/check-workflow.py` has already validated, in-container, the step structure and dependency-graph acyclicity (missing/duplicate steps, `install-prerequisites` ordering, cycles), but the CLI lint additionally validates Woodpecker's own workflow schema/semantics that `check-workflow.py` does **not** cover, so the in-container path validates **less**. Run the CLI lint on the host/agent before an authorized publication. A `WOODPECKER_CLI` that is set but not executable is an operator error and still fails closed.
+
+This mirrors the CI-image check, which likewise branches on tool availability: a missing Docker CLI in-container is expected and verified by toolchain identity instead of `docker image inspect`, while the host/agent path keeps the strict image-ID check.
+
 The CI agent is separate from this CLI. A GitHub PAT is not a Woodpecker user API token, and an agent token is not a user session. For CLI-driven pipeline creation, export a **Woodpecker user API token** from your user profile:
 
 ```sh
@@ -85,6 +93,8 @@ eng/check-ci-image.sh
 
 The build script uses the pinned SDK base image and installs Python **at image-build time**. The check verifies the cached image ID, exact SDK/Python versions, and the Python modules used by verification scripts. Rebuild only for a deliberate toolchain change, then review/commit the new image manifest.
 
+The same check runs in two contexts and distinguishes them automatically. On the **agent/host** (Docker CLI present) it compares the cached image's immutable ID against `packaging/ci-image.json` and exercises the image through `docker run`. Inside a **pipeline step** the step *is* the image, so there is no Docker CLI, daemon, or socket; there the check verifies the running environment against the same committed manifest (exact .NET and Python versions, the .NET 8 reference packs, the Python tooling imports, the SDK policy, and the reviewed `Dockerfile` hash) instead of calling `docker image inspect`. This is why the publish preflight passes inside `heretical-framework-ci:0.2.0` without a Docker daemon. See [CI image and toolchain](ci-image.md) for the full detail.
+
 Do not run the build as a pipeline step. `eng/install-prerequisites.sh` is only a manual host fallback, not a CI step and not a replacement for this image.
 
 ## 5. Validate on master
@@ -103,7 +113,7 @@ The current validation workflow contains **46 steps**: the existing module verif
 eng/release-preflight.sh
 ```
 
-It verifies the release manifest, clean `master` and origin synchronization, credentials, tracked artifacts, all 45 module suites (plus the `unity-packaging` step), and workflow definitions, then inspects all 127 coordinated packages (contents, nuspec dependency metadata, license/notices, payload hygiene, and provenance). It publishes nothing, and there is no `--skip-preflight` bypass.
+It verifies the release manifest, clean `master` and origin synchronization, credentials, tracked artifacts, all 45 module suites (plus the `unity-packaging` step), and workflow definitions, then inspects all 127 coordinated packages (contents, nuspec dependency metadata, license/notices, payload hygiene, and provenance). It publishes nothing, and there is no `--skip-preflight` bypass. The workflow-definition check runs `eng/check-workflow.py` (graph acyclicity and step structure) plus a `woodpecker-cli lint`; the CLI lint is host/agent-side and is skipped with a loud warning when no CLI is reachable in-container (see §3), while every other preflight check still fails closed.
 
 Local Docker-backend reproduction for one step, useful when a server revision is stale:
 
@@ -175,7 +185,7 @@ For local publication instead, after full preflight:
 eng/publish-github-packages.sh 0.1.0-alpha.1 --confirm-publish
 ```
 
-Use `--dry-run` to inspect the upload set without uploading. A dry run produces missing packages locally and reports `Would push`, never sends them to GitHub. **Do not rerun the existing 41 immutable package versions as a duplicate upload.** Publishing only new module IDs at the same coordinated version requires a separately reviewed delta-publication procedure; automatic/delta publication is not implemented in this PR.
+Use `--dry-run` to inspect the exact upload set without uploading. Publication is **version-aware and idempotent**: `eng/feed_versions.py` pre-checks the GitHub Packages feed and the run publishes only versions that are not already present, skipping versions already published (GitHub Packages versions are immutable, so an existing version is never overwritten). A dry run prints per-package `would publish` / `would skip` lines plus a `would-publish=N would-skip=M failed=K` summary, and never sends anything to GitHub. It queries the live feed with a `read:packages` credential; without one it warns and marks the summary `(feed state unverified)`. Because of this, after bumping the coordinated version a single manual run publishes everything that changed, and re-running the same version is safe—already-published versions are skipped rather than re-uploaded.
 
 ## 8. Verify the real feed
 
@@ -192,7 +202,9 @@ After publication, use a read-only PAT and run (the consumer workflow runs on th
 eng/verify-github-consumer.sh
 ```
 
-This directly restores Allocations.Async, MVVM, SpacePartitioning, FloatingOrigin.DI, Frustum, Volumes, Grid, Culling, Particles, Networking.FileTransfer, ObjectPools.Interfaces, ObjectPools, ObjectPools.DI, ObjectPools.Decorators, ObjectPools.Decorators.Adoption, ObjectPools.Decorators.Cleanup, Collections, Collections.DI, Readline (with Readline.DI), Repositories, Repositories.DI, Delegates, Delegates.Interfaces, Delegates.Async.Interfaces, Delegates.Async, Delegates.Concurrent, Delegates.DI, and Bags.NonAlloc, checks their exact 58-package dependency closure, and exercises all twenty API groups. All thirty-nine selected SpacePartitioning/FloatingOrigin/Frustum/Volumes/Grid/Culling/Particles/Networking.FileTransfer/Readline/ObjectPools.Interfaces/ObjectPools/ObjectPools.DI/ObjectPools.Decorators/ObjectPools.Decorators.Adoption/ObjectPools.Decorators.Cleanup/Collections/Repositories/Repositories.DI/Delegates/Delegates.Async.Interfaces/Delegates.Async/Delegates.Concurrent/Delegates.DI post-milestone IDs must be published before this consumer can pass; no real-feed result is claimed by the module PR. If NuGet first finds packages but then times out or reports `Name or service not known`, that is a network/DNS problem, not proof that a package is missing. Retry after connectivity stabilizes.
+The consumer step always runs on the manual event and prints a `Consumer pipeline: event=manual version=… branch=… commit=…` banner, so a run can never look like a bare clone. `eng/verify-github-consumer.sh` enforces an explicit `RELEASE_VERSION` that matches the coordinated manifest as a loud failure (in CI an explicit version is required), and prints a `Consumer verification: version=… selected-packages=… config=…` start banner and a `Consumer summary: … (passed)` line. The `selected-packages=…` banner counts the expected closure, which is **derived at verification time** by `eng/consumer-closure.py`: it reads the consumer's `PackageReference` set and walks the modules' `ProjectReference` graph (mapped through `packaging/release-manifest.json`), so the expected first-party closure tracks the real dependency edges instead of a hand-maintained list. `eng/check-consumer.py` then enforces that the restored closure equals the derived set exactly. It is read-only feed verification: it uses a `read:packages` classic PAT from the same repository-scoped secret and requires no host-side tools (no Docker, no Woodpecker CLI, and no release preflight).
+
+This directly restores Allocations.Async, MVVM, SpacePartitioning, FloatingOrigin.DI, Frustum, Volumes, Grid, Culling, Particles, Networking.FileTransfer, ObjectPools.Interfaces, ObjectPools, ObjectPools.DI, ObjectPools.Decorators, ObjectPools.Decorators.Adoption, ObjectPools.Decorators.Cleanup, Collections, Collections.DI, Readline (with Readline.DI), Repositories, Repositories.DI, Delegates, Delegates.Interfaces, Delegates.Async.Interfaces, Delegates.Async, Delegates.Concurrent, Delegates.DI, and Bags.NonAlloc, checks their exact first-party dependency closure (derived from the consumer's `PackageReference` set walked through the module `ProjectReference` graph, so promoted implementation edges such as `ObjectPools`→`Metadata` and `Synchronization.Time`→`Math.Helpers` are always included), and exercises all twenty API groups. All thirty-nine selected SpacePartitioning/FloatingOrigin/Frustum/Volumes/Grid/Culling/Particles/Networking.FileTransfer/Readline/ObjectPools.Interfaces/ObjectPools/ObjectPools.DI/ObjectPools.Decorators/ObjectPools.Decorators.Adoption/ObjectPools.Decorators.Cleanup/Collections/Repositories/Repositories.DI/Delegates/Delegates.Async.Interfaces/Delegates.Async/Delegates.Concurrent/Delegates.DI post-milestone IDs must be published before this consumer can pass; no real-feed result is claimed by the module PR. If NuGet first finds packages but then times out or reports `Name or service not known`, that is a network/DNS problem, not proof that a package is missing. Retry after connectivity stabilizes.
 
 ## 9. Versioning and next releases
 
@@ -210,14 +222,19 @@ python3 eng/set-release-version.py 0.1.0-alpha.2         # preview
 python3 eng/set-release-version.py 0.1.0-alpha.2 --write # apply
 ```
 
-Then review, validate, commit, and publish with the new `RELEASE_VERSION`. Dependency version constraints are separate from package versions: plain `Version="x"` is a minimum inclusive constraint, while `[x]` is exact-only. Floating/latest is not enabled by default. See [package versioning](package-versioning.md).
+Then review, validate, commit, and publish with the new `RELEASE_VERSION`. The publish run is feed-aware: it publishes the new version for each package that does not already have it and skips packages whose exact version is already published, so a single manual run covers the whole changed train and a re-run is safe. Dependency version constraints are separate from package versions: plain `Version="x"` is a minimum inclusive constraint, while `[x]` is exact-only. Floating/latest is not enabled by default. See [package versioning](package-versioning.md).
 
 ## 10. Corrected failure modes and where to look
 
 | Symptom | Actual cause / correct response |
 |---|---|
+| Publish shows only a `clone` step | The publish step was silently skipped by a step-level `when`/`evaluate` gate (branch/version mismatch) or failed before printing anything. The step now always runs on the manual event and prints a `Publish pipeline: …` banner; the `master`/version guard is a loud, explicit error. Fix the branch/version/secret and re-run the current `master` revision. |
+| Consumer shows only a `clone` step | The consumer step was silently skipped by a step-level `when`/`evaluate` gate (the `RELEASE_VERSION != ""` gate was removed) or failed before printing anything. The step now always runs on the manual event and prints a `Consumer pipeline: …` banner; `eng/verify-github-consumer.sh` enforces an explicit `RELEASE_VERSION` matching the manifest as a loud error and prints a start banner and a pass summary. Fix the version/secret and re-run the current `master` revision. |
 | `python3: command not found` | SDK image did not contain Python; use the prebuilt CI image, not repeated step installation. |
+| `docker: command not found` during preflight | Expected inside a publish/validate step, which runs *inside* the CI image and has no Docker CLI, daemon, or socket. The CI-image check verifies the environment in-container instead of calling `docker image inspect`; a failure here means the cached image or the check script is stale. |
 | `woodpecker-cli: command not found` | CLI exists in the workspace but is not on PATH; use its absolute path above. |
+| `WARNING: Woodpecker CLI not found … SKIPPING the Woodpecker CLI lint` during preflight | Expected inside a publish/validate step: the CI image has no Woodpecker CLI and the fallback host path is unreachable. The graph was already validated in-container by `eng/check-workflow.py`; the skipped CLI lint validates Woodpecker-specific schema/semantics that `check-workflow.py` does not. Run the CLI lint on the host/agent, then continue. Not a failure. |
+| `error: WOODPECKER_CLI is set but not executable` | `WOODPECKER_CLI` points at a non-executable path; fix or unset it. This is an operator error and fails closed. |
 | `Type PUBLISH to confirm` hangs | Non-interactive job must use `--confirm-publish`; current publish workflow already supplies it. |
 | `Unrecognized option '--configfile'` | `dotnet nuget push` does not support it; use the user-level NuGet config and API key. |
 | `explicit SemVer required` | `RELEASE_VERSION` must be exported to the step and match the coordinated manifest. |

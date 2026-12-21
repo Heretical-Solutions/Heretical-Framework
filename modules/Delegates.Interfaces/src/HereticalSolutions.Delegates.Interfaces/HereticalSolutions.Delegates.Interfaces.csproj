@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Delegates.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Delegates</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Delegates.Interfaces</PackageId>
     <Description>Engine-independent delegate contracts: publishers, broadcasters, pingers, subscribables, subscriptions, invokables, and the publisher/subscription factory contracts for Heretical Framework.</Description>
     <PackageTags>heretical;delegates;events;publishers;subscriptions;contracts;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.UUID.Mapping</AssemblyName>
     <RootNamespace>HereticalSolutions.UUID.Mapping</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.UUID.Mapping</PackageId>
     <Description>Engine-independent UUID-to-path mapping for Heretical Framework: a UUID registry backed by a one-to-one path/uuid map, plus the serializable address descriptor.</Description>
     <PackageTags>heretical;uuid;mapping;unity-compatible</PackageTags>

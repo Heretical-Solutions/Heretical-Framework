@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.UUID.Mapping.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.UUID.Mapping</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.UUID.Mapping.Interfaces</PackageId>
     <Description>Engine-independent UUID-to-path mapping contracts for Heretical Framework: the generic IUUIDRegistry&lt;TUUID&gt; registry interface.</Description>
     <PackageTags>heretical;uuid;mapping;contracts;unity-compatible</PackageTags>

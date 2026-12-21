@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.LifetimeManagement.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.LifetimeManagement</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.LifetimeManagement.Interfaces</PackageId>
     <Description>Engine-independent lifetime contracts for Heretical Framework.</Description>
     <PackageTags>heretical;lifetime;contracts;unity-compatible</PackageTags>

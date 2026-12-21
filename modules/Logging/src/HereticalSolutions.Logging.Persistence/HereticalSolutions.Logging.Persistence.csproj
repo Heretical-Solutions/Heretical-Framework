@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Logging.Persistence</AssemblyName>
     <RootNamespace>HereticalSolutions.Logging</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Logging.Persistence</PackageId>
     <Description>File-sink persistence integration for Heretical Framework logging: a file log sink and its persistence factory, writing log entries as raw appended text lines through the persistence stack.</Description>
     <PackageTags>heretical;logging;persistence;unity-compatible</PackageTags>

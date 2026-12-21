@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.AssetPipeline.Processing</AssemblyName>
     <RootNamespace>HereticalSolutions.AssetPipeline.Processing</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.AssetPipeline.Processing</PackageId>
     <Description>Processing layer for the HereticalSolutions Asset Pipeline: the versioned typed DTO schemas and deterministic binary serializer, the byte-oriented importer registry with the built-in PPM/Raw/Text importers, the recipe engine (DAG graph, topological executor, failure isolation, content-addressed derived cache), the standard per-source pipelines, and deterministic sub-asset guid derivation. net10.0.</Description>
     <PackageTags>heretical;assetpipeline;asset-pipeline;processing;recipes;dtos;importers;unity-compatible</PackageTags>

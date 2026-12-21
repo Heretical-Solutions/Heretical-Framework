@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Native.Linux</AssemblyName>
     <RootNamespace>HereticalSolutions.Native.Linux</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Native.Linux</PackageId>
     <Description>Engine-independent Linux native shared-object loading and inspection: the dlopen/dlsym-based folder loader with ldd dependency ordering and event reporting, and the loaded-library inspector over /proc maps with the libdl P/Invoke surface.</Description>
     <PackageTags>heretical;native;linux;dlopen;shared-library;unity-compatible</PackageTags>

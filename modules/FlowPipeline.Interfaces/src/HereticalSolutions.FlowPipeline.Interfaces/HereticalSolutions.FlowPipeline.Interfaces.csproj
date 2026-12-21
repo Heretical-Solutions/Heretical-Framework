@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.FlowPipeline.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.FlowPipeline</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.FlowPipeline.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework flow pipelines: graph builder, graph, validator, nodes, stage boundaries, pipeline compilers, factory, and module composition.</Description>
     <PackageTags>heretical;flowpipeline;contracts;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DiligentScript.Lang</AssemblyName>
     <RootNamespace>HereticalSolutions.DiligentScript.Lang</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.DiligentScript.Lang</PackageId>
     <Description>Engine-independent DiligentLang front-end: the ANTLR4-generated lexer/parser for the DiligentLang grammar plus the hand-written scope analyzer, emitter, and compiler that lower DiligentLang source to DiligentScript bytecode programs.</Description>
     <PackageTags>heretical;diligentscript;lang;compiler;parser;antlr</PackageTags>

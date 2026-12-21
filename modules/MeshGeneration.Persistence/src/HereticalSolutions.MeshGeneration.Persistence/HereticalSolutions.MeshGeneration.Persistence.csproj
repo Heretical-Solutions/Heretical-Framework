@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MeshGeneration.Persistence</AssemblyName>
     <RootNamespace>HereticalSolutions.MeshGeneration.Persistence</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.MeshGeneration.Persistence</PackageId>
     <Description>Engine-independent MeshData byte-array persistence for Heretical Framework: MeshData to byte[] round-trips over the Persistence package's MemoryStreamMedium, plus assimp in-memory import/export of mesh file content (OBJ, STL, PLY, glTF 2, FBX, Collada) on the byte array, over the MeshData interchange currency.</Description>
     <PackageTags>heretical;meshgeneration;persistence;assimp;byte-array;memory-medium;unity-compatible</PackageTags>

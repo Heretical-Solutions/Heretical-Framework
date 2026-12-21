@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MeshGeneration</AssemblyName>
     <RootNamespace>HereticalSolutions.MeshGeneration</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.MeshGeneration</PackageId>
     <Description>Engine-independent mesh generation for Heretical Framework: box/plane/disc/ring and 3D primitives (UV sphere, icosphere, cylinder, cone, capsule, torus, tube, Platonic solids, rounded box, arrow, prism, pyramid), profile extrusion and lathing, spline sweep/ribbon generation with parallel-transport frames, per-node scale channels, lattice and spline-path deformation, and mesh post-processing (normal/tangent recalculation, welding, winding, signed volume).</Description>
     <PackageTags>heretical;meshgeneration;primitives;spline-sweep;lattice-deformation;unity-compatible</PackageTags>

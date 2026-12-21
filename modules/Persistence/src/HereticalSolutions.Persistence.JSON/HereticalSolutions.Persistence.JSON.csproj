@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Persistence.JSON</AssemblyName>
     <RootNamespace>HereticalSolutions.Persistence.JSON</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Persistence.JSON</PackageId>
     <Description>Newtonsoft.Json persistence format for Heretical Framework: the JSON whole-object serializer, its fluent builder extension, the serialization binder, and the JSON type-conversion factory.</Description>
     <PackageTags>heretical;persistence;json;unity-compatible</PackageTags>

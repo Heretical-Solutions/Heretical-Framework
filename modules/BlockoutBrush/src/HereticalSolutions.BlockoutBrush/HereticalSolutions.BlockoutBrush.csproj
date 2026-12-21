@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.BlockoutBrush</AssemblyName>
     <RootNamespace>HereticalSolutions.BlockoutBrush</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.BlockoutBrush</PackageId>
     <Description>Engine-independent blockout brush level-editing core for the Heretical Framework: the plane-defined convex brush kernel (factory primitives, half-space clipping, face extrude/inset/bevel/mirror, winding), the brush document graph with undo/redo commands, pluggable CSG backends (BSP default; opt-in ManifoldNET native-backed backend), power-of-two grid snapping, mesh emission with Valve-220 UV evaluation, document validation with voxel leak detection, rotating document backups, and camera bookmarks.</Description>
     <PackageTags>heretical;blockoutbrush;brush;csg;geometry;level-editing;unity-compatible</PackageTags>

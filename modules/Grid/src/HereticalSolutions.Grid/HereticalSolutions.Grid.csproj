@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Grid</AssemblyName>
     <RootNamespace>HereticalSolutions.Grid</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Grid</PackageId>
     <Description>Engine-independent dense/sparse/chunked grids, streaming, multi-grid topology, occupancy, raycasts, and line of sight.</Description>
     <PackageTags>grid;chunking;streaming;topology;occupancy;heretical-solutions</PackageTags>

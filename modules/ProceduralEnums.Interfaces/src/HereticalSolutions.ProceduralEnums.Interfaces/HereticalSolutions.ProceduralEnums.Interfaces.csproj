@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ProceduralEnums.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.ProceduralEnums</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ProceduralEnums.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework procedural enums: immutable CRTP enum members, their registries, a zero-allocation 64-member flag set, the declaration attribute for assembly-scan building, and the registry factory contract.</Description>
     <PackageTags>procedural-enums;flags;bitmask;contracts;heretical-solutions</PackageTags>

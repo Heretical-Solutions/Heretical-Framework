@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.InputManagement</AssemblyName>
     <RootNamespace>HereticalSolutions.InputManagement</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.InputManagement</PackageId>
     <Description>Engine-independent input management core for Heretical Framework: the input manager (backend lifecycle, device registry, per-frame event drain, normalized clock), the compiled binding graph (activation sets, composites, processors), the interaction evaluators, the context stack, profile service and presets, live rebinding, and optional threaded polling.</Description>
     <PackageTags>heretical;input;inputmanagement;unity-compatible</PackageTags>

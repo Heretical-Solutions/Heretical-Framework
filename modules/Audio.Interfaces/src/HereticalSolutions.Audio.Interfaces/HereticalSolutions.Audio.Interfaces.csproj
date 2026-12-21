@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Audio.Interfaces</PackageId>
     <Description>Engine-independent contracts for the Heretical Framework audio stack: the audio driver lifecycle and capability contracts, the source/voice/listener playback contracts, the buffer and streaming-buffer contracts, the spatial/HRTF/occlusion/environmental/ambisonics capability interfaces, the analysis and mixing-graph node contracts, and the audio enums and value models.</Description>
     <PackageTags>heretical;audio;contracts;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Snapshots</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Entities.Snapshots</PackageId>
     <Description>Rollback and resimulation machinery for Heretical Framework entities: per-tick world-snapshot capture and ring-buffer storage over the entity-manager contracts, per-tick input history for resimulation, the rollback/resimulation driver, and the IL-level determinism auditor with its rule set.</Description>
     <PackageTags>heretical;entities;ecs;snapshots;rollback;resimulation;determinism;unity-compatible</PackageTags>

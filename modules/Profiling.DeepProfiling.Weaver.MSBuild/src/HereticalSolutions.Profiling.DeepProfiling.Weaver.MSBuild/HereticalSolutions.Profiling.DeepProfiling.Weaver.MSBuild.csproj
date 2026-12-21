@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild</AssemblyName>
     <RootNamespace>HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild</PackageId>
     <Description>MSBuild host task for the DeepProfiling IL weaving engine: weaves profiling ranges into an already compiled net10.0 assembly in place after CopyFilesToOutputDirectory, packaged as a build-time tool package (buildTransitive/ task assembly, .targets, and the engine + Mono.Cecil closure) so consumers auto-wire it with a plain PackageReference and no lib reference.</Description>
     <PackageTags>heretical;profiling;deep-profiling;msbuild;weaving;task</PackageTags>

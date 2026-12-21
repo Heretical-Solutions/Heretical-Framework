@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Persistence.Protobuf</AssemblyName>
     <RootNamespace>HereticalSolutions.Persistence.Protobuf</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Persistence.Protobuf</PackageId>
     <Description>protobuf-net persistence format for Heretical Framework: the Protobuf whole-DTO serializer (sync, block, async, and async-block variants) and its fluent builder extension.</Description>
     <PackageTags>heretical;persistence;protobuf;unity-compatible</PackageTags>

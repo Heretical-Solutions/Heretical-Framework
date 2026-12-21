@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DI.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.DI</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.DI.Interfaces</PackageId>
     <Description>Engine-independent dependency-injection contracts for Heretical Framework.</Description>
     <PackageTags>heretical;dependency-injection;contracts;unity-compatible</PackageTags>

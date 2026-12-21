@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.AssetPipeline.Runtime</AssemblyName>
     <RootNamespace>HereticalSolutions.AssetPipeline.Runtime</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.AssetPipeline.Runtime</PackageId>
     <Description>Runtime asset manager for the HereticalSolutions Asset Pipeline: mount/unmount over IAssetArchive with manifest validation, chainlink-aware name resolution, refcounted leases, transitive dependency loading, the deserializer and materializer seams, async acquire with posted-completion pumping, and the runtime integrity checker. net10.0.</Description>
     <PackageTags>heretical;assetpipeline;asset-pipeline;runtime;unity-compatible</PackageTags>

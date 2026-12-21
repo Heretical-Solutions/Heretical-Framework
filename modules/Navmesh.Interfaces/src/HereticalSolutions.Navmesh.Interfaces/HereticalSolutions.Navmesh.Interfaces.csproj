@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Navmesh.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Navmesh</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Navmesh.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework navmesh generation: the generated-navmesh data contract, the builder contract, materialized build-input geometry and off-mesh links, the settings view, and the bounds, polygon, bake-info, area, and vertex-source value types.</Description>
     <PackageTags>heretical;navmesh;contracts;unity-compatible</PackageTags>

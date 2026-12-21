@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.LifetimeManagement</AssemblyName>
     <RootNamespace>HereticalSolutions.LifetimeManagement</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.LifetimeManagement</PackageId>
     <Description>Engine-independent lifetime state machines and factories for Heretical Framework.</Description>
     <PackageTags>heretical;lifetime;unity-compatible</PackageTags>

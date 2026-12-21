@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Delegates.Async</AssemblyName>
     <RootNamespace>HereticalSolutions.Delegates.Async</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Delegates.Async</PackageId>
     <Description>Engine-independent asynchronous delegates: awaited publishers, broadcasters, pingers, and subscriptions with pooled invocation-context snapshots and optional pooled subscription recycling.</Description>
     <PackageTags>heretical;delegates;events;asynchronous;publishers;subscriptions;unity-compatible</PackageTags>

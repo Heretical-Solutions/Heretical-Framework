@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.AssetPipeline.Tracking</AssemblyName>
     <RootNamespace>HereticalSolutions.AssetPipeline.Tracking</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.AssetPipeline.Tracking</PackageId>
     <Description>Engine-independent scan-on-demand asset-file tracking for Heretical Framework: tracker roots with gitignore-style rules, sibling .assetmeta identity metadata (guid + SHA-256 content hash + VFS coordinate), and change classification (created/updated/moved/renamed/deleted) with duplicate archive-coordinate detection.</Description>
     <PackageTags>heretical;asset-pipeline;tracking;change-detection</PackageTags>

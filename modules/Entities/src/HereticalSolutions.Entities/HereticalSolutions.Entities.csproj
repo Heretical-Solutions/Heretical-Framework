@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Entities</PackageId>
     <Description>Engine-independent entity core implementation for Heretical Framework: the abstract entity descriptor with prototype, ownership, and reusable surfaces, the core entity manager with generation-counter ref allocation and the staged spawn pipeline with transactional rollback, the prototype repository, spawn-pipeline stage and view-binding hooks, and the pooled spawn-request runtime.</Description>
     <PackageTags>heretical;entities;ecs;unity-compatible</PackageTags>

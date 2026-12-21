@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Networking.LiteNetLib</AssemblyName>
     <RootNamespace>HereticalSolutions.Networking.LiteNetLib</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Networking.LiteNetLib</PackageId>
     <Description>Engine-independent LiteNetLib reliable-UDP transport adapter: the delivery-intent mapper, the length-prefixed UTF-8 packet-id header parser, the host/client transport adapter with its pooled event queue and connection registry, the NetPeer-backed transport connection, and the pooled mutable transport event.</Description>
     <PackageTags>heretical;networking;litenetlib;transport;udp;netcode;unity-compatible</PackageTags>

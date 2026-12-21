@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Persistence.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Persistence</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Persistence.Interfaces</PackageId>
     <Description>Engine-independent persistence contracts for Heretical Framework: serializer, visitor, format, medium, and data-converter interfaces plus the serialization-command, format-context, and embedded-value DTOs.</Description>
     <PackageTags>heretical;persistence;contracts;unity-compatible</PackageTags>

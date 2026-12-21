@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Relations</AssemblyName>
     <RootNamespace>HereticalSolutions.Relations</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Relations</PackageId>
     <Description>Engine-independent relations for Heretical Framework: a bidirectional named-relation graph node that stores outgoing relations in a repository and mirrors incoming relations on the counterpart.</Description>
     <PackageTags>relations;graph;directed-graph;heretical-solutions</PackageTags>

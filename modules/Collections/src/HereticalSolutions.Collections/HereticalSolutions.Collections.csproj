@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Collections</AssemblyName>
     <RootNamespace>HereticalSolutions.Collections</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Collections</PackageId>
     <Description>Engine-independent collections: a pooled-node B+ tree set and map with struct enumerators, and a bounded circular buffer.</Description>
     <PackageTags>collections;b-plus-tree;circular-buffer;heretical-solutions</PackageTags>

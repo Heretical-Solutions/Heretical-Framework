@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.FSM.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.FSM</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.FSM.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework finite state machines: the state, transition, transition-request, transition-controller, and state-machine interfaces plus the state and transition DTOs, transition enums, and structured transition progress.</Description>
     <PackageTags>heretical;fsm;contracts;unity-compatible</PackageTags>

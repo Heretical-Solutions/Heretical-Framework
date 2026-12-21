@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Navmesh</AssemblyName>
     <RootNamespace>HereticalSolutions.Navmesh</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Navmesh</PackageId>
     <Description>Engine-independent navmesh and pathfinding core for Heretical Framework: the Recast/DotRecast navmesh builder (voxelization, per-source area stamping, polygon and detail mesh extraction, off-mesh links), the pure-data baked-navmesh result, the Detour-backed queryable navmesh (snap, tile-data encode/decode), and the stateless Detour pathfinder (corridor search, straight path, area mask and per-area costs, off-mesh legs).</Description>
     <PackageTags>heretical;navmesh;pathfinding;recast;detour;unity-compatible</PackageTags>

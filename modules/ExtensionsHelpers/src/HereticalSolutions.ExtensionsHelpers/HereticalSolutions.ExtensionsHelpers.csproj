@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ExtensionsHelpers</AssemblyName>
     <RootNamespace>HereticalSolutions.ExtensionsHelpers</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ExtensionsHelpers</PackageId>
     <Description>Engine-independent extension methods and helpers for Heretical Framework: address, delegate, exception, math, path, progress, task, and type utilities.</Description>
     <PackageTags>heretical;extensions;helpers;utilities;unity-compatible</PackageTags>

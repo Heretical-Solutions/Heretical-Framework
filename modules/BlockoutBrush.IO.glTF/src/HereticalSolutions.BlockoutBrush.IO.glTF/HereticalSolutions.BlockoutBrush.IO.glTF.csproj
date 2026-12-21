@@ -8,7 +8,7 @@
          '.glTF' suffix belongs to the canonical package/folder/assembly IDs
          only (D-015 / family-inventory B.11), not to the namespace. -->
     <RootNamespace>HereticalSolutions.BlockoutBrush.IO</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.BlockoutBrush.IO.glTF</PackageId>
     <Description>Engine-independent glTF binary (.glb) export for the Heretical Framework BlockoutBrush family: one mesh per brush with one primitive per material group, a development-material fallback for untagged faces, and a Y-up glTF 2.0 container that needs no axis flip.</Description>
     <PackageTags>heretical;blockoutbrush;io;gltf;glb;sharpgltf;unity-compatible</PackageTags>

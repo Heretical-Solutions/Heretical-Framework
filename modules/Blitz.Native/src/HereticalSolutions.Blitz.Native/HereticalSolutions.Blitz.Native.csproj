@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Blitz.Native</AssemblyName>
     <RootNamespace>HereticalSolutions.Blitz</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Blitz.Native</PackageId>
     <Description>Engine-independent binding for the first-party Blitz web rendering engine (Heretical fork of dioxuslabs/blitz, MIT OR Apache-2.0): the C ABI P/Invoke surface for scroll control, document size, user-agent presets, and viewport-relative hyperlink extraction, with the BlitzUserAgent presets and the BlitzHyperlink struct/helpers. The compiled natives (linux-x64 libblitz.so, win-x64 blitz.dll) are tracked under lib/blitz/0.5.1 with a provenance manifest and deployed by consumers; the package carries no native payload.</Description>
     <PackageTags>heretical;blitz;rendering;html;css;native;binding;web-engine;unity-compatible</PackageTags>

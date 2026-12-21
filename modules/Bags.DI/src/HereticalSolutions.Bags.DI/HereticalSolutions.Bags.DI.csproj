@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Bags.DI</AssemblyName>
     <RootNamespace>HereticalSolutions.Bags.DI</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Bags.DI</PackageId>
     <Description>Dependency-injection binder for Heretical Framework bags.</Description>
     <PackageTags>heretical;bags;dependency-injection;unity-compatible</PackageTags>

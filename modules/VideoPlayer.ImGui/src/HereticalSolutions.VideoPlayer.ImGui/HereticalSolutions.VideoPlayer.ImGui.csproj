@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.VideoPlayer.ImGui</AssemblyName>
     <RootNamespace>HereticalSolutions.VideoPlayer.ImGui</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.VideoPlayer.ImGui</PackageId>
     <Description>Engine-independent ImGui video player content: the video fit-mode enum and the pure region/UV fit math, plus the events-driven content surface (title bar, video area, transport, rate, progress, volume, loop, fit selector, track selectors, playlist, load button, status line) behind the landed HereticalSolutions.VideoPlayer.Interfaces contracts. Pure C# + ImGui.NET; no engine dependency.</Description>
     <PackageTags>heretical;videoplayer;imgui;video;playback;unity-compatible</PackageTags>

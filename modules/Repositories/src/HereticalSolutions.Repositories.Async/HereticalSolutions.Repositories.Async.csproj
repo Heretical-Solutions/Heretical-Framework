@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Repositories.Async</AssemblyName>
     <RootNamespace>HereticalSolutions.Repositories.Async</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Repositories.Async</PackageId>
     <Description>Engine-independent asynchronous repositories: in-memory async adapters over the synchronous dictionary/B+ tree backings and the instance registry, plus the async repository factory.</Description>
     <PackageTags>repositories;key-value;instance-registry;asynchronous;heretical-solutions</PackageTags>

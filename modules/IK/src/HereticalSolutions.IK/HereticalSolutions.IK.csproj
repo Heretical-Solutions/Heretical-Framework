@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.IK</AssemblyName>
     <RootNamespace>HereticalSolutions.IK</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.IK</PackageId>
     <Description>Engine-independent inverse kinematics for Heretical Framework: FABRIK, cyclic coordinate descent, damped least squares (Levenberg-Marquardt), gradient descent, and analytic two-bone solvers over a shared System.Numerics chain state with hinge/ball-and-socket constraints, pole hints, and an optional end-effector rotation goal.</Description>
     <PackageTags>heretical;inverse-kinematics;ik;fabrik;ccd;damped-least-squares;unity-compatible</PackageTags>

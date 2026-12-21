@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Volumes.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Volumes</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Volumes.Interfaces</PackageId>
     <Description>Engine-independent volume, payload, placement, query, registry, and tracking contracts.</Description>
     <PackageTags>volumes;geometry;spatial;zones;heretical-solutions</PackageTags>

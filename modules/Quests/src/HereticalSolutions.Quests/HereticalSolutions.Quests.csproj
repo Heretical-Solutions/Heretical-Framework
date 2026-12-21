@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Quests</AssemblyName>
     <RootNamespace>HereticalSolutions.Quests</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Quests</PackageId>
     <Description>Engine-independent quest runtime for Heretical Framework: quests, stages, objectives, progress tracking, and quest/stage factories over the repository and observable contracts.</Description>
     <PackageTags>heretical;quests;gameplay;unity-compatible</PackageTags>

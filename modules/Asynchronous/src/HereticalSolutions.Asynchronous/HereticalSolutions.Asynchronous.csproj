@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Asynchronous</AssemblyName>
     <RootNamespace>HereticalSolutions.Asynchronous</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Asynchronous</PackageId>
     <Description>Core asynchronous execution context contracts for Heretical Framework.</Description>
     <PackageTags>heretical;asynchronous;contracts;unity-compatible</PackageTags>

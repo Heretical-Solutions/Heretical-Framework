@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MVVM</AssemblyName>
     <RootNamespace>HereticalSolutions.MVVM</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.MVVM</PackageId>
     <Description>Engine-independent MVVM observables, commands, view models, and views for Heretical Framework.</Description>
     <PackageTags>heretical;mvvm;observables;unity-compatible</PackageTags>

@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Linter</AssemblyName>
     <RootNamespace>HereticalSolutions.Linter</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Linter</PackageId>
     <Description>Engine-independent C# linting and formatting pipeline for Heretical Framework: drives dotnet format over source or generated files in diagnose and fix modes with StyleCop.Analyzers rulesets, optional custom analyzer assemblies, multi-pass convergence, ruleset templating, and automatic temporary-project cleanup.</Description>
     <PackageTags>heretical;linter;dotnet-format;stylecop;code-quality</PackageTags>

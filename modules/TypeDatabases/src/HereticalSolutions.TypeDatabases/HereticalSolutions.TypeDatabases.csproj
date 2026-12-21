@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.TypeDatabases</AssemblyName>
     <RootNamespace>HereticalSolutions.TypeDatabases</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.TypeDatabases</PackageId>
     <Description>Engine-independent type databases for Heretical Framework: an integer hash-keyed type database, a system-full-name-keyed type database, and a factory that indexes every type loaded in the current application domain.</Description>
     <PackageTags>type-database;reflection;registry;heretical-solutions</PackageTags>

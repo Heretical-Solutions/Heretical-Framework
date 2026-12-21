@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Stateful.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Stateful</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Stateful.Interfaces</PackageId>
     <Description>Engine-independent cloning contract for Heretical Framework.</Description>
     <PackageTags>heretical;stateful;cloning;contracts;unity-compatible</PackageTags>

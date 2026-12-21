@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.UUID.Generation.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.UUID.Generation</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.UUID.Generation.Interfaces</PackageId>
     <Description>Engine-independent UUID allocation contracts for Heretical Framework.</Description>
     <PackageTags>heretical;uuid;allocation;contracts;unity-compatible</PackageTags>

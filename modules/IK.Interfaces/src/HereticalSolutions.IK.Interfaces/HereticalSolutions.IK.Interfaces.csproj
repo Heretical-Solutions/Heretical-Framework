@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.IK.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.IK</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.IK.Interfaces</PackageId>
     <Description>Engine-independent inverse-kinematics contracts for Heretical Framework: the solver and solver-factory interfaces, the mutable chain state, the goal and joint-constraint data carriers, the solve settings, and the joint-constraint-kind enum.</Description>
     <PackageTags>heretical;inverse-kinematics;ik;contracts;unity-compatible</PackageTags>

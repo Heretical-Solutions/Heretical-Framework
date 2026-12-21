@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Repositories.Async.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Repositories.Async</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Repositories.Async.Interfaces</PackageId>
     <Description>Engine-independent asynchronous repository contracts: async read-only and mutable key/value repositories, Type-keyed async instance repositories, and the async repository factory contract.</Description>
     <PackageTags>repositories;key-value;instance-registry;asynchronous;contracts;heretical-solutions</PackageTags>

@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MSDF.Baking.MsdfSharp</AssemblyName>
     <RootNamespace>HereticalSolutions.MSDF.Baking.MsdfSharp</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.MSDF.Baking.MsdfSharp</PackageId>
     <Description>Engine-independent MSDF atlas baking backend: bakes a font file plus a resolved charset into an RGBA8 multi-channel signed-distance-field atlas and immutable runtime font data over the landed HereticalSolutions.MSDF baking contracts. FreeType glyph loading through the FreeTypeSharp 3.0.1 binding, msdfgen geometry/packing/generation through MSDF-Sharp.Core 1.0.2 plus the pinned MsdfAtlasGen/FontLoader sources, deterministic edge coloring, auto-fitting square atlas packing, astral-safe capped kerning extraction, and bake-integrity hashing.</Description>
     <PackageTags>heretical;msdf;baking;atlas;msdfgen;freetype;text;unity-compatible</PackageTags>

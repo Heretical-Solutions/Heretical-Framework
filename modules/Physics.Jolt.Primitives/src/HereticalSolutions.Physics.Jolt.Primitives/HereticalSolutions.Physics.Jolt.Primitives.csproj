@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Physics.Jolt.Primitives</AssemblyName>
     <RootNamespace>HereticalSolutions.Physics.Jolt</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Physics.Jolt.Primitives</PackageId>
     <Description>Engine-independent Jolt Physics primitives over the official JoltPhysicsSharp bindings: the physics engine lifecycle over Jolt's PhysicsSystem and job system, the box/capsule/cylinder/mesh/compound collision-shape wrappers, the rigid-body wrapper, and the raycast/overlap query extensions with their hit result.</Description>
     <PackageTags>heretical physics jolt joltphysics unity-compatible</PackageTags>

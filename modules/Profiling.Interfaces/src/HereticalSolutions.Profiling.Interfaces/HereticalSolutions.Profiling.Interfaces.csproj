@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Profiling.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Profiling</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Profiling.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework profiling: profiling sessions, markers, scopes, frame history, pluggable profiler backends, deep-profiling attributes, memory profiling, snapshots, and exceptions.</Description>
     <PackageTags>heretical;profiling;contracts;unity-compatible</PackageTags>

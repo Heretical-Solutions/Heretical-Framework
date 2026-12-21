@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.InputManagement.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.InputManagement</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.InputManagement.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework input management: the backend/device contracts, the tagged-union input value and source events, interaction kinds/params/state, the context stack, the rebinding operation, the profile DTO graph, and the action map.</Description>
     <PackageTags>heretical;input;inputmanagement;contracts;unity-compatible</PackageTags>

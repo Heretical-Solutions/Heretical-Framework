@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.AssetPipeline.VFS</AssemblyName>
     <RootNamespace>HereticalSolutions.AssetPipeline.VFS</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.AssetPipeline.VFS</PackageId>
     <Description>Engine-independent in-memory virtual file system for Heretical Framework: a growable byte-array-backed VFS with directory and file creation, byte and stream read/write, delete, move, copy, rename, glob listing, and capacity accounting.</Description>
     <PackageTags>heretical;asset-pipeline;virtual-file-system;in-memory</PackageTags>

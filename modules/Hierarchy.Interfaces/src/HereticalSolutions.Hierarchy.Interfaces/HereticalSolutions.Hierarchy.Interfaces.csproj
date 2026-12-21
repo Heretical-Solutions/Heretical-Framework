@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Hierarchy.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Hierarchy</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Hierarchy.Interfaces</PackageId>
     <Description>Engine-independent hierarchy contracts for Heretical Framework: an ordered parent/child tree-node surface (the read-only view, the mutable surface, and the subject accessor).</Description>
     <PackageTags>hierarchy;tree;graph;contracts;heretical-solutions</PackageTags>

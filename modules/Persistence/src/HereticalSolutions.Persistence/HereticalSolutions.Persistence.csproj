@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Persistence</AssemblyName>
     <RootNamespace>HereticalSolutions.Persistence</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Persistence</PackageId>
     <Description>Engine-independent persistence core for Heretical Framework: the fluent serialization command builder, visitor chain, typed/string mediums, and the hand-rolled sequential-binary format with Base64/UTF-8 data conversion. Optional Zlib/LZ4/AES/RSA converters are present but inert.</Description>
     <PackageTags>heretical;persistence;serialization;unity-compatible</PackageTags>

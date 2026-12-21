@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.AssetPipeline.Remote</AssemblyName>
     <RootNamespace>HereticalSolutions.AssetPipeline.Remote</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.AssetPipeline.Remote</PackageId>
     <Description>Engine-independent remote archive source for the Heretical Framework asset pipeline: the cache-first remote archive source over the file-transfer layer with transport and storage two-layer integrity and resume-aware downloads, the content-addressed local cache store with its persisted versioned JSON index, the direct ranged-read archive source over an injectable HTTP range-fetch seam, the default HttpClient ranged fetcher, the thread-safe asynchronous remote-open handle, the minimal cache-index JSON codec, the typed cache-index exception, and the remote archive settings.</Description>
     <PackageTags>heretical;assetpipeline;asset-pipeline;remote;transfer;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MSDF.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.MSDF</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.MSDF.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework MSDF text rendering: atlas baking contracts, the read-only baked font view, glyph and layout data, text layout and rich-text contracts, sprite atlas resolution, and text mesh emission contracts.</Description>
     <PackageTags>heretical;msdf;contracts;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Frustum.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Frustum</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Frustum.Interfaces</PackageId>
     <Description>Engine-independent frustum planes, value types, classification enums, and view contracts.</Description>
     <PackageTags>frustum;geometry;culling;heretical-solutions</PackageTags>

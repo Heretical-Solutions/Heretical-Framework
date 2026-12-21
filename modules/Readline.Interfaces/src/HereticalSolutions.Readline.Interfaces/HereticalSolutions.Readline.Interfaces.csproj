@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Readline.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Readline</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Readline.Interfaces</PackageId>
     <Description>Engine-independent developer-console contracts and public payload types.</Description>
     <PackageTags>readline;console;command-line;heretical-solutions</PackageTags>

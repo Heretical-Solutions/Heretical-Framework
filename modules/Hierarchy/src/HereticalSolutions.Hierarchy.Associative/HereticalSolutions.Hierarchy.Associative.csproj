@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Hierarchy.Associative</AssemblyName>
     <RootNamespace>HereticalSolutions.Hierarchy.Associative</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Hierarchy.Associative</PackageId>
     <Description>Engine-independent associative hierarchy for Heretical Framework: a keyed parent/child tree node whose children are held in a repository, whose key is immutable while the node has a parent, and which tears down through cleanup.</Description>
     <PackageTags>hierarchy;tree;graph;repository;heretical-solutions</PackageTags>

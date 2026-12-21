@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Networking.FileTransfer</AssemblyName>
     <RootNamespace>HereticalSolutions.Networking.FileTransfer</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Networking.FileTransfer</PackageId>
     <Description>Engine-independent file-transfer core: the HTTP range/stream pipelines, the atomic versioned .ftxmeta checkpoint store with its deterministic JSON codec, pure resume rules, streaming checksum verification, positional file storage, buffer pool, chunk-window scheduler, and transfer client/runner.</Description>
     <PackageTags>networking;filetransfer;download;http;range;checkpoint;resume;heretical-solutions</PackageTags>

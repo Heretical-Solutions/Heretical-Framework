@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.BlockoutBrush.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.BlockoutBrush</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.BlockoutBrush.Interfaces</PackageId>
     <Description>Engine-independent contracts for the Heretical Framework BlockoutBrush level-editing family: the undoable document-command seam, the convex-brush geometry carriers (plane, face, wound polygon, per-face UV axes), the material-catalog plugin seam, and the validation issue records.</Description>
     <PackageTags>heretical;blockoutbrush;brush;level-editing;contracts;unity-compatible</PackageTags>

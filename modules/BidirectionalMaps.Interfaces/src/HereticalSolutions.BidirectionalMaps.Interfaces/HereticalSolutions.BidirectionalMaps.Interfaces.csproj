@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.BidirectionalMaps.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.BidirectionalMaps</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.BidirectionalMaps.Interfaces</PackageId>
     <Description>Engine-independent bidirectional map contracts for Heretical Framework.</Description>
     <PackageTags>heretical;bidirectional-maps;collections;contracts;unity-compatible</PackageTags>

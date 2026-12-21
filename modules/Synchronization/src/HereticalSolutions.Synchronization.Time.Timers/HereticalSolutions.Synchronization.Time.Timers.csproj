@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.Time.Timers</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization.Time.Timers</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Synchronization.Time.Timers</PackageId>
     <Description>Engine-independent timer implementations for Heretical Framework: the four-state value-timer core and the float, tick, and wall-clock facades and their factories.</Description>
     <PackageTags>heretical;synchronization;timers;unity-compatible</PackageTags>

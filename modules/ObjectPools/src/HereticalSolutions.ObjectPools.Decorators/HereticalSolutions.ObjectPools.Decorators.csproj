@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools.Decorators</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools.Decorators</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ObjectPools.Decorators</PackageId>
     <Description>Engine-independent object-pool decorator bases: the sync/async pool and lease-pool wrapper bases with before/after hooks, plus the CompositePoolRouter base for keyed multi-pool routing over the accepted repository contracts.</Description>
     <PackageTags>objectpools;pooling;decorators;heretical-solutions</PackageTags>

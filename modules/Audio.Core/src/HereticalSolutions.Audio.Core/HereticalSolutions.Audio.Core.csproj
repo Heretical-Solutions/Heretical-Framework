@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.Core</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio.Core</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Audio.Core</PackageId>
     <Description>Engine-independent audio core for Heretical Framework: the driver-agnostic audio engine (settings-driven driver selection, voice pool, buffer cache, event hub), PCM WAV/MP3/OGG decoding, FFT and waveform analysis, and the audio math helpers.</Description>
     <PackageTags>heretical;audio;decoding;fft;unity-compatible</PackageTags>

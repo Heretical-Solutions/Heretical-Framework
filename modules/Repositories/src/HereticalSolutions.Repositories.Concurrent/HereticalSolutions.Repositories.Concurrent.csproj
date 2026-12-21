@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Repositories.Concurrent</AssemblyName>
     <RootNamespace>HereticalSolutions.Repositories.Concurrent</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Repositories.Concurrent</PackageId>
     <Description>Engine-independent thread-safe repositories: per-instance lock-guarded wrappers over the dictionary/B+ tree backings and the instance registry, plus the concurrent repository factory.</Description>
     <PackageTags>repositories;key-value;instance-registry;concurrency;heretical-solutions</PackageTags>

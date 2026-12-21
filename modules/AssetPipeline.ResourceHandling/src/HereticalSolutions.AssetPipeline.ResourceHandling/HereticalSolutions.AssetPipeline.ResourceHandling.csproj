@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.AssetPipeline.ResourceHandling</AssemblyName>
     <RootNamespace>HereticalSolutions.AssetPipeline.ResourceHandling</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.AssetPipeline.ResourceHandling</PackageId>
     <Description>Engine-independent resource-handle registries: handle-based resource allocation over a key/value repository with free-handle recycling, optional pooled resources, and a semaphore-guarded concurrent variant.</Description>
     <PackageTags>assetpipeline;resourcehandling;registries;handle-recycling;object-pools;heretical-solutions</PackageTags>

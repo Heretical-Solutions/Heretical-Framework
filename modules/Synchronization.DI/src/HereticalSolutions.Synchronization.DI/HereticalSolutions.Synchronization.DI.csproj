@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.DI</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization.DI</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Synchronization.DI</PackageId>
     <Description>Optional DI composition for the Heretical Framework Synchronization timer, time-updater, and timer-manager factories.</Description>
     <PackageTags>synchronization;timers;dependency-injection;heretical-solutions</PackageTags>

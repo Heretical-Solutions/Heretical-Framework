@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools.Decorators.Variants</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools.Decorators.Variants</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ObjectPools.Decorators.Variants</PackageId>
     <Description>Engine-independent weighted-random variant router for the Heretical Framework ObjectPools: a lease-pool router that selects among child lease pools by a forced variant argument or a weighted random roll, stamps the chosen variant onto each lease, and routes pushes back by that stamp.</Description>
     <PackageTags>objectpools;pooling;decorators;variants;heretical-solutions</PackageTags>

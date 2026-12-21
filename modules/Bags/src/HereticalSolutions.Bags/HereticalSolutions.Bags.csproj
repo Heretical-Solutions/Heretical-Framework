@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Bags</AssemblyName>
     <RootNamespace>HereticalSolutions.Bags</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Bags</PackageId>
     <Description>Engine-independent linked-list bags for Heretical Framework.</Description>
     <PackageTags>heretical;bags;collections;unity-compatible</PackageTags>

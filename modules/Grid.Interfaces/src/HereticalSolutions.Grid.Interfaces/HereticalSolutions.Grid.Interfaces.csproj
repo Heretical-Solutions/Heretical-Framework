@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Grid.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Grid</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Grid.Interfaces</PackageId>
     <Description>Engine-independent grid coordinates, connections, maps, placements, topology, occupancy, and streaming contracts.</Description>
     <PackageTags>grid;coordinates;streaming;topology;spatial;heretical-solutions</PackageTags>

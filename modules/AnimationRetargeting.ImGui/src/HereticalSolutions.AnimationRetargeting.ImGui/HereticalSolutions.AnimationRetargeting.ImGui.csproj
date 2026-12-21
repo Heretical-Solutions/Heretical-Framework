@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.AnimationRetargeting.ImGui</AssemblyName>
     <RootNamespace>HereticalSolutions.AnimationRetargeting.ImGui</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.AnimationRetargeting.ImGui</PackageId>
     <Description>Engine-independent ImGui.NET retargeting-workbench content: the headless workbench state and bookkeeping (tab state machine, pass list, curves tab, confidence colors, validation summary), the engine-free IWorkbenchCommands intent contract, and the workbench tab rendering (skeletons, tracks, mapping, passes, curves, bake, validation) behind the landed HereticalSolutions.AnimationRetargeting contracts. Pure C# + ImGui.NET; no engine dependency.</Description>
     <PackageTags>heretical;animationretargeting;retargeting;imgui;workbench;unity-compatible</PackageTags>

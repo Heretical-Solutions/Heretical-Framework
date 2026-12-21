@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Splines</AssemblyName>
     <RootNamespace>HereticalSolutions.Splines</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Splines</PackageId>
     <Description>Engine-independent spline implementation for Heretical Framework: cubic Hermite evaluation with Bezier tangent handles, adaptive arc-length parameterization, parallel-transport frames, closest-point queries, spline operations (reverse, sub-spline, offset), and dependency-free primitive-float serialization.</Description>
     <PackageTags>heretical;splines;bezier;hermite;unity-compatible</PackageTags>

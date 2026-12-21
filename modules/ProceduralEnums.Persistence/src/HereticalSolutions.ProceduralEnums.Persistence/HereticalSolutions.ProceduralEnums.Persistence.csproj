@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ProceduralEnums.Persistence</AssemblyName>
     <RootNamespace>HereticalSolutions.ProceduralEnums.Persistence</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ProceduralEnums.Persistence</PackageId>
     <Description>Engine-independent persistence integration for Heretical Framework procedural enums: serialization visitors for enum members and flag sets (by Value, never by Index), the registry command argument with its WithRegistry builder extension, and strict-fail value resolution, over the Persistence and ProceduralEnums packages.</Description>
     <PackageTags>procedural-enums;persistence;serialization;heretical-solutions</PackageTags>

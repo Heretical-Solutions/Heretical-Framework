@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Logging</AssemblyName>
     <RootNamespace>HereticalSolutions.Logging</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Logging</PackageId>
     <Description>Engine-independent logging pipelines for Heretical Framework.</Description>
     <PackageTags>heretical;logging;pipelines;unity-compatible</PackageTags>

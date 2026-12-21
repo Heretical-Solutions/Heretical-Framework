@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Splines.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Splines</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Splines.Interfaces</PackageId>
     <Description>Engine-independent spline contracts for Heretical Framework: the 3D and 2D spline interfaces, the spline factory, the spline node data carrier, the resolved spline sample, and the tangent-mode and plane enums.</Description>
     <PackageTags>heretical;splines;contracts;unity-compatible</PackageTags>

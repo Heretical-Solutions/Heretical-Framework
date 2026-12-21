@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Collections.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Collections</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Collections.Interfaces</PackageId>
     <Description>Engine-independent collection contracts: B+ tree set/map interfaces and their struct enumerators, the pooled node types, the circular-buffer contract, and the collection factory contract.</Description>
     <PackageTags>collections;b-plus-tree;circular-buffer;contracts;heretical-solutions</PackageTags>

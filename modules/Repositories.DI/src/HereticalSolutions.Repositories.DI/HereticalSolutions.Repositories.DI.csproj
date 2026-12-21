@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Repositories.DI</AssemblyName>
     <RootNamespace>HereticalSolutions.Repositories.DI</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Repositories.DI</PackageId>
     <Description>Optional DI composition for the Heretical Framework Repositories factories.</Description>
     <PackageTags>repositories;dependency-injection;heretical-solutions</PackageTags>

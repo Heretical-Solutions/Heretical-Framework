@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DI</AssemblyName>
     <RootNamespace>HereticalSolutions.DI</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.DI</PackageId>
     <Description>Engine-independent binder registry for Heretical Framework.</Description>
     <PackageTags>heretical;dependency-injection;registry;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools.Decorators.Adoption</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools.Decorators.Adoption</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ObjectPools.Decorators.Adoption</PackageId>
     <Description>Engine-independent adoption decorators for the Heretical Framework ObjectPools: sync and async lease-pool layers that expose the lease tier's TryAdopt through the decorator stack.</Description>
     <PackageTags>objectpools;pooling;decorators;adoption;heretical-solutions</PackageTags>

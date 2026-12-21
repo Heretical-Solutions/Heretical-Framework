@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Hierarchy</AssemblyName>
     <RootNamespace>HereticalSolutions.Hierarchy</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Hierarchy</PackageId>
     <Description>Engine-independent hierarchy for Heretical Framework: an ordered parent/child tree node with bidirectional linkage, a node factory, and cleanup teardown.</Description>
     <PackageTags>hierarchy;tree;graph;heretical-solutions</PackageTags>

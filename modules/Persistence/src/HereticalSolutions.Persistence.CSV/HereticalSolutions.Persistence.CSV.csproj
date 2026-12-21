@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Persistence.CSV</AssemblyName>
     <RootNamespace>HereticalSolutions.Persistence.CSV</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Persistence.CSV</PackageId>
     <Description>CsvHelper persistence format for Heretical Framework: the CSV POCO-row serializer (sync, block, async, and async-block variants), its fluent builder extension, and the embedded-cell format attribute.</Description>
     <PackageTags>heretical;persistence;csv;unity-compatible</PackageTags>

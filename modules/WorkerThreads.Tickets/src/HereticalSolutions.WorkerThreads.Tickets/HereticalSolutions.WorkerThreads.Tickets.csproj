@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.WorkerThreads.Tickets</AssemblyName>
     <RootNamespace>HereticalSolutions.WorkerThreads.Tickets</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.WorkerThreads.Tickets</PackageId>
     <Description>Engine-independent worker-thread ticket processing for Heretical Framework: the default job ticket, the default ticket worker over the resource-handle registry with synchronizable sleep/resume, and the ticket worker-thread controller that resolves pending tickets on a dedicated named thread.</Description>
     <PackageTags>heretical;workerthreads;worker-threads;tickets;unity-compatible</PackageTags>

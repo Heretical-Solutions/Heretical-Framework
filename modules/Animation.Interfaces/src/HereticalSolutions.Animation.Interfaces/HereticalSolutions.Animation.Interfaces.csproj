@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Animation.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Animation</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Animation.Interfaces</PackageId>
     <Description>Engine-independent contracts for the Heretical Framework animation family: the time-sorted curve contracts with tangent modes and wrap behaviour, the host-neutral channel bindings and masks, and the sampled-clip output sink.</Description>
     <PackageTags>heretical;animation;contracts;unity-compatible</PackageTags>

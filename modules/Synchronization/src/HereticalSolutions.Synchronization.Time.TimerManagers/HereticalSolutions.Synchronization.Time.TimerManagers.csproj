@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.Time.TimerManagers</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization.Time.TimerManagers</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Synchronization.Time.TimerManagers</PackageId>
     <Description>Engine-independent timer-manager implementation for Heretical Framework: a pool-backed manager that attaches pooled timers to a time updater on start and detaches them on finish or abort, plus its factory.</Description>
     <PackageTags>heretical;synchronization;timers;unity-compatible</PackageTags>

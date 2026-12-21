@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DAG</AssemblyName>
     <RootNamespace>HereticalSolutions.DAG</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.DAG</PackageId>
     <Description>Engine-independent directed acyclic graph implementation for Heretical Framework.</Description>
     <PackageTags>heretical;dag;graph;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools.Configurable</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ObjectPools.Configurable</PackageId>
     <Description>Engine-independent configurable object pools: allocation-context-driven stack, queue, linked list, and packed array pools that grow on empty pops through factory-configured allocation contexts, plus the pool factories and the fluent configurable pool builder extensions.</Description>
     <PackageTags>heretical;objectpools;configurable;pooling;unity-compatible</PackageTags>

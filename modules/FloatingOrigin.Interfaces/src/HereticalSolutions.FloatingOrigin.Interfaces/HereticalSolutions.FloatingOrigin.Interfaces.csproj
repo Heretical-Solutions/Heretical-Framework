@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.FloatingOrigin.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.FloatingOrigin</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.FloatingOrigin.Interfaces</PackageId>
     <Description>Engine-independent global coordinates and floating-origin rebase contracts.</Description>
     <PackageTags>floating-origin;coordinates;rebasing;heretical-solutions</PackageTags>

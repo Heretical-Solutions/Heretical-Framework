@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools.Decorators.Address</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools.Decorators.Address</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ObjectPools.Decorators.Address</PackageId>
     <Description>Engine-independent address/UUID router for the Heretical Framework ObjectPools: a lease-pool router that routes pops to child lease pools by an address string resolved to a UUID through a UUID registry, stamps the resolved address metadata onto each lease, and routes pushes back by that stamp.</Description>
     <PackageTags>objectpools;pooling;decorators;address;uuid;heretical-solutions</PackageTags>

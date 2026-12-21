@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Bags.NonAlloc</AssemblyName>
     <RootNamespace>HereticalSolutions.Bags</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Bags.NonAlloc</PackageId>
     <Description>Engine-independent node-pooled linked-list bags for Heretical Framework.</Description>
     <PackageTags>heretical;bags;collections;pooling;unity-compatible</PackageTags>

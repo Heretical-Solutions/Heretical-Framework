@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.ObjectPools</PackageId>
     <Description>Engine-independent object pools: sync/async pool cores, storage strategies (stack, queue, linked list, packed array), synchronization strategies, the lifecycle policy engine, factories, core builders, and the lease runtime.</Description>
     <PackageTags>objectpools;pooling;contracts;heretical-solutions</PackageTags>

@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen</PackageId>
     <Description>Resonance Audio (frozen) binaural DSP driver for Heretical Framework: the ResonanceAudioDriver (IAudioDriver + ISpatialAudioDriver + IHRTFDriver) rendering every playing voice through the fork-built Resonance Audio native (true binaural HRTF, high-quality mode) into a private SDL2 output sink, with driver-owned mono-downmixed/resampled 44.1 kHz buffers, sound-object sources, PCM-cursor voices with native lifecycle, listener pose, and driver-catalog registration. Frozen upstream (no occlusion/ambisonics; room effects, distance attenuation, and Doppler bound but unwired). Degrades cleanly where the linux-x64 native or an audio device is absent.</Description>
     <PackageTags>heretical;audio;resonance-audio;hrtf;spatial;binaural;driver;unity-compatible</PackageTags>

@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.WebBrowser</AssemblyName>
     <RootNamespace>HereticalSolutions.WebBrowser</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.WebBrowser</PackageId>
     <Description>Engine-independent web browser implementation for the Heretical Framework: the WebBrowser navigation/history/bookmark/scrolling surface over the IHTMLRenderer contract, the BlitzRenderer offscreen HTML/CSS renderer over the Blitz native engine (HereticalSolutions.Blitz.Native), and the internal low-level Blitz P/Invoke bindings. The compiled natives are tracked under lib/blitz/0.5.1 by the Blitz.Native module and deployed by consumers; this package carries no native payload.</Description>
     <PackageTags>heretical;web-browser;html;blitz;rendering;unity-compatible</PackageTags>

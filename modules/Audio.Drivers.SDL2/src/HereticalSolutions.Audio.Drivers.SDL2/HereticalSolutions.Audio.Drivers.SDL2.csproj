@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.Drivers.SDL2</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio.Drivers.SDL2</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Audio.Drivers.SDL2</PackageId>
     <Description>Engine-independent SDL2 audio driver for Heretical Framework: the SDL_QueueAudio push-model driver (device open/enumeration, PCM buffer/source/voice lifecycle, float32 and 16-bit gain-scaled queueing), its driver-catalog registration, the SDL2 listener pose holder, and the SDL2 source template.</Description>
     <PackageTags>heretical;audio;sdl2;driver;unity-compatible</PackageTags>
