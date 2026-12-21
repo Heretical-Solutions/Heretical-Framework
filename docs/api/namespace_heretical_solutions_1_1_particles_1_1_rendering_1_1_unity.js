@@ -1,0 +1,6 @@
+var namespace_heretical_solutions_1_1_particles_1_1_rendering_1_1_unity =
+[
+    [ "UnityParticleMaterialRegistry", "class_heretical_solutions_1_1_particles_1_1_rendering_1_1_unity_1_1_unity_particle_material_registry.html", "class_heretical_solutions_1_1_particles_1_1_rendering_1_1_unity_1_1_unity_particle_material_registry" ],
+    [ "UnityParticleMeshRenderer", "class_heretical_solutions_1_1_particles_1_1_rendering_1_1_unity_1_1_unity_particle_mesh_renderer.html", "class_heretical_solutions_1_1_particles_1_1_rendering_1_1_unity_1_1_unity_particle_mesh_renderer" ],
+    [ "UnityParticleMeshSource", "class_heretical_solutions_1_1_particles_1_1_rendering_1_1_unity_1_1_unity_particle_mesh_source.html", "class_heretical_solutions_1_1_particles_1_1_rendering_1_1_unity_1_1_unity_particle_mesh_source" ]
+];

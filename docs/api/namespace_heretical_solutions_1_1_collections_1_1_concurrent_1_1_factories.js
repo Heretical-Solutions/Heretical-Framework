@@ -1,0 +1,5 @@
+var namespace_heretical_solutions_1_1_collections_1_1_concurrent_1_1_factories =
+[
+    [ "ConcurrentCollectionFactory", "class_heretical_solutions_1_1_collections_1_1_concurrent_1_1_factories_1_1_concurrent_collection_factory.html", "class_heretical_solutions_1_1_collections_1_1_concurrent_1_1_factories_1_1_concurrent_collection_factory" ],
+    [ "IConcurrentCollectionFactory", "interface_heretical_solutions_1_1_collections_1_1_concurrent_1_1_factories_1_1_i_concurrent_collection_factory.html", "interface_heretical_solutions_1_1_collections_1_1_concurrent_1_1_factories_1_1_i_concurrent_collection_factory" ]
+];

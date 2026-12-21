@@ -1,0 +1,8 @@
+var namespace_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio =
+[
+    [ "SteamAudioBuffer", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_buffer.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_buffer" ],
+    [ "SteamAudioDriver", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_driver.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_driver" ],
+    [ "SteamAudioListener", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_listener.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_listener" ],
+    [ "SteamAudioSource", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_source.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_source" ],
+    [ "SteamAudioVoice", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_voice.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_steam_audio_1_1_steam_audio_voice" ]
+];

@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_profiling_1_1_backends_1_1_unity =
+[
+    [ "UnityProfilerBackend", "class_heretical_solutions_1_1_profiling_1_1_backends_1_1_unity_1_1_unity_profiler_backend.html", "class_heretical_solutions_1_1_profiling_1_1_backends_1_1_unity_1_1_unity_profiler_backend" ]
+];

@@ -1,0 +1,6 @@
+var class_heretical_solutions_1_1_animation_retargeting_1_1_serialization_1_1_twist_bone_follow_pass_config_dto =
+[
+    [ "DefaultFollowWeight", "class_heretical_solutions_1_1_animation_retargeting_1_1_serialization_1_1_twist_bone_follow_pass_config_dto.html#aecfe73a9ff88099448de8c7b42c5bc35", null ],
+    [ "FollowWeightKeys", "class_heretical_solutions_1_1_animation_retargeting_1_1_serialization_1_1_twist_bone_follow_pass_config_dto.html#a6a24f37e2fbdbec7f83f683a00ad8599", null ],
+    [ "FollowWeightValues", "class_heretical_solutions_1_1_animation_retargeting_1_1_serialization_1_1_twist_bone_follow_pass_config_dto.html#a6bc2064f88da9c2674803fd192428583", null ]
+];

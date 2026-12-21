@@ -1,0 +1,8 @@
+var class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_unity_1_1_player_prefs_file_transfer_settings_store =
+[
+    [ "PlayerPrefsFileTransferSettingsStore", "class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_unity_1_1_player_prefs_file_transfer_settings_store.html#adde265ed44c9394ee54142e9ec957930", null ],
+    [ "PlayerPrefsFileTransferSettingsStore", "class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_unity_1_1_player_prefs_file_transfer_settings_store.html#a13501e78b360536222f62a022c5b19b9", null ],
+    [ "DeleteAll", "class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_unity_1_1_player_prefs_file_transfer_settings_store.html#a0f604d4d7bcd75b91b403bfecf484f5c", null ],
+    [ "Load", "class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_unity_1_1_player_prefs_file_transfer_settings_store.html#a1735b5012b8de15e56df5dfe2da38683", null ],
+    [ "Save", "class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_unity_1_1_player_prefs_file_transfer_settings_store.html#aac60a13d0f17f549bd4ab0f814c6f137", null ]
+];

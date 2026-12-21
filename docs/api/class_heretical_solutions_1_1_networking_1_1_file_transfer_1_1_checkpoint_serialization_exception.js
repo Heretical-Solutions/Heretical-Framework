@@ -1,0 +1,5 @@
+var class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_checkpoint_serialization_exception =
+[
+    [ "CheckpointSerializationException", "class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_checkpoint_serialization_exception.html#a26ad0683312bc0eeeecd743157c64a81", null ],
+    [ "CheckpointSerializationException", "class_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_checkpoint_serialization_exception.html#a59ce2d9fb8b66c18873b753b0efe6b89", null ]
+];

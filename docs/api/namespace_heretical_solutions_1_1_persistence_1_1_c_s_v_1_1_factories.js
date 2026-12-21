@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_persistence_1_1_c_s_v_1_1_factories =
+[
+    [ "CSVPersistenceFactory", "class_heretical_solutions_1_1_persistence_1_1_c_s_v_1_1_factories_1_1_c_s_v_persistence_factory.html", "class_heretical_solutions_1_1_persistence_1_1_c_s_v_1_1_factories_1_1_c_s_v_persistence_factory" ]
+];

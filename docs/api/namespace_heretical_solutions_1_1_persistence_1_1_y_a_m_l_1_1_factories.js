@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_persistence_1_1_y_a_m_l_1_1_factories =
+[
+    [ "YAMLPersistenceFactory", "class_heretical_solutions_1_1_persistence_1_1_y_a_m_l_1_1_factories_1_1_y_a_m_l_persistence_factory.html", "class_heretical_solutions_1_1_persistence_1_1_y_a_m_l_1_1_factories_1_1_y_a_m_l_persistence_factory" ]
+];

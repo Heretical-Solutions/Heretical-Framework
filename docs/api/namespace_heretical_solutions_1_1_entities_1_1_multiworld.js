@@ -1,0 +1,36 @@
+var namespace_heretical_solutions_1_1_entities_1_1_multiworld =
+[
+    [ "EntityChangeTracker", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker" ],
+    [ "EntityUniverse", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_universe.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_universe" ],
+    [ "PersistedAttachLedgerEntry", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_attach_ledger_entry.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_attach_ledger_entry" ],
+    [ "PersistedCanonicalEntity", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_canonical_entity.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_canonical_entity" ],
+    [ "PersistedComponent", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_component.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_component" ],
+    [ "PersistedComponentOwnership", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_component_ownership.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_component_ownership" ],
+    [ "PersistedDomainMembership", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_domain_membership.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_domain_membership" ],
+    [ "PersistedEntity", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_entity.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_entity" ],
+    [ "PersistedEntityRef", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_entity_ref.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_entity_ref" ],
+    [ "PersistedProjectedComponent", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_projected_component.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_projected_component" ],
+    [ "PersistedRelationEdge", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_relation_edge.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_relation_edge" ],
+    [ "PersistedSlotGeneration", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_slot_generation.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_slot_generation" ],
+    [ "PersistedUniverseDomain", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_universe_domain.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_universe_domain" ],
+    [ "PersistedWorld", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_world.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_world" ],
+    [ "TrackedEntityDescriptor", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_tracked_entity_descriptor.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_tracked_entity_descriptor" ],
+    [ "UniverseAttachLedgerEntry", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_attach_ledger_entry.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_attach_ledger_entry" ],
+    [ "UniverseDomainSnapshot", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_domain_snapshot.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_domain_snapshot" ],
+    [ "UniverseOwnershipEntry", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_ownership_entry.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_ownership_entry" ],
+    [ "UniverseProjectionEntry", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_projection_entry.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_projection_entry" ],
+    [ "UniverseRelationEdge", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_relation_edge.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_relation_edge" ],
+    [ "UniverseResimulationDriver", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_resimulation_driver.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_resimulation_driver" ],
+    [ "UniverseSlotGeneration", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_slot_generation.html", "struct_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_slot_generation" ],
+    [ "UniverseSnapshot", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot" ],
+    [ "UniverseSnapshotPersistence", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_persistence.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_persistence" ],
+    [ "UniverseSnapshotRecord", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record" ],
+    [ "UniverseSnapshotStore", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store" ],
+    [ "WorldBridge", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_world_bridge.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_world_bridge" ],
+    [ "WorldRegistry", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_world_registry.html", null ],
+    [ "EEntityChangeTrackingPolicy", "namespace_heretical_solutions_1_1_entities_1_1_multiworld.html#a7b3fb8b744c540a7d89c119a73acaf28", [
+      [ "ExplicitRecording", "namespace_heretical_solutions_1_1_entities_1_1_multiworld.html#a7b3fb8b744c540a7d89c119a73acaf28a84655cee809a5208ee644b87c8821c63", null ],
+      [ "SystemDeclaredWrites", "namespace_heretical_solutions_1_1_entities_1_1_multiworld.html#a7b3fb8b744c540a7d89c119a73acaf28a2365ee2bfd4dbeed2bdb419e51dd1e08", null ],
+      [ "SnapshotComparison", "namespace_heretical_solutions_1_1_entities_1_1_multiworld.html#a7b3fb8b744c540a7d89c119a73acaf28aa9135d5f07e7307b87e71b779f9fa8c1", null ]
+    ] ]
+];

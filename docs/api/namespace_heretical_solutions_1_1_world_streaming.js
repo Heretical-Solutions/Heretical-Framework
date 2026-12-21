@@ -1,0 +1,138 @@
+var namespace_heretical_solutions_1_1_world_streaming =
+[
+    [ "Unity", "namespace_heretical_solutions_1_1_world_streaming_1_1_unity.html", "namespace_heretical_solutions_1_1_world_streaming_1_1_unity" ],
+    [ "BoxStreamingVolume", "class_heretical_solutions_1_1_world_streaming_1_1_box_streaming_volume.html", "class_heretical_solutions_1_1_world_streaming_1_1_box_streaming_volume" ],
+    [ "CellInterestInfo", "struct_heretical_solutions_1_1_world_streaming_1_1_cell_interest_info.html", "struct_heretical_solutions_1_1_world_streaming_1_1_cell_interest_info" ],
+    [ "CompositeStreamingAnchor", "class_heretical_solutions_1_1_world_streaming_1_1_composite_streaming_anchor.html", "class_heretical_solutions_1_1_world_streaming_1_1_composite_streaming_anchor" ],
+    [ "CompositeStreamingVolume", "class_heretical_solutions_1_1_world_streaming_1_1_composite_streaming_volume.html", "class_heretical_solutions_1_1_world_streaming_1_1_composite_streaming_volume" ],
+    [ "DefaultEvictionPolicy", "class_heretical_solutions_1_1_world_streaming_1_1_default_eviction_policy.html", "class_heretical_solutions_1_1_world_streaming_1_1_default_eviction_policy" ],
+    [ "DefaultMemoryEstimator", "class_heretical_solutions_1_1_world_streaming_1_1_default_memory_estimator.html", "class_heretical_solutions_1_1_world_streaming_1_1_default_memory_estimator" ],
+    [ "DefaultSchedulingPolicy", "class_heretical_solutions_1_1_world_streaming_1_1_default_scheduling_policy.html", "class_heretical_solutions_1_1_world_streaming_1_1_default_scheduling_policy" ],
+    [ "DesiredSetComputer", "class_heretical_solutions_1_1_world_streaming_1_1_desired_set_computer.html", "class_heretical_solutions_1_1_world_streaming_1_1_desired_set_computer" ],
+    [ "DesiredSetResult", "class_heretical_solutions_1_1_world_streaming_1_1_desired_set_result.html", "class_heretical_solutions_1_1_world_streaming_1_1_desired_set_result" ],
+    [ "DistanceBandsLodMetric", "class_heretical_solutions_1_1_world_streaming_1_1_distance_bands_lod_metric.html", "class_heretical_solutions_1_1_world_streaming_1_1_distance_bands_lod_metric" ],
+    [ "EvictionCandidate", "struct_heretical_solutions_1_1_world_streaming_1_1_eviction_candidate.html", "struct_heretical_solutions_1_1_world_streaming_1_1_eviction_candidate" ],
+    [ "FakeAssetInstanceAdapter", "class_heretical_solutions_1_1_world_streaming_1_1_fake_asset_instance_adapter.html", "class_heretical_solutions_1_1_world_streaming_1_1_fake_asset_instance_adapter" ],
+    [ "FakeCellContentLoader", "class_heretical_solutions_1_1_world_streaming_1_1_fake_cell_content_loader.html", "class_heretical_solutions_1_1_world_streaming_1_1_fake_cell_content_loader" ],
+    [ "FrustumStreamingVolume", "class_heretical_solutions_1_1_world_streaming_1_1_frustum_streaming_volume.html", "class_heretical_solutions_1_1_world_streaming_1_1_frustum_streaming_volume" ],
+    [ "GridStreamingBridge", "class_heretical_solutions_1_1_world_streaming_1_1_grid_streaming_bridge.html", "class_heretical_solutions_1_1_world_streaming_1_1_grid_streaming_bridge" ],
+    [ "HlodController", "class_heretical_solutions_1_1_world_streaming_1_1_hlod_controller.html", "class_heretical_solutions_1_1_world_streaming_1_1_hlod_controller" ],
+    [ "HlodPyramid", "class_heretical_solutions_1_1_world_streaming_1_1_hlod_pyramid.html", "class_heretical_solutions_1_1_world_streaming_1_1_hlod_pyramid" ],
+    [ "IAssetInstanceAdapter", "interface_heretical_solutions_1_1_world_streaming_1_1_i_asset_instance_adapter.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_asset_instance_adapter" ],
+    [ "ICellContentLoader", "interface_heretical_solutions_1_1_world_streaming_1_1_i_cell_content_loader.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_cell_content_loader" ],
+    [ "IEvictionPolicy", "interface_heretical_solutions_1_1_world_streaming_1_1_i_eviction_policy.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_eviction_policy" ],
+    [ "IGridChunkCoverage", "interface_heretical_solutions_1_1_world_streaming_1_1_i_grid_chunk_coverage.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_grid_chunk_coverage" ],
+    [ "IHlodController", "interface_heretical_solutions_1_1_world_streaming_1_1_i_hlod_controller.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_hlod_controller" ],
+    [ "ILoadedContent", "interface_heretical_solutions_1_1_world_streaming_1_1_i_loaded_content.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_loaded_content" ],
+    [ "ILodMetric", "interface_heretical_solutions_1_1_world_streaming_1_1_i_lod_metric.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_lod_metric" ],
+    [ "IMemoryBudget", "interface_heretical_solutions_1_1_world_streaming_1_1_i_memory_budget.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_memory_budget" ],
+    [ "IMemoryEstimator", "interface_heretical_solutions_1_1_world_streaming_1_1_i_memory_estimator.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_memory_estimator" ],
+    [ "IntegrityReport", "struct_heretical_solutions_1_1_world_streaming_1_1_integrity_report.html", "struct_heretical_solutions_1_1_world_streaming_1_1_integrity_report" ],
+    [ "ISchedulingPolicy", "interface_heretical_solutions_1_1_world_streaming_1_1_i_scheduling_policy.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_scheduling_policy" ],
+    [ "IStreamingAnchor", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_anchor.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_anchor" ],
+    [ "IStreamingCell", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_cell.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_cell" ],
+    [ "IStreamingEvents", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_events.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_events" ],
+    [ "IStreamingHandle", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_handle.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_handle" ],
+    [ "IStreamingIntegrityChecker", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_integrity_checker.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_integrity_checker" ],
+    [ "IStreamingManifest", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_manifest.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_manifest" ],
+    [ "IStreamingStats", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_stats.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_stats" ],
+    [ "IStreamingVolume", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_volume.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_streaming_volume" ],
+    [ "IWorldOffsetProvider", "interface_heretical_solutions_1_1_world_streaming_1_1_i_world_offset_provider.html", "interface_heretical_solutions_1_1_world_streaming_1_1_i_world_offset_provider" ],
+    [ "ManifestIssue", "struct_heretical_solutions_1_1_world_streaming_1_1_manifest_issue.html", "struct_heretical_solutions_1_1_world_streaming_1_1_manifest_issue" ],
+    [ "ManifestValidationResult", "class_heretical_solutions_1_1_world_streaming_1_1_manifest_validation_result.html", "class_heretical_solutions_1_1_world_streaming_1_1_manifest_validation_result" ],
+    [ "MemoryGovernor", "class_heretical_solutions_1_1_world_streaming_1_1_memory_governor.html", "class_heretical_solutions_1_1_world_streaming_1_1_memory_governor" ],
+    [ "MovingStreamingAnchor", "class_heretical_solutions_1_1_world_streaming_1_1_moving_streaming_anchor.html", "class_heretical_solutions_1_1_world_streaming_1_1_moving_streaming_anchor" ],
+    [ "NullStreamingEvents", "class_heretical_solutions_1_1_world_streaming_1_1_null_streaming_events.html", "class_heretical_solutions_1_1_world_streaming_1_1_null_streaming_events" ],
+    [ "PositionStreamingAnchor", "class_heretical_solutions_1_1_world_streaming_1_1_position_streaming_anchor.html", "class_heretical_solutions_1_1_world_streaming_1_1_position_streaming_anchor" ],
+    [ "RadiusShellStreamingVolume", "class_heretical_solutions_1_1_world_streaming_1_1_radius_shell_streaming_volume.html", "class_heretical_solutions_1_1_world_streaming_1_1_radius_shell_streaming_volume" ],
+    [ "ResidentRegistry", "class_heretical_solutions_1_1_world_streaming_1_1_resident_registry.html", "class_heretical_solutions_1_1_world_streaming_1_1_resident_registry" ],
+    [ "ScreenSpaceErrorLodMetric", "class_heretical_solutions_1_1_world_streaming_1_1_screen_space_error_lod_metric.html", "class_heretical_solutions_1_1_world_streaming_1_1_screen_space_error_lod_metric" ],
+    [ "SimulatedAsyncCellLoader", "class_heretical_solutions_1_1_world_streaming_1_1_simulated_async_cell_loader.html", "class_heretical_solutions_1_1_world_streaming_1_1_simulated_async_cell_loader" ],
+    [ "StreamingAssetEntry", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_asset_entry.html", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_asset_entry" ],
+    [ "StreamingBudgets", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_budgets.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_budgets" ],
+    [ "StreamingCell", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_cell.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_cell" ],
+    [ "StreamingCellDescriptor", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_cell_descriptor.html", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_cell_descriptor" ],
+    [ "StreamingCellId", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_cell_id.html", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_cell_id" ],
+    [ "StreamingCounters", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_counters.html", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_counters" ],
+    [ "StreamingEvents", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_events.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_events" ],
+    [ "StreamingGauges", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_gauges.html", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_gauges" ],
+    [ "StreamingIntegrityChecker", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_integrity_checker.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_integrity_checker" ],
+    [ "StreamingManifest", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_manifest.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_manifest" ],
+    [ "StreamingManifestBuilder", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_manifest_builder.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_manifest_builder" ],
+    [ "StreamingManifestFormatException", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_manifest_format_exception.html", null ],
+    [ "StreamingManifestVersionException", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_manifest_version_exception.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_manifest_version_exception" ],
+    [ "StreamingOp", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_op.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_op" ],
+    [ "StreamingOpInfo", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_op_info.html", "struct_heretical_solutions_1_1_world_streaming_1_1_streaming_op_info" ],
+    [ "StreamingQueue", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_queue.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_queue" ],
+    [ "StreamingScheduler", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_scheduler.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_scheduler" ],
+    [ "StreamingStats", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_stats.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_stats" ],
+    [ "StreamingVolumeBase", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_volume_base.html", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_volume_base" ],
+    [ "UniformGridChunkCoverage", "class_heretical_solutions_1_1_world_streaming_1_1_uniform_grid_chunk_coverage.html", "class_heretical_solutions_1_1_world_streaming_1_1_uniform_grid_chunk_coverage" ],
+    [ "ZeroWorldOffsetProvider", "class_heretical_solutions_1_1_world_streaming_1_1_zero_world_offset_provider.html", "class_heretical_solutions_1_1_world_streaming_1_1_zero_world_offset_provider" ],
+    [ "CellState", "namespace_heretical_solutions_1_1_world_streaming.html#a02af3d8d2b5bdbf95b2fdb8756bbd2a0", [
+      [ "Unloaded", "namespace_heretical_solutions_1_1_world_streaming.html#a02af3d8d2b5bdbf95b2fdb8756bbd2a0aa5ae20aa7fda5bd38bf0dce98e65bd2d", null ],
+      [ "Queued", "namespace_heretical_solutions_1_1_world_streaming.html#a02af3d8d2b5bdbf95b2fdb8756bbd2a0a7b2f31b90fe1c2cc33a52233c1925df3", null ],
+      [ "Loading", "namespace_heretical_solutions_1_1_world_streaming.html#a02af3d8d2b5bdbf95b2fdb8756bbd2a0a16bfbf9c462762cf1cba4134ec53c504", null ],
+      [ "Loaded", "namespace_heretical_solutions_1_1_world_streaming.html#a02af3d8d2b5bdbf95b2fdb8756bbd2a0a7381d487d18845b379422325c0a768d6", null ],
+      [ "Activating", "namespace_heretical_solutions_1_1_world_streaming.html#a02af3d8d2b5bdbf95b2fdb8756bbd2a0acead48a56272a6e7214ca922516a3615", null ],
+      [ "Resident", "namespace_heretical_solutions_1_1_world_streaming.html#a02af3d8d2b5bdbf95b2fdb8756bbd2a0abad08a863dfd6ade28fd8ef69b15005a", null ],
+      [ "Evicting", "namespace_heretical_solutions_1_1_world_streaming.html#a02af3d8d2b5bdbf95b2fdb8756bbd2a0a6118998368f65f6f8f306f8a6c6eba94", null ]
+    ] ],
+    [ "FakeLoaderCompletionMode", "namespace_heretical_solutions_1_1_world_streaming.html#a6c686f139bc1c144e583b83dc389a5ee", [
+      [ "AutoComplete", "namespace_heretical_solutions_1_1_world_streaming.html#a6c686f139bc1c144e583b83dc389a5eeaa5b073d2349cd7dd3ce14df3216b0e81", null ],
+      [ "Manual", "namespace_heretical_solutions_1_1_world_streaming.html#a6c686f139bc1c144e583b83dc389a5eeae1ba155a9f2e8c3be94020eef32a0301", null ]
+    ] ],
+    [ "HlodTransitionMode", "namespace_heretical_solutions_1_1_world_streaming.html#a8760e9a86e42cd5777042797a710e546", [
+      [ "ChildrenFirst", "namespace_heretical_solutions_1_1_world_streaming.html#a8760e9a86e42cd5777042797a710e546a7bce2c15abd1613047c5f7316f6a5197", null ],
+      [ "ProxyFirst", "namespace_heretical_solutions_1_1_world_streaming.html#a8760e9a86e42cd5777042797a710e546a97fe188ed140769186c25d61cccca003", null ]
+    ] ],
+    [ "LoadPriority", "namespace_heretical_solutions_1_1_world_streaming.html#a5d4c85188b437e7e3a84478706f7c9f6", [
+      [ "Low", "namespace_heretical_solutions_1_1_world_streaming.html#a5d4c85188b437e7e3a84478706f7c9f6a28d0edd045e05cf5af64e35ae0c4c6ef", null ],
+      [ "Normal", "namespace_heretical_solutions_1_1_world_streaming.html#a5d4c85188b437e7e3a84478706f7c9f6a960b44c579bc2f6818d2daaf9e4c16f0", null ],
+      [ "High", "namespace_heretical_solutions_1_1_world_streaming.html#a5d4c85188b437e7e3a84478706f7c9f6a655d20c1ca69519ca647684edbb2db35", null ],
+      [ "Critical", "namespace_heretical_solutions_1_1_world_streaming.html#a5d4c85188b437e7e3a84478706f7c9f6a278d01e5af56273bae1bb99a98b370cd", null ]
+    ] ],
+    [ "LoadState", "namespace_heretical_solutions_1_1_world_streaming.html#a1c9efab43bcfb91b16053b77e6ef6af6", [
+      [ "Queued", "namespace_heretical_solutions_1_1_world_streaming.html#a1c9efab43bcfb91b16053b77e6ef6af6a7b2f31b90fe1c2cc33a52233c1925df3", null ],
+      [ "Loading", "namespace_heretical_solutions_1_1_world_streaming.html#a1c9efab43bcfb91b16053b77e6ef6af6a16bfbf9c462762cf1cba4134ec53c504", null ],
+      [ "Ready", "namespace_heretical_solutions_1_1_world_streaming.html#a1c9efab43bcfb91b16053b77e6ef6af6ae7d31fc0602fb2ede144d18cdffd816b", null ],
+      [ "Failed", "namespace_heretical_solutions_1_1_world_streaming.html#a1c9efab43bcfb91b16053b77e6ef6af6ad7c8c85bf79bbe1b7188497c32c3b0ca", null ],
+      [ "Cancelled", "namespace_heretical_solutions_1_1_world_streaming.html#a1c9efab43bcfb91b16053b77e6ef6af6aa149e85a44aeec9140e92733d9ed694e", null ]
+    ] ],
+    [ "ManifestIssueCode", "namespace_heretical_solutions_1_1_world_streaming.html#a48db7b67d5bd6ef4ee22c508d7f91bb0", [
+      [ "DuplicateCellId", "namespace_heretical_solutions_1_1_world_streaming.html#a48db7b67d5bd6ef4ee22c508d7f91bb0aa3cca71f4f488750138da2edfec8ec71", null ],
+      [ "DuplicateCoverage", "namespace_heretical_solutions_1_1_world_streaming.html#a48db7b67d5bd6ef4ee22c508d7f91bb0aea2711c2fb22aa230013424663f4b62b", null ],
+      [ "OrphanCell", "namespace_heretical_solutions_1_1_world_streaming.html#a48db7b67d5bd6ef4ee22c508d7f91bb0a399d7edad5e160e81eac7de596c12ef2", null ],
+      [ "ParentCycle", "namespace_heretical_solutions_1_1_world_streaming.html#a48db7b67d5bd6ef4ee22c508d7f91bb0a99a01ce4717fec9be1d3912036d9e99c", null ],
+      [ "InvalidParentLevel", "namespace_heretical_solutions_1_1_world_streaming.html#a48db7b67d5bd6ef4ee22c508d7f91bb0a51a098e8dabf22c5cab89892db761b44", null ],
+      [ "EmptyCell", "namespace_heretical_solutions_1_1_world_streaming.html#a48db7b67d5bd6ef4ee22c508d7f91bb0a053930427eadb3fbd1000698b1aeeb5e", null ],
+      [ "NegativeEstimate", "namespace_heretical_solutions_1_1_world_streaming.html#a48db7b67d5bd6ef4ee22c508d7f91bb0a632bb27d8599319958de3feba26e658a", null ]
+    ] ],
+    [ "ManifestIssueSeverity", "namespace_heretical_solutions_1_1_world_streaming.html#accf39e15322ab5f71c6d07ba6d6b45e9", [
+      [ "Warning", "namespace_heretical_solutions_1_1_world_streaming.html#accf39e15322ab5f71c6d07ba6d6b45e9a0eaadb4fcb48a0a0ed7bc9868be9fbaa", null ],
+      [ "Error", "namespace_heretical_solutions_1_1_world_streaming.html#accf39e15322ab5f71c6d07ba6d6b45e9a902b0d55fddef6f8d651fe1035b7d4bd", null ]
+    ] ],
+    [ "StreamingAssetRole", "namespace_heretical_solutions_1_1_world_streaming.html#a0e63e15f36cb8600821e38cbb7b46393", [
+      [ "Geometry", "namespace_heretical_solutions_1_1_world_streaming.html#a0e63e15f36cb8600821e38cbb7b46393ad9c6333623e6357515fcbf17be806273", null ],
+      [ "Proxy", "namespace_heretical_solutions_1_1_world_streaming.html#a0e63e15f36cb8600821e38cbb7b46393af56ec2ab97d604832d90f6394e3f341f", null ],
+      [ "Audio", "namespace_heretical_solutions_1_1_world_streaming.html#a0e63e15f36cb8600821e38cbb7b46393ab22f0418e8ac915eb66f829d262d14a2", null ],
+      [ "Scene", "namespace_heretical_solutions_1_1_world_streaming.html#a0e63e15f36cb8600821e38cbb7b46393a9ead0d38e06ec253ca0ecbf6ea56e59b", null ],
+      [ "Data", "namespace_heretical_solutions_1_1_world_streaming.html#a0e63e15f36cb8600821e38cbb7b46393af6068daa29dbb05a7ead1e3b5a48bbee", null ]
+    ] ],
+    [ "StreamingCellFlags", "namespace_heretical_solutions_1_1_world_streaming.html#a25a30a4f2384a27778cef7b9b733ecb4", [
+      [ "None", "namespace_heretical_solutions_1_1_world_streaming.html#a25a30a4f2384a27778cef7b9b733ecb4a6adf97f83acf6453d4a6a4b1070f3754", null ],
+      [ "Pinned", "namespace_heretical_solutions_1_1_world_streaming.html#a25a30a4f2384a27778cef7b9b733ecb4a3c5e891bff07947cbae2fda89162df9f", null ],
+      [ "Interior", "namespace_heretical_solutions_1_1_world_streaming.html#a25a30a4f2384a27778cef7b9b733ecb4aebbcc9b3b8fc5c7d79d0126910b82a69", null ],
+      [ "NoEvict", "namespace_heretical_solutions_1_1_world_streaming.html#a25a30a4f2384a27778cef7b9b733ecb4afb6f914ec17d4e223639e0097a0f1082", null ]
+    ] ],
+    [ "StreamingOpKind", "namespace_heretical_solutions_1_1_world_streaming.html#acf8eb6350157b5474137d432f1184563", [
+      [ "Load", "namespace_heretical_solutions_1_1_world_streaming.html#acf8eb6350157b5474137d432f1184563af19dbf2edb3a0bd74b0524d960ff21eb", null ],
+      [ "Unload", "namespace_heretical_solutions_1_1_world_streaming.html#acf8eb6350157b5474137d432f1184563aae11d3ee071e72953c90b02bff1a19cb", null ],
+      [ "Promote", "namespace_heretical_solutions_1_1_world_streaming.html#acf8eb6350157b5474137d432f1184563a3ea4ba4aadef21fbda74c9b242c99efa", null ],
+      [ "Demote", "namespace_heretical_solutions_1_1_world_streaming.html#acf8eb6350157b5474137d432f1184563a6b0790a49c2a7b2f349b47ef96a53d31", null ]
+    ] ],
+    [ "StreamingRegionIndexBackend", "namespace_heretical_solutions_1_1_world_streaming.html#a9f58485c8a9d10055eaee1065dd6fc2a", [
+      [ "LooseOctree", "namespace_heretical_solutions_1_1_world_streaming.html#a9f58485c8a9d10055eaee1065dd6fc2aa34bfebd64f39f6ab521f6f79e78700c5", null ],
+      [ "StaticBVH", "namespace_heretical_solutions_1_1_world_streaming.html#a9f58485c8a9d10055eaee1065dd6fc2aa8b72546acf4ac87b20d85a6e94751310", null ]
+    ] ]
+];
