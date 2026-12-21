@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Entities.Events</AssemblyName>
+    <RootNamespace>HereticalSolutions.Entities.Events</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Entities.Events</PackageId>
+    <Description>Event-world bus for Heretical Framework entities: events as ephemeral entities in a dedicated Arch world, per-payload-type drain-and-dispatch with handler exception isolation, and EntityRef-based cross-entity addressing inside payloads. Depends on Arch 2.1.0 (exact).</Description>
+    <PackageTags>heretical;entities;events;bus;ecs;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Arch" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

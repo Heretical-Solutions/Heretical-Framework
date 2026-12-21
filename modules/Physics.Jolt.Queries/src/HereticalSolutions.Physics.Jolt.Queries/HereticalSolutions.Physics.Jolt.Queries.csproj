@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Physics.Jolt.Queries</AssemblyName>
+    <RootNamespace>HereticalSolutions.Physics.Jolt</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Physics.Jolt.Queries</PackageId>
+    <Description>Engine-independent Jolt Physics query surface over the official JoltPhysicsSharp bindings: narrow-phase ray casts (closest and sorted multi-hit), sphere, box, and capsule sweeps, point and sphere overlaps with contact geometry and surface normals, and the parameterized shape-definition builder covering the box, sphere, capsule, cylinder, tapered capsule, tapered cylinder, plane, convex hull, and triangle mesh shape kinds.</Description>
+    <PackageTags>heretical physics jolt joltphysics unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="JoltPhysicsSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

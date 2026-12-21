@@ -1,0 +1,19 @@
+{
+  "name": "com.hereticalsolutions.blockoutbrush.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.BlockoutBrush.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework blockout-brush tool: the BrushDocumentAsset text-asset wrapper, the BrushDocumentBehaviour scene preview (per-brush mesh children with catalog/dev-grid materials and render-mode cycling), the BrushMeshBuilder mesh builder, and the UnityMaterialCatalog material catalog. The editor tooling was split into the sibling package com.hereticalsolutions.blockoutbrush.unity.editor on 2026-12-21 (owner-authorized module-boundary restructuring); this package is Runtime-only. The engine-independent HereticalSolutions.BlockoutBrush.Interfaces, HereticalSolutions.BlockoutBrush, HereticalSolutions.BlockoutBrush.IO and HereticalSolutions.MeshGeneration.Interfaces NuGet packages are consumed at project level first (Option C); the mesh-generation Unity adapter is declared UPM co-install dependency; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "blockout-brush",
+    "level-design",
+    "csg",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.meshgeneration.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

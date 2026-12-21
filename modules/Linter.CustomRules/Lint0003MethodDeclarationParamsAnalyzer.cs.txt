@@ -1,0 +1,190 @@
+// ============================================================================
+// LINT0003: Method Declaration Parameters Analyzer
+// ============================================================================
+//
+// PURPOSE:
+//   Ensures that method, constructor, and delegate declarations with 2+
+//   parameters place each parameter on its own line, indented with one tab.
+//
+// RULE:
+//   - If a method/constructor/delegate has 2 or more parameters, each
+//     parameter must be on a separate line.
+//   - Each parameter is indented one tab more than the declaration.
+//
+// EXAMPLES:
+//
+//   ❌ BAD - Parameters on same line:
+//       public void DoSomething(int x, int y, string name)
+//
+//   ✅ GOOD - Each parameter on its own line:
+//       public void DoSomething(
+//           int x,
+//           int y,
+//           string name)
+//
+//   ✅ OK - Single parameter stays on same line:
+//       public void DoSomething(int x)
+//
+//   ✅ OK - Already split across lines:
+//       public void DoSomething(
+//           int x,
+//           int y)
+//
+// WHAT THIS COVERS:
+//   - Method declarations: void Method(int a, int b)
+//   - Constructor declarations: public MyClass(int a, int b)
+//   - Delegate declarations: delegate void MyDelegate(int a, int b)
+//
+// ============================================================================
+
+using System.Collections.Immutable;
+using System.Linq;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Analyzes method, constructor, and delegate declarations to ensure
+	/// parameters with 2+ items are placed on separate lines.
+	/// </summary>
+	[DiagnosticAnalyzer(LanguageNames.CSharp)]
+	public class Lint0003MethodDeclarationParamsAnalyzer : DiagnosticAnalyzer
+	{
+		/// <summary>
+		/// Unique identifier for this diagnostic.
+		/// </summary>
+		public const string DiagnosticId = "LINT0003";
+
+		private static readonly string Title = "Method parameters should be placed on separate lines";
+		private static readonly string Message = "Method declaration with multiple parameters must have each on a separate line, indented with tabs";
+		private static readonly string Description = "Ensures method/constructor/delegate declarations with 2+ parameters place each on its own line.";
+		private const string Category = "Formatting";
+
+		/// <summary>
+		/// Defines the diagnostic: its ID, title, message, severity, etc.
+		/// </summary>
+		private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+			DiagnosticId, Title, Message, Category,
+			DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description);
+
+		/// <summary>
+		/// Returns the list of diagnostics this analyzer can produce.
+		/// </summary>
+		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
+
+		/// <summary>
+		/// Entry point for the analyzer. Registers for method, constructor,
+		/// and delegate declaration nodes.
+		/// </summary>
+		public override void Initialize(AnalysisContext context)
+		{
+			// Don't analyze generated code
+			context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+
+			// Allow concurrent analysis for better performance
+			context.EnableConcurrentExecution();
+
+			// Register to analyze method declarations: void Method(int a, int b)
+			context.RegisterSyntaxNodeAction(AnalyzeMethod, SyntaxKind.MethodDeclaration);
+
+			// Register to analyze constructor declarations: public MyClass(int a, int b)
+			context.RegisterSyntaxNodeAction(AnalyzeConstructor, SyntaxKind.ConstructorDeclaration);
+
+			// Register to analyze delegate declarations: delegate void MyDelegate(int a, int b)
+			context.RegisterSyntaxNodeAction(AnalyzeDelegate, SyntaxKind.DelegateDeclaration);
+		}
+
+		/// <summary>
+		/// Analyzes a method declaration.
+		/// Called by Roslyn for every MethodDeclarationSyntax.
+		/// </summary>
+		private static void AnalyzeMethod(SyntaxNodeAnalysisContext ctx)
+		{
+			var method = (MethodDeclarationSyntax)ctx.Node;
+			CheckParameterList(ctx, method.ParameterList, method.Identifier);
+		}
+
+		/// <summary>
+		/// Analyzes a constructor declaration.
+		/// Called by Roslyn for every ConstructorDeclarationSyntax.
+		/// </summary>
+		private static void AnalyzeConstructor(SyntaxNodeAnalysisContext ctx)
+		{
+			var ctor = (ConstructorDeclarationSyntax)ctx.Node;
+			CheckParameterList(ctx, ctor.ParameterList, ctor.Identifier);
+		}
+
+		/// <summary>
+		/// Analyzes a delegate declaration.
+		/// Called by Roslyn for every DelegateDeclarationSyntax.
+		/// </summary>
+		private static void AnalyzeDelegate(SyntaxNodeAnalysisContext ctx)
+		{
+			var del = (DelegateDeclarationSyntax)ctx.Node;
+			CheckParameterList(ctx, del.ParameterList, del.Identifier);
+		}
+
+		/// <summary>
+		/// Core logic for checking parameter list formatting.
+		/// Used by all three analyze methods above.
+		///
+		/// Checks:
+		///   1. If the parameter list has 2+ parameters
+		///   2. If the first parameter is on the same line as the open paren
+		///   3. If the open paren is on the same line as the method name
+		///
+		/// If all three are true, the parameters need to be split across lines.
+		/// </summary>
+		/// <param name="ctx">The analysis context</param>
+		/// <param name="paramList">The parameter list to check</param>
+		/// <param name="nameToken">The method/constructor/delegate name token</param>
+		private static void CheckParameterList(SyntaxNodeAnalysisContext ctx, ParameterListSyntax paramList, SyntaxToken nameToken)
+		{
+			// Only check declarations with 2 or more parameters
+			if (paramList == null || paramList.Parameters.Count < 2) return;
+
+			// Get the line number of the open parenthesis
+			var openParenLine = paramList.OpenParenToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// Get the line number of the method/constructor/delegate name
+			var nameLine = nameToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// If the open paren is on a different line than the name,
+			// the parameters are already split. Skip.
+			//
+			// Example (already correct):
+			//   public void DoSomething(    <-- name and ( on line 1
+			//       int x,                  <-- first param on line 2
+			//       int y)
+			if (openParenLine != nameLine) return;
+
+			// Get the line number of the first parameter
+			var firstParamLine = paramList.Parameters[0].GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// If the first parameter is on a different line than the open paren,
+			// the parameters are already split. Skip.
+			//
+			// Example (already correct):
+			//   public void DoSomething(
+			//       int x,    <-- first param on its own line
+			//       int y)
+			if (firstParamLine != openParenLine)
+			{
+				// Already split — just verify indent
+				return;
+			}
+
+			// All parameters are on the same line as the open paren and name.
+			// Report a diagnostic.
+			//
+			// Example (needs fixing):
+			//   public void DoSomething(int x, int y)
+			//                         ^^^^^^^^^^^^^^ <-- all on one line
+			ctx.ReportDiagnostic(Diagnostic.Create(Rule, paramList.GetLocation()));
+		}
+	}
+}

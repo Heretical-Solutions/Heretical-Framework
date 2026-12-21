@@ -1,0 +1,21 @@
+{
+  "name": "com.hereticalsolutions.worldstreaming.unity.editor",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.WorldStreaming.Unity.Editor (Unity 7 CoreCLR)",
+  "description": "Editor tooling for the Heretical Framework world-streaming stack: scene world slicing (uniform grid, quadtree-on-density, or manual StreamingCellAuthoring overrides), HLOD proxy baking with optional UnityMeshSimplifier simplification, baked streaming-manifest emission and validation, missing-content auditing, the live streaming debugger, and cell-authoring overrides. Editor-only Unity 7 CoreCLR profile. Option-C recipe: the consuming project installs the HereticalSolutions.WorldStreaming.Interfaces, HereticalSolutions.WorldStreaming, and HereticalSolutions.SpacePartitioning.Interfaces NuGet packages at the project level first, installs the com.hereticalsolutions.worldstreaming.unity runtime adapter alongside this package (declared dependency; co-install required), then this adapter; the asmdef precompiledReferences resolve against the project-provided DLLs through the generated ReferencePath bridge (docs/migration/upm-distribution.md section 9). No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "world-streaming",
+    "editor",
+    "baking",
+    "slicing",
+    "hlod",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.worldstreaming.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

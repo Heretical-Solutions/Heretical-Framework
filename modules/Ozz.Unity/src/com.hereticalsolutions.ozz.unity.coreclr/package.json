@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.ozz.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Ozz.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework ozz-animation stack: the ScriptableObject skeleton/animation assets, the pure-C# animation player (sample/blend/local-to-model evaluation), the MonoBehaviour animator and bone-transform drivers, the Unity <-> ozz value conversions, and the editor-side asset builder, inspectors, and runtime bootstrap. The engine-independent HereticalSolutions.Ozz NuGet package (the OzzC bindings + runtime wrappers) is consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies. The compiled natives (linux-x64 libozz_*_r.so) are deployed by the consuming project from lib/ozz/0.16.0 — see the module dossier.",
+  "unity": "7000.0",
+  "keywords": [
+    "ozz",
+    "animation",
+    "skeletal",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.profiling.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Profiling.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework Profiling stack: the opt-in UnityEngine.LowLevel player-loop phase instrumentation with Profiling markers, the Tracy frame-image capture helper, the Tracy log-message capture hook, the ProfilingBootstrap auto-start session host, and the TracyDiagnostics probe. The agnostic HereticalSolutions.Profiling.Interfaces, HereticalSolutions.Profiling.Backends.Tracy, HereticalSolutions.Profiling, and HereticalSolutions.Profiling.DeepProfiling NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "profiling",
+    "tracy",
+    "player-loop",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

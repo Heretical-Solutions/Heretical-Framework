@@ -1,0 +1,27 @@
+{
+    "name": "Heretical.MusicPlayer.Unity.ImGui.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.MusicPlayer",
+    "references": [
+        "Heretical.MusicPlayer.Unity.ImGui.CoreCLR",
+        "Heretical.DearImGui.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.Editor.CoreCLR",
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.DearImGui.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Logging.dll",
+        "HereticalSolutions.MusicPlayer.dll",
+        "ImGuiNET.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

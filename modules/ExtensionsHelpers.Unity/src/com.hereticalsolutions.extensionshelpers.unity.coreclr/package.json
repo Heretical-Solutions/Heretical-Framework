@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.extensionshelpers.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.ExtensionsHelpers.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework extensions/helpers family: the Unity-coupled math helper surface MathHelpersUnity (degree/radian conversion, target-angle, rotated world-position, axis/uniform vector builders, Vector2/Vector3 plane conversions, and UnityEngine <-> System.Numerics vector conversions). Self-contained closure (UnityEngine + BCL only): the consuming project needs no project-level NuGet import, the adapter declares no UPM dependencies, and no DLLs are vendored (owner rule 2026-12-12).",
+  "unity": "7000.0",
+  "keywords": [
+    "extensions",
+    "helpers",
+    "math",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

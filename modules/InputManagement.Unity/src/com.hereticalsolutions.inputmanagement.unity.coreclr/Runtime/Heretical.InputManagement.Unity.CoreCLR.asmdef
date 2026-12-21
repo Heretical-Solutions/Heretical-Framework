@@ -1,0 +1,22 @@
+{
+    "name": "Heretical.InputManagement.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.InputManagement.Unity",
+    "references": [
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.InputManagement.Interfaces.dll",
+        "HereticalSolutions.InputManagement.dll",
+        "HereticalSolutions.InputManagement.Silk.dll",
+        "HereticalSolutions.Logging.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

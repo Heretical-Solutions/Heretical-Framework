@@ -1,0 +1,20 @@
+{
+    "name": "Heretical.Splines.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Splines.Unity.EditorTools",
+    "references": [
+        "Heretical.Splines.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Splines.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

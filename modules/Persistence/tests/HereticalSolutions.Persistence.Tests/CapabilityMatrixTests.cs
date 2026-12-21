@@ -103,8 +103,8 @@ namespace HereticalSolutions.Persistence.Tests
 		{
 			var formatType = typeof(IFormat);
 
-			// Scan all loaded assemblies — the format modules (JSON/YAML/XML/CSV/
-			// Protobuf) compile into Core behind their defines, same as the core
+			// Scan all loaded assemblies — the format modules (JSON/XML/CSV) are
+			// separate packages referenced by the test project (D-052/D-074);
 			var formatImplementations = System.AppDomain.CurrentDomain
 				.GetAssemblies()
 				.SelectMany(a =>

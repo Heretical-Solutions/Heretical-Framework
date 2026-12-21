@@ -1,0 +1,22 @@
+{
+    "name": "Heretical.Networking.FileTransfer.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Networking.FileTransfer.Unity.Editor",
+    "references": [
+        "Heretical.Networking.FileTransfer.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Networking.FileTransfer.Interfaces.dll",
+        "HereticalSolutions.Networking.FileTransfer.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

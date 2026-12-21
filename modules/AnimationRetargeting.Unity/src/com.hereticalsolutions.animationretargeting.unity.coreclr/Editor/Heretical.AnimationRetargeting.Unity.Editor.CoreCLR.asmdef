@@ -1,0 +1,34 @@
+{
+    "name": "Heretical.AnimationRetargeting.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.AnimationRetargeting.Unity.EditorTools",
+    "references": [
+        "Heretical.AnimationRetargeting.Unity.CoreCLR",
+        "Heretical.Animation.Unity.Editor.CoreCLR",
+        "Heretical.DearImGui.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.Editor.CoreCLR",
+        "Heretical.Math.Unity.CoreCLR",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Animation.Interfaces.dll",
+        "HereticalSolutions.Animation.dll",
+        "HereticalSolutions.AnimationRetargeting.Interfaces.dll",
+        "HereticalSolutions.AnimationRetargeting.dll",
+        "HereticalSolutions.AnimationRetargeting.ImGui.dll",
+        "HereticalSolutions.IK.Interfaces.dll",
+        "HereticalSolutions.IK.dll",
+        "HereticalSolutions.IK.DI.dll",
+        "HereticalSolutions.Math.dll",
+        "ImGuiNET.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

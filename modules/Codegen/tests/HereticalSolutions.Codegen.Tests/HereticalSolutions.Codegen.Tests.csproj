@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Codegen/HereticalSolutions.Codegen.csproj" />
+    <ProjectReference Include="../../../Linter/src/HereticalSolutions.Linter/HereticalSolutions.Linter.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Linked template asset: exercise the Roslyn generator's project-root
+         template search path (Assets/Scripts/Framework/Codegen/Templates)
+         against the real imported asset. The NuGet package itself does not
+         ship the templates (the package-content inspector allows only
+         lib/LICENSE/README/nuspec/notices); see the module dossier for the
+         record. -->
+    <Content Include="../../src/HereticalSolutions.Codegen/Templates/BaseHelpers.Helper.scriban" Link="Codegen/Templates/BaseHelpers.Helper.scriban" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

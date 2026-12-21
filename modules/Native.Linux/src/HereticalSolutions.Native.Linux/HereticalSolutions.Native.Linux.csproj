@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Native.Linux</AssemblyName>
+    <RootNamespace>HereticalSolutions.Native.Linux</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Native.Linux</PackageId>
+    <Description>Engine-independent Linux native shared-object loading and inspection: the dlopen/dlsym-based folder loader with ldd dependency ordering and event reporting, and the loaded-library inspector over /proc maps with the libdl P/Invoke surface.</Description>
+    <PackageTags>heretical;native;linux;dlopen;shared-library;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS0414</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Logging/src/HereticalSolutions.Logging/HereticalSolutions.Logging.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

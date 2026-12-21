@@ -1,0 +1,23 @@
+{
+    "name": "Heretical.Culling.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Culling.Unity",
+    "references": [
+        "Heretical.Frustum.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Culling.Interfaces.dll",
+        "HereticalSolutions.Culling.dll",
+        "HereticalSolutions.Frustum.Interfaces.dll",
+        "HereticalSolutions.Frustum.dll",
+        "HereticalSolutions.Volumes.Interfaces.dll",
+        "HereticalSolutions.SpacePartitioning.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

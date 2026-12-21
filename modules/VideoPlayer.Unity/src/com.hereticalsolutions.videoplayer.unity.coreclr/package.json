@@ -1,0 +1,19 @@
+{
+  "name": "com.hereticalsolutions.videoplayer.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.VideoPlayer.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework VideoPlayer stack: the double-buffered UnityVideoPlayerAdapter (the only UnityEngine consumer of frame data, implementing IVideoTextureSource with a stable per-instance texture ID and a once-per-frame upload pump), the inspector-friendly VideoSourceAsset ScriptableObject, and the UnityVideoPlayerFactory (LibVLC backend construction over Unity plugin paths plus the framework logger bridge). The engine-independent HereticalSolutions.VideoPlayer and HereticalSolutions.VideoPlayer.Interfaces NuGet packages and HereticalSolutions.Logging.Interfaces are consumed at project level first (Option C); the com.hereticalsolutions.logging.unity.coreclr runtime adapter is a declared co-install dependency (the LoggerFactoryUnity debug logger bridge); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "video",
+    "videoplayer",
+    "texture",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

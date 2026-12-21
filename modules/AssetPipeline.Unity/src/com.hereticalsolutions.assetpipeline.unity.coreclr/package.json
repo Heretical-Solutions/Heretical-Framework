@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.assetpipeline.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.AssetPipeline.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework asset pipeline runtime: the AssetRuntimeHost MonoBehaviour composition root (archive mounting, per-frame async completion pump, scene/mesh/material/texture acquisition) with GameObject lifetime tracking (GameObjectAssetRefTracker) and the four engine materializers (mesh, material, texture, scene) over the engine-independent AssetPipeline runtime. The agnostic HereticalSolutions.AssetPipeline.Interfaces, HereticalSolutions.AssetPipeline.Archives, HereticalSolutions.AssetPipeline.Runtime, and HereticalSolutions.AssetPipeline.Processing NuGet packages are consumed at project level first (Option-C); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "asset-pipeline",
+    "assets",
+    "runtime",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {}
+}

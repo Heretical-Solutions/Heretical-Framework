@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.WorkerThreads.Tickets</AssemblyName>
+    <RootNamespace>HereticalSolutions.WorkerThreads.Tickets</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.WorkerThreads.Tickets</PackageId>
+    <Description>Engine-independent worker-thread ticket processing for Heretical Framework: the default job ticket, the default ticket worker over the resource-handle registry with synchronizable sleep/resume, and the ticket worker-thread controller that resolves pending tickets on a dedicated named thread.</Description>
+    <PackageTags>heretical;workerthreads;worker-threads;tickets;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot carries almost no XML documentation on public
+         types or members; the imported sources are preserved without
+         rewriting (the WorkerThreads.Tickets.Interfaces precedent), so the
+         missing-documentation diagnostic is suppressed. See the module
+         dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../WorkerThreads.Tickets.Interfaces/src/HereticalSolutions.WorkerThreads.Tickets.Interfaces/HereticalSolutions.WorkerThreads.Tickets.Interfaces.csproj" />
+    <ProjectReference Include="../../../AssetPipeline.ResourceHandling/src/HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces/HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging/src/HereticalSolutions.Logging/HereticalSolutions.Logging.csproj" />
+    <ProjectReference Include="../../../Synchronization.Interfaces/src/HereticalSolutions.Synchronization.Interfaces/HereticalSolutions.Synchronization.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

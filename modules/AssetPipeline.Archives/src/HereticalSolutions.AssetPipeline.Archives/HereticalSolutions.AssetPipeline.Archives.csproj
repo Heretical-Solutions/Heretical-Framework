@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.AssetPipeline.Archives</AssemblyName>
+    <RootNamespace>HereticalSolutions.AssetPipeline.Archives</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.AssetPipeline.Archives</PackageId>
+    <Description>Engine-independent archive implementation for the Heretical Framework asset pipeline: the deterministic bake-time archive writer, the deterministic sequential-binary archive directory/header serializer, the production file archive with eager verified directory and lazy ranged payload reads, the in-memory archive test double, the chunked block-framing codec surface, the block-level LZ4 codec (compiled unconditionally), the decompressing/hash-verifying/ranged read streams, the bake-time manifest validator, the streaming XXH64, the archive-format constants, and the typed archive-format exceptions.</Description>
+    <PackageTags>heretical;assetpipeline;asset-pipeline;archives;compression;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../AssetPipeline.Interfaces/src/HereticalSolutions.AssetPipeline.Interfaces/HereticalSolutions.AssetPipeline.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="K4os.Compression.LZ4" />
+  </ItemGroup>
+
+</Project>

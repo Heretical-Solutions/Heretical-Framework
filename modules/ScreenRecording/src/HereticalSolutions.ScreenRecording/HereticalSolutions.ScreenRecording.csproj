@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.ScreenRecording</AssemblyName>
+    <RootNamespace>HereticalSolutions.ScreenRecording</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.ScreenRecording</PackageId>
+    <Description>Engine-independent screen recording implementation for Heretical Framework: the headless single-loop recorder state machine over a shared pause-aware clock, constant-frame-rate pacing with monotonic output timestamps, bounded backpressure queues with observable overflow policies, pooled video-frame and audio-buffer paths over shared array pools, live session telemetry, and the concrete recording configuration/capabilities model. Capture sources and encoders plug in behind injected delegates; the concrete encoder backend and platform capture adapters are separate packages.</Description>
+    <PackageTags>heretical;screen-recording;recorder;capture;encoding;pacing;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../ScreenRecording.Interfaces/src/HereticalSolutions.ScreenRecording.Interfaces/HereticalSolutions.ScreenRecording.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

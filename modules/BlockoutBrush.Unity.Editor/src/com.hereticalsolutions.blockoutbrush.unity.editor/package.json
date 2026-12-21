@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.blockoutbrush.unity.editor",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.BlockoutBrush.Unity.Editor (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile editor adapter for the Heretical Framework blockout-brush tool, split out of the runtime adapter's package on 2026-12-21: the editor tooling (modal SceneView tool mode with manipulation handles, toolbar overlay, 2D orthographic windows, outliner/issues/material-browser/settings/shortcuts windows, CSG backend selection, and the export menu registering all built-in exporters including the glTF binary exporter). The editor assembly references the runtime adapter's Heretical.BlockoutBrush.Unity.CoreCLR assembly (the com.hereticalsolutions.blockoutbrush.unity.coreclr UPM co-install dependency; 7 of the 11 bodies consume runtime-adapter types) and the Heretical.Math.Unity.CoreCLR conversions (the com.hereticalsolutions.math.unity.coreclr UPM co-install dependency; the .ToNumerics()/.ToUnity() extension group the editor bodies bind). The engine-independent HereticalSolutions.BlockoutBrush.Interfaces, HereticalSolutions.BlockoutBrush, HereticalSolutions.BlockoutBrush.IO, HereticalSolutions.BlockoutBrush.IO.glTF and HereticalSolutions.Math NuGet packages are consumed at project level first (Option C); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "blockout-brush",
+    "level-design",
+    "csg",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.blockoutbrush.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.math.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

@@ -1,0 +1,160 @@
+// ============================================================================
+// LINT0008: Ternary Operator Analyzer
+// ============================================================================
+//
+// PURPOSE:
+//   Ensures that ternary expressions place the ? and : operators on their
+//   own lines, with proper indentation.
+//
+// RULE:
+//   - The condition and ? must be on separate lines.
+//   - The ? and when-true expression are on the same line.
+//   - The : and when-false expression are on the same line.
+//   - Each line is indented one tab more than the ternary expression.
+//
+// EXAMPLES:
+//
+//   ❌ BAD - Ternary on single line:
+//       var result = condition ? trueValue : falseValue;
+//
+//   ✅ GOOD - Each operator on its own line:
+//       var result = condition
+//           ? trueValue
+//           : falseValue;
+//
+//   ❌ BAD - ? on same line as condition:
+//       var result = condition ?
+//           trueValue
+//           : falseValue;
+//
+//   ✅ GOOD - Proper formatting:
+//       var result = condition
+//           ? trueValue
+//           : falseValue;
+//
+//   ✅ OK - Simple ternary in return statement:
+//       return condition
+//           ? trueValue
+//           : falseValue;
+//
+// DETECTION LOGIC:
+//   The analyzer compares the END line of the condition with the START line
+//   of the ? token. If they're on the same line, a violation is reported.
+//
+// ============================================================================
+
+using System.Collections.Immutable;
+using System.Linq;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Analyzes ternary expressions (condition ? whenTrue : whenFalse)
+	/// to ensure the ? and : operators are placed on their own lines.
+	/// </summary>
+	[DiagnosticAnalyzer(LanguageNames.CSharp)]
+	public class Lint0008TernaryOperatorAnalyzer : DiagnosticAnalyzer
+	{
+		/// <summary>
+		/// Unique identifier for this diagnostic.
+		/// </summary>
+		public const string DiagnosticId = "LINT0008";
+
+		private static readonly string Title = "Ternary operators should be on separate lines";
+		private static readonly string Message = "Ternary expressions must place ? and : on their own lines";
+		private const string Category = "Formatting";
+
+		/// <summary>
+		/// Defines the diagnostic: its ID, title, message, severity, etc.
+		/// </summary>
+		private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+			DiagnosticId, Title, Message, Category,
+			DiagnosticSeverity.Warning, isEnabledByDefault: true,
+			description: "Ensures ? and : in ternary expressions are placed on their own lines.");
+
+		/// <summary>
+		/// Returns the list of diagnostics this analyzer can produce.
+		/// </summary>
+		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
+
+		/// <summary>
+		/// Entry point for the analyzer. Registers for conditional expression nodes.
+		/// </summary>
+		public override void Initialize(AnalysisContext context)
+		{
+			// Don't analyze generated code
+			context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+
+			// Allow concurrent analysis for better performance
+			context.EnableConcurrentExecution();
+
+			// Register to analyze ternary expressions: condition ? whenTrue : whenFalse
+			context.RegisterSyntaxNodeAction(AnalyzeTernary, SyntaxKind.ConditionalExpression);
+		}
+
+		/// <summary>
+		/// Analyzes a ternary expression (e.g., condition ? whenTrue : whenFalse).
+		/// Called by Roslyn for every ConditionalExpressionSyntax in the code.
+		/// 
+		/// Detection logic:
+		///   1. Get the END line of the condition
+		///   2. Get the START line of the ? token
+		///   3. If they're on the same line, report a diagnostic
+		/// </summary>
+		private static void AnalyzeTernary(SyntaxNodeAnalysisContext ctx)
+		{
+			// Skip ternary expressions inside string interpolation — splitting
+			// them would break the interpolated string literal.
+			// Example: $"{(cond ? "✓" : "✗")}" — the ternary is inside { }
+			if (ctx.Node.Ancestors().Any(a => a.IsKind(SyntaxKind.Interpolation)))
+			{
+				return;
+			}
+
+			// Skip expressions inside for-loop headers — reformatting would
+			// make loop conditions unreadable.
+			if (IsInsideForLoopHeader(ctx.Node))
+			{
+				return;
+			}
+
+			var ternary = (ConditionalExpressionSyntax)ctx.Node;
+
+			// Get the line where the condition ENDS.
+			var condLine = ternary.Condition.GetLocation().GetLineSpan().EndLinePosition.Line;
+
+			// Get the line where the ? token STARTS.
+			var qLine = ternary.QuestionToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// Get the line where the WhenTrue expression ENDS.
+			var whenTrueLine = ternary.WhenTrue.GetLocation().GetLineSpan().EndLinePosition.Line;
+
+			// Get the line where the : token STARTS.
+			var colonLine = ternary.ColonToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// Report if EITHER operator needs to be moved:
+			//   - ? is on same line as the condition's end (should be on own line)
+			//   - : is on same line as whenTrue's end (should be on own line)
+			if (condLine == qLine || whenTrueLine == colonLine)
+			{
+				ctx.ReportDiagnostic(Diagnostic.Create(Rule, ternary.GetLocation()));
+			}
+		}
+
+		/// <summary>
+		/// Returns true if the node is inside a for-loop header (declaration,
+		/// condition, or incrementor), as opposed to the loop body.
+		/// </summary>
+		private static bool IsInsideForLoopHeader(SyntaxNode node)
+		{
+			var forStatement = node.Ancestors().OfType<ForStatementSyntax>().FirstOrDefault();
+			if (forStatement == null) return false;
+			return node.Span.End <= forStatement.CloseParenToken.Span.End;
+		}
+	}
+}

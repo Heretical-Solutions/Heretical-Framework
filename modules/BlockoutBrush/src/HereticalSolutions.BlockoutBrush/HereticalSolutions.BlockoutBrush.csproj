@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.BlockoutBrush</AssemblyName>
+    <RootNamespace>HereticalSolutions.BlockoutBrush</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.BlockoutBrush</PackageId>
+    <Description>Engine-independent blockout brush level-editing core for the Heretical Framework: the plane-defined convex brush kernel (factory primitives, half-space clipping, face extrude/inset/bevel/mirror, winding), the brush document graph with undo/redo commands, pluggable CSG backends (BSP default; opt-in ManifoldNET native-backed backend), power-of-two grid snapping, mesh emission with Valve-220 UV evaluation, document validation with voxel leak detection, rotating document backups, and camera bookmarks.</Description>
+    <PackageTags>heretical;blockoutbrush;brush;csg;geometry;level-editing;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves many public members undocumented (the
+         document-graph fields, the command classes, the CSG/grid/validation
+         members); the imported sources are preserved without rewriting (the
+         Audio.Drivers.SDL2 / Navmesh / BlockoutBrush.Interfaces precedent),
+         so the missing-documentation diagnostic is suppressed. See the module
+         dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../BlockoutBrush.Interfaces/src/HereticalSolutions.BlockoutBrush.Interfaces/HereticalSolutions.BlockoutBrush.Interfaces.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math/HereticalSolutions.Math.csproj" />
+    <ProjectReference Include="../../../MeshGeneration.Interfaces/src/HereticalSolutions.MeshGeneration.Interfaces/HereticalSolutions.MeshGeneration.Interfaces.csproj" />
+    <!-- Exact-only pin: the source CSG backend is written against this binding
+         version (manifold 2.5.x C API). The package ships win-x64-only
+         natives; the linux-x64 native resolution is a deferred platform fix
+         (owner-approved 2026-12-17) — see the module dossier. -->
+    <PackageReference Include="ManifoldNET" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

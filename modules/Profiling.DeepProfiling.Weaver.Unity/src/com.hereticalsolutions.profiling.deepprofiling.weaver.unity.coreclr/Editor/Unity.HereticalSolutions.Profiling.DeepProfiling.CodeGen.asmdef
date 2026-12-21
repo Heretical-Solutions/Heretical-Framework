@@ -1,0 +1,18 @@
+{
+    "name": "Unity.HereticalSolutions.Profiling.DeepProfiling.CodeGen",
+    "rootNamespace": "HereticalSolutions.Profiling.DeepProfiling.Weaver",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Profiling.DeepProfiling.Weaving.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

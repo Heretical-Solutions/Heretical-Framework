@@ -1,0 +1,31 @@
+{
+    "name": "Heretical.VideoPlayer.Unity.ImGui.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.VideoPlayer.Unity.ImGui.Editor",
+    "references": [
+        "Heretical.VideoPlayer.Unity.ImGui.CoreCLR",
+        "Heretical.DearImGui.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.Editor.CoreCLR",
+        "Heretical.VideoPlayer.Unity.CoreCLR",
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.VideoPlayer.Interfaces.dll",
+        "HereticalSolutions.VideoPlayer.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Logging.dll",
+        "HereticalSolutions.VideoPlayer.ImGui.dll",
+        "HereticalSolutions.DearImGui.dll",
+        "Silk.NET.SDL.dll",
+        "Silk.NET.Maths.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

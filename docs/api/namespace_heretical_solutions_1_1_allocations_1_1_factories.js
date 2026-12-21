@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_allocations_1_1_factories =
-[
-    [ "AllocationCallbackFactory", "class_heretical_solutions_1_1_allocations_1_1_factories_1_1_allocation_callback_factory.html", "class_heretical_solutions_1_1_allocations_1_1_factories_1_1_allocation_callback_factory" ]
-];

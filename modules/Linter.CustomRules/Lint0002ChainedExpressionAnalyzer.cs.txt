@@ -1,0 +1,294 @@
+// ============================================================================
+// LINT0002: Chained Expression Analyzer
+// ============================================================================
+//
+// PURPOSE:
+//   Ensures that chained member access and invocation expressions place
+//   each member on its own line, indented with one tab, with the dot (.)
+//   leading the continuation line.
+//
+// RULE:
+//   - When a chain of member accesses or method calls exists (a.B().C.D),
+//     each dot and its following member must be on a separate line.
+//   - The dot token should lead the new line (not trail the previous line).
+//   - Each continuation is indented one tab more than the base expression.
+//
+// EXAMPLES:
+//
+//   ❌ BAD - Chain on single line:
+//       obj.Method1().Method2().Property.Method3();
+//
+//   ✅ GOOD - Each chain element on its own line:
+//       obj
+//           .Method1()
+//           .Method2()
+//           .Property
+//           .Method3();
+//
+//   ❌ BAD - Dot at end of line (trailing):
+//       obj.
+//           Method1().
+//           Method2();
+//
+//   ✅ GOOD - Dot at start of continuation line (leading):
+//       obj
+//           .Method1()
+//           .Method2();
+//
+//   ✅ OK - Single member access (no chain):
+//       obj.Property;
+//
+//   ✅ OK - Inside string interpolation (skipped to avoid breaking compilation):
+//       $"{obj.Method1().Method2()}"
+//
+// WHAT CONSTITUTES A CHAIN:
+//   A chain is detected when a MemberAccessExpressionSyntax has an inner
+//   expression that is itself a:
+//   - MemberAccessExpressionSyntax (e.g., obj.Property.Method)
+//   - InvocationExpressionSyntax (e.g., obj.Method().Property)
+//   - ElementAccessExpressionSyntax (e.g., array[0].Property)
+//
+// INTERACTION WITH OTHER RULES:
+//   - LINT0001 (Method Arguments): When a chained expression ends with a
+//     method call that has 2+ arguments, LINT0001 will handle the argument
+//     formatting. LINT0002 only handles the chain dots.
+//
+//     Example:
+//         obj
+//             .DoSomething(    <-- LINT0002 handles the dot
+//                 arg1,        <-- LINT0001 handles the arguments
+//                 arg2);
+//
+// ============================================================================
+
+using System.Collections.Immutable;
+using System.Linq;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Analyzes chained member access expressions to ensure each member
+	/// is placed on its own line with proper indentation.
+	/// 
+	/// This analyzer detects patterns like:
+	///   obj.Method1().Method2().Property
+	/// and flags them for reformatting to:
+	///   obj
+	///       .Method1()
+	///       .Method2()
+	///       .Property
+	/// </summary>
+	[DiagnosticAnalyzer(LanguageNames.CSharp)]
+	public class Lint0002ChainedExpressionAnalyzer : DiagnosticAnalyzer
+	{
+		/// <summary>
+		/// Unique identifier for this diagnostic.
+		/// Used by the code fix provider to know which diagnostics this analyzer produces.
+		/// </summary>
+		public const string DiagnosticId = "LINT0002";
+
+		private static readonly string Title = "Chained expressions should be placed on separate lines";
+		private static readonly string MessageFormat = "Chained member access or invocation should be on its own line";
+		private static readonly string Description = "Ensures that chained member access and invocation expressions (a.B().C.D()) place each member on its own line, indented with one tab, with the dot leading the continuation.";
+		private const string Category = "Formatting";
+
+		/// <summary>
+		/// Defines the diagnostic: its ID, title, message, severity, etc.
+		/// This is what gets reported to the IDE when a violation is found.
+		/// </summary>
+		private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+			DiagnosticId,
+			Title,
+			MessageFormat,
+			Category,
+			DiagnosticSeverity.Warning,
+			isEnabledByDefault: true,
+			description: Description);
+
+		/// <summary>
+		/// Returns the list of diagnostics this analyzer can produce.
+		/// Required override for DiagnosticAnalyzer.
+		/// </summary>
+		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics
+			=> ImmutableArray.Create(Rule);
+
+		/// <summary>
+		/// Entry point for the analyzer. This is called once per compilation
+		/// to register which syntax nodes we want to analyze.
+		/// 
+		/// We register for SimpleMemberAccessExpression, which represents
+		/// the dot operator (.) in expressions like obj.Property or obj.Method().
+		/// </summary>
+		public override void Initialize(AnalysisContext context)
+		{
+			// Don't analyze generated code (e.g., source generators)
+			context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+
+			// Allow concurrent analysis for better performance
+			context.EnableConcurrentExecution();
+
+			// Register to analyze member access expressions: obj.Property
+			// This covers both property access and method invocations in a chain
+			context.RegisterSyntaxNodeAction(AnalyzeMemberAccess, SyntaxKind.SimpleMemberAccessExpression);
+		}
+
+		/// <summary>
+		/// Analyzes a member access expression (e.g., obj.Property or obj.Method()).
+		/// Called by Roslyn for every SimpleMemberAccessExpressionSyntax in the code.
+		/// 
+		/// Detection logic:
+		///   1. Check if the expression is inside a string interpolation (skip if so)
+		///   2. Check if the inner expression is itself a chainable expression
+		///   3. Check if the dot token is on the same line as the inner expression
+		///   4. If yes, report a diagnostic (they should be on separate lines)
+		///   5. If on separate lines, verify indentation is correct (dot should be
+		///      indented one tab more than the inner expression's line)
+		/// </summary>
+		private static void AnalyzeMemberAccess(SyntaxNodeAnalysisContext context)
+		{
+			var memberAccess = (MemberAccessExpressionSyntax)context.Node;
+
+			// Skip expressions inside string interpolation — splitting them breaks compilation
+			if (memberAccess.Ancestors().Any(a => a.IsKind(SyntaxKind.Interpolation)))
+				return;
+
+			// Skip expressions inside for-loop headers — reformatting would
+			// make loop conditions unreadable.
+			if (IsInsideForLoopHeader(memberAccess))
+				return;
+
+			// The inner expression is the left side of the dot.
+			// Example: in "obj.Property", the inner expression is "obj"
+			// Example: in "obj.Method().Property", the inner expression is "obj.Method()"
+			var innerExpression = memberAccess.Expression;
+
+			// We only care about CHAINED expressions, not simple single accesses.
+			//
+			// A chain exists when the inner expression is itself:
+			//   - MemberAccessExpressionSyntax: obj.Property.Method
+			//                                   ^^^^^^^^^^^^^^^ <- inner is "obj.Property"
+			//   - InvocationExpressionSyntax: obj.Method().Property
+			//                                 ^^^^^^^^^^^^^^^ <- inner is "obj.Method()"
+			//   - ElementAccessExpressionSyntax: array[0].Property
+			//                                    ^^^^^^^^^^^ <- inner is "array[0]"
+			//
+			// If the inner expression is a simple name (like "obj"), this is NOT
+			// a chain — it's just a single member access, which is fine on one line.
+			if (!(innerExpression is MemberAccessExpressionSyntax)
+				&& !(innerExpression is InvocationExpressionSyntax)
+				&& !(innerExpression is ElementAccessExpressionSyntax))
+			{
+				return;
+			}
+
+			// Now we know this is a chained expression. Check if it needs formatting.
+			//
+			// Get the line number of the dot token (.)
+			// Get the line number of the inner expression
+			//
+			// If they're on the SAME line, the chain hasn't been split yet.
+			// If they're on DIFFERENT lines, check if indentation is correct.
+			var dotToken = memberAccess.OperatorToken;
+			var dotLine = dotToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var innerLine = innerExpression.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// If the dot is on the same line as the inner expression, report a diagnostic.
+			// This means the chain needs to be split across lines.
+			//
+			// Example (needs fixing):
+			//   obj.Method1().Method2()
+			//   ^^^^^^^^^^^^^ <- inner expression (line 1)
+			//                ^ <- dot token (also line 1) ← SAME LINE = violation
+			//
+			// Example (already correct):
+			//   obj
+			//       .Method1()
+			//       .Method2()
+			//   ^^^^^ <- inner expression (line 1)
+			//       ^ <- dot token (line 2) ← DIFFERENT LINE = OK
+			if (dotLine == innerLine)
+			{
+				var diagnostic = Diagnostic.Create(
+					Rule,
+					memberAccess.GetLocation());
+
+				context.ReportDiagnostic(diagnostic);
+			}
+			else
+			{
+				// Chain is on separate lines, but check if indentation is correct.
+				// The dot should be indented one tab more than the inner expression's line.
+				//
+				// Example (wrong indentation - needs fixing):
+				//   recordingState
+				//   .RecordedInputs    ← dot has same indent as inner expression
+				//
+				// Example (correct indentation):
+				//   recordingState
+				//       .RecordedInputs    ← dot has one more tab than inner expression
+				var innerLineText = GetLineText(memberAccess, innerLine);
+				var innerIndent = GetLeadingWhitespace(innerLineText);
+				var expectedDotIndent = innerIndent + "\t";
+
+				var dotLineText = GetLineText(memberAccess, dotLine);
+				var actualDotIndent = GetLeadingWhitespace(dotLineText);
+
+				if (actualDotIndent != expectedDotIndent)
+				{
+					var diagnostic = Diagnostic.Create(
+						Rule,
+						memberAccess.GetLocation());
+
+					context.ReportDiagnostic(diagnostic);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Gets the full text of a specific line from the syntax tree's source code.
+		/// </summary>
+		private static string GetLineText(SyntaxNode node, int lineNumber)
+		{
+			var text = node.SyntaxTree.GetText();
+			var textLines = text.Lines;
+
+			if (lineNumber >= 0 && lineNumber < textLines.Count)
+			{
+				return textLines[lineNumber].ToString();
+			}
+
+			return string.Empty;
+		}
+
+		/// <summary>
+		/// Extracts the leading whitespace (spaces and tabs) from a line of text.
+		/// </summary>
+		private static string GetLeadingWhitespace(string lineText)
+		{
+			int i = 0;
+
+			while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' '))
+			{
+				i++;
+			}
+
+			return lineText.Substring(0, i);
+		}
+
+		/// <summary>
+		/// Returns true if the node is inside a for-loop header (declaration,
+		/// condition, or incrementor), as opposed to the loop body.
+		/// </summary>
+		private static bool IsInsideForLoopHeader(SyntaxNode node)
+		{
+			var forStatement = node.Ancestors().OfType<ForStatementSyntax>().FirstOrDefault();
+			if (forStatement == null) return false;
+			return node.Span.End <= forStatement.CloseParenToken.Span.End;
+		}
+	}
+}

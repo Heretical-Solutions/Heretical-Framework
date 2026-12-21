@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Physics.Bepu</AssemblyName>
+    <RootNamespace>Heretical.Bepu</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Physics.Bepu</PackageId>
+    <Description>Engine-independent Bepu physics simulation surface: the specialized narrow-phase pair-response callbacks (friction, contact-spring bounce, sensor skipping) and the gravity/damping pose-integrator callbacks over BepuPhysics 2.5.0-beta.33, sharing the per-pair contact material contract from HereticalSolutions.Physics.Bepu.Interfaces.</Description>
+    <PackageTags>heretical;physics;bepu;bepuphysics;rigid-body;simulation;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The two callback types are adapted engine-independent extractions of the
+         Unity-first alpha wrapper (Assets/Bepu/Runtime/BepuWorld.cs) and carry no
+         /// docs; the source's unused private perBodyGravityDt field is preserved
+         verbatim (the Physics.Jolt.Primitives precedent). The third extracted type
+         (BepuMaterial) now lives in the HereticalSolutions.Physics.Bepu.Interfaces
+         contracts package. See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591;CS0414</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepuPhysics" />
+    <PackageReference Include="BepuUtilities" />
+    <ProjectReference Include="../../../Physics.Bepu.Interfaces/src/HereticalSolutions.Physics.Bepu.Interfaces/HereticalSolutions.Physics.Bepu.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

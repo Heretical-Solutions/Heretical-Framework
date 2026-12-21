@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.Entities.Universe.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Entities.Universe.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Entities.Interfaces.dll",
+        "HereticalSolutions.Entities.Universe.Interfaces.dll",
+        "HereticalSolutions.Entities.Multiworld.dll",
+        "HereticalSolutions.Entities.ArchECS.dll",
+        "HereticalSolutions.Entities.dll",
+        "Arch.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

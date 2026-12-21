@@ -1,0 +1,18 @@
+{
+    "name": "Heretical.Volumes.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Volumes.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Volumes.Interfaces.dll",
+        "HereticalSolutions.Volumes.dll",
+        "HereticalSolutions.SpacePartitioning.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

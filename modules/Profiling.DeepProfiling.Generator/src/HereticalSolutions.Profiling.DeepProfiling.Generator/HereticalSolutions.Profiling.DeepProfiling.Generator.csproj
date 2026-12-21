@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Profiling.DeepProfiling.Generator</AssemblyName>
+    <RootNamespace>HereticalSolutions.Profiling.DeepProfiling.Generator</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Profiling.DeepProfiling.Generator</PackageId>
+    <Description>Roslyn source generator for the DeepProfiling attribute convention: emits profiling wrapper partial-method implementations for [DeepProfile]-marked classes and methods, packaged as a NuGet analyzer (analyzers/dotnet/cs) so consumers auto-wire it into csc with a plain PackageReference and no runtime reference.</Description>
+    <PackageTags>heretical;profiling;deep-profiling;source-generator;roslyn;analyzer</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Analyzer-only package (owner decision D-2(b)): the generator DLL is
+         packed into analyzers/dotnet/cs/ via the TfmSpecificPackageFile hook
+         below (evaluated per target framework, so the plural TargetFrameworks
+         form resolves $(TargetPath) correctly), and IncludeBuildOutput=false
+         suppresses the SDK's default lib/ inclusion — a source generator is a
+         build-time tool, not a library reference. Microsoft.CodeAnalysis.CSharp
+         is PrivateAssets="all" (build-only; the compiler host supplies Roslyn),
+         so the nuspec dependency group is empty and the consumer closure is
+         exactly this package. See the module dossier for the record. -->
+    <!-- CS1591/RS1041/RS1036 as the Codegen module does (the [Generator] class
+         lives in a net10.0 assembly per the net10.0-only policy, and the legacy
+         ISourceGenerator surface needs the RS1036 opt-out). RS1042: Roslyn
+         5.3.0 marks ISourceGenerator with ImplementationIsObsoleteAttribute
+         (the incremental-generator migration marker); rewriting the carried
+         source to IIncrementalGenerator would rewrite the generator
+         implementation, which is out of scope for this import, and the legacy
+         interface remains loadable on Roslyn 5.3.0 and Unity 7's Roslyn 5.6.
+         RS2008: the carried source declares its DPROF001/DPROF002 descriptors
+         with constant ids, which Roslyn's release-tracking analyzer flags for
+         analyzer packages (Codegen avoids the rule only incidentally); release
+         tracking is disproportionate for a two-rule alpha package. NU5128:
+         NuGet's "add lib or ref assemblies" warning is a known false positive
+         for analyzer-only packages. The host-compatibility and packaging
+         consequences are recorded in the module dossier. -->
+    <NoWarn>$(NoWarn);CS1591;RS1041;RS1036;RS1042;RS2008;NU5128</NoWarn>
+    <IsPackable>true</IsPackable>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <TargetsForTfmSpecificContentInPackage>_AddAnalyzerAssemblyToPackage</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+  </ItemGroup>
+  <Target Name="_AddAnalyzerAssemblyToPackage">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(TargetPath)" PackagePath="analyzers/dotnet/cs" />
+    </ItemGroup>
+  </Target>
+</Project>

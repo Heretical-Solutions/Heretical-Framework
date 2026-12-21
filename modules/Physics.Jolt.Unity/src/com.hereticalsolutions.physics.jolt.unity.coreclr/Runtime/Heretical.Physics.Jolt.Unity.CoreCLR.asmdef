@@ -1,0 +1,22 @@
+{
+    "name": "Heretical.Physics.Jolt.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Physics.Jolt.Unity",
+    "references": [
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Physics.Jolt.Interfaces.dll",
+        "HereticalSolutions.Physics.Jolt.Primitives.dll",
+        "HereticalSolutions.Physics.Jolt.Queries.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "JoltPhysicsSharp.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

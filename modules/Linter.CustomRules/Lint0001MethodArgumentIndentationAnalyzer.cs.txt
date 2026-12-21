@@ -1,0 +1,441 @@
+// ============================================================================
+// LINT0001: Method Argument Indentation Analyzer
+// ============================================================================
+//
+// PURPOSE:
+//   Ensures that method invocations and object creations with 2+ arguments
+//   place each argument on its own line, indented with exactly one tab
+//   relative to the calling expression.
+//
+//   This rule also applies recursively to nested invocations/creations that
+//   appear as arguments.
+//
+// RULE:
+//   - If a method call or constructor has 2 or more arguments, each argument
+//     must be on a separate line.
+//   - Each argument is indented one tab more than the method/constructor.
+//   - The closing parenthesis must be on the same line as the last argument.
+//   - Nested calls with 2+ arguments follow the same rule (recursive check).
+//
+// EXAMPLES:
+//
+//   ❌ BAD - Arguments on same line:
+//       DoSomething(arg1, arg2, arg3);
+//
+//   ✅ GOOD - Each argument on its own line, indented one tab:
+//       DoSomething(
+//           arg1,
+//           arg2,
+//           arg3);
+//
+//   ❌ BAD - Wrong indentation:
+//       DoSomething(
+//           arg1,
+//               arg2,    // <-- Too many tabs
+//           arg3);
+//
+//   ✅ GOOD - Consistent one-tab indent:
+//       DoSomething(
+//           arg1,
+//           arg2,
+//           arg3);
+//
+//   ❌ BAD - Closing paren on separate line:
+//       DoSomething(
+//           arg1,
+//           arg2
+//       );               // <-- Closing paren must be on same line as last arg
+//
+//   ✅ GOOD - Closing paren on last arg's line:
+//       DoSomething(
+//           arg1,
+//           arg2);
+//
+//   ❌ BAD - Nested invocation with wrong indent:
+//       Outer(
+//           Inner(
+//                   x,   // <-- Too many tabs (should be same as outer args)
+//                   y));
+//
+//   ✅ GOOD - Nested args use same indent as parent:
+//       Outer(
+//           Inner(
+//               x,
+//               y));
+//
+//   ✅ OK - Single argument stays on same line (rule only applies to 2+ args):
+//       DoSomething(arg1);
+//
+//   ✅ OK - Inside string interpolation (skipped to avoid breaking compilation):
+//       $"{DoSomething(x, y)}"
+//
+// INTERACTION WITH OTHER RULES:
+//   - LINT0002 (Chained Expressions): When a method name is split across
+//     lines by LINT0002, we use the END line of the expression (where the
+//     method name actually is) to calculate the base indent, not the start
+//     line (which may be on a different line after chain splitting).
+//
+//     Example:
+//         veryLongObject
+//             .DoSomething(    <-- Use THIS line for base indent
+//                 arg1,
+//                 arg2);
+//
+// ============================================================================
+
+using System.Collections.Immutable;
+using System.Linq;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Analyzes method invocations and object creations to ensure arguments
+	/// with 2+ parameters are placed on separate lines with proper indentation.
+	/// </summary>
+	[DiagnosticAnalyzer(LanguageNames.CSharp)]
+	public class Lint0001MethodArgumentIndentationAnalyzer : DiagnosticAnalyzer
+	{
+		/// <summary>
+		/// Unique identifier for this diagnostic.
+		/// Used by the code fix provider to know which diagnostics this analyzer produces.
+		/// </summary>
+		public const string DiagnosticId = "LINT0001";
+
+		private static readonly string Title = "Method arguments should be placed on separate lines";
+		private static readonly string MessageFormat = "Method invocation with multiple arguments must have each argument on a separate line, indented with tabs";
+		private static readonly string Description = "Ensures that method invocations with two or more arguments place each argument on its own line, indented with one tab relative to the method call. Nested calls with multiple arguments follow the same rule recursively.";
+		private const string Category = "Formatting";
+
+		/// <summary>
+		/// Defines the diagnostic: its ID, title, message, severity, etc.
+		/// This is what gets reported to the IDE when a violation is found.
+		/// </summary>
+		private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+			DiagnosticId,
+			Title,
+			MessageFormat,
+			Category,
+			DiagnosticSeverity.Warning,
+			isEnabledByDefault: true,
+			description: Description);
+
+		/// <summary>
+		/// Returns the list of diagnostics this analyzer can produce.
+		/// Required override for DiagnosticAnalyzer.
+		/// </summary>
+		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics
+			=> ImmutableArray.Create(Rule);
+
+		/// <summary>
+		/// Entry point for the analyzer. This is called once per compilation
+		/// to register which syntax nodes we want to analyze.
+		/// </summary>
+		public override void Initialize(AnalysisContext context)
+		{
+			// Don't analyze generated code (e.g., source generators)
+			context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+
+			// Allow concurrent analysis for better performance
+			context.EnableConcurrentExecution();
+
+			// Register to analyze method calls: DoSomething(a, b)
+			context.RegisterSyntaxNodeAction(AnalyzeInvocation, SyntaxKind.InvocationExpression);
+
+			// Register to analyze object creations: new MyClass(a, b)
+			context.RegisterSyntaxNodeAction(AnalyzeObjectCreation, SyntaxKind.ObjectCreationExpression);
+		}
+
+		/// <summary>
+		/// Analyzes a method invocation (e.g., DoSomething(arg1, arg2)).
+		/// Called by Roslyn for every InvocationExpressionSyntax in the code.
+		/// </summary>
+		private static void AnalyzeInvocation(SyntaxNodeAnalysisContext context)
+		{
+			var invocation = (InvocationExpressionSyntax)context.Node;
+
+			// Skip expressions inside string interpolation — splitting them breaks compilation
+			if (IsInsideInterpolation(invocation))
+				return;
+
+			// Skip expressions inside for-loop headers — reformatting would
+			// make loop conditions unreadable.
+			if (IsInsideForLoopHeader(invocation))
+				return;
+
+			var argumentList = invocation.ArgumentList;
+
+			// Only enforce the rule for calls with 2 or more arguments
+			// Single-argument calls are allowed to stay on one line:
+			//   DoSomething(arg1)  ✅ OK
+			//   DoSomething(arg1, arg2)  ❌ Must be split
+			if (argumentList == null || argumentList.Arguments.Count < 2)
+			{
+				return;
+			}
+
+			// Delegate to the shared argument list analysis logic
+			// We pass invocation.Expression (the method name part) to align indentation
+			AnalyzeArgumentList(context, invocation, argumentList, invocation.Expression);
+		}
+
+		/// <summary>
+		/// Analyzes an object creation expression (e.g., new MyClass(arg1, arg2)).
+		/// Called by Roslyn for every ObjectCreationExpressionSyntax in the code.
+		/// </summary>
+		private static void AnalyzeObjectCreation(SyntaxNodeAnalysisContext context)
+		{
+			var creation = (ObjectCreationExpressionSyntax)context.Node;
+
+			// Skip expressions inside string interpolation
+			if (IsInsideInterpolation(creation))
+				return;
+
+			// Skip expressions inside for-loop headers
+			if (IsInsideForLoopHeader(creation))
+				return;
+
+			var argumentList = creation.ArgumentList;
+
+			// Only enforce the rule for constructors with 2 or more arguments
+			if (argumentList == null || argumentList.Arguments.Count < 2)
+			{
+				return;
+			}
+
+			// Delegate to the shared argument list analysis logic
+			// We pass the creation node itself as the expression to align with
+			AnalyzeArgumentList(context, creation, argumentList, creation);
+		}
+
+		/// <summary>
+		/// Checks if the given syntax node is inside a string interpolation.
+		/// Example: $"{someValue}" — the Interpolation node wraps the expression.
+		///
+		/// We skip these because splitting arguments inside a string would
+		/// break the string literal and cause compilation errors.
+		/// </summary>
+		private static bool IsInsideInterpolation(SyntaxNode node)
+			=> System.Linq.Enumerable.Any(node.Ancestors(), a => a.IsKind(SyntaxKind.Interpolation));
+
+		/// <summary>
+		/// Returns true if the node is inside a for-loop header (declaration,
+		/// condition, or incrementor), as opposed to the loop body.
+		/// </summary>
+		private static bool IsInsideForLoopHeader(SyntaxNode node)
+		{
+			var forStatement = node.Ancestors().OfType<ForStatementSyntax>().FirstOrDefault();
+			if (forStatement == null) return false;
+			return node.Span.End <= forStatement.CloseParenToken.Span.End;
+		}
+
+		/// <summary>
+		/// Core logic for analyzing an argument list.
+		/// Used by both AnalyzeInvocation and AnalyzeObjectCreation.
+		///
+		/// Checks:
+		///   1. First argument must be on a new line (not same line as open paren)
+		///   2. Each argument must be indented exactly one tab more than the expression
+		///   3. Nested invocations/creations with 2+ args are recursively checked
+		///   4. Closing paren must be on the same line as the last argument
+		/// </summary>
+		/// <param name="context">The analysis context from Roslyn</param>
+		/// <param name="invocationNode">The invocation or creation syntax node</param>
+		/// <param name="argumentList">The argument list to analyze</param>
+		/// <param name="expressionToAlignWith">
+		/// The expression whose indentation we align with.
+		/// For invocations: the method name (e.g., "DoSomething" or "obj.DoSomething")
+		/// For creations: the entire "new MyClass" expression
+		/// </param>
+		private static void AnalyzeArgumentList(
+			SyntaxNodeAnalysisContext context,
+			SyntaxNode invocationNode,
+			ArgumentListSyntax argumentList,
+			SyntaxNode expressionToAlignWith)
+		{
+			// ================================================================
+			// STEP 1: Calculate the expected indentation for arguments
+			// ================================================================
+
+			// IMPORTANT: We use the OPENING PAREN line, not the expression's END line.
+			//
+			// Why? When the expression spans multiple lines (e.g., after style formatter
+			// has already split arguments), the END line is the last argument's line,
+			// which has the argument's indentation — not the expression's indentation.
+			//
+			// Example problem:
+			//     axis2D = new System.Numerics.Vector2(    <-- open paren line (correct base)
+			//         axis2D.X * binding.Sensitivity,      <-- argument line
+			//         axis2D.Y * binding.Sensitivity);     <-- END line (WRONG base!)
+			//
+			// If we used the END line, we'd get the argument's indent (8 tabs),
+			// then add one more tab (9 tabs), causing the extra indentation bug.
+			//
+			// The opening paren is always on the same line as the expression's
+			// start, so it gives us the correct base indent.
+			var openParen = argumentList.OpenParenToken;
+			var openParenLine = openParen.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// Get the full text of the opening paren's line
+			// Example: "\t\t\t\taxis2D = new System.Numerics.Vector2("
+			var openParenLineText = GetLineText(invocationNode, openParenLine);
+
+			// Extract the leading whitespace from that line
+			// Example: "\t\t\t\t"
+			var baseIndent = GetLeadingWhitespace(openParenLineText);
+
+			// Arguments should be indented one tab more than the expression
+			// Example: "\t\t\t\t" + "\t" = "\t\t\t\t\t"
+			var expectedArgIndent = baseIndent + "\t";
+
+			var hasDiagnostic = false;
+
+			// ================================================================
+			// STEP 2: Check each argument for proper formatting
+			// ================================================================
+			for (int i = 0; i < argumentList.Arguments.Count; i++)
+			{
+				var argument = argumentList.Arguments[i];
+				var argLine = argument.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+				// CHECK 1: First argument must be on a new line
+				// If the first argument is on the same line as the open paren,
+				// that means arguments are not split properly.
+				//
+				// ❌ BAD: DoSomething(arg1, arg2)  <-- first arg on same line as (
+				// ✅ GOOD: DoSomething(            <-- ( on this line
+				//              arg1,               <-- first arg on NEW line
+				//              arg2);
+				if (i == 0 && argLine == openParenLine)
+				{
+					hasDiagnostic = true;
+					break;
+				}
+
+				// CHECK 2: Argument must have the expected indentation
+				// Get the full text of the argument's line
+				// Example: "\t\t\t\targ1,"
+				var argLineText = GetLineText(invocationNode, argLine);
+
+				// Extract the leading whitespace
+				// Example: "\t\t\t\t"
+				var argIndent = GetLeadingWhitespace(argLineText);
+
+				// Compare with expected indent
+				// If they don't match, the argument is over- or under-indented
+				if (argIndent != expectedArgIndent)
+				{
+					hasDiagnostic = true;
+					break;
+				}
+
+				// CHECK 3: Recursively analyze nested invocations with 2+ args
+				// Example:
+				//     Outer(
+				//         Inner(        <-- This nested call has 2+ args, check it too
+				//             x,
+				//             y));
+				if (argument.Expression is InvocationExpressionSyntax nestedInvocation
+					&& nestedInvocation.ArgumentList != null
+					&& nestedInvocation.ArgumentList.Arguments.Count >= 2)
+				{
+					AnalyzeArgumentList(context, nestedInvocation, nestedInvocation.ArgumentList, nestedInvocation.Expression);
+				}
+				// CHECK 4: Recursively analyze nested object creations with 2+ args
+				// Example:
+				//     Outer(
+				//         new Vector2(  <-- This nested creation has 2+ args, check it too
+				//             x,
+				//             y));
+				else if (argument.Expression is ObjectCreationExpressionSyntax nestedCreation
+					&& nestedCreation.ArgumentList != null
+					&& nestedCreation.ArgumentList.Arguments.Count >= 2)
+				{
+					AnalyzeArgumentList(context, nestedCreation, nestedCreation.ArgumentList, nestedCreation);
+				}
+			}
+
+			// ================================================================
+			// STEP 3: Check closing parenthesis placement
+			// ================================================================
+
+			// The closing parenthesis must be on the SAME line as the last argument.
+			// This prevents the style where the closing paren is on its own line.
+			//
+			// ❌ BAD:
+			//     DoSomething(
+			//         arg1,
+			//         arg2
+			//     );               // <-- Closing paren on separate line
+			//
+			// ✅ GOOD:
+			//     DoSomething(
+			//         arg1,
+			//         arg2);       // <-- Closing paren on same line as last arg
+			var closeParen = argumentList.CloseParenToken;
+			var closeParenLine = closeParen.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var lastArgLine = argumentList.Arguments.Last().GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			if (closeParenLine != lastArgLine)
+			{
+				hasDiagnostic = true;
+			}
+
+			// ================================================================
+			// STEP 4: Report diagnostic if any check failed
+			// ================================================================
+			if (hasDiagnostic)
+			{
+				var diagnostic = Diagnostic.Create(
+					Rule,
+					argumentList.GetLocation());
+
+				context.ReportDiagnostic(diagnostic);
+			}
+		}
+
+		/// <summary>
+		/// Gets the full text of a specific line from the syntax tree's source code.
+		/// </summary>
+		/// <param name="node">Any node in the syntax tree (used to access the tree)</param>
+		/// <param name="lineNumber">The 0-based line number to retrieve</param>
+		/// <returns>The full text of the line, or empty string if line number is invalid</returns>
+		private static string GetLineText(SyntaxNode node, int lineNumber)
+		{
+			var text = node.SyntaxTree.GetText();
+			var textLines = text.Lines;
+
+			if (lineNumber >= 0 && lineNumber < textLines.Count)
+			{
+				return textLines[lineNumber].ToString();
+			}
+
+			return string.Empty;
+		}
+
+		/// <summary>
+		/// Extracts the leading whitespace (spaces and tabs) from a line of text.
+		///
+		/// Example: "\t\t\tDoSomething" returns "\t\t\t"
+		/// Example: "    arg1," returns "    "
+		/// Example: "arg1" returns ""
+		/// </summary>
+		/// <param name="lineText">The full text of a line</param>
+		/// <returns>The whitespace characters at the start of the line</returns>
+		private static string GetLeadingWhitespace(string lineText)
+		{
+			int i = 0;
+
+			while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' '))
+			{
+				i++;
+			}
+
+			return lineText.Substring(0, i);
+		}
+	}
+}

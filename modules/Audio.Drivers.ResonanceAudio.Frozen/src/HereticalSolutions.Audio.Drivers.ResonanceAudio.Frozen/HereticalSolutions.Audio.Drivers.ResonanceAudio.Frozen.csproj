@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen</AssemblyName>
+    <RootNamespace>HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen</PackageId>
+    <Description>Resonance Audio (frozen) binaural DSP driver for Heretical Framework: the ResonanceAudioDriver (IAudioDriver + ISpatialAudioDriver + IHRTFDriver) rendering every playing voice through the fork-built Resonance Audio native (true binaural HRTF, high-quality mode) into a private SDL2 output sink, with driver-owned mono-downmixed/resampled 44.1 kHz buffers, sound-object sources, PCM-cursor voices with native lifecycle, listener pose, and driver-catalog registration. Frozen upstream (no occlusion/ambisonics; room effects, distance attenuation, and Doppler bound but unwired). Degrades cleanly where the linux-x64 native or an audio device is absent.</Description>
+    <PackageTags>heretical;audio;resonance-audio;hrtf;spatial;binaural;driver;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Silk.NET.SDL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Audio.Interfaces/src/HereticalSolutions.Audio.Interfaces/HereticalSolutions.Audio.Interfaces.csproj" />
+    <ProjectReference Include="../../../Audio.Core/src/HereticalSolutions.Audio.Core/HereticalSolutions.Audio.Core.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

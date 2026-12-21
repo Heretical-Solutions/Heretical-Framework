@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.networking.filetransfer.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Networking.FileTransfer.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework file-transfer stack: the PlayerPrefs-backed settings composition root, the MonoBehaviour transfer-client host with main-thread snapshot marshalling, the PlayerPrefs settings/key-value stores, and the plain-IMGUI editor window (transfer launch, persisted-resume discovery, snapshot dashboard). The engine-independent HereticalSolutions.Networking.FileTransfer.Interfaces, HereticalSolutions.Networking.FileTransfer, and HereticalSolutions.Logging.Interfaces NuGet packages are consumed at project level first (Option-C); this adapter declares no UPM or NuGet-backed dependencies (a UPM package cannot resolve its own dependencies; none of these bodies builds a LoggerFactoryUnity logger).",
+  "unity": "7000.0",
+  "keywords": [
+    "networking",
+    "file-transfer",
+    "editor",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

@@ -2,7 +2,21 @@
 
 **Status:** the coordinated `0.1.0-alpha.1` pre-release has been published and the real-feed consumer flow is established. This runbook describes the repeatable procedure for later coordinated releases. Publication remains a separate manually authorized operation. Package publication moves to the future public `Heretical-Solutions/Heretical-Framework` repository (the package-publication home); development and validation happen in the private `Heretical-Solutions/Heretical-Framework-Dev` repository. Publication is not a file copy: the validated revision is promoted into the public repository, which then runs the `publish` workflow, so each package's `RepositoryCommit` names a commit that exists in the public repository (the packages' `RepositoryUrl` already points there). For a consolidated guide including the base-image rationale, corrected cache/isolation interpretation, CLI paths, and troubleshooting, see [CI and publication quickstart](ci-publication-quickstart.md).
 
-The coordinated train currently declares **127 package projects** at `0.1.0-alpha.1`, with first-party NuGet dependencies declared in their `.nuspec` files and validated by local package consumers. Publication is a coordinated, manually authorized operation—not a side effect of a successful build or merged PR. Every package is rebuilt fresh from the exact approved commit and inspected before any upload. Publication is **version-aware and idempotent**: before uploading, the publisher pre-checks the feed through `eng/feed_versions.py` and publishes only versions that are not already present, skipping versions already published (GitHub Packages versions are immutable, so an existing version is never overwritten). After changing modules and bumping the coordinated version, one manual publish run updates everything that changed in a single swoop; re-running an already-published version is safe and skips it.
+The coordinated train currently declares **127 package projects** at `0.1.0-alpha.1`, with first-party NuGet dependencies declared in their `.nuspec` files and validated by local package consumers. Publication is a coordinated, manually authorized operation—not a side effect of a successful build or merged PR. Every package is rebuilt fresh from the exact approved commit and inspected before any upload; a same-version delta publication requires separate review rather than re-uploading immutable existing versions.
+
+## 0. Standing rule: public package publication is owner-executed
+
+**When a package needs to be published publicly, the agent notifies the owner and the OWNER performs the publication. Agents do not publish packages publicly and do not change package visibility.** This is a standing owner instruction (2026-12-12), recorded here so every later release follows it.
+
+The rule exists because GitHub Packages NuGet visibility is not automatable:
+
+- **NuGet package visibility defaults to `private` on every publish** and there is **no REST API to change it** (PATCH/PUT on the package endpoint returns 404). The `gh api` visibility route applies to the Container registry (ghcr.io), not NuGet.
+- **The organization "Inherit access from source repository" setting covers access *permissions*, not *visibility*.** Verified empirically (2026-12-10): with that setting enabled and a package linked to the public `Heretical-Solutions/Heretical-Framework` repository, a fresh delete-and-republish still came out `private`. Inheritance does not flip visibility on create.
+- **The only way to make a NuGet package public is the per-package web UI**: package → Package settings → Danger Zone → Change visibility → Public (type the name, confirm). It is **irreversible** ("once public, cannot be private again") and must be done per package — there is no batch path.
+
+So "publish publicly" is a two-part owner operation: (1) publish the package to the feed (the manual `publish` pipeline or an authorized push), then (2) flip each package's visibility to public in the UI. The agent's boundary is to **notify and prepare** (the package list, the feed state, the URLs); the owner **executes**.
+
+**Verified consumer benefit of public distribution (2026-12-12):** a PUBLIC NuGet package restores **anonymously** — a clean `dotnet restore --no-cache --force` of `HereticalSolutions.Logging.Interfaces` from `https://nuget.pkg.github.com/Heretical-Solutions/index.json` succeeded with no credentials. Public packages therefore need no consumer token for NuGet restore. (This is distinct from the superseded npm/UPM-registry model, where anonymous access returned 401; UPM packages are now distributed by plain Git URL from the public repository, which is also anonymous.)
 
 ## 1. What you need to do manually
 
@@ -47,7 +61,7 @@ In **Woodpecker → Heretical-Framework → Settings → Secrets** (the public p
 
 | Secret name | Value | Restriction |
 |---|---|---|
-| `GITHUB_TOKEN` | Classic PAT with `write:packages` (or `read:packages` for consumer-only runs) | Repository scope; manual event; the exact cached Framework CI image used by `.woodpecker/publish.yaml` / `.woodpecker/consumer.yaml` |
+| `GITHUB_TOKEN` | Classic PAT with `write:packages` (or `read:packages` for consumer-only runs) | Repository scope; manual event; the exact cached Framework CI image used by the public repository's `.woodpecker/publish.yaml` / `.woodpecker/consumer.yaml` |
 | `GITHUB_ACTOR` | GitHub account name associated with that PAT | Same restrictions |
 
 For cleanup, **never create a `delete:packages` secret in Woodpecker**. Publication and read-only consumer workflows must not receive deletion privileges. Do not use global secrets for these credentials.
@@ -103,17 +117,17 @@ The configuration contains only the Heretical-Solutions feed and is excluded by 
 eng/release-preflight.sh
 ```
 
-This verifies manifest consistency, branch/clean-tree/origin synchronization, credential hygiene, tracked artifacts, all 45 current module suites (plus the `unity-packaging` step), and all three Woodpecker workflow definitions, then inspects all 127 coordinated packages (contents, nuspec dependency metadata, license/notices, payload hygiene, and provenance) via `eng/inspect-release-packages.py`. It does **not** publish, tag, activate a repository, or change Woodpecker state. Publication always runs this preflight: there is no `--skip-preflight` bypass.
+This verifies manifest consistency, branch/clean-tree/origin synchronization, credential hygiene, tracked artifacts, all 45 current module suites (plus the `unity-packaging` step), and this repository's Woodpecker workflow definition, then inspects all 127 coordinated packages (contents, nuspec dependency metadata, license/notices, payload hygiene, and provenance) via `eng/inspect-release-packages.py`. It does **not** publish, tag, activate a repository, or change Woodpecker state. Publication always runs this preflight: there is no `--skip-preflight` bypass.
 
 ## 3. Which Woodpecker pipelines to run
 
-All three are **manual-only** workflows in `.woodpecker/`. The `validate` workflow runs in the private development repository; the `publish` and `consumer` workflows run in the public package-publication repository once the owner creates and activates it. There is no publication-on-push. Every step uses the cached `heretical-framework-ci:0.2.0` image with `pull:false`, which contains the pinned SDK 10.0.301 and Python 3.12.3 preinstalled. No .NET or Python installation occurs during a step. Run `eng/build-ci-image.sh` once on the agent before the first run; `eng/check-ci-image.sh` verifies the cached immutable image ID. See [CI image](ci-image.md) for build/provenance and update instructions.
+This development repository carries a single **manual-only** `validate` workflow in `.woodpecker/`. The `publish` and `consumer` workflows live in the public package-publication repository `Heretical-Solutions/Heretical-Framework` (they were removed from this repository so publication can only run from the public repository, where each package records a `RepositoryCommit` that exists there); the public repository runs them once activated. There is no publication-on-push. Every step uses the cached `heretical-framework-ci:0.2.0` image with `pull:false`, which contains the pinned SDK 10.0.301 and Python 3.12.3 preinstalled. No .NET or Python installation occurs during a step. Run `eng/build-ci-image.sh` once on the agent before the first run; `eng/check-ci-image.sh` verifies the cached immutable image ID. See [CI image](ci-image.md) for build/provenance and update instructions.
 
-| Workflow | Purpose | Required secrets | Event/branch gate |
-|---|---|---|---|
-| `.woodpecker/validate.yaml` | All current builds/tests/package inspections/local consumers | None | Manual/cron, normal scoped checks agent |
-| `.woodpecker/publish.yaml` | Publish the coordinated package train (version-aware, skips already-published versions) | `GITHUB_TOKEN`, `GITHUB_ACTOR` | Manual only; the step always runs and enforces `master` and a non-empty `RELEASE_VERSION` that matches the manifest (loud failure, never a silent skip) |
-| `.woodpecker/consumer.yaml` | Restore/test real GitHub feed with read-only credentials | Same variable names, but use a `read:packages` PAT | Manual only; the step always runs and prints a `Consumer pipeline: …` banner, and `eng/verify-github-consumer.sh` enforces a non-empty `RELEASE_VERSION` that matches the manifest as a loud failure (never a silent skip) |
+| Workflow | Repository | Purpose | Required secrets | Event/branch gate |
+|---|---|---|---|---|
+| `.woodpecker/validate.yaml` | this development repository | All current builds/tests/package inspections/local consumers | None | Manual/cron, normal scoped checks agent |
+| `.woodpecker/publish.yaml` | public `Heretical-Framework` repository | Publish the coordinated package train | `GITHUB_TOKEN`, `GITHUB_ACTOR` | Manual only; `master` and `RELEASE_VERSION=0.1.0-alpha.1` required |
+| `.woodpecker/consumer.yaml` | public `Heretical-Framework` repository | Restore/test real GitHub feed with read-only credentials | Same variable names, but use a `read:packages` PAT | Manual only; explicit release version required |
 
 The immutable base SDK provenance is recorded in `packaging/ci/Dockerfile` and `packaging/ci-image.json`:
 
@@ -154,7 +168,7 @@ woodpecker-cli pipeline create Heretical-Solutions/Heretical-Framework \
   --var RELEASE_VERSION=0.1.0-alpha.1
 ```
 
-`validate.yaml` also supports cron but no automatic publication occurs. `publish.yaml` has no cron event and is manual-only. The publish step no longer uses a silent `when`/`evaluate` gate that could skip the only step and leave a run showing just the clone; the step always runs on the manual event and prints a `Publish pipeline: …` banner, and `eng/publish-github-packages.sh` enforces the `master` branch and a non-empty `RELEASE_VERSION` as loud failures. The publication script then requires that the version exactly match the coordinated manifest version, and the feed pre-check decides per package whether that version is new (publish) or already present (skip). An attempted publication on a non-master branch, with an unset version, or with a version that does not match the manifest is rejected, not silently published. See [Package versioning, dependencies, visibility, and retention](package-versioning.md) for choosing the next version and dependency constraints.
+`validate.yaml` also supports cron but no automatic publication occurs. `publish.yaml` has no cron event and its evaluate gate requires both manual/master and a non-empty `RELEASE_VERSION`. The step's `environment` exports that variable to the shell; `variables` alone would not do so. The publication script then requires that it exactly match the coordinated manifest version. An attempted publication on a non-master branch, with an unset version, or with a version that does not match the manifest is rejected, not silently published. See [Package versioning, dependencies, visibility, and retention](package-versioning.md) for choosing the next version and dependency constraints.
 
 The scoped `zone=local-checks` agent is trusted for developer builds, but ordinary validation containers do not receive the Docker socket. Publication secrets are repository-scoped and restricted to the manual event and pinned image.
 
@@ -170,9 +184,9 @@ eng/publish-github-packages.sh 0.1.0-alpha.1 --dry-run
 eng/publish-github-packages.sh 0.1.0-alpha.1 --confirm-publish
 ```
 
-The actual publication command requires the explicit `--confirm-publish` flag; it never reads interactive input, so a manual pipeline cannot hang on a prompt. The Woodpecker publish workflow supplies that flag. It uses `dotnet nuget push` against `https://nuget.pkg.github.com/Heretical-Solutions/index.json` with the classic PAT supplied through the protected `GITHUB_TOKEN` environment variable as the API key. The token is never printed or put in a URL. NuGet's user-level configuration supplies the feed settings (`/root/.nuget/NuGet/NuGet.Config` in CI, or an explicitly supplied local config); the PAT is used as the API key for authentication. Do not pass `--configfile`; `dotnet nuget push` does not support it. The publisher pre-checks the GitHub Packages feed for every manifest package before uploading and publishes only versions that are not already present; versions already published are skipped, and an immutable version is never overwritten. `--dry-run` prints a per-package `would publish` / `would skip` list and a `would-publish=N would-skip=M failed=K` summary; it queries the live feed when a `read:packages` credential is available, and offline (no credential) it warns and marks the summary `(feed state unverified)`.
+The actual publication command requires the explicit `--confirm-publish` flag; it never reads interactive input, so a manual pipeline cannot hang on a prompt. The Woodpecker publish workflow supplies that flag. It uses `dotnet nuget push` against `https://nuget.pkg.github.com/Heretical-Solutions/index.json` with the classic PAT supplied through the protected `GITHUB_TOKEN` environment variable as the API key. The token is never printed or put in a URL. NuGet's user-level configuration supplies the feed settings (`/root/.nuget/NuGet/NuGet.Config` in CI, or an explicitly supplied local config); the PAT is used as the API key for authentication. Do not pass `--configfile`; `dotnet nuget push` does not support it. A duplicate existing package/version is a failure to investigate; do not delete/overwrite it automatically.
 
-Before any upload, the publication script rebuilds **every** package in the coordinated manifest fresh from the current approved commit (deleting any existing `.nupkg` for the version first, so a stale package can never be reused), runs the full-manifest inspection, and then emits the feed pre-check with the publish/skip summary; a non-dry-run invocation always runs `eng/release-preflight.sh` first. The former `--skip-preflight` option has been removed, so publication cannot bypass verification. `--allow-dirty` is accepted only with `--dry-run`.
+Before any upload, the publication script rebuilds **every** package in the coordinated manifest fresh from the current approved commit (deleting any existing `.nupkg` for the version first, so a stale package can never be reused) and runs the full-manifest inspection; a non-dry-run invocation always runs `eng/release-preflight.sh` first. The former `--skip-preflight` option has been removed, so publication cannot bypass verification. `--allow-dirty` is accepted only with `--dry-run`.
 
 ## 5. Post-publication verification
 
@@ -182,7 +196,7 @@ With a local ignored config containing a `read:packages` PAT:
 eng/verify-github-consumer.sh
 ```
 
-This restores from the actual GitHub feed (no local package source), validates the exact first-party dependency closure (derived at verification time by `eng/consumer-closure.py` from the consumer's `PackageReference` set walked through the module `ProjectReference` graph — not a hand-maintained list) over Allocations.Async, MVVM, SpacePartitioning, FloatingOrigin.DI, Frustum, Volumes, Grid, Culling, Particles, Networking.FileTransfer, ObjectPools.Interfaces, Collections, and Readline (with Readline.DI), and exercises their APIs. All twenty-three selected post-milestone IDs must already be published. The script verifies the exact package set in the consumer assets file; no `api.nuget.org` fallback is configured. The Woodpecker consumer step always runs on the manual event and prints a `Consumer pipeline: …` banner, and `eng/verify-github-consumer.sh` requires an explicit `RELEASE_VERSION` that matches the coordinated manifest — a mismatch, or a missing version in CI, is a loud error, and the script prints a `Consumer verification: …` start banner and a `Consumer summary: …` pass line. Consumer verification is read-only and needs no host-side tools.
+This restores from the actual GitHub feed (no local package source), validates the selected **34-package** closure for Allocations.Async, MVVM, SpacePartitioning, FloatingOrigin.DI, Frustum, Volumes, Grid, Culling, Particles, Networking.FileTransfer, ObjectPools.Interfaces, Collections, and Readline (with Readline.DI), and exercises their APIs. All twenty-three selected post-milestone IDs must already be published. The script verifies the exact package set in the consumer assets file; no `api.nuget.org` fallback is configured.
 
 Also open the organization package page:
 
@@ -201,13 +215,11 @@ Initially publish every accepted package together at the same version. This avoi
 5. Publish only the reviewed train; verify a real GitHub consumer.
 6. Tag/release separately if desired; the current scripts deliberately do not create Git tags or GitHub releases.
 
-The publish run is version-aware: for each manifest package it publishes the requested version when the feed does not already have it, and skips the package when that exact version is already published. Because the coordinated train shares one version, a coordinated bump (`eng/set-release-version.py <next-version> --write`, then a reviewed commit) makes every package new in a single run, while a re-run of the same version simply skips everything already published—so there is no per-package bookkeeping and no risk of a duplicate immutable upload. Preview the exact publish/skip set for the current feed with `eng/publish-github-packages.sh <version> --dry-run`.
-
 If independent package versions are introduced later, dependent packages must be rebuilt, retested, and explicitly updated to compatible version ranges rather than silently inheriting old dependency constraints.
 
 ## 7. Publication completion checklist
 
-- [ ] The run's `Publish summary` matches the manifest: every intended package was either published or skipped as already-published, and any delta (a package new since the last train) is accounted for.
+- [ ] All explicitly approved intended `.nupkg` uploads succeeded; a full-train release count matches the current 123-package manifest, and any delta publication has its own reviewed ID list.
 - [ ] Every package/version exists exactly once on GitHub with no unexpected replacement.
 - [ ] Each package is connected to the Framework repository and has the intended visibility.
 - [ ] `eng/verify-github-consumer.sh` passed against the real feed.

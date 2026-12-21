@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.FlowPipeline/HereticalSolutions.FlowPipeline.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.FlowPipeline.Persistence/HereticalSolutions.FlowPipeline.Persistence.csproj" />
+    <ProjectReference Include="../../../FlowPipeline.Interfaces/src/HereticalSolutions.FlowPipeline.Interfaces/HereticalSolutions.FlowPipeline.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

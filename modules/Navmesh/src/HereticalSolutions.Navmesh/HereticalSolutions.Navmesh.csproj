@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Navmesh</AssemblyName>
+    <RootNamespace>HereticalSolutions.Navmesh</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Navmesh</PackageId>
+    <Description>Engine-independent navmesh and pathfinding core for Heretical Framework: the Recast/DotRecast navmesh builder (voxelization, per-source area stamping, polygon and detail mesh extraction, off-mesh links), the pure-data baked-navmesh result, the Detour-backed queryable navmesh (snap, tile-data encode/decode), and the stateless Detour pathfinder (corridor search, straight path, area mask and per-area costs, off-mesh legs).</Description>
+    <PackageTags>heretical;navmesh;pathfinding;recast;detour;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves some public members undocumented (the
+         RecastNavmesh/PathResult/DetourNavmesh/DetourPathfinder data and
+         interface-implementation members and several constructors); the
+         imported sources are preserved without rewriting (the
+         InputManagement/Audio.Drivers.SDL2 precedent), so the
+         missing-documentation diagnostic is suppressed. See the module
+         dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Navmesh.Interfaces/src/HereticalSolutions.Navmesh.Interfaces/HereticalSolutions.Navmesh.Interfaces.csproj" />
+    <ProjectReference Include="../../../Pathfinding.Navmesh.Interfaces/src/HereticalSolutions.Pathfinding.Navmesh.Interfaces/HereticalSolutions.Pathfinding.Navmesh.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <PackageReference Include="DotRecast.Core" />
+    <PackageReference Include="DotRecast.Recast" />
+    <PackageReference Include="DotRecast.Detour" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The re-hosted DetourPathfinderTests fixture asserts on the internal
+         DetourNavmesh._nativeBuildCount regression-guard counter (source
+         behavior preserved); the test assembly is the only friend. -->
+    <InternalsVisibleTo Include="HereticalSolutions.Navmesh.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

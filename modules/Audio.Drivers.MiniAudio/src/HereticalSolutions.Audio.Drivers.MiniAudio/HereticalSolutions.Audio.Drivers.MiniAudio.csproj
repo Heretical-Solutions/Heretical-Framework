@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Audio.Drivers.MiniAudio</AssemblyName>
+    <RootNamespace>HereticalSolutions.Audio.Drivers.MiniAudio</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Audio.Drivers.MiniAudio</PackageId>
+    <Description>MiniAudio playback driver for Heretical Framework: a from-scratch P/Invoke binding over the miniaudio C library with probe-based engine initialization, file/PCM playback, spatial voice control, and engine-listener pose routing. The native library is a tracked binary under lib/miniaudio (not carried in the package); the driver reports not-initialized when the native library is not loadable.</Description>
+    <PackageTags>heretical;audio;miniaudio;driver;native</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Audio.Core/src/HereticalSolutions.Audio.Core/HereticalSolutions.Audio.Core.csproj" />
+    <ProjectReference Include="../../../Audio.Interfaces/src/HereticalSolutions.Audio.Interfaces/HereticalSolutions.Audio.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

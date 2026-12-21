@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.AnimationRetargeting.ImGui</AssemblyName>
+    <RootNamespace>HereticalSolutions.AnimationRetargeting.ImGui</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.AnimationRetargeting.ImGui</PackageId>
+    <Description>Engine-independent ImGui.NET retargeting-workbench content: the headless workbench state and bookkeeping (tab state machine, pass list, curves tab, confidence colors, validation summary), the engine-free IWorkbenchCommands intent contract, and the workbench tab rendering (skeletons, tracks, mapping, passes, curves, bake, validation) behind the landed HereticalSolutions.AnimationRetargeting contracts. Pure C# + ImGui.NET; no engine dependency.</Description>
+    <PackageTags>heretical;animationretargeting;retargeting;imgui;workbench;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../AnimationRetargeting.Interfaces/src/HereticalSolutions.AnimationRetargeting.Interfaces/HereticalSolutions.AnimationRetargeting.Interfaces.csproj" />
+    <ProjectReference Include="../../../AnimationRetargeting/src/HereticalSolutions.AnimationRetargeting/HereticalSolutions.AnimationRetargeting.csproj" />
+    <PackageReference Include="ImGui.NET" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

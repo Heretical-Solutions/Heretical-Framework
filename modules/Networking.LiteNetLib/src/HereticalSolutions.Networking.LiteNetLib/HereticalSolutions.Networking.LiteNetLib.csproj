@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Networking.LiteNetLib</AssemblyName>
+    <RootNamespace>HereticalSolutions.Networking.LiteNetLib</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Networking.LiteNetLib</PackageId>
+    <Description>Engine-independent LiteNetLib reliable-UDP transport adapter: the delivery-intent mapper, the length-prefixed UTF-8 packet-id header parser, the host/client transport adapter with its pooled event queue and connection registry, the NetPeer-backed transport connection, and the pooled mutable transport event.</Description>
+    <PackageTags>heretical;networking;litenetlib;transport;udp;netcode;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves all six public types undocumented; the
+         imported sources are preserved verbatim without rewriting (the
+         Networking.Interfaces and InputManagement.Interfaces precedents), so
+         the missing-documentation diagnostic is suppressed. See the module
+         dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Networking.Interfaces/src/HereticalSolutions.Networking.Interfaces/HereticalSolutions.Networking.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <PackageReference Include="LiteNetLib" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

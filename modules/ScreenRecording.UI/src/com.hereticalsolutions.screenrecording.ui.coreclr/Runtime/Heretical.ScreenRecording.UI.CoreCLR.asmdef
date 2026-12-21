@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.ScreenRecording.UI.CoreCLR",
+    "rootNamespace": "HereticalSolutions.ScreenRecording.UI",
+    "references": [
+        "Heretical.ScreenRecording.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.ScreenRecording.Interfaces.dll",
+        "ImGuiNET.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.ScreenRecording.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.ScreenRecording.Editor",
+    "references": [
+        "Heretical.ScreenRecording.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.ScreenRecording.Encoder.FFmpeg.dll",
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

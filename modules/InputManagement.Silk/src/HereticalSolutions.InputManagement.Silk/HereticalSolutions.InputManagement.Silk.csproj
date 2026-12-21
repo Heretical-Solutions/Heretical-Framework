@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.InputManagement.Silk</AssemblyName>
+    <RootNamespace>HereticalSolutions.InputManagement.Silk</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.InputManagement.Silk</PackageId>
+    <Description>Engine-independent Silk.NET SDL input backend for Heretical Framework: SDL2 gamepad detection with hot-plug and dynamic source enumeration, haptic/LED output devices, optional keyboard/mouse capture under the device-class filter, and timestamped event drain through the thread-safe input queue.</Description>
+    <PackageTags>heretical;input;inputmanagement;sdl;silk;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves the two public constructors
+         (SDLGamepadDevice, SilkSDLInputBackend) undocumented; the imported
+         sources are preserved without rewriting (the Audio.Drivers.SDL2
+         precedent), so the missing-documentation diagnostic is suppressed.
+         See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Silk.NET.SDL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../InputManagement/src/HereticalSolutions.InputManagement/HereticalSolutions.InputManagement.csproj" />
+    <ProjectReference Include="../../../InputManagement.Interfaces/src/HereticalSolutions.InputManagement.Interfaces/HereticalSolutions.InputManagement.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

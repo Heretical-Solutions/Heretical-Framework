@@ -1,5 +1,0 @@
-var namespace_heretical_solutions_1_1_persistence_1_1_builders =
-[
-    [ "SerializationCommandBuilder", "class_heretical_solutions_1_1_persistence_1_1_builders_1_1_serialization_command_builder.html", "class_heretical_solutions_1_1_persistence_1_1_builders_1_1_serialization_command_builder" ],
-    [ "SerializationCommandBuilderContext", "class_heretical_solutions_1_1_persistence_1_1_builders_1_1_serialization_command_builder_context.html", "class_heretical_solutions_1_1_persistence_1_1_builders_1_1_serialization_command_builder_context" ]
-];

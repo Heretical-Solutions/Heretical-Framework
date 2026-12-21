@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.DiligentScript.Lang/HereticalSolutions.DiligentScript.Lang.csproj" />
+    <ProjectReference Include="../../../DiligentScript.VM/src/HereticalSolutions.DiligentScript.Bytecode/HereticalSolutions.DiligentScript.Bytecode.csproj" />
+    <ProjectReference Include="../../../DiligentScript.VM/src/HereticalSolutions.DiligentScript.VM/HereticalSolutions.DiligentScript.VM.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SampleScript1.ds" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

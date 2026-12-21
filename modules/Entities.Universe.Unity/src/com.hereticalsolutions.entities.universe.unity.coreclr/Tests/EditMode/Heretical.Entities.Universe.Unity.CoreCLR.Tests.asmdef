@@ -1,0 +1,30 @@
+{
+    "name": "Heretical.Entities.Universe.Unity.CoreCLR.Tests",
+    "rootNamespace": "",
+    "references": [
+        "Heretical.Entities.Universe.Unity.CoreCLR",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "HereticalSolutions.Entities.Interfaces.dll",
+        "HereticalSolutions.Entities.Universe.Interfaces.dll",
+        "HereticalSolutions.Entities.Multiworld.dll",
+        "HereticalSolutions.Entities.ArchECS.dll",
+        "HereticalSolutions.Entities.dll",
+        "Arch.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

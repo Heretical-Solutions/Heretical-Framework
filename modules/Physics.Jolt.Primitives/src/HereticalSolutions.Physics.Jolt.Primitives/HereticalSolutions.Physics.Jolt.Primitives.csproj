@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Physics.Jolt.Primitives</AssemblyName>
+    <RootNamespace>HereticalSolutions.Physics.Jolt</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Physics.Jolt.Primitives</PackageId>
+    <Description>Engine-independent Jolt Physics primitives over the official JoltPhysicsSharp bindings: the physics engine lifecycle over Jolt's PhysicsSystem and job system, the box/capsule/cylinder/mesh/compound collision-shape wrappers, the rigid-body wrapper, and the raycast/overlap query extensions with their hit result.</Description>
+    <PackageTags>heretical physics jolt joltphysics unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve the imported sources without rewriting them: no /// docs in the
+         source snapshot, and the source's single nullable annotation predates the
+         product-wide Nullable-disabled policy (Directory.Build.props). The
+         unused-field diagnostics cover the source's placeholder JoltRigidBody
+         logger/engine fields. See the module dossier for the full record. -->
+    <NoWarn>$(NoWarn);CS1591;CS8632;CS0169;CS0414</NoWarn>
+    <IsPackable>true</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Physics.Jolt.Interfaces/src/HereticalSolutions.Physics.Jolt.Interfaces/HereticalSolutions.Physics.Jolt.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <PackageReference Include="JoltPhysicsSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

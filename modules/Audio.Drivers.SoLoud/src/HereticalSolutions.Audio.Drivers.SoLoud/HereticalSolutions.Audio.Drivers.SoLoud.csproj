@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Audio.Drivers.SoLoud</AssemblyName>
+    <RootNamespace>HereticalSolutions.Audio.Drivers.SoLoud</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Audio.Drivers.SoLoud</PackageId>
+    <Description>SoLoud audio driver for Heretical Framework: the Sharploud-backed SoLoudDriver (3D positional playback, Doppler, min/max distance, attenuation models), driver-owned buffers and streaming buffers with Core-decoder format probing, sources, voices, listener, and explicit native-handle teardown. Degrades cleanly where the native library is absent.</Description>
+    <PackageTags>heretical;audio;soloud;sharploud;spatial;driver;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;MSB3246</NoWarn>
+    <IsPackable>true</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Sharploud" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Audio.Core/src/HereticalSolutions.Audio.Core/HereticalSolutions.Audio.Core.csproj" />
+    <ProjectReference Include="../../../Audio.Interfaces/src/HereticalSolutions.Audio.Interfaces/HereticalSolutions.Audio.Interfaces.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

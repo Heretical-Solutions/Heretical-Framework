@@ -1,0 +1,23 @@
+{
+  "name": "com.hereticalsolutions.profiling.unity.visualization",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Profiling.Unity.Visualization (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR Dear ImGui visualization for the Heretical Framework Profiling stack: ProfilingContent (CPU-marker ImGui drawable — backend status, frame-time graph, sortable/filterable marker table with GC-allocation highlighting), MemoryProfilingContent (memory ImGui drawable — memory/GC stats, 2-second history graphs, sortable type table, snapshot list) over the HereticalSolutions.Profiling.Interfaces memory surface, and ProfilingOverlayRenderer (the AImGuiScreenspaceOverlayGPURenderer screenspace-overlay host with a configurable toggle key, default F1). The HereticalSolutions.Profiling.Interfaces, HereticalSolutions.DearImGui, and HereticalSolutions.Logging.Interfaces NuGet packages are consumed at project level first (Option-C); the com.hereticalsolutions.dearimgui.unity.coreclr and com.hereticalsolutions.logging.unity.coreclr runtime adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "profiling",
+    "profiler",
+    "imgui",
+    "dearimgui",
+    "visualization",
+    "overlay",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

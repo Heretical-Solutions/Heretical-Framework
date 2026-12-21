@@ -1,0 +1,22 @@
+{
+  "name": "com.hereticalsolutions.meshgeneration.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.MeshGeneration.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework mesh-generation stack: the procedural MonoBehaviour components (primitive generation via MeshFactory, spline sweep with circular profiles, ribbon, spline-path deformation, and FFD lattice deformation with a scene-view lattice-handle editor) and the engine-agnostic MeshData <-> UnityEngine.Mesh converter, plus the scene-view lattice editor and the mesh-baking/GameObject-creation editor utilities. The agnostic HereticalSolutions.MeshGeneration.Interfaces, HereticalSolutions.MeshGeneration, HereticalSolutions.Splines.Interfaces, and HereticalSolutions.Math NuGet packages are consumed at project level first (Option-C; Math is also a transitive dependency of the mesh-generation stack); the com.hereticalsolutions.splines.unity.coreclr runtime adapter is a declared co-install dependency (SplineComponent, the base class referenced by the spline-consuming components) and the com.hereticalsolutions.math.unity.coreclr runtime adapter is a declared co-install dependency (the Unity <-> System.Numerics conversions); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "mesh",
+    "procedural",
+    "mesh-generation",
+    "lattice",
+    "ribbon",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.splines.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.math.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

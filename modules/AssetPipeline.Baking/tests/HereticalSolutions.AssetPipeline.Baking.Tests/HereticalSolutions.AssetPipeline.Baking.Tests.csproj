@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.AssetPipeline.Baking/HereticalSolutions.AssetPipeline.Baking.csproj" />
+    <ProjectReference Include="../../../AssetPipeline.Interfaces/src/HereticalSolutions.AssetPipeline.Interfaces/HereticalSolutions.AssetPipeline.Interfaces.csproj" />
+    <ProjectReference Include="../../../AssetPipeline.Archives/src/HereticalSolutions.AssetPipeline.Archives/HereticalSolutions.AssetPipeline.Archives.csproj" />
+    <ProjectReference Include="../../../AssetPipeline.Processing/src/HereticalSolutions.AssetPipeline.Processing/HereticalSolutions.AssetPipeline.Processing.csproj" />
+    <ProjectReference Include="../../../AssetPipeline.Runtime/src/HereticalSolutions.AssetPipeline.Runtime/HereticalSolutions.AssetPipeline.Runtime.csproj" />
+    <ProjectReference Include="../../../AssetPipeline.Tracking/src/HereticalSolutions.AssetPipeline.Tracking/HereticalSolutions.AssetPipeline.Tracking.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,0 @@
-var class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_adoption_1_1_factories_1_1_adoption_decorator_pool_factory =
-[
-    [ "BuildAdoptionDecoratorAsyncLeasePool< T >", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_adoption_1_1_factories_1_1_adoption_decorator_pool_factory.html#a8bbdef0fcea8d165e42ae841936f9f76", null ],
-    [ "BuildAdoptionDecoratorLeasePool< T >", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_adoption_1_1_factories_1_1_adoption_decorator_pool_factory.html#a8c3c95ca372db540f5af17e4bde60393", null ]
-];

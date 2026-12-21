@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Networking.Relevance/HereticalSolutions.Networking.Relevance.csproj" />
+    <ProjectReference Include="../../../Networking.LiteEntitySystem/src/HereticalSolutions.Networking.LiteEntitySystem/HereticalSolutions.Networking.LiteEntitySystem.csproj" />
+    <ProjectReference Include="../../../Networking.Relevance.Interfaces/src/HereticalSolutions.Networking.Relevance.Interfaces/HereticalSolutions.Networking.Relevance.Interfaces.csproj" />
+    <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Universe.Interfaces/HereticalSolutions.Entities.Universe.Interfaces.csproj" />
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Multiworld/HereticalSolutions.Entities.Multiworld.csproj" />
+    <ProjectReference Include="../../../Entities.ArchECS/src/HereticalSolutions.Entities.ArchECS/HereticalSolutions.Entities.ArchECS.csproj" />
+  </ItemGroup>
+</Project>

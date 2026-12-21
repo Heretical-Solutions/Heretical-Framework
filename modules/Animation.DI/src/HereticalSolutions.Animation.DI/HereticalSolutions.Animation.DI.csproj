@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Animation.DI</AssemblyName>
+    <RootNamespace>HereticalSolutions.Animation.DI</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Animation.DI</PackageId>
+    <Description>Optional dependency-injection composition for the Heretical Framework Animation module: a binder that registers the animation clip library and the clip/timeline text serializer as singletons.</Description>
+    <PackageTags>heretical;animation;dependency-injection;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves the imported binder's Bind implementation
+         undocumented; the imported source is preserved without rewriting (the
+         IK.DI and Splines.DI precedents), so the missing-documentation
+         diagnostic is suppressed. See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Animation/src/HereticalSolutions.Animation/HereticalSolutions.Animation.csproj" />
+    <ProjectReference Include="../../../Animation.Interfaces/src/HereticalSolutions.Animation.Interfaces/HereticalSolutions.Animation.Interfaces.csproj" />
+    <ProjectReference Include="../../../DI.Interfaces/src/HereticalSolutions.DI.Interfaces/HereticalSolutions.DI.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

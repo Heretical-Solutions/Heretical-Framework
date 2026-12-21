@@ -1,0 +1,20 @@
+{
+    "name": "Heretical.WorldStreaming.Unity.CoreCLR.Samples.Monorail",
+    "rootNamespace": "",
+    "references": [
+        "Heretical.WorldStreaming.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.WorldStreaming.Interfaces.dll",
+        "HereticalSolutions.WorldStreaming.dll",
+        "HereticalSolutions.SpacePartitioning.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

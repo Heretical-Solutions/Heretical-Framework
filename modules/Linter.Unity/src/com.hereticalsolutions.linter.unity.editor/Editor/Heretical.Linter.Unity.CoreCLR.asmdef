@@ -1,0 +1,27 @@
+{
+    "name": "Heretical.Linter.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Linter.Unity.Editor",
+    "references": [
+        "Heretical.Logging.Unity.CoreCLR",
+        "Heretical.Persistence.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Logging.Persistence.dll",
+        "HereticalSolutions.Linter.dll",
+        "HereticalSolutions.Persistence.Interfaces.dll",
+        "HereticalSolutions.Persistence.dll",
+        "HereticalSolutions.Repositories.Interfaces.dll",
+        "HereticalSolutions.Repositories.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,24 @@
+{
+    "name": "Heretical.DearImGui.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.DearImGui.Unity.Editor",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR",
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.DearImGui.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "ImGuiNET.dll",
+        "Silk.NET.SDL.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.AssetPipeline.VFS.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.AssetPipeline.VFS</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.AssetPipeline.VFS.Interfaces</PackageId>
+    <Description>Engine-independent contracts for Heretical Framework virtual file systems: the read-only and mutable VFS surfaces, VFS persistence, and the dentry, header, and inode metadata contracts.</Description>
+    <PackageTags>heretical;asset-pipeline;virtual-file-system;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

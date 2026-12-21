@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Logging.Persistence</AssemblyName>
+    <RootNamespace>HereticalSolutions.Logging</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Logging.Persistence</PackageId>
+    <Description>File-sink persistence integration for Heretical Framework logging: a file log sink and its persistence factory, writing log entries as raw appended text lines through the persistence stack.</Description>
+    <PackageTags>heretical;logging;persistence;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Persistence.Interfaces/src/HereticalSolutions.Persistence.Interfaces/HereticalSolutions.Persistence.Interfaces.csproj" />
+    <ProjectReference Include="../../../Persistence/src/HereticalSolutions.Persistence/HereticalSolutions.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

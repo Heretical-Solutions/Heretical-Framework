@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "FreeTypeSharp": {
+        "type": "Direct",
+        "requested": "[3.0.1, 3.0.1]",
+        "resolved": "3.0.1",
+        "contentHash": "XRdbJhPAg94NI0xN0PczfIP7oSV/sA8hpbuWqtW/uR4ZM03v29OlxUONT7XS291rUTLsshoiMWG8ijeIUEvdkw=="
+      },
+      "MSDF-Sharp.Core": {
+        "type": "Direct",
+        "requested": "[1.0.2, 1.0.2]",
+        "resolved": "1.0.2",
+        "contentHash": "slr8SeGhYVcep1lOTuVYk66trLrmO5+Dh4vqfpf7/rz7aWGWaYzlVHl+6NXm5QoR2umpz9MBa34lTa4pepUpSg=="
+      },
+      "hereticalsolutions.msdf": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.MSDF.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.msdf.interfaces": {
+        "type": "Project"
+      }
+    }
+  }
+}

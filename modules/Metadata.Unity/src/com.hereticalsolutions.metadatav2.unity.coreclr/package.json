@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.metadatav2.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.MetadataV2.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework MetadataV2 stack: the inspector-authored MetadataBehaviour container that materializes serialized assembly-qualified type-name entries into a TypeKeyedMetadata on Initialize. The agnostic HereticalSolutions.Metadata.Interfaces and HereticalSolutions.Metadata NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "metadata",
+    "metadatav2",
+    "monobehaviour",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

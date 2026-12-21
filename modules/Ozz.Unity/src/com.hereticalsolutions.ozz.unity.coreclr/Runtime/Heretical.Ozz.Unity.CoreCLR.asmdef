@@ -1,0 +1,16 @@
+{
+    "name": "Heretical.Ozz.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Ozz.Runtime",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Ozz.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,21 @@
+{
+  "name": "com.hereticalsolutions.audio.controlboard.unity.imgui",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Audio.ControlBoard.Unity.ImGui (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework audio ControlBoard stack: the engine-free Dear ImGui debug renderer (driver stats, live bus tree with volumes/mute/solo, RTPC sliders - a POCO over IControlBoard hosted via any IImGuiWindowDrawable host). The agnostic HereticalSolutions.Audio NuGet packages and the ImGui.NET binding are consumed at project level first (Option-C; ImGui.NET arrives through the HereticalSolutions.DearImGui dependency closure); the com.hereticalsolutions.audio.controlboard.unity.coreclr (the AudioBootstrap singleton and the board the renderer reads) and com.hereticalsolutions.dearimgui.unity.coreclr (the Dear ImGui drawable host) UPM adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "audio",
+    "controlboard",
+    "imgui",
+    "debug",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.audio.controlboard.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

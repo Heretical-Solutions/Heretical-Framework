@@ -27,8 +27,15 @@ published package payload.
 - The pin carries **no** `.asmdef` for `Logging.Unity`; the assembly definition
   `Heretical.Logging.Unity.CoreCLR` is authored fresh per the D-095 convention with
   `overrideReferences` + `precompiledReferences` to the two projected dependency DLLs.
-- Dependency packages are projections of the exact reviewed nupkgs declared in
-  `eng/unity-registry/logging-dependencies.lock.json`, built by `eng/pack-upm-registry.py`.
+- The agnostic core is **not** vendored. The consuming project installs the
+  `HereticalSolutions.Logging` and `HereticalSolutions.Logging.Interfaces` NuGet
+  packages at the project level first (native MSBuild NuGet), then this adapter;
+  the asmdef `precompiledReferences` resolve against the project-provided DLLs via
+  the generated `ReferencePath` bridge (`eng/unity-nuget-reference-path.py`,
+  `docs/migration/upm-distribution.md` §9). The former projected dependency packages
+  `com.hereticalsolutions.dependencies.logging` and
+  `com.hereticalsolutions.dependencies.logging-interfaces` and the vendored
+  `Runtime/Plugins/Managed/` DLLs are removed (D-105).
 
 ## Build/test boundary
 

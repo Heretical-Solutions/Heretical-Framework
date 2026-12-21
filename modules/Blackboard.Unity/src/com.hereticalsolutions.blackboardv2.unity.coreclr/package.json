@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.blackboardv2.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.BlackboardV2.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework BlackboardV2 stack: the inspector-authored BlackboardBehaviour host (entry materialization with hierarchy inheritance), carrier/reference blackboard synchronization, latching condition triggers over the board change notifications, the serialized entry/condition value surfaces, and the carrier contracts. The agnostic HereticalSolutions.Blackboard.Interfaces and HereticalSolutions.Blackboard NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "blackboard",
+    "blackboardv2",
+    "monobehaviour",
+    "triggers",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

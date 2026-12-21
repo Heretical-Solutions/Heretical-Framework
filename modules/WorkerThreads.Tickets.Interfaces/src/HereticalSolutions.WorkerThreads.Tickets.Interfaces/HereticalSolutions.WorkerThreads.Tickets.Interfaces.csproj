@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.WorkerThreads.Tickets.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.WorkerThreads.Tickets</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.WorkerThreads.Tickets.Interfaces</PackageId>
+    <Description>Engine-independent contracts for Heretical Framework worker-thread ticket processing: the job-ticket and read-only ticket contracts, the ticket-worker contract, the worker-thread controller contract over the resource-handle registry, and the ticket status and worker-thread state enums.</Description>
+    <PackageTags>heretical;workerthreads;worker-threads;tickets;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot carries no XML documentation on any public
+         type or member (all six files are bare declarations); the imported
+         sources are preserved byte-identical without rewriting (the
+         InputManagement.Interfaces and AssetPipeline.ResourceHandling.
+         Interfaces precedent), so the missing-documentation diagnostic is
+         suppressed. See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../AssetPipeline.ResourceHandling/src/HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces/HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

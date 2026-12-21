@@ -1,0 +1,20 @@
+{
+    "name": "Heretical.Ozz.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Ozz.Unity.Editor",
+    "references": [
+        "Heretical.Ozz.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Ozz.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

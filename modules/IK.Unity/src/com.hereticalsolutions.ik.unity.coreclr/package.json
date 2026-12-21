@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.ik.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.IK.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework inverse kinematics stack: the AIKSolverComponent base driver (chain state, goal source, drive modes, gizmos, synchronization tick), the FABRIK/CCD/damped-least-squares/gradient-descent/two-bone solver components over the engine-independent IK solvers, the 2D planar chain solver, the IK joint authoring component with hinge/ball-and-socket constraint gizmos, and the editor-side Tentacles playground migration tools. The consuming project installs the HereticalSolutions.IK.Interfaces, HereticalSolutions.IK, HereticalSolutions.Math, and HereticalSolutions.Synchronization.Interfaces NuGet packages at the project level first (native MSBuild NuGet), then this adapter; the asmdef precompiledReferences resolve against the project-provided DLLs via the generated ReferencePath bridge (docs/migration/upm-distribution.md \u00a79). The com.hereticalsolutions.math.unity.coreclr runtime adapter is a declared co-install dependency (the Unity <-> System.Numerics conversions); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "ik",
+    "inverse-kinematics",
+    "fabrik",
+    "ccd",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.math.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

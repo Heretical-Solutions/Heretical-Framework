@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.Pathfinding.Navmesh.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Pathfinding.Navmesh.Unity",
+    "references": [
+        "Heretical.Navmesh.Unity.CoreCLR",
+        "Heretical.Logging.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Navmesh.dll",
+        "HereticalSolutions.Pathfinding.Navmesh.Interfaces.dll",
+        "HereticalSolutions.Logging.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

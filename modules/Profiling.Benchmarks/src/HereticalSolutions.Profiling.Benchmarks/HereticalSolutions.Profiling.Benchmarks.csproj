@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Profiling.Benchmarks</AssemblyName>
+    <RootNamespace>HereticalSolutions.Profiling.Benchmarks</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Profiling.Benchmarks</PackageId>
+    <Description>Discovers benchmark-candidate methods across loaded assemblies by attribute name (the BenchmarkDotNet [Benchmark] convention) for a benchmark runner: pure managed BCL reflection, zero dependencies.</Description>
+    <PackageTags>heretical;profiling;benchmarks;benchmarkdotnet;discovery;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

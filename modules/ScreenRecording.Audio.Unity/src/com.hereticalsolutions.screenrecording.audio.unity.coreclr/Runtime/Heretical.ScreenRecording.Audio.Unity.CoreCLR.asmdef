@@ -1,0 +1,18 @@
+{
+    "name": "Heretical.ScreenRecordingV2.Audio.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.ScreenRecording.V2.Audio",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.ScreenRecording.Interfaces.dll",
+        "HereticalSolutions.ScreenRecording.dll",
+        "Unity.Collections.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

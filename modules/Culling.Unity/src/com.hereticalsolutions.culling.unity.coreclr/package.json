@@ -1,0 +1,18 @@
+{
+  "name": "com.hereticalsolutions.culling.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Culling.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework culling stack: the camera-to-CullingView snapshot builders (CameraCullingView), the serialized ICullable MonoBehaviour proxy (CullableProxy), the cull-result gizmo drawing helpers (CullingGizmos), and the CullingGroup MonoBehaviour host that evaluates a group against a camera-derived view and forwards its delta events (CullingGroupBehaviour). The engine-independent HereticalSolutions.Culling.Interfaces, HereticalSolutions.Culling, HereticalSolutions.Frustum.Interfaces, HereticalSolutions.Frustum, HereticalSolutions.Volumes.Interfaces and HereticalSolutions.SpacePartitioning.Interfaces NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies. The sibling com.hereticalsolutions.frustum.unity.coreclr adapter (CameraFrustumView) is consumed through an asmdef reference and must be installed alongside.",
+  "unity": "7000.0",
+  "keywords": [
+    "culling",
+    "visibility",
+    "camera",
+    "frustum",
+    "gizmos",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

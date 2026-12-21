@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.Profiling.Backends.Tracy/HereticalSolutions.Profiling.Backends.Tracy.csproj" />
+  </ItemGroup>
+
+  <!-- Deploy the tracked linux-x64 native into the test output so the
+       native-dependent tests exercise the real TracyClient on this RID via the
+       module resolver's application-directory probe. The condition keeps the
+       build working where the lib/ snapshot is absent; the native-dependent
+       tests then clean-skip (TracyNative.IsAvailable false). -->
+  <ItemGroup Condition="Exists('../../../../lib/tracy/0.11.1/runtimes/linux-x64/native/TracyClient.so')">
+    <None Include="../../../../lib/tracy/0.11.1/runtimes/linux-x64/native/TracyClient.so" Link="TracyClient.so" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

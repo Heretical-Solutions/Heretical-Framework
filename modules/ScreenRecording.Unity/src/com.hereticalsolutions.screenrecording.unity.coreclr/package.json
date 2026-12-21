@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.screenrecording.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.ScreenRecording.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR composition-root adapter for the Heretical Framework screen recording stack: the recording MonoBehaviour, the composer wiring (AsyncGPUReadback capture, AudioRenderer final-mix audio, shared clock, bounded queues, CFR pacing, and the FFmpeg muxing encoder), and main-thread pumping. The agnostic HereticalSolutions.ScreenRecording.Interfaces and HereticalSolutions.ScreenRecording NuGet packages and the HereticalSolutions.ScreenRecording.Encoder.FFmpeg backend are consumed at project level first (Option-C); the capture and audio UPM sub-adapters are co-installed at the consumer level. No UPM dependencies declared; no vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "screenrecording",
+    "ffmpeg",
+    "composition-root",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

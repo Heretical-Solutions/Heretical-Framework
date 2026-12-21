@@ -1,0 +1,36 @@
+-- SampleScript1 (DiligentLang port)
+-- Mirrors the Stanley sample: variables, arithmetic, cast+print, wait,
+-- async external calls, and an event round-trip.
+
+global a : int = 0
+
+-- Fire-and-forget: wait externally, then raise the event.
+async function raiseAfterDelay()
+    await WaitExternal(500)
+    emit OnExternalRaised
+end
+
+async function main()
+    -- a = 2 + 3
+    a = 2 + 3
+
+    -- cast to string and print
+    Log("a = " .. string(a))
+
+    -- wait 0.5 seconds internally
+    wait(0.5)
+
+    -- wait in an external async method (500 ms)
+    await WaitExternal(500)
+
+    -- concurrently start the raiser, then await its event and join it
+    local co = raiseAfterDelay()
+    await OnExternalRaised
+    await co
+
+    Log("done")
+    return a
+end
+
+local m = main()
+return await m

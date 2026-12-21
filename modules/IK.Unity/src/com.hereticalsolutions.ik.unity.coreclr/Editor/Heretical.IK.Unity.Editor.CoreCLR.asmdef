@@ -1,0 +1,20 @@
+{
+    "name": "Heretical.IK.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.IK.Unity.EditorTools",
+    "references": [
+        "Heretical.IK.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Math.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

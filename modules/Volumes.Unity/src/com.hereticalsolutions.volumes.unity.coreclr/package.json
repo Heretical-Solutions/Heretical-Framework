@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.volumes.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Volumes.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework volume stack: VolumeInstanceBehaviour scene placement/preview for the engine-agnostic volume instances (sphere/box/OBB/capsule/cylinder/plane shapes built from serialized parameters, registry register/unregister on enable/disable, transform sync), the engine-agnostic <-> UnityEngine value conversions (vectors, quaternions, bounds), and the VolumeDebugDraw gizmo helpers. The agnostic HereticalSolutions.Volumes.Interfaces, HereticalSolutions.Volumes and HereticalSolutions.SpacePartitioning.Interfaces NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "volumes",
+    "spatial",
+    "gizmos",
+    "conversions",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

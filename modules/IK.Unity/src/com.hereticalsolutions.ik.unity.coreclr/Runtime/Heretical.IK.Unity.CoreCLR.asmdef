@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.IK.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.IK.Unity",
+    "references": [
+        "Heretical.Math.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.IK.Interfaces.dll",
+        "HereticalSolutions.IK.dll",
+        "HereticalSolutions.Math.dll",
+        "HereticalSolutions.Synchronization.Interfaces.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

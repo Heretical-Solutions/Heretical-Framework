@@ -1,0 +1,23 @@
+{
+    "name": "Heretical.MeshGeneration.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.MeshGeneration.Unity",
+    "references": [
+        "Heretical.Splines.Unity.CoreCLR",
+        "Heretical.Math.Unity.CoreCLR",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.MeshGeneration.Interfaces.dll",
+        "HereticalSolutions.MeshGeneration.dll",
+        "HereticalSolutions.Splines.Interfaces.dll",
+        "HereticalSolutions.Math.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

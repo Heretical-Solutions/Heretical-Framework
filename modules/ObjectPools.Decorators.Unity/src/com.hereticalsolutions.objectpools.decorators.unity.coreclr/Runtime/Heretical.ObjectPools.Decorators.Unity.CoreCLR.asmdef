@@ -1,0 +1,19 @@
+{
+    "name": "Heretical.ObjectPools.Decorators.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.ObjectPools.Decorators.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.ObjectPools.Decorators.dll",
+        "HereticalSolutions.ObjectPools.dll",
+        "HereticalSolutions.ObjectPools.Interfaces.dll",
+        "HereticalSolutions.Builders.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

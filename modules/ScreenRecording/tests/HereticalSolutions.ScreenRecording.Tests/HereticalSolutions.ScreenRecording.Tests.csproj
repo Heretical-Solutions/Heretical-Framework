@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.ScreenRecording/HereticalSolutions.ScreenRecording.csproj" />
+    <ProjectReference Include="../../../ScreenRecording.Interfaces/src/HereticalSolutions.ScreenRecording.Interfaces/HereticalSolutions.ScreenRecording.Interfaces.csproj" />
+  </ItemGroup>
+</Project>

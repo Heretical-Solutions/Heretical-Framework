@@ -1,0 +1,21 @@
+{
+  "name": "com.hereticalsolutions.pathfinding.navmesh.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Pathfinding.Navmesh.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework pathfinding-over-navmesh stack: the NavmeshPathProvider plain-C# path provider (shared queryable navmesh + DetourPathfinder, sync/async path finding, snap), the PathfindingAgent scene-facing  MonoBehaviour (path requests + tick-based locomotion + gizmos), and the AgentLocomotion movement parameters. The consuming project installs the HereticalSolutions.Navmesh, HereticalSolutions.Pathfinding.Navmesh.Interfaces, and HereticalSolutions.Logging.Interfaces NuGet packages at the project level first (native MSBuild NuGet), then this adapter; the asmdef precompiledReferences resolve against the project-provided DLLs via the generated ReferencePath bridge (docs/migration/upm-distribution.md \u00a79). The com.hereticalsolutions.navmesh.unity.coreclr runtime adapter (the NavmeshSurface/bake layer this agent layer queries) and the com.hereticalsolutions.logging.unity.coreclr runtime adapter (the Unity debug logger factory) are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "pathfinding",
+    "navmesh",
+    "agent",
+    "locomotion",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.navmesh.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.FileTracking</AssemblyName>
+    <RootNamespace>HereticalSolutions.FileTracking</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.FileTracking</PackageId>
+    <Description>Engine-independent file tracking for Heretical Framework: FileSystemWatcher-based directory watching with per-path debouncing, SHA-256 hash-based change detection, JSON .gmeta metadata sidecars, configurable tracked/ignored rules, and an in-memory metadata cache.</Description>
+    <PackageTags>heretical;filetracking;filesystem;watcher;metadata;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves every public type and member
+         undocumented; the imported sources are preserved without rewriting
+         (the Persistence.JSON / InputManagement.Silk / MeshGeneration.IO
+         precedent), so the missing-documentation diagnostic is suppressed.
+         See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

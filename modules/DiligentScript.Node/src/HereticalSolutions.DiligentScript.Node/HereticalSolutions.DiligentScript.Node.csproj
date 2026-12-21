@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.DiligentScript.Node</AssemblyName>
+    <RootNamespace>HereticalSolutions.DiligentScript.Node</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.DiligentScript.Node</PackageId>
+    <Description>Engine-independent DiligentScript node-graph front-end: the serializable .dsnode graph model and JSON serializer, and the graph-to-bytecode compiler that emits DiligentScript programs through the VM environment manifest.</Description>
+    <PackageTags>heretical;diligentscript;node;graph;scripting;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve the imported source without requiring source-only comment changes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../DiligentScript.VM/src/HereticalSolutions.DiligentScript.Bytecode/HereticalSolutions.DiligentScript.Bytecode.csproj" />
+    <ProjectReference Include="../../../DiligentScript.VM/src/HereticalSolutions.DiligentScript.VM/HereticalSolutions.DiligentScript.VM.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

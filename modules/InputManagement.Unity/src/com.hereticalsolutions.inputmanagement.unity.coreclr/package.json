@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.inputmanagement.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.InputManagement.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework input-management stack: the legacy-Input backend (keyboard/mouse/touch logical devices over the timestamped event-drain contract), the new Input System backend (ENABLE_INPUT_SYSTEM-guarded, dormant unless the com.unity.inputsystem package is installed), the input-mode detector, the backend factory, and the InputManagerHost MonoBehaviour scene host that owns the manager, the Unity backend, and the optional Silk SDL gamepad/sensor backend. The engine-independent HereticalSolutions.InputManagement.Interfaces, HereticalSolutions.InputManagement, HereticalSolutions.InputManagement.Silk, and HereticalSolutions.Logging.Interfaces NuGet packages are consumed at project level first (Option-C); the com.hereticalsolutions.logging.unity.coreclr runtime adapter is a declared co-install dependency (LoggerFactoryUnity); this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "input",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

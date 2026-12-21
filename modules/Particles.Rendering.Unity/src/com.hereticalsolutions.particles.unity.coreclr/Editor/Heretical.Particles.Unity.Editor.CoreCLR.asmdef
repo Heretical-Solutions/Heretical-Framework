@@ -1,0 +1,22 @@
+{
+    "name": "Heretical.Particles.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Particles.Unity.Editor",
+    "references": [
+        "Heretical.Particles.Unity.CoreCLR",
+        "Heretical.Particles.Rendering.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Particles.Interfaces.dll",
+        "HereticalSolutions.Particles.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

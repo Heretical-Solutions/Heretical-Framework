@@ -1,0 +1,13 @@
+{
+  "name": "com.hereticalsolutions.quests.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "Heretical Quests (Unity CoreCLR)",
+  "description": "Unity 7 CoreCLR adapter for the engine-independent HereticalSolutions.Quests runtime: UnityQuestsFactory wires the quest/stage factories, repositories, and Unity logging into the framework quest managers, and QuestsSettings exposes the quest prototype database as a ScriptableObject. Install the HereticalSolutions.Quests NuGet package (with its first-party dependencies) at the project level first; no vendored DLLs.",
+  "unity": "7000.0",
+  "dependencies": {
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  },
+  "author": {
+    "name": "Heretical Solutions"
+  }
+}

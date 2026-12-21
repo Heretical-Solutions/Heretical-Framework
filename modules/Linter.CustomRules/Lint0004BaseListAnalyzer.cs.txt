@@ -1,0 +1,229 @@
+// ============================================================================
+// LINT0004: Base List Analyzer
+// ============================================================================
+//
+// PURPOSE:
+//   Ensures that class, struct, and interface declarations place their base
+//   types and type constraints on separate lines with proper indentation.
+//
+// RULE:
+//   - The colon (:) must be on its own line, indented one tab more than the type.
+//   - The first base type follows the colon on the same line (after ": ").
+//   - Each subsequent base type must be on its own line, indented to align
+//     with the first base type (one tab + two spaces more than the type).
+//   - Type constraints (where clauses) must each be on their own line,
+//     indented one tab more than the type.
+//
+// EXAMPLES:
+//
+//   BAD - Everything on one line:
+//       public class MyClass : BaseClass, IInterface1, IInterface2
+//
+//   GOOD - Each base type on its own line:
+//       public class MyClass
+//           : BaseClass,
+//             IInterface1,
+//             IInterface2
+//
+//   BAD - Constraint on same line as base type:
+//       public class MyClass<T> : IInterface where T : class
+//
+//   GOOD - Constraint on its own line:
+//       public class MyClass<T>
+//           : IInterface
+//           where T : class
+//
+//   OK - No base types (nothing to check):
+//       public class MyClass
+//
+// WHAT IS A BASE LIST:
+//   The base list is the part of a type declaration that specifies what
+//   the type inherits from. It comes after the colon (:) and includes:
+//   - Base classes (one optional)
+//   - Interfaces (zero or more)
+//
+//   Example: class MyClass : BaseClass, IInterface1, IInterface2
+//                                  ^-- Base list starts here
+//
+// WHAT ARE CONSTRAINT CLAUSES:
+//   Constraint clauses (where clauses) specify requirements for generic
+//   type parameters.
+//
+//   Example: class MyClass<T> where T : class, new()
+//                              ^-- Constraint clause
+//
+// ============================================================================
+
+using System.Collections.Immutable;
+using System.Linq;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Analyzes type declarations (class, struct, interface) to ensure
+	/// base types and constraints are placed on separate lines.
+	/// </summary>
+	[DiagnosticAnalyzer(LanguageNames.CSharp)]
+	public class Lint0004BaseListAnalyzer : DiagnosticAnalyzer
+	{
+		/// <summary>
+		/// Unique identifier for this diagnostic.
+		/// </summary>
+		public const string DiagnosticId = "LINT0004";
+
+		private static readonly string Title = "Base types and constraints should be on separate lines";
+		private static readonly string Message = "Base types, interfaces, and constraints must each be on their own line with proper indentation";
+		private const string Category = "Formatting";
+
+		/// <summary>
+		/// Defines the diagnostic: its ID, title, message, severity, etc.
+		/// </summary>
+		private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+			DiagnosticId, Title, Message, Category,
+			DiagnosticSeverity.Warning, isEnabledByDefault: true,
+			description: "Ensures class/struct/interface base types and type constraints are each on separate indented lines.");
+
+		/// <summary>
+		/// Returns the list of diagnostics this analyzer can produce.
+		/// </summary>
+		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
+
+		/// <summary>
+		/// Entry point for the analyzer. Registers for type declaration nodes.
+		/// </summary>
+		public override void Initialize(AnalysisContext context)
+		{
+			// Don't analyze generated code
+			context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+
+			// Allow concurrent analysis for better performance
+			context.EnableConcurrentExecution();
+
+			// Register to analyze class declarations
+			context.RegisterSyntaxNodeAction(AnalyzeType, SyntaxKind.ClassDeclaration);
+
+			// Register to analyze struct declarations
+			context.RegisterSyntaxNodeAction(AnalyzeType, SyntaxKind.StructDeclaration);
+
+			// Register to analyze interface declarations
+			context.RegisterSyntaxNodeAction(AnalyzeType, SyntaxKind.InterfaceDeclaration);
+		}
+
+		/// <summary>
+		/// Analyzes a type declaration (class, struct, or interface).
+		/// Called by Roslyn for every TypeDeclarationSyntax of the registered kinds.
+		/// 
+		/// Detection logic:
+		///   1. Check if the type has a base list (inherits from something)
+		///   2. Check if the colon and first base type are on the same line
+		///   3. If yes, report a diagnostic (they should be on separate lines)
+		///   4. Check that subsequent base types are on their own lines
+		///   5. Check constraint clauses for proper line placement
+		/// </summary>
+		private static void AnalyzeType(SyntaxNodeAnalysisContext ctx)
+		{
+			var type = (TypeDeclarationSyntax)ctx.Node;
+			var baseList = type.BaseList;
+
+			// If there's no base list or it has no types, nothing to check
+			// Example: "public class MyClass" — no inheritance, skip
+			if (baseList == null || baseList.Types.Count < 1) return;
+
+			// Get the line number of the colon token (:)
+			var colonLine = baseList.ColonToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// Get the line number of the first base type
+			var firstTypeLine = baseList.Types[0].GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// If the colon and first type are on the SAME line, report a diagnostic.
+			// The colon should be on its own line, with the first type following it.
+			//
+			// Example (needs fixing):
+			//   public class MyClass : BaseClass  <-- both on line 1 ← SAME LINE = violation
+			//
+			// Example (already correct):
+			//   public class MyClass    <-- type declaration (line 1)
+			//       : BaseClass         <-- colon on line 2, first type on line 2
+			if (colonLine == firstTypeLine)
+			{
+				// Colon and first type are on the same line — report a diagnostic
+				ctx.ReportDiagnostic(Diagnostic.Create(Rule, baseList.GetLocation()));
+			}
+
+			// Check that subsequent base types are on their own lines
+			for (int i = 1; i < baseList.Types.Count; i++)
+			{
+				var prevTypeLine = baseList.Types[i - 1].GetLocation().GetLineSpan().StartLinePosition.Line;
+				var currentTypeLine = baseList.Types[i].GetLocation().GetLineSpan().StartLinePosition.Line;
+
+				if (prevTypeLine == currentTypeLine)
+				{
+					// Two base types on the same line — report a diagnostic
+					ctx.ReportDiagnostic(Diagnostic.Create(Rule, baseList.Types[i].GetLocation()));
+				}
+			}
+
+			// Check constraint clauses for proper line placement
+			CheckConstraints(ctx, type);
+		}
+
+		/// <summary>
+		/// Checks if constraint clauses are on separate lines from base types.
+		/// 
+		/// Constraint clauses (where clauses) should be on their own lines,
+		/// not on the same line as the last base type.
+		/// 
+		/// Example (needs fixing):
+		///   public class MyClass<T>
+		///       : IInterface where T : class  <-- constraint on same line as base type
+		/// 
+		/// Example (correct):
+		///   public class MyClass<T>
+		///       : IInterface
+		///       where T : class               <-- constraint on its own line
+		/// </summary>
+		private static void CheckConstraints(SyntaxNodeAnalysisContext ctx, TypeDeclarationSyntax type)
+		{
+			var constraints = type.ConstraintClauses;
+
+			// If there are no constraints, nothing to check
+			if (constraints.Count == 0) return;
+
+			var baseList = type.BaseList;
+			int lastBaseLine;
+
+			if (baseList != null && baseList.Types.Count > 0)
+			{
+				// Get the line number of the last base type
+				lastBaseLine = baseList.Types.Last().GetLocation().GetLineSpan().StartLinePosition.Line;
+			}
+			else if (baseList != null)
+			{
+				// No types in base list, use colon line
+				lastBaseLine = baseList.ColonToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+			}
+			else
+			{
+				// No base list at all, use the type declaration line
+				lastBaseLine = type.GetLocation().GetLineSpan().StartLinePosition.Line;
+			}
+
+			// Check each constraint
+			foreach (var constraint in constraints)
+			{
+				var constraintLine = constraint.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+				// If the constraint is on the same line as the last base type, report a diagnostic
+				if (constraintLine == lastBaseLine)
+				{
+					ctx.ReportDiagnostic(Diagnostic.Create(Rule, constraint.GetLocation()));
+				}
+			}
+		}
+	}
+}

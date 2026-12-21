@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.BlockoutBrush/HereticalSolutions.BlockoutBrush.csproj" />
+  </ItemGroup>
+
+  <!-- linux-x64 Manifold native (tracked under lib/manifold/2.5.1/, manifest with source/
+       build provenance): copied next to the test assemblies so the ManifoldNET DllImport
+       ("manifoldc") resolves via default .NET probing and the 5 native-gated cross-backend
+       tests execute on linux-x64. Not carried in the package payload; consumers deploy the
+       file from lib/ next to their application or on the loader search path. -->
+  <ItemGroup>
+    <None Include="../../../../lib/manifold/2.5.1/runtimes/linux-x64/native/libmanifoldc.so"
+          Link="libmanifoldc.so"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

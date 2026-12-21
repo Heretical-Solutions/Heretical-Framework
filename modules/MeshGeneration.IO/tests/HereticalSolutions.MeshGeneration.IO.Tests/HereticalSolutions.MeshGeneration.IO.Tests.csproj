@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.MeshGeneration.IO/HereticalSolutions.MeshGeneration.IO.csproj" />
+    <ProjectReference Include="../../../MeshGeneration/src/HereticalSolutions.MeshGeneration/HereticalSolutions.MeshGeneration.csproj" />
+    <ProjectReference Include="../../../MeshGeneration.Interfaces/src/HereticalSolutions.MeshGeneration.Interfaces/HereticalSolutions.MeshGeneration.Interfaces.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math/HereticalSolutions.Math.csproj" />
+  </ItemGroup>
+</Project>

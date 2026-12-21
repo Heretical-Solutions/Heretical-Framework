@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Audio.Interfaces/src/HereticalSolutions.Audio.Interfaces/HereticalSolutions.Audio.Interfaces.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen/HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen.csproj" />
+    <ProjectReference Include="../../../Audio.Core/src/HereticalSolutions.Audio.Core/HereticalSolutions.Audio.Core.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+  <!--
+    The module's Resonance Audio native is a tracked repository binary (lib/, workspace
+    AGENTS.md section 6.4) that the package payload cannot carry. When the tracked
+    linux-x64 binary is present in this checkout, deploy it next to the test assembly so
+    the device-gated fixture exercises the real DSP path (DllImport "resonanceaudio"
+    resolves from the application directory); when absent, the fixture clean-skips via the
+    source's skip-if-unavailable pattern. Test-output deployment only - the native is never
+    packed into the module package.
+  -->
+  <ItemGroup Condition="Exists('../../../../lib/resonance-audio/2022.09/runtimes/linux-x64/native/libresonanceaudio.so')">
+    <None Include="../../../../lib/resonance-audio/2022.09/runtimes/linux-x64/native/libresonanceaudio.so" Link="libresonanceaudio.so">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

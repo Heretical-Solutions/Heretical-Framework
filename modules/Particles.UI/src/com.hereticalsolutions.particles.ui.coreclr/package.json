@@ -1,0 +1,21 @@
+{
+  "name": "com.hereticalsolutions.particles.ui.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Particles.UI (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework particle system stack: the engine-free Dear ImGui debug panel (transport buttons, live stats block, and collapsible module foldouts - a POCO over ParticleSystemBehaviour hosted via any IImGuiWindowDrawable host) and its worldspace GPU renderer component that ensures and wires the panel to a ParticleSystemBehaviour. The agnostic HereticalSolutions.Particles.Interfaces NuGet package and the ImGui.NET binding are consumed at project level first (Option-C; ImGui.NET arrives through the HereticalSolutions.DearImGui dependency closure); the com.hereticalsolutions.particles.unity.coreclr (the authoring behaviour the panel drives) and com.hereticalsolutions.dearimgui.unity.coreclr (the Dear ImGui drawable and worldspace renderer hosts) UPM adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies. No vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "particles",
+    "imgui",
+    "debug",
+    "ui",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.particles.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

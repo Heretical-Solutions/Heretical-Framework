@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.MSDF.Unity.ImGui.CoreCLR",
+    "rootNamespace": "HereticalSolutions.MSDF.Unity.ImGui",
+    "references": [
+        "Heretical.MSDFV2.Unity.CoreCLR",
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.MSDF.Interfaces.dll",
+        "HereticalSolutions.MSDF.dll",
+        "ImGuiNET.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

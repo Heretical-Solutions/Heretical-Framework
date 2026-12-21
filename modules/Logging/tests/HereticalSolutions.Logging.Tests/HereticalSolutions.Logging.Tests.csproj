@@ -11,5 +11,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/HereticalSolutions.Logging/HereticalSolutions.Logging.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Logging.Persistence/HereticalSolutions.Logging.Persistence.csproj" />
   </ItemGroup>
 </Project>

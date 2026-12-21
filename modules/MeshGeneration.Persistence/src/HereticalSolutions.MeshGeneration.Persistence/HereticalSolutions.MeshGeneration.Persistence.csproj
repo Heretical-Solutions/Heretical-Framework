@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.MeshGeneration.Persistence</AssemblyName>
+    <RootNamespace>HereticalSolutions.MeshGeneration.Persistence</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.MeshGeneration.Persistence</PackageId>
+    <Description>Engine-independent MeshData byte-array persistence for Heretical Framework: MeshData to byte[] round-trips over the Persistence package's MemoryStreamMedium, plus assimp in-memory import/export of mesh file content (OBJ, STL, PLY, glTF 2, FBX, Collada) on the byte array, over the MeshData interchange currency.</Description>
+    <PackageTags>heretical;meshgeneration;persistence;assimp;byte-array;memory-medium;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../MeshGeneration.Interfaces/src/HereticalSolutions.MeshGeneration.Interfaces/HereticalSolutions.MeshGeneration.Interfaces.csproj" />
+    <ProjectReference Include="../../../MeshGeneration.IO/src/HereticalSolutions.MeshGeneration.IO/HereticalSolutions.MeshGeneration.IO.csproj" />
+    <ProjectReference Include="../../../Persistence/src/HereticalSolutions.Persistence/HereticalSolutions.Persistence.csproj" />
+    <PackageReference Include="Silk.NET.Assimp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

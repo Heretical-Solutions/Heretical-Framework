@@ -1,0 +1,23 @@
+{
+  "name": "com.hereticalsolutions.memoryprofiling.unity.imgui",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.MemoryProfiling.Unity.ImGui (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR Dear ImGui memory-profiling UI: the MemoryProfilingContent ImGui drawable (live UnityEngine.Profiling.Profiler stats polling, GC generation counters, 2-second memory graphs, a sortable type table, and CLRMD heap snapshots behind the optional CLRMD_ENABLED define) and the MemoryProfilingRenderer screenspace-overlay GPU host with a configurable toggle key and auto-spawn. The HereticalSolutions.DearImGui and HereticalSolutions.Logging.Interfaces NuGet packages are consumed at project level first (Option-C); the com.hereticalsolutions.dearimgui.unity.coreclr and com.hereticalsolutions.logging.unity.coreclr runtime adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "memory",
+    "profiling",
+    "profiler",
+    "imgui",
+    "dearimgui",
+    "clrmd",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

@@ -1,0 +1,145 @@
+// ============================================================================
+// LINT0003 CODE FIX PROVIDER: Method Declaration Parameters Formatter
+// ============================================================================
+//
+// PURPOSE:
+//   Automatically fixes LINT0003 violations by completely rebuilding the
+//   trivia of parameter lists so that each parameter is on its own line
+//   with proper indentation.
+//
+// TRIVIA REBUILD STRATEGY:
+//   1. Detect the base indentation from the open paren line
+//   2. Strip ALL existing leading trivia from parameters
+//   3. Extract and preserve meaningful trivia (comments)
+//   4. Reconstruct trivia with proper newlines and indentation
+//   5. Put newline + indent as TRAILING trivia of comma tokens
+//
+// TRANSFORMATION EXAMPLE:
+//
+//   BEFORE (violates LINT0003):
+//       public void DoSomething(int x, int y, string name)
+//
+//   AFTER (fixed by this provider):
+//       public void DoSomething(
+//           int x,
+//           int y,
+//           string name)
+//
+// ============================================================================
+
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Composition;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CodeActions;
+using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Provides automatic code fixes for LINT0003 (Method Declaration Parameters).
+	/// </summary>
+	[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Lint0003CodeFixProvider))]
+	[Shared]
+	public class Lint0003CodeFixProvider : CodeFixProvider
+	{
+		public override ImmutableArray<string> FixableDiagnosticIds
+			=> ImmutableArray.Create(Lint0003MethodDeclarationParamsAnalyzer.DiagnosticId);
+
+		public override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
+
+		public override async Task RegisterCodeFixesAsync(CodeFixContext context)
+		{
+			var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
+			var diagnostic = context.Diagnostics.First();
+			var paramList = root.FindToken(diagnostic.Location.SourceSpan.Start).Parent.AncestorsAndSelf()
+				.OfType<ParameterListSyntax>().FirstOrDefault();
+			if (paramList == null) return;
+
+			context.RegisterCodeFix(
+				CodeAction.Create("Place parameters on separate lines",
+					c => FixParamsAsync(context.Document, paramList, c),
+					"LINT0003"), diagnostic);
+		}
+
+		private static async Task<Document> FixParamsAsync(Document doc, ParameterListSyntax paramList, CancellationToken ct)
+		{
+			var root = await doc.GetSyntaxRootAsync(ct).ConfigureAwait(false);
+
+			// Use the document's existing line ending so we don't inject
+			// mixed CRLF/LF terminators (which can surface as blank lines).
+			var eol = LinterTriviaHelpers.GetEndOfLine(root);
+
+			// Get base indentation from open paren line
+			var openParenLine = paramList.OpenParenToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var openParenLineText = root.SyntaxTree.GetText().Lines[openParenLine].ToString();
+			var baseIndent = GetLeadingWhitespace(openParenLineText);
+			var paramIndent = baseIndent + "\t";
+
+			// Build new parameters with completely rebuilt trivia
+			var formattedParams = new List<ParameterSyntax>();
+			for (int i = 0; i < paramList.Parameters.Count; i++)
+			{
+				var param = paramList.Parameters[i];
+				
+				// Extract meaningful leading trivia (comments)
+				var meaningfulLeadingTrivia = ExtractMeaningfulTrivia(param.GetLeadingTrivia());
+				
+				// Strip all original leading trivia
+				var newParam = param.WithLeadingTrivia(meaningfulLeadingTrivia);
+				formattedParams.Add(newParam);
+			}
+
+			// Build separated list with commas that have trailing newline + indent
+			var nodesAndTokens = new List<SyntaxNodeOrToken>();
+			for (int i = 0; i < formattedParams.Count; i++)
+			{
+				nodesAndTokens.Add(formattedParams[i]);
+				if (i < formattedParams.Count - 1)
+				{
+					var commaWithTrailing = SyntaxFactory.Token(SyntaxKind.CommaToken)
+						.WithTrailingTrivia(
+							eol,
+							SyntaxFactory.Whitespace(paramIndent));
+					nodesAndTokens.Add(commaWithTrailing);
+				}
+			}
+			var newParams = SyntaxFactory.SeparatedList<ParameterSyntax>(nodesAndTokens);
+
+			// Build clean parameter list
+			var newOpenParen = SyntaxFactory.Token(SyntaxKind.OpenParenToken)
+				.WithTrailingTrivia(eol, SyntaxFactory.Whitespace(paramIndent));
+			var newCloseParen = SyntaxFactory.Token(SyntaxKind.CloseParenToken)
+				.WithTrailingTrivia(paramList.CloseParenToken.TrailingTrivia);
+
+			var newList = SyntaxFactory.ParameterList(newOpenParen, newParams, newCloseParen);
+
+			return doc.WithSyntaxRoot(root.ReplaceNode(paramList, newList));
+		}
+
+		/// <summary>
+		/// Extracts meaningful trivia (comments) from a trivia list,
+		/// filtering out whitespace and newlines.
+		/// </summary>
+		private static IEnumerable<SyntaxTrivia> ExtractMeaningfulTrivia(IEnumerable<SyntaxTrivia> trivia)
+		{
+			return trivia.Where(t => t.IsKind(SyntaxKind.SingleLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia));
+		}
+
+		private static string GetLeadingWhitespace(string lineText)
+		{
+			int i = 0;
+			while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' ')) i++;
+			return lineText.Substring(0, i);
+		}
+	}
+}

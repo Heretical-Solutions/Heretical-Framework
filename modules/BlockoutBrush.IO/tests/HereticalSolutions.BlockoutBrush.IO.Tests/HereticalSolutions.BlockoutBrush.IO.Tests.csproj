@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/HereticalSolutions.BlockoutBrush.IO/HereticalSolutions.BlockoutBrush.IO.csproj" />
+    <ProjectReference Include="../../../BlockoutBrush/src/HereticalSolutions.BlockoutBrush/HereticalSolutions.BlockoutBrush.csproj" />
+  </ItemGroup>
+
+</Project>

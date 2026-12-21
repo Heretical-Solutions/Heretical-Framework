@@ -1,0 +1,182 @@
+// ============================================================================
+// LINT0001 CODE FIX PROVIDER: Method Argument Indentation Fixer
+// ============================================================================
+//
+// PURPOSE:
+//   Automatically fixes LINT0001 violations by completely rebuilding the
+//   trivia of argument lists so that each argument is on its own line
+//   with proper indentation.
+//
+// TRIVIA REBUILD STRATEGY:
+//   1. Detect the base indentation from the expression
+//   2. Strip ALL existing leading/trailing trivia from arguments
+//   3. Extract and preserve meaningful trivia (comments)
+//   4. Reconstruct trivia with proper newlines and indentation
+//   5. Put newline + indent as TRAILING trivia of comma tokens
+//
+// NOTE: Nested invocations are NOT reformatted by this fix. They will be
+// handled by their own LINT0001 diagnostics if needed.
+//
+// TRANSFORMATION EXAMPLE:
+//
+//   BEFORE (violates LINT0001):
+//       DoSomething(arg1, arg2, arg3);
+//
+//   AFTER (fixed by this provider):
+//       DoSomething(
+//           arg1,
+//           arg2,
+//           arg3);
+//
+// ============================================================================
+
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Composition;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CodeActions;
+using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Lint0001CodeFixProvider))]
+	[Shared]
+	public class Lint0001CodeFixProvider : CodeFixProvider
+	{
+		public override ImmutableArray<string> FixableDiagnosticIds
+			=> ImmutableArray.Create(Lint0001MethodArgumentIndentationAnalyzer.DiagnosticId);
+
+		public override FixAllProvider GetFixAllProvider()
+			=> WellKnownFixAllProviders.BatchFixer;
+
+		public override async Task RegisterCodeFixesAsync(CodeFixContext context)
+		{
+			var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
+			var diagnostic = context.Diagnostics.First();
+			var argumentList = root.FindToken(diagnostic.Location.SourceSpan.Start).Parent.AncestorsAndSelf()
+				.OfType<ArgumentListSyntax>().FirstOrDefault();
+			if (argumentList == null) return;
+
+			context.RegisterCodeFix(
+				CodeAction.Create("Place arguments on separate lines",
+					c => FixArgumentIndentationAsync(context.Document, argumentList, c),
+					"LINT0001"),
+				diagnostic);
+		}
+
+		private static async Task<Document> FixArgumentIndentationAsync(Document document, ArgumentListSyntax argumentList, CancellationToken cancellationToken)
+		{
+			var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+
+			// Use the document's existing line ending so we don't inject
+			// mixed CRLF/LF terminators (which can surface as blank lines).
+			var eol = LinterTriviaHelpers.GetEndOfLine(root);
+
+			// Identify parent expression type
+			var invocationNode = argumentList.Parent;
+			SyntaxNode expressionToAlign;
+
+			if (invocationNode is InvocationExpressionSyntax invocation)
+			{
+				expressionToAlign = invocation.Expression;
+			}
+			else if (invocationNode is ObjectCreationExpressionSyntax creation)
+			{
+				expressionToAlign = creation;
+			}
+			else
+			{
+				return document;
+			}
+
+			// Calculate base indentation from open paren line
+			var openParenLine = argumentList.OpenParenToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var expressionLineText = GetLineText(root, openParenLine);
+			var baseIndent = GetLeadingWhitespace(expressionLineText);
+			var argIndent = baseIndent + "\t";
+
+			// Build new argument list with completely rebuilt trivia
+			// Do NOT recursively fix nested invocations - they get their own diagnostics
+			//
+			// NOTE: Arguments do NOT get leading newline+indent trivia because
+			// the open paren (first arg) and commas (subsequent args) already
+			// provide positioning via their trailing trivia. Adding leading
+			// trivia to arguments as well would create double newlines and
+			// unwanted blank lines between every argument.
+			//
+			var formattedArgs = new List<ArgumentSyntax>();
+			for (int i = 0; i < argumentList.Arguments.Count; i++)
+			{
+				var argument = argumentList.Arguments[i];
+
+				// Extract meaningful leading trivia (comments) and preserve them
+				var meaningfulLeadingTrivia = ExtractMeaningfulTrivia(argument.GetLeadingTrivia());
+				
+				// Strip ALL original leading trivia; replace with only comments if any.
+				// No newline/indent here - the open paren or preceding comma handles it.
+				var newArgument = argument.WithLeadingTrivia(meaningfulLeadingTrivia);
+
+				formattedArgs.Add(newArgument);
+			}
+
+			// Build separated list with commas that have trailing newline + indent
+			var nodesAndTokens = new List<SyntaxNodeOrToken>();
+			for (int i = 0; i < formattedArgs.Count; i++)
+			{
+				nodesAndTokens.Add(formattedArgs[i]);
+				if (i < formattedArgs.Count - 1)
+				{
+					var commaWithTrailing = SyntaxFactory.Token(SyntaxKind.CommaToken)
+						.WithTrailingTrivia(
+							eol,
+							SyntaxFactory.Whitespace(argIndent));
+					nodesAndTokens.Add(commaWithTrailing);
+				}
+			}
+			var newArguments = SyntaxFactory.SeparatedList<ArgumentSyntax>(nodesAndTokens);
+
+			// Build clean argument list
+			var newOpenParen = SyntaxFactory.Token(SyntaxKind.OpenParenToken)
+				.WithTrailingTrivia(eol, SyntaxFactory.Whitespace(argIndent));
+			var newCloseParen = SyntaxFactory.Token(SyntaxKind.CloseParenToken)
+				.WithTrailingTrivia(argumentList.CloseParenToken.TrailingTrivia);
+
+			var newArgumentList = SyntaxFactory.ArgumentList(newOpenParen, newArguments, newCloseParen);
+
+			var newRoot = root.ReplaceNode(argumentList, newArgumentList);
+			return document.WithSyntaxRoot(newRoot);
+		}
+
+		private static IEnumerable<SyntaxTrivia> ExtractMeaningfulTrivia(IEnumerable<SyntaxTrivia> trivia)
+		{
+			return trivia.Where(t => t.IsKind(SyntaxKind.SingleLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia));
+		}
+
+		private static string GetLineText(SyntaxNode root, int lineNumber)
+		{
+			var text = root.SyntaxTree.GetText();
+			var textLines = text.Lines;
+			if (lineNumber >= 0 && lineNumber < textLines.Count)
+			{
+				return textLines[lineNumber].ToString();
+			}
+			return string.Empty;
+		}
+
+		private static string GetLeadingWhitespace(string lineText)
+		{
+			int i = 0;
+			while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' ')) i++;
+			return lineText.Substring(0, i);
+		}
+	}
+}

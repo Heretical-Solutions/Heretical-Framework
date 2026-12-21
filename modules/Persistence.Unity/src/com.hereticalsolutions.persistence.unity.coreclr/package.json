@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.persistence.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Persistence.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework persistence stack: the Unity persistence factory (PlayerPrefs medium builder over the injected logger resolver), the PlayerPrefs serialization medium, the application/persistent data path settings (plain + ScriptableObject wrappers), and the builder extensions for Unity mediums and path settings. The engine-independent HereticalSolutions.Persistence.Interfaces, HereticalSolutions.Persistence, HereticalSolutions.Builders (the ABuilder base of the landed SerializationCommandBuilder - needed for compiler type-hierarchy resolution), and HereticalSolutions.Logging.Interfaces NuGet packages are consumed at project level first (Option-C); this adapter declares no UPM or NuGet-backed dependencies (a UPM package cannot resolve its own dependencies; the factory takes an injected ILoggerResolver, so no LoggerFactoryUnity usage exists).",
+  "unity": "7000.0",
+  "keywords": [
+    "persistence",
+    "serialization",
+    "playerprefs",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

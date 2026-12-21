@@ -371,7 +371,7 @@ namespace HereticalSolutions.Persistence.Builders
 		{
 			context.EnsureArgumentsExist();
 
-			context.SerializationCommand.Arguments.Set(
+			context.SerializationCommand.Arguments.Set<IPathArgument>(
 				new PathArgument(path));
 
 			return this;
@@ -382,7 +382,7 @@ namespace HereticalSolutions.Persistence.Builders
 		{
 			context.EnsureArgumentsExist();
 
-			context.SerializationCommand.Arguments.Set(
+			context.SerializationCommand.Arguments.Set<IAppendArgument>(
 				new AppendArgument());
 
 			return this;
@@ -393,7 +393,7 @@ namespace HereticalSolutions.Persistence.Builders
 		{
 			context.EnsureArgumentsExist();
 
-			context.SerializationCommand.Arguments.Set(
+			context.SerializationCommand.Arguments.Set<IReadAndWriteAccessArgument>(
 				new ReadAndWriteAccessArgument());
 
 			return this;
@@ -404,7 +404,7 @@ namespace HereticalSolutions.Persistence.Builders
 		{
 			context.EnsureArgumentsExist();
 
-			context.SerializationCommand.Arguments.Set(
+			context.SerializationCommand.Arguments.Set<IFallbackToSyncArgument>(
 				new FallbackToSyncArgument());
 
 			return this;
@@ -416,7 +416,7 @@ namespace HereticalSolutions.Persistence.Builders
 		{
 			context.EnsureArgumentsExist();
 
-			context.SerializationCommand.Arguments.Set(
+			context.SerializationCommand.Arguments.Set<IEmbeddingArgument>(
 				new EmbeddingArgument(innerFormatId));
 
 			return this;

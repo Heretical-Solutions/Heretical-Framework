@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.FlowPipeline.Persistence</AssemblyName>
+    <RootNamespace>HereticalSolutions.FlowPipeline.Persistence</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.FlowPipeline.Persistence</PackageId>
+    <Description>Engine-independent flow pipeline persistence integration for Heretical Framework: graph DTOs and the serializer that converts a flow graph to and from its serializable DTO representation with operation rebinding.</Description>
+    <PackageTags>heretical;flowpipeline;persistence;serialization;dto;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HereticalSolutions.FlowPipeline/HereticalSolutions.FlowPipeline.csproj" />
+    <ProjectReference Include="../../../FlowPipeline.Interfaces/src/HereticalSolutions.FlowPipeline.Interfaces/HereticalSolutions.FlowPipeline.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

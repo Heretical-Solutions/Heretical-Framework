@@ -1,0 +1,98 @@
+<Project>
+
+  <!--
+    Deep profiling weave for non-Unity .NET projects.
+
+    This file ships in the NuGet package's buildTransitive/ folder, so a plain
+    PackageReference on HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild
+    imports it automatically. Set DeepProfileWeaverEnabled to true in the
+    consuming project to opt in; the assembly is woven after the build copies
+    its outputs, so the woven code is what the rest of the build sees.
+
+    Usage:
+
+        <PackageReference Include="HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild" Version="0.1.0-alpha.1" />
+
+        <PropertyGroup>
+            <DeepProfileWeaverEnabled>true</DeepProfileWeaverEnabled>
+            <DeepProfileWeaverConfig>$(MSBuildProjectDirectory)/weaver.json</DeepProfileWeaverConfig>
+        </PropertyGroup>
+
+    Notes:
+
+      * The weave runs on the compiled assembly in place. Because a .NET build
+        has already written the file, this task reads it back, rewrites it and
+        overwrites it before anything consumes it.
+
+      * The runtime side (HereticalSolutions.Profiling.DeepProfiling.
+        DeepProfileWeaverRuntime, and the Profiling session that feeds Tracy
+        or any other backend) must be referenced by the woven project,
+        otherwise the emitted calls cannot bind: the consuming target must
+        reference the HereticalSolutions.Profiling.DeepProfiling runtime
+        package (or an assembly containing that type), which reaches the task
+        through the project's reference closure.
+
+      * The task assembly and its build-time closure (the HereticalSolutions.
+        Profiling.DeepProfiling.Weaving engine and Mono.Cecil) ship beside this
+        file in buildTransitive/; MSBuild loads the task from its own
+        directory, so the closure resolves there. The engine package is also a
+        declared dependency of this package, so the consuming restore installs
+        it at the coordinated version (Mono.Cecil rides with it).
+  -->
+
+  <PropertyGroup>
+    <!-- Off unless the consuming project opts in. -->
+    <DeepProfileWeaverEnabled Condition="'$(DeepProfileWeaverEnabled)' == ''">false</DeepProfileWeaverEnabled>
+
+    <!--
+      Where the task assembly lives: beside this file in the package's
+      buildTransitive/ folder (the net10.0 task assembly; the .NET 10 SDK
+      MSBuild and Unity 7's .NET 10 Core MSBuild both load it). Override
+      DeepProfileWeaverTaskAssembly when the task is deployed elsewhere.
+    -->
+    <DeepProfileWeaverTaskAssembly Condition="'$(DeepProfileWeaverTaskAssembly)' == ''">$(MSBuildThisFileDirectory)HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild.dll</DeepProfileWeaverTaskAssembly>
+
+    <!-- Optional configuration file. When empty a sibling weaver.json is used. -->
+    <DeepProfileWeaverConfig Condition="'$(DeepProfileWeaverConfig)' == ''"></DeepProfileWeaverConfig>
+
+    <DeepProfileWeaverVerbose Condition="'$(DeepProfileWeaverVerbose)' == ''">false</DeepProfileWeaverVerbose>
+  </PropertyGroup>
+
+  <UsingTask TaskName="HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild.DeepProfileWeaverTask"
+             AssemblyFile="$(DeepProfileWeaverTaskAssembly)" />
+
+  <!--
+    Run after the assembly has been copied to the output directory. A .NET build
+    writes the compiled assembly into obj/ and then copies it to bin/; weaving in
+    bin/ means the final artefact is the woven one, and $(TargetPath) is valid by
+    this point. Weaving before the copy would require rewriting the obj/ image and
+    keeping the reference assembly in sync, which is more moving parts for no
+    benefit here.
+  -->
+  <Target Name="DeepProfileWeave"
+          AfterTargets="CopyFilesToOutputDirectory"
+          Condition="'$(DeepProfileWeaverEnabled)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(NoBuild)' != 'true'">
+
+    <ItemGroup>
+      <_DeepProfileWeaverReference Include="@(ReferencePath)" />
+    </ItemGroup>
+
+    <DeepProfileWeaverTask
+        Assembly="$(TargetPath)"
+        Symbols="$(TargetPdbPath)"
+        References="@(_DeepProfileWeaverReference)"
+        ConfigPath="$(DeepProfileWeaverConfig)"
+        ProjectDirectory="$(MSBuildProjectDirectory)"
+        Enabled="true"
+        OverrideEnabled="true"
+        Verbose="$(DeepProfileWeaverVerbose)"
+        OverrideVerbose="true">
+      <Output TaskParameter="WovenRanges" PropertyName="DeepProfileWovenRanges" />
+    </DeepProfileWeaverTask>
+
+    <Message Importance="normal"
+             Text="Deep profiling weave: $(DeepProfileWovenRanges) method ranges woven into $(TargetFileName)." />
+
+  </Target>
+
+</Project>

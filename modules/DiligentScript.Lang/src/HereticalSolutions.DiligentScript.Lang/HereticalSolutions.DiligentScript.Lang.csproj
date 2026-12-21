@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.DiligentScript.Lang</AssemblyName>
+    <RootNamespace>HereticalSolutions.DiligentScript.Lang</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.DiligentScript.Lang</PackageId>
+    <Description>Engine-independent DiligentLang front-end: the ANTLR4-generated lexer/parser for the DiligentLang grammar plus the hand-written scope analyzer, emitter, and compiler that lower DiligentLang source to DiligentScript bytecode programs.</Description>
+    <PackageTags>heretical;diligentscript;lang;compiler;parser;antlr</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve the imported source without requiring source-only comment changes.
+         CS1591: the source snapshot leaves several public members undocumented
+         (DiligentCompilationResult's four fields, DiligentCompileError's constructor,
+         fields, and ToString, parts of DiligentLangScope); the VM and Codegen precedents
+         suppress rather than rewrite. 3021: the ANTLR 4.13.1 C# target emits
+         [System.CLSCompliant(false)] on each generated type, and Roslyn reports CS3021
+         on a type-level CLSCompliant attribute when the assembly carries none; the
+         generated files stay byte-identical (provenance), so the diagnostic is
+         suppressed project-wide. See the module dossier. -->
+    <NoWarn>$(NoWarn);CS1591;3021</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../DiligentScript.VM/src/HereticalSolutions.DiligentScript.Bytecode/HereticalSolutions.DiligentScript.Bytecode.csproj" />
+    <ProjectReference Include="../../../DiligentScript.VM/src/HereticalSolutions.DiligentScript.VM/HereticalSolutions.DiligentScript.VM.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Antlr4.Runtime.Standard" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

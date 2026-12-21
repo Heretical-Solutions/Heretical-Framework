@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.VideoPlayer.ImGui</AssemblyName>
+    <RootNamespace>HereticalSolutions.VideoPlayer.ImGui</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.VideoPlayer.ImGui</PackageId>
+    <Description>Engine-independent ImGui video player content: the video fit-mode enum and the pure region/UV fit math, plus the events-driven content surface (title bar, video area, transport, rate, progress, volume, loop, fit selector, track selectors, playlist, load button, status line) behind the landed HereticalSolutions.VideoPlayer.Interfaces contracts. Pure C# + ImGui.NET; no engine dependency.</Description>
+    <PackageTags>heretical;videoplayer;imgui;video;playback;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves the VideoPlayerContent constructor undocumented
+         (CS1591) and VideoFitUtility.Compute documents only 4 of its 12 parameters
+         (CS1573); the imported sources are preserved without rewriting (the
+         VideoPlayer/BidirectionalMaps.Interfaces precedents), so the
+         missing-documentation diagnostics are suppressed. See the module dossier. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../VideoPlayer.Interfaces/src/HereticalSolutions.VideoPlayer.Interfaces/HereticalSolutions.VideoPlayer.Interfaces.csproj" />
+    <PackageReference Include="ImGui.NET" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

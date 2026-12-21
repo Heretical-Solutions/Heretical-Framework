@@ -1,0 +1,29 @@
+{
+    "name": "Heretical.AssetPipeline.Unity.Editor.CoreCLR.Tests",
+    "rootNamespace": "",
+    "references": [
+        "Heretical.AssetPipeline.Unity.Editor.CoreCLR",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "HereticalSolutions.AssetPipeline.Interfaces.dll",
+        "HereticalSolutions.AssetPipeline.Archives.dll",
+        "HereticalSolutions.AssetPipeline.Tracking.dll",
+        "HereticalSolutions.AssetPipeline.Processing.dll",
+        "HereticalSolutions.AssetPipeline.Baking.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

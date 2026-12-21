@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.AssetPipeline.VFS</AssemblyName>
+    <RootNamespace>HereticalSolutions.AssetPipeline.VFS</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.AssetPipeline.VFS</PackageId>
+    <Description>Engine-independent in-memory virtual file system for Heretical Framework: a growable byte-array-backed VFS with directory and file creation, byte and stream read/write, delete, move, copy, rename, glob listing, and capacity accounting.</Description>
+    <PackageTags>heretical;asset-pipeline;virtual-file-system;in-memory</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HereticalSolutions.AssetPipeline.VFS.Interfaces/HereticalSolutions.AssetPipeline.VFS.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

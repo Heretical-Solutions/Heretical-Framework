@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.AssetPipeline.Runtime</AssemblyName>
+    <RootNamespace>HereticalSolutions.AssetPipeline.Runtime</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.AssetPipeline.Runtime</PackageId>
+    <Description>Runtime asset manager for the HereticalSolutions Asset Pipeline: mount/unmount over IAssetArchive with manifest validation, chainlink-aware name resolution, refcounted leases, transitive dependency loading, the deserializer and materializer seams, async acquire with posted-completion pumping, and the runtime integrity checker. net10.0.</Description>
+    <PackageTags>heretical;assetpipeline;asset-pipeline;runtime;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../AssetPipeline.Interfaces/src/HereticalSolutions.AssetPipeline.Interfaces/HereticalSolutions.AssetPipeline.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

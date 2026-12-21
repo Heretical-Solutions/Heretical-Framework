@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.linter.unity.editor",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Linter.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR editor-only adapter for the Heretical Framework linter tooling: the selective-lint invoker menu (project lint/fix through the landed engine-independent HereticalSolutions.Linter DotnetLinter core, including the project-local Linter.CustomRules analyzer source) and the selectable-results editor window. Logging runs through the landed persistence/logging stack (LoggerPersistenceFactory file sink + LoggerFactoryUnity thread-safe logger). Option-C recipe: the consuming project installs the HereticalSolutions.Linter, HereticalSolutions.Logging.Interfaces, HereticalSolutions.Logging.Persistence, HereticalSolutions.Persistence.Interfaces, HereticalSolutions.Persistence, HereticalSolutions.Repositories.Interfaces, and HereticalSolutions.Repositories NuGet packages at the project level first, installs the com.hereticalsolutions.logging.unity.coreclr and com.hereticalsolutions.persistence.unity.coreclr runtime adapters alongside this package (asmdef references; co-install required), then this adapter; the asmdef precompiledReferences resolve against the project-provided DLLs through the generated ReferencePath bridge (docs/migration/upm-distribution.md section 9). No UPM-dependency NuGet resolution; no vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "linter",
+    "code-analysis",
+    "editor",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.persistence.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

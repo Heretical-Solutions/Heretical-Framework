@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.profiling.backends.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Profiling.Backends.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework Profiling stack: the UnityProfilerBackend that forwards Profiling marker lifecycle events to Unity's built-in Profiler window via CustomSampler, with main-thread-only guarding and cached per-marker samplers/recorders. The agnostic HereticalSolutions.Profiling.Interfaces NuGet package is consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "profiling",
+    "profiler",
+    "custom-sampler",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

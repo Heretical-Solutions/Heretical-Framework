@@ -39,6 +39,29 @@ python3 eng/verify-module.py modules/Repositories.Persistence
 python3 eng/verify-module.py modules/Splines
 python3 eng/verify-module.py modules/IK
 python3 eng/verify-module.py modules/UUID.Mapping
+python3 eng/verify-module.py modules/Repositories.Interfaces
+python3 eng/verify-module.py modules/Repositories
+python3 eng/verify-module.py modules/FSM
+python3 eng/verify-module.py modules/TypeConversion
+python3 eng/verify-module.py modules/Persistence.Interfaces
+python3 eng/verify-module.py modules/Persistence
+python3 eng/verify-module.py modules/Relations
+python3 eng/verify-module.py modules/Hierarchy
+python3 eng/verify-module.py modules/TypeDatabases
+python3 eng/verify-module.py modules/Physics.Bepu.Interfaces
+python3 eng/verify-module.py modules/VideoPlayer.ImGui
+python3 eng/verify-module.py modules/AnimationRetargeting.ImGui
+python3 eng/verify-module.py modules/ScreenRecording.Interfaces
+python3 eng/verify-module.py modules/ScreenRecording.Encoder.Raw
+python3 eng/verify-module.py modules/ScreenRecording.Encoder.FFmpeg
+python3 eng/verify-module.py modules/BlockoutBrush.IO.glTF
+python3 eng/verify-module.py modules/Profiling.Benchmarks
+python3 eng/verify-module.py modules/Profiling.Memory
+python3 eng/verify-module.py modules/Profiling.DeepProfiling.Generator
+python3 eng/verify-module.py modules/Profiling.DeepProfiling
+python3 eng/verify-module.py modules/Profiling.DeepProfiling.Weaving
+python3 eng/verify-module.py modules/Profiling.DeepProfiling.Weaver.MSBuild
+python3 eng/verify-module.py modules/MeshGeneration.Persistence
 eng/verify-asynchronous.sh
 eng/verify-allocations.sh
 eng/verify-unity-packaging.sh
@@ -90,7 +113,7 @@ The complete script additionally cleans affected generated output, checks both t
 
 ## CI
 
-`.woodpecker/validate.yaml` invokes the same Math, Logging.Interfaces, Logging core, DI, LifetimeManagement, Builders, Stateful, DAG, Random, UUID.Generation, TextEnrichers, Metadata, Blackboard, Bags, BidirectionalMaps, MVVM, SpacePartitioning, Frustum, Volumes, Grid, Culling, Particles, Networking.FileTransfer, Readline, ObjectPools.Interfaces, Collections, ObjectPools, FloatingOrigin, Asynchronous, and Allocations verification scripts using the cached `heretical-framework-ci:0.2.0` image and the `zone=local-checks` agent. The image contains .NET and Python, so no prerequisite installation runs during steps. Build it once with `eng/build-ci-image.sh` and check it with `eng/check-ci-image.sh`; see [CI image](ci-image.md). The workflow supports manual/cron events and contains no publication or secret use. Lint it with the matching Woodpecker CLI:
+`.woodpecker/validate.yaml` invokes the module-verification commands listed above (60 steps in total, including the `verify-unity-packaging` step) using the cached `heretical-framework-ci:0.2.0` image and the `zone=local-checks` agent. The image contains .NET and Python, so no prerequisite installation runs during steps. Build it once with `eng/build-ci-image.sh` and check it with `eng/check-ci-image.sh`; see [CI image](ci-image.md). The workflow supports manual/cron events and contains no publication or secret use. Lint it with the matching Woodpecker CLI:
 
 ```sh
 woodpecker-cli lint .woodpecker/validate.yaml

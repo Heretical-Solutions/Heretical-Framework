@@ -1,0 +1,22 @@
+{
+  "name": "com.hereticalsolutions.videoplayer.unity.imgui",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.VideoPlayer.Unity.ImGui (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Dear ImGui integration of the Heretical Framework VideoPlayer stack: the ImGuiVideoPlayerDrawable window adapter over the engine-agnostic VideoPlayerContent, the UnityGpuVideoTextureSource GPU texture binding, the shared VideoPlayerHostWiring graph, the screenspace-overlay and worldspace GPU renderer hosts, and the SDL editor-window host with its SdlVideoTextureSource software texture path, over the landed HereticalSolutions.VideoPlayer.ImGui content package and the DearImGui.Unity / VideoPlayer.Unity / Logging.Unity UPM adapters. The engine-independent HereticalSolutions.VideoPlayer, HereticalSolutions.VideoPlayer.Interfaces, HereticalSolutions.VideoPlayer.ImGui, HereticalSolutions.DearImGui, HereticalSolutions.Logging.Interfaces and HereticalSolutions.Logging NuGet packages are consumed at project level first (Option C); the DearImGui.Unity, VideoPlayer.Unity and Logging.Unity runtime adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "video",
+    "videoplayer",
+    "imgui",
+    "dearimgui",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.videoplayer.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

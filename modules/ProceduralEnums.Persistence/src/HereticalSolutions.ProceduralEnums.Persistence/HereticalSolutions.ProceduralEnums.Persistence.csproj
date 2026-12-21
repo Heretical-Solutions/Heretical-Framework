@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.ProceduralEnums.Persistence</AssemblyName>
+    <RootNamespace>HereticalSolutions.ProceduralEnums.Persistence</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.ProceduralEnums.Persistence</PackageId>
+    <Description>Engine-independent persistence integration for Heretical Framework procedural enums: serialization visitors for enum members and flag sets (by Value, never by Index), the registry command argument with its WithRegistry builder extension, and strict-fail value resolution, over the Persistence and ProceduralEnums packages.</Description>
+    <PackageTags>procedural-enums;persistence;serialization;heretical-solutions</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <ProjectReference Include="../../../Persistence.Interfaces/src/HereticalSolutions.Persistence.Interfaces/HereticalSolutions.Persistence.Interfaces.csproj" />
+    <ProjectReference Include="../../../Persistence/src/HereticalSolutions.Persistence/HereticalSolutions.Persistence.csproj" />
+    <ProjectReference Include="../../../ProceduralEnums.Interfaces/src/HereticalSolutions.ProceduralEnums.Interfaces/HereticalSolutions.ProceduralEnums.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

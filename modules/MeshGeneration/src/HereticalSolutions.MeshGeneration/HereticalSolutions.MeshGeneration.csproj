@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.MeshGeneration</AssemblyName>
+    <RootNamespace>HereticalSolutions.MeshGeneration</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.MeshGeneration</PackageId>
+    <Description>Engine-independent mesh generation for Heretical Framework: box/plane/disc/ring and 3D primitives (UV sphere, icosphere, cylinder, cone, capsule, torus, tube, Platonic solids, rounded box, arrow, prism, pyramid), profile extrusion and lathing, spline sweep/ribbon generation with parallel-transport frames, per-node scale channels, lattice and spline-path deformation, and mesh post-processing (normal/tangent recalculation, welding, winding, signed volume).</Description>
+    <PackageTags>heretical;meshgeneration;primitives;spline-sweep;lattice-deformation;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Preserve imported source without requiring source-only comment changes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../MeshGeneration.Interfaces/src/HereticalSolutions.MeshGeneration.Interfaces/HereticalSolutions.MeshGeneration.Interfaces.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math/HereticalSolutions.Math.csproj" />
+    <ProjectReference Include="../../../Splines.Interfaces/src/HereticalSolutions.Splines.Interfaces/HereticalSolutions.Splines.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

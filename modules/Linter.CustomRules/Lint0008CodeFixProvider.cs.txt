@@ -1,0 +1,271 @@
+// ============================================================================
+// LINT0008 CODE FIX PROVIDER: Ternary Operator Formatter
+// ============================================================================
+//
+// PURPOSE:
+//   Automatically fixes LINT0008 violations by completely rebuilding the
+//   trivia of ternary expressions so that the ? and : operators are placed
+//   on their own lines, with proper indentation.
+//
+// TRIVIA REBUILD STRATEGY:
+//   1. Find the ConditionalExpressionSyntax
+//   2. Calculate base indentation from the ternary expression
+//   3. Strip ALL existing leading trivia from ? and : tokens
+//   4. Replace ? with newline + indent as LEADING trivia
+//   5. Replace : with newline + indent as LEADING trivia
+//   6. Strip ALL existing leading trivia from when-true and when-false
+//   7. Add single space as LEADING trivia for both expressions
+//
+// TRANSFORMATION EXAMPLE:
+//
+//   BEFORE (violates LINT0008):
+//       var result = condition ? trueValue : falseValue;
+//
+//   AFTER (fixed by this provider):
+//       var result = condition
+//           ? trueValue
+//           : falseValue;
+//
+// ============================================================================
+
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Composition;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CodeActions;
+using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Provides automatic code fixes for LINT0008 (Ternary Operator Formatting).
+	/// </summary>
+	[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Lint0008CodeFixProvider))]
+	[Shared]
+	public class Lint0008CodeFixProvider : CodeFixProvider
+	{
+		public override ImmutableArray<string> FixableDiagnosticIds
+			=> ImmutableArray.Create(Lint0008TernaryOperatorAnalyzer.DiagnosticId);
+
+		public override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
+
+		public override async Task RegisterCodeFixesAsync(CodeFixContext context)
+		{
+			var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
+			var diagnostic = context.Diagnostics.First();
+
+			// The analyzer reports the diagnostic at the FULL span of the
+			// offending ternary. Locate the ternary whose span exactly matches
+			// the diagnostic span so that, for nested ternaries
+			// (a ? b : c ? d : e), each diagnostic maps to its OWN node rather
+			// than always resolving to the innermost one.
+			//
+			// This is essential for Fix-All / BatchFixer correctness: we fix
+			// exactly one ternary per diagnostic, and because those token edits
+			// do not overlap, the BatchFixer can merge all of them in a single
+			// document pass.
+			var node = root.FindNode(diagnostic.Location.SourceSpan);
+
+			var ternary = node.AncestorsAndSelf()
+				.OfType<ConditionalExpressionSyntax>()
+				.FirstOrDefault(t => t.Span == diagnostic.Location.SourceSpan);
+
+			if (ternary == null)
+			{
+				ternary = node.AncestorsAndSelf()
+					.OfType<ConditionalExpressionSyntax>()
+					.FirstOrDefault();
+			}
+
+			if (ternary == null) return;
+
+			context.RegisterCodeFix(
+				CodeAction.Create("Place ternary operators on new lines",
+					c => FixTernaryAsync(context.Document, ternary, c),
+					"LINT0008"), diagnostic);
+		}
+
+		/// <summary>
+		/// Main fix entry point. Fixes the SINGLE ternary the diagnostic points
+		/// at by placing its '?' and ':' operators on their own lines using
+		/// token-level replacements.
+		///
+		/// We fix only one ternary per invocation (not the whole nested chain).
+		/// The analyzer reports one diagnostic per ternary, so each operator
+		/// pair is fixed by its own diagnostic, and the BatchFixer merges the
+		/// non-overlapping token edits in a single pass.
+		///
+		/// This avoids the previous design where each invocation rewrote the
+		/// whole chain: under Fix-All that caused stale-node re-finding to throw
+		/// "Sequence contains no elements", aborting the whole document's fixes
+		/// and leaving every LINT0008 violation unfixed.
+		/// </summary>
+		private static async Task<Document> FixTernaryAsync(Document doc, ConditionalExpressionSyntax ternary, CancellationToken ct)
+		{
+			var root = await doc.GetSyntaxRootAsync(ct).ConfigureAwait(false);
+
+			if (ternary == null)
+				return doc;
+
+			// Indentation is based on the outermost ternary in the chain so
+			// that nested ternary operators align consistently.
+			var outermost = ternary;
+			while (outermost.Parent is ConditionalExpressionSyntax parentTernary)
+			{
+				outermost = parentTernary;
+			}
+
+			var baseIndent = GetIndent(root, outermost);
+			var opIndent = baseIndent + "\t";
+
+			// Skip if already correctly formatted — keeps repeated Fix-All
+			// invocations idempotent and avoids redundant rewrites.
+			if (IsAlreadyFormatted(root, ternary, opIndent))
+				return doc;
+
+			var newRoot = ApplyTernaryTokenFixes(root, ternary, opIndent);
+
+			return doc.WithSyntaxRoot(newRoot);
+		}
+
+	/// <summary>
+	/// Applies token-level fixes to a single ternary expression on the
+	/// given root. Returns the updated root.
+	///
+	/// Token replacements:
+	///   - ? token: leading = newline + indent
+	///   - : token: leading = newline + indent
+	///   - WhenTrue first token: leading = space (+ comments)
+	///   - WhenTrue last token: trailing stripped (prevents blank lines)
+	///   - WhenFalse first token: leading = space (+ comments)
+	/// </summary>
+	private static SyntaxNode ApplyTernaryTokenFixes(SyntaxNode root, ConditionalExpressionSyntax ternary, string opIndent)
+	{
+		// Use the document's existing line ending so we don't inject
+		// mixed CRLF/LF terminators (which can surface as blank lines).
+		var eol = LinterTriviaHelpers.GetEndOfLine(root);
+
+		// Extract meaningful trivia
+		var meaningfulQTrailing = ExtractMeaningfulTrivia(ternary.QuestionToken.TrailingTrivia);
+		var meaningfulColonTrailing = ExtractMeaningfulTrivia(ternary.ColonToken.TrailingTrivia);
+		var whenTrueFirst = ternary.WhenTrue.GetFirstToken();
+		var meaningfulWhenTrueLeading = ExtractMeaningfulTrivia(whenTrueFirst.LeadingTrivia);
+		var whenTrueLast = ternary.WhenTrue.GetLastToken();
+		var whenFalseFirst = ternary.WhenFalse.GetFirstToken();
+		var meaningfulWhenFalseLeading = ExtractMeaningfulTrivia(whenFalseFirst.LeadingTrivia);
+
+		// Strip trailing trivia from the last token of the Condition. The
+		// question mark's leading trivia (newline + indent) already positions
+		// the '?' on its own line, so any residual trailing trivia on the
+		// condition (e.g. a stray carriage return left over from a previous
+		// pass, or a trailing space) would otherwise combine with the new
+		// newline and produce a spurious blank line before the '?'. Mirrors
+		// the leftLast handling in LINT0007.
+		var conditionLast = ternary.Condition.GetLastToken();
+		var newConditionLast = conditionLast.WithTrailingTrivia();
+
+		// Build new token states
+		var newQ = ternary.QuestionToken
+			.WithLeadingTrivia(
+				eol,
+				SyntaxFactory.Whitespace(opIndent))
+			.WithTrailingTrivia(meaningfulQTrailing);
+
+		var newColon = ternary.ColonToken
+			.WithLeadingTrivia(
+				eol,
+				SyntaxFactory.Whitespace(opIndent))
+			.WithTrailingTrivia();
+
+		var newWhenTrueLeading = new List<SyntaxTrivia> { SyntaxFactory.Whitespace(" ") };
+		newWhenTrueLeading.AddRange(meaningfulWhenTrueLeading);
+		var newWhenTrueFirst = whenTrueFirst.WithLeadingTrivia(newWhenTrueLeading);
+
+		// Strip trailing trivia from the last token of WhenTrue to prevent
+		// blank lines before the colon. The colon's leading trivia (newline + indent)
+		// already handles pushing it to a new line, so we don't need to add
+		// trailing trivia here. For multi-line expressions like new Vector4(0, 1, 0, 1),
+		// the internal formatting is preserved within the WhenTrue expression itself.
+		var newWhenTrueLast = whenTrueLast
+			.WithTrailingTrivia();
+
+		var newWhenFalseLeading = new List<SyntaxTrivia> { SyntaxFactory.Whitespace(" ") };
+		newWhenFalseLeading.AddRange(meaningfulWhenFalseLeading);
+		var newWhenFalseFirst = whenFalseFirst.WithLeadingTrivia(newWhenFalseLeading);
+
+		// Use ReplaceTokens (plural) to perform ALL token replacements in a
+		// single pass. This avoids stale token references that occur when
+		// using sequential ReplaceToken calls.
+		var newRoot = root.ReplaceTokens(
+			new[] { conditionLast, ternary.QuestionToken, ternary.ColonToken, whenTrueFirst, whenTrueLast, whenFalseFirst },
+			(original, rewritten) =>
+			{
+				if (original == conditionLast) return newConditionLast;
+				if (original == ternary.QuestionToken) return newQ;
+				if (original == ternary.ColonToken) return newColon;
+				if (original == whenTrueFirst) return newWhenTrueFirst;
+				if (original == whenTrueLast) return newWhenTrueLast;
+				if (original == whenFalseFirst) return newWhenFalseFirst;
+				return rewritten;
+			});
+
+		return newRoot;
+	}
+
+		/// <summary>
+		/// Extracts meaningful trivia (comments) from a trivia list.
+		/// </summary>
+		private static IEnumerable<SyntaxTrivia> ExtractMeaningfulTrivia(IEnumerable<SyntaxTrivia> trivia)
+		{
+			return trivia.Where(t => t.IsKind(SyntaxKind.SingleLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia));
+		}
+
+		private static string GetIndent(SyntaxNode root, SyntaxNode node)
+		{
+			var line = node.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var text = root.SyntaxTree.GetText().Lines[line].ToString();
+			int i = 0;
+			while (i < text.Length && (text[i] == '\t' || text[i] == ' ')) i++;
+			return text.Substring(0, i);
+		}
+
+		/// <summary>
+		/// Returns true if the ternary's '?' and ':' operators are already on
+		/// their own lines at the expected indent, so it does not need
+		/// re-formatting. Keeps repeated Fix-All invocations idempotent.
+		/// </summary>
+		private static bool IsAlreadyFormatted(SyntaxNode root, ConditionalExpressionSyntax ternary, string opIndent)
+		{
+			var conditionEndLine = ternary.Condition.GetLocation().GetLineSpan().EndLinePosition.Line;
+			var questionLine = ternary.QuestionToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var whenTrueEndLine = ternary.WhenTrue.GetLocation().GetLineSpan().EndLinePosition.Line;
+			var colonLine = ternary.ColonToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// Both operators must be on a line after the preceding expression.
+			if (conditionEndLine == questionLine || whenTrueEndLine == colonLine)
+				return false;
+
+			var lines = root.SyntaxTree.GetText().Lines;
+			var questionIndent = GetLeadingWhitespace(lines[questionLine].ToString());
+			var colonIndent = GetLeadingWhitespace(lines[colonLine].ToString());
+
+			return questionIndent == opIndent && colonIndent == opIndent;
+		}
+
+		private static string GetLeadingWhitespace(string lineText)
+		{
+			int i = 0;
+			while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' ')) i++;
+			return lineText.Substring(0, i);
+		}
+	}
+}

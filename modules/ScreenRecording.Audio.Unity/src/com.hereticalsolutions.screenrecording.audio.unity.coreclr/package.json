@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.screenrecording.audio.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.ScreenRecordingV2.Audio.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework screen recording stack: the AudioRenderer (final-mix) IAudioSource capture source over the shared RecordingClock and pooled audio buffers. The agnostic HereticalSolutions.ScreenRecording.Interfaces and HereticalSolutions.ScreenRecording NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies. No UPM dependencies; no vendored DLLs.",
+  "unity": "7000.0",
+  "keywords": [
+    "screenrecording",
+    "audio",
+    "capture",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

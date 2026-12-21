@@ -1,0 +1,23 @@
+{
+  "name": "com.hereticalsolutions.musicplayer.unity.imgui",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.MusicPlayer.Unity.ImGui (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR Dear ImGui music-player UI: the Winamp-style WinampStyleMusicPlayerContent window drawable (FFT spectrum, full-track waveform, playback controls, seekable progress, playlist, visual equalizer) over the landed HereticalSolutions.MusicPlayer IAudioPlayer contract, plus four runtime renderer hosts (screenspace/worldspace, SDL/GPU) and three editor hosts (the Dear ImGui SDL editor window, a plain-IMGUI EditorWindow, and scene-creation menu items). The HereticalSolutions.DearImGui, HereticalSolutions.Logging.Interfaces, HereticalSolutions.Logging, and HereticalSolutions.MusicPlayer NuGet packages are consumed at project level first (Option-C); the com.hereticalsolutions.dearimgui.unity.coreclr and com.hereticalsolutions.logging.unity.coreclr runtime adapters are declared co-install dependencies; this adapter declares no NuGet-backed dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "music",
+    "player",
+    "audio",
+    "imgui",
+    "dearimgui",
+    "winamp",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.logging.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

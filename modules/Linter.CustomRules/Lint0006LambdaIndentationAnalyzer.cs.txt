@@ -1,0 +1,213 @@
+// ============================================================================
+// LINT0006: Lambda Indentation Analyzer
+// ============================================================================
+//
+// PURPOSE:
+//   Ensures that lambda expressions with multi-line bodies indent the
+//   body one tab to the right of the => operator.
+//
+// RULE:
+//   - Lambda body must be on a new line after =>
+//   - Lambda body must be indented one tab more than the => line
+//
+// EXAMPLES:
+//
+//   ❌ BAD - Body on same line as =>:
+//       .Any(set => set.Requirements.Any(...))
+//
+//   ✅ GOOD - Body on new line, indented:
+//       .Any(set =>
+//           set.Requirements.Any(...))
+//
+//   ❌ BAD - Body on new line but wrong indent:
+//       .Any(set =>
+//       set.Requirements.Any(...))    <-- no extra indent
+//
+//   ✅ GOOD - Correct indent:
+//       .Any(set =>
+//           set.Requirements.Any(...))    <-- one tab more than =>
+//
+// WHAT THIS COVERS:
+//   - Simple lambda expressions: x => x.Property
+//   - Parenthesized lambda expressions: (x, y) => x + y
+//
+// ============================================================================
+
+using System.Collections.Immutable;
+using System.Linq;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Analyzes lambda expressions to ensure the body is placed on a new
+	/// line after => and indented one tab to the right.
+	/// </summary>
+	[DiagnosticAnalyzer(LanguageNames.CSharp)]
+	public class Lint0006LambdaIndentationAnalyzer : DiagnosticAnalyzer
+	{
+		/// <summary>
+		/// Unique identifier for this diagnostic.
+		/// </summary>
+		public const string DiagnosticId = "LINT0006";
+
+		private static readonly string Title = "Lambda body should be indented after =>";
+		private static readonly string Message = "Lambda body spanning multiple lines must be indented one tab to the right of the =>";
+		private const string Category = "Formatting";
+
+		/// <summary>
+		/// Defines the diagnostic: its ID, title, message, severity, etc.
+		/// </summary>
+		private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+			DiagnosticId, Title, Message, Category,
+			DiagnosticSeverity.Warning, isEnabledByDefault: true,
+			description: "Ensures lambda expressions with multi-line bodies indent the body one tab to the right of the => operator.");
+
+		/// <summary>
+		/// Returns the list of diagnostics this analyzer can produce.
+		/// </summary>
+		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
+
+		/// <summary>
+		/// Entry point for the analyzer. Registers for lambda expression nodes.
+		/// </summary>
+		public override void Initialize(AnalysisContext context)
+		{
+			// Don't analyze generated code
+			context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+
+			// Allow concurrent analysis for better performance
+			context.EnableConcurrentExecution();
+
+			// Register to analyze simple lambdas: x => x.Property
+			context.RegisterSyntaxNodeAction(AnalyzeLambda, SyntaxKind.SimpleLambdaExpression);
+
+			// Register to analyze parenthesized lambdas: (x, y) => x + y
+			context.RegisterSyntaxNodeAction(AnalyzeLambda, SyntaxKind.ParenthesizedLambdaExpression);
+		}
+
+		/// <summary>
+		/// Analyzes a lambda expression.
+		/// Called by Roslyn for every SimpleLambdaExpressionSyntax and
+		/// ParenthesizedLambdaExpressionSyntax.
+		/// 
+		/// Detection logic:
+		///   1. Check if the body is on the same line as => (violation)
+		///   2. If on a different line, check if the body is indented one tab
+		///      more than the => line (violation if not)
+		/// </summary>
+		private static void AnalyzeLambda(SyntaxNodeAnalysisContext ctx)
+		{
+			// Skip lambda expressions inside string interpolation — splitting
+			// them would break the interpolated string literal.
+			if (ctx.Node.Ancestors().Any(a => a.IsKind(SyntaxKind.Interpolation)))
+				return;
+
+			// Skip lambda expressions inside for-loop headers
+			if (IsInsideForLoopHeader(ctx.Node))
+				return;
+
+			CSharpSyntaxNode body;
+			SyntaxToken arrowToken;
+
+			// Extract the arrow token and body from the lambda
+			if (ctx.Node is SimpleLambdaExpressionSyntax simple)
+			{
+				arrowToken = simple.ArrowToken;
+				body = simple.Body;
+			}
+			else if (ctx.Node is ParenthesizedLambdaExpressionSyntax paren)
+			{
+				arrowToken = paren.ArrowToken;
+				body = paren.Body;
+			}
+			else
+			{
+				return;
+			}
+
+			if (body == null) return;
+
+			// Get the line number of the => token
+			var arrowLine = arrowToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// Get the line number where the body starts
+			var bodyStartLine = body.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			// CHECK 1: Lambda body must be on a new line after =>
+			// If body is on the same line as =>, report a diagnostic
+			// Example (needs fixing): set => set.Requirements.Any(...)
+			// Example (correct):      set =>
+			//                             set.Requirements.Any(...)
+			if (arrowLine == bodyStartLine)
+			{
+				ctx.ReportDiagnostic(Diagnostic.Create(Rule, body.GetLocation()));
+				return;
+			}
+
+			// CHECK 2: Lambda body must be indented one tab more than the => line
+			// Use the ARROW TOKEN's line (not the lambda's end line) to get the correct indent
+			// Example:
+			//     .Any(set =>          <-- arrow is here, indent = "\t\t\t"
+			//         set.Requirements) <-- body should be at "\t\t\t\t"
+			var arrowLineText = GetLineText(arrowToken.SyntaxTree, arrowLine);
+			var arrowIndent = GetLeadingWhitespace(arrowLineText);
+			var expectedBodyIndent = arrowIndent + "\t";
+
+			var bodyLineText = GetLineText(arrowToken.SyntaxTree, bodyStartLine);
+			var bodyIndent = GetLeadingWhitespace(bodyLineText);
+
+			if (bodyIndent != expectedBodyIndent)
+			{
+				ctx.ReportDiagnostic(Diagnostic.Create(Rule, body.GetLocation()));
+			}
+		}
+
+		/// <summary>
+		/// Gets the full text of a specific line from the syntax tree's source code.
+		/// </summary>
+		/// <param name="syntaxTree">The syntax tree</param>
+		/// <param name="lineNumber">The 0-based line number to retrieve</param>
+		/// <returns>The full text of the line, or empty string if invalid</returns>
+		private static string GetLineText(SyntaxTree syntaxTree, int lineNumber)
+		{
+			var text = syntaxTree.GetText();
+			var textLines = text.Lines;
+			if (lineNumber >= 0 && lineNumber < textLines.Count)
+				return textLines[lineNumber].ToString();
+			return string.Empty;
+		}
+
+		/// <summary>
+		/// Extracts the leading whitespace (spaces and tabs) from a line of text.
+		///
+		/// Examples:
+		///   "\t\t\tDoSomething" → returns "\t\t\t"
+		///   "    arg1," → returns "    "
+		///   "arg1" → returns ""
+		/// </summary>
+		/// <param name="lineText">The full text of a line</param>
+		/// <returns>The whitespace characters at the start of the line</returns>
+		/// <summary>
+		/// Returns true if the node is inside a for-loop header (declaration,
+		/// condition, or incrementor), as opposed to the loop body.
+		/// </summary>
+		private static bool IsInsideForLoopHeader(SyntaxNode node)
+		{
+			var forStatement = node.Ancestors().OfType<ForStatementSyntax>().FirstOrDefault();
+			if (forStatement == null) return false;
+			return node.Span.End <= forStatement.CloseParenToken.Span.End;
+		}
+
+		private static string GetLeadingWhitespace(string lineText)
+		{
+			int i = 0;
+			while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' ')) i++;
+			return lineText.Substring(0, i);
+		}
+	}
+}

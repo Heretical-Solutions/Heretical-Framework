@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Animation</AssemblyName>
+    <RootNamespace>HereticalSolutions.Animation</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Animation</PackageId>
+    <Description>Engine-independent animation data for the Heretical Framework: time-domain Hermite curves (float, Vector2/3/4, Quaternion) with tangent modes and wrap behaviour, host-neutral channels and channel masks, clips with events and weighted blending, deterministic timelines with track blending and loop-aware event drain, and primitive-field DTO serialization to JSON and YAML.</Description>
+    <PackageTags>heretical;animation;curves;clips;timelines;serialization;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Animation.Interfaces/src/HereticalSolutions.Animation.Interfaces/HereticalSolutions.Animation.Interfaces.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math/HereticalSolutions.Math.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

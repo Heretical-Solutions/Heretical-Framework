@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.VideoPlayer.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.VideoPlayer</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.VideoPlayer.Interfaces</PackageId>
+    <Description>Engine-independent contracts for the Heretical Framework video player: the player, decode-backend, capability, stats, playlist, and texture-source contracts, the lifecycle/state/source-kind/pixel-format enums, the frame/track/source value carriers, the event payloads, and the player configuration.</Description>
+    <PackageTags>heretical;videoplayer;video;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The source snapshot leaves several public constructors (TrackInfo,
+         VideoFrameHandle, VideoFrameInfo, and the seven event-payload types)
+         and several interface members (transport verbs, track accessors, and
+         a subset of events) undocumented; the imported sources are preserved
+         without rewriting (the Audio.Drivers.SDL2 / InputManagement
+         precedent), so the missing-documentation diagnostic is suppressed.
+         See the module dossier for the record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

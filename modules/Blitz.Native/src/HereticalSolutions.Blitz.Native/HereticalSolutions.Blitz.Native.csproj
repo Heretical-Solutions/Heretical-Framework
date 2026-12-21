@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Blitz.Native</AssemblyName>
+    <RootNamespace>HereticalSolutions.Blitz</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Blitz.Native</PackageId>
+    <Description>Engine-independent binding for the first-party Blitz web rendering engine (Heretical fork of dioxuslabs/blitz, MIT OR Apache-2.0): the C ABI P/Invoke surface for scroll control, document size, user-agent presets, and viewport-relative hyperlink extraction, with the BlitzUserAgent presets and the BlitzHyperlink struct/helpers. The compiled natives (linux-x64 libblitz.so, win-x64 blitz.dll) are tracked under lib/blitz/0.5.1 with a provenance manifest and deployed by consumers; the package carries no native payload.</Description>
+    <PackageTags>heretical;blitz;rendering;html;css;native;binding;web-engine;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The imported BlitzNativeExtended.cs ships XML docs on every type and
+         method but not on the enum members or struct fields, which trip CS1591
+         under GenerateDocumentationFile + TreatWarningsAsErrors; the source is
+         preserved byte-identical (its own csproj carries the same suppression).
+         See the module dossier for the full record. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

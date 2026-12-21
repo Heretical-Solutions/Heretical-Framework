@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Networking.Relevance.Interfaces</AssemblyName>
+    <RootNamespace>HereticalSolutions.Networking.Relevance</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Networking.Relevance.Interfaces</PackageId>
+    <Description>Engine-independent relevance contracts for Heretical Framework: the ordered relevance tier a game assigns to an entity per player, the evaluation context the consumer's relevance policy sees, the consumer-implemented relevance policy seam, the per-tier lever rule (visibility, update interval, existence), and the enforced relevance change record. Replication-library-free; the canonical entity reference is the universe identity contract.</Description>
+    <PackageTags>heretical;networking;relevance;visibility;interest-management;entities;universe;contracts;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Universe.Interfaces/HereticalSolutions.Entities.Universe.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+</ItemGroup>
+</Project>

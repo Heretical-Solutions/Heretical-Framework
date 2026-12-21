@@ -1,0 +1,294 @@
+// ============================================================================
+// LINT0004 CODE FIX PROVIDER: Base List Formatter
+// ============================================================================
+//
+// PURPOSE:
+//   Automatically fixes LINT0004 violations by completely rebuilding the
+//   trivia of base lists and constraint clauses so that each base type
+//   and constraint is on its own line with proper indentation.
+//
+// TRIVIA REBUILD STRATEGY:
+//   1. Detect the base indentation from the type declaration
+//   2. Extract and preserve any meaningful trivia (comments) from nodes
+//   3. Strip ALL existing leading/trailing trivia between nodes
+//   4. Reconstruct trivia with proper newlines and indentation
+//
+// TRANSFORMATION EXAMPLE:
+//
+//   BEFORE (violates LINT0004):
+//       public class MyClass : BaseClass, IInterface1, IInterface2
+//
+//   AFTER (fixed by this provider):
+//       public class MyClass
+//           : BaseClass,
+//             IInterface1,
+//             IInterface2
+//
+// CONSTRAINT EXAMPLE:
+//
+//   BEFORE:
+//       public class MyClass<T> : IInterface where T : class
+//
+//   AFTER:
+//       public class MyClass<T>
+//           : IInterface
+//           where T : class
+//
+// ============================================================================
+
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Composition;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CodeActions;
+using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Provides automatic code fixes for LINT0004 (Base List Formatting).
+	/// 
+	/// This provider completely rebuilds the trivia of base lists and
+	/// constraint clauses, stripping all existing trivia and reconstructing
+	/// it with proper newlines and indentation.
+	/// </summary>
+	[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Lint0004CodeFixProvider))]
+	[Shared]
+	public class Lint0004CodeFixProvider : CodeFixProvider
+	{
+		/// <summary>
+		/// Tells Roslyn which diagnostics this fix provider can handle.
+		/// </summary>
+		public override ImmutableArray<string> FixableDiagnosticIds
+			=> ImmutableArray.Create(Lint0004BaseListAnalyzer.DiagnosticId);
+
+		/// <summary>
+		/// Returns the "Fix All" provider.
+		/// </summary>
+		public override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
+
+		/// <summary>
+		/// Called when a LINT0004 diagnostic is detected.
+		/// </summary>
+		public override async Task RegisterCodeFixesAsync(CodeFixContext context)
+		{
+			var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
+			var diagnostic = context.Diagnostics.First();
+			var token = root.FindToken(diagnostic.Location.SourceSpan.Start);
+
+			// Find the TypeDeclarationSyntax that contains the diagnostic
+			var typeDecl = token.Parent.AncestorsAndSelf().OfType<TypeDeclarationSyntax>().FirstOrDefault();
+			if (typeDecl == null) return;
+
+			context.RegisterCodeFix(
+				CodeAction.Create(
+					"Place base types on separate lines",
+					c => FixBaseListAsync(context.Document, typeDecl, c),
+					"LINT0004"),
+				diagnostic);
+		}
+
+		/// <summary>
+		/// Main fix method. Completely rebuilds the base list and constraint clauses
+		/// with proper trivia.
+		/// </summary>
+		private static async Task<Document> FixBaseListAsync(Document doc, TypeDeclarationSyntax type, CancellationToken ct)
+		{
+			var root = await doc.GetSyntaxRootAsync(ct).ConfigureAwait(false);
+
+			// Use the document's existing line ending so we don't inject
+			// mixed CRLF/LF terminators (which can surface as blank lines).
+			var eol = LinterTriviaHelpers.GetEndOfLine(root);
+
+			var typeIndent = GetIndent(root, type);
+			var baseIndent = typeIndent + "\t";
+			var continuedIndent = typeIndent + "\t  ";
+
+			var fixedType = type;
+
+			// ================================================================
+			// STEP 1: Strip trailing trivia from the type's identifier/greater-than
+			// ================================================================
+			if (type.TypeParameterList != null)
+			{
+				var newGreaterThan = type.TypeParameterList.GreaterThanToken
+					.WithTrailingTrivia(eol, SyntaxFactory.Whitespace(baseIndent));
+				fixedType = fixedType.WithTypeParameterList(
+					type.TypeParameterList.WithGreaterThanToken(newGreaterThan));
+			}
+			else
+			{
+				var newIdentifier = type.Identifier
+					.WithTrailingTrivia(eol, SyntaxFactory.Whitespace(baseIndent));
+				fixedType = fixedType.WithIdentifier(newIdentifier);
+			}
+
+			// ================================================================
+			// STEP 2: Rebuild base list with completely new trivia
+			// ================================================================
+			var baseList = fixedType.BaseList;
+			var hasConstraints = fixedType.ConstraintClauses.Count > 0;
+			if (baseList != null && baseList.Types.Count > 0)
+			{
+				// Build new base types with completely rebuilt trivia
+				// Strategy: put newline + indent as TRAILING trivia of comma tokens
+				// rather than LEADING trivia of the next node
+				var formattedTypes = new List<BaseTypeSyntax>();
+				for (int i = 0; i < baseList.Types.Count; i++)
+				{
+					var originalType = baseList.Types[i];
+					
+					// Extract any meaningful trailing trivia (like comments) from the original
+					var originalTrailing = originalType.GetTrailingTrivia();
+					var meaningfulTrailingTrivia = ExtractMeaningfulTrivia(originalTrailing);
+					
+					// Strip ALL leading trivia - we'll handle newlines via comma trailing trivia
+					var formattedType = originalType
+						.WithLeadingTrivia()
+						.WithTrailingTrivia(meaningfulTrailingTrivia);
+					
+					formattedTypes.Add(formattedType);
+				}
+
+				// Build the separated list with commas that have trailing newline + indent
+				var nodesAndTokens = new List<SyntaxNodeOrToken>();
+				for (int i = 0; i < formattedTypes.Count; i++)
+				{
+					nodesAndTokens.Add(formattedTypes[i]);
+					if (i < formattedTypes.Count - 1)
+					{
+						// Comma gets trailing newline + indent for the NEXT line
+						var commaWithTrailing = SyntaxFactory.Token(SyntaxKind.CommaToken)
+							.WithTrailingTrivia(
+								eol,
+								SyntaxFactory.Whitespace(continuedIndent));
+						nodesAndTokens.Add(commaWithTrailing);
+					}
+					else if (!hasConstraints)
+					{
+						// Last base type (when no constraints follow) needs trailing newline + indent for the opening brace
+						var currentType = formattedTypes[i];
+						var currentTrailing = currentType.GetTrailingTrivia();
+						var newTrailing = new List<SyntaxTrivia>();
+						newTrailing.AddRange(currentTrailing);
+						newTrailing.Add(eol);
+						newTrailing.Add(SyntaxFactory.Whitespace(typeIndent));
+						formattedTypes[i] = currentType.WithTrailingTrivia(newTrailing);
+					}
+				}
+				var separatedTypes = SyntaxFactory.SeparatedList<BaseTypeSyntax>(nodesAndTokens);
+
+				// Create the colon token with trailing space
+				// The leading trivia (newline + indent) was already added to the identifier/greater-than
+				var newColon = baseList.ColonToken
+					.WithLeadingTrivia()
+					.WithTrailingTrivia(SyntaxFactory.Whitespace(" "));
+
+				// Create the new base list
+				fixedType = fixedType.WithBaseList(
+					SyntaxFactory.BaseList(newColon, separatedTypes));
+			}
+
+			// ================================================================
+			// STEP 3: Rebuild constraint clauses with completely new trivia
+			// ================================================================
+			var constraints = fixedType.ConstraintClauses;
+			if (constraints.Count > 0)
+			{
+				var newConstraints = new SyntaxList<TypeParameterConstraintClauseSyntax>();
+				for (int i = 0; i < constraints.Count; i++)
+				{
+					var originalConstraint = constraints[i];
+					
+					// Extract meaningful trivia (comments) from the constraint
+					var originalLeading = originalConstraint.GetLeadingTrivia();
+					var meaningfulLeadingTrivia = ExtractMeaningfulTrivia(originalLeading);
+					
+					// Build new leading trivia: newline + indent + any preserved comments
+					var newLeadingTrivia = new List<SyntaxTrivia>();
+					newLeadingTrivia.Add(eol);
+					newLeadingTrivia.Add(SyntaxFactory.Whitespace(baseIndent));
+					newLeadingTrivia.AddRange(meaningfulLeadingTrivia);
+					
+					var c = originalConstraint
+						.WithLeadingTrivia(newLeadingTrivia);
+					newConstraints = newConstraints.Add(c);
+				}
+				
+				// The last constraint needs trailing newline + indent for the opening brace
+				var lastConstraint = newConstraints.Last();
+				var lastConstraintTrailing = lastConstraint.GetTrailingTrivia();
+				var newLastTrailing = new List<SyntaxTrivia>();
+				newLastTrailing.AddRange(ExtractMeaningfulTrivia(lastConstraintTrailing));
+				newLastTrailing.Add(eol);
+				newLastTrailing.Add(SyntaxFactory.Whitespace(typeIndent));
+				newConstraints = newConstraints.Replace(lastConstraint, lastConstraint.WithTrailingTrivia(newLastTrailing));
+				
+				fixedType = fixedType.WithConstraintClauses(newConstraints);
+			}
+
+			// ================================================================
+			// STEP 4: Ensure the opening brace is on its own line
+			// ================================================================
+			//
+			// This step acts as a safety net for cases where there are no base types
+			// and no constraints. When base types or constraints exist, their trailing
+			// trivia already provides the newline before the brace.
+			//
+			var originalOpenBrace = fixedType.OpenBraceToken;
+			var openBraceMeaningful = ExtractMeaningfulTrivia(originalOpenBrace.LeadingTrivia);
+
+			// Only add leading trivia to the brace if it doesn't already have proper formatting
+			var currentBraceLeading = originalOpenBrace.LeadingTrivia;
+			var hasProperLeading = currentBraceLeading.Any(t => t.IsKind(SyntaxKind.EndOfLineTrivia));
+			
+			var newOpenBraceLeading = new List<SyntaxTrivia>();
+			if (!hasProperLeading)
+			{
+				newOpenBraceLeading.Add(eol);
+				newOpenBraceLeading.Add(SyntaxFactory.Whitespace(typeIndent));
+			}
+			newOpenBraceLeading.AddRange(openBraceMeaningful);
+
+			fixedType = fixedType.WithOpenBraceToken(
+				originalOpenBrace.WithLeadingTrivia(newOpenBraceLeading));
+
+			// ================================================================
+			// STEP 5: Replace the old type declaration with the new one
+			// ================================================================
+			var newRoot = root.ReplaceNode(type, fixedType);
+			return doc.WithSyntaxRoot(newRoot);
+		}
+
+		/// <summary>
+		/// Extracts meaningful trivia (comments) from a trivia list,
+		/// filtering out whitespace and newlines.
+		/// </summary>
+		private static IEnumerable<SyntaxTrivia> ExtractMeaningfulTrivia(IEnumerable<SyntaxTrivia> trivia)
+		{
+			return trivia.Where(t => t.IsKind(SyntaxKind.SingleLineCommentTrivia) 
+			                      || t.IsKind(SyntaxKind.MultiLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia));
+		}
+
+		/// <summary>
+		/// Gets the leading whitespace (indentation) of the line where the
+		/// type declaration starts.
+		/// </summary>
+		private static string GetIndent(SyntaxNode root, SyntaxNode node)
+		{
+			var line = node.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var text = root.SyntaxTree.GetText().Lines[line].ToString();
+			int i = 0;
+			while (i < text.Length && (text[i] == '\t' || text[i] == ' ')) i++;
+			return text.Substring(0, i);
+		}
+	}
+}

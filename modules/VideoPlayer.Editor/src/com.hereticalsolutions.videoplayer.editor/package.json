@@ -1,0 +1,16 @@
+{
+  "name": "com.hereticalsolutions.videoplayer.editor",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.VideoPlayer.Editor (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR editor-only adapter for the Heretical Framework VideoPlayer stack: the LibVLC bootstrapper menu (install/verify the native libvlc binaries from the official VideoLAN NuGet packages into Assets/Plugins/libvlc/<rid>/; Linux is verify-only), the serializable libvlc manifest model, the Unity-independent bootstrap/download/extract core, and the PluginImporter platform-settings utility. Newtonsoft.Json is consumed at project level first (Option-C); the engine-independent HereticalSolutions.VideoPlayer stack and the com.hereticalsolutions.videoplayer.unity.coreclr runtime adapter are consumer-level co-installs that consume the provisioned natives. No UPM dependencies declared; no vendored DLLs; no natives carried.",
+  "unity": "7000.0",
+  "keywords": [
+    "videoplayer",
+    "libvlc",
+    "editor",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

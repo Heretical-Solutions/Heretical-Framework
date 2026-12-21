@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.Animation.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Animation.Unity",
+    "references": [
+        "Heretical.Math.Unity.CoreCLR",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Animation.Interfaces.dll",
+        "HereticalSolutions.Animation.dll",
+        "HereticalSolutions.Math.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,260 @@
+// ============================================================================
+// LINT0007 CODE FIX PROVIDER: Logical Operator Formatter
+// ============================================================================
+//
+// PURPOSE:
+//   Automatically fixes LINT0007 violations by completely rebuilding the
+//   trivia of binary expressions so that the logical operator (&& or ||)
+//   is placed on its own line, indented one tab more than the left operand.
+//
+// TRIVIA REBUILD STRATEGY:
+//   1. Find the outermost binary expression in the chain
+//   2. Calculate indentation from the left operand
+//   3. Strip ALL existing leading trivia from operator
+//   4. Replace operator with newline + indent as LEADING trivia
+//   5. Strip ALL existing leading trivia from right operand
+//   6. Add single space as LEADING trivia for right operand
+//
+// TRANSFORMATION EXAMPLE:
+//
+//   BEFORE (violates LINT0007):
+//       if (condition1 && condition2)
+//
+//   AFTER (fixed by this provider):
+//       if (condition1
+//           && condition2)
+//
+// ============================================================================
+
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Composition;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CodeActions;
+using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Provides automatic code fixes for LINT0007 (Logical Operator Formatting).
+	/// </summary>
+	[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Lint0007CodeFixProvider))]
+	[Shared]
+	public class Lint0007CodeFixProvider : CodeFixProvider
+	{
+		public override ImmutableArray<string> FixableDiagnosticIds
+			=> ImmutableArray.Create(Lint0007LogicalOperatorAnalyzer.DiagnosticId);
+
+		public override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
+
+		public override async Task RegisterCodeFixesAsync(CodeFixContext context)
+		{
+			var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
+			var diagnostic = context.Diagnostics.First();
+
+			// The analyzer reports the diagnostic at the FULL span of the
+			// offending binary expression. Locate the binary whose span exactly
+			// matches the diagnostic span so that, in a chain like
+			// (a || b) || c, each diagnostic maps to its OWN binary node rather
+			// than always resolving to the innermost one.
+			//
+			// This is essential for Fix-All / BatchFixer correctness: we fix
+			// exactly one operator per diagnostic, and because those operator
+			// token edits do not overlap, the BatchFixer can merge all of them
+			// in a single document pass.
+			var node = root.FindNode(diagnostic.Location.SourceSpan);
+
+			var binary = node.AncestorsAndSelf()
+				.OfType<BinaryExpressionSyntax>()
+				.FirstOrDefault(b => IsLogicalBinary(b)
+					&& b.Span == diagnostic.Location.SourceSpan);
+
+			// Fallback: if no exact-span match (e.g. trivia shifts), use the
+			// nearest enclosing logical binary.
+			if (binary == null)
+			{
+				binary = node.AncestorsAndSelf()
+					.OfType<BinaryExpressionSyntax>()
+					.FirstOrDefault(b => IsLogicalBinary(b));
+			}
+
+			if (binary == null) return;
+
+			context.RegisterCodeFix(
+				CodeAction.Create("Place operator on new line",
+					c => FixBinaryAsync(context.Document, binary, c),
+					"LINT0007"), diagnostic);
+		}
+
+		/// <summary>
+		/// Checks whether the given binary expression is a logical operator (&& or ||).
+		/// </summary>
+		private static bool IsLogicalBinary(BinaryExpressionSyntax b)
+		{
+			return b.IsKind(SyntaxKind.LogicalAndExpression) || b.IsKind(SyntaxKind.LogicalOrExpression);
+		}
+
+		/// <summary>
+		/// Main fix entry point. Fixes the SINGLE logical binary expression
+		/// that the diagnostic points at by moving its operator onto its own
+		/// line using TOKEN-LEVEL replacements.
+		///
+		/// We deliberately fix only one operator per invocation (not the whole
+		/// chain). The analyzer reports one diagnostic per binary node, so a
+		/// chain like (a || b) || c produces one diagnostic per operator, and
+		/// the BatchFixer applies each fix independently. Since each fix edits
+		/// only its own operator/operand boundary tokens, the edits do not
+		/// overlap and the BatchFixer merges them correctly in a single pass.
+		///
+		/// This avoids the previous design where each invocation rewrote the
+		/// entire chain: under Fix-All that caused stale-node re-finding to
+		/// throw "Sequence contains no elements", aborting the whole document's
+		/// fixes and leaving every LINT0007 violation unfixed.
+		/// </summary>
+		private static async Task<Document> FixBinaryAsync(Document doc, BinaryExpressionSyntax binary, CancellationToken ct)
+		{
+			var root = await doc.GetSyntaxRootAsync(ct).ConfigureAwait(false);
+
+			if (binary == null || !IsLogicalBinary(binary))
+				return doc;
+
+			// Indentation is based on the leftmost leaf operand of the
+			// outermost logical binary in this chain, so every operator in the
+			// chain aligns to the same column regardless of which binary we are
+			// currently fixing.
+			var outermost = binary;
+			while (outermost.Parent is BinaryExpressionSyntax parentBin
+				&& IsLogicalBinary(parentBin))
+			{
+				outermost = parentBin;
+			}
+
+			var leftmost = GetLeftmostOperand(outermost);
+			var baseIndent = GetIndent(root, leftmost);
+			var opIndent = baseIndent + "\t";
+
+			// Skip if already correctly formatted — keeps repeated Fix-All
+			// invocations idempotent and avoids redundant rewrites.
+			if (IsAlreadyFormatted(root, binary, opIndent))
+				return doc;
+
+			var newRoot = ApplyBinaryTokenFixes(root, binary, opIndent);
+
+			return doc.WithSyntaxRoot(newRoot);
+		}
+
+		/// <summary>
+		/// Applies token-level fixes to a single logical binary expression
+		/// on the given root. Returns the updated root.
+		/// </summary>
+		private static SyntaxNode ApplyBinaryTokenFixes(SyntaxNode root, BinaryExpressionSyntax binary, string opIndent)
+		{
+			// Use the document's existing line ending so we don't inject
+			// mixed CRLF/LF terminators (which can surface as blank lines).
+			var eol = LinterTriviaHelpers.GetEndOfLine(root);
+
+			// Extract meaningful trivia
+			var meaningfulOpTrailing = ExtractMeaningfulTrivia(binary.OperatorToken.TrailingTrivia);
+			var rightFirst = binary.Right.GetFirstToken();
+			var meaningfulRightLeading = ExtractMeaningfulTrivia(rightFirst.LeadingTrivia);
+			var leftLast = binary.Left.GetLastToken();
+
+			// Build new token states
+			var newOp = binary.OperatorToken
+				.WithLeadingTrivia(
+					eol,
+					SyntaxFactory.Whitespace(opIndent))
+				.WithTrailingTrivia(meaningfulOpTrailing);
+
+			var newRightLeading = new List<SyntaxTrivia> { SyntaxFactory.Whitespace(" ") };
+			newRightLeading.AddRange(meaningfulRightLeading);
+			var newRightFirst = rightFirst.WithLeadingTrivia(newRightLeading);
+
+			var newLeftLast = leftLast.WithTrailingTrivia();
+
+			// Use ReplaceTokens (plural) to perform ALL token replacements in a
+			// single pass. This avoids stale token references that occur when
+			// using sequential ReplaceToken calls.
+			var newRoot = root.ReplaceTokens(
+				new[] { binary.OperatorToken, rightFirst, leftLast },
+				(original, rewritten) =>
+				{
+					if (original == binary.OperatorToken) return newOp;
+					if (original == rightFirst) return newRightFirst;
+					if (original == leftLast) return newLeftLast;
+					return rewritten;
+				});
+
+			return newRoot;
+		}
+
+		/// <summary>
+		/// Returns true if the operator token is already on its own line
+		/// (i.e. the left operand ends on an earlier line than the operator),
+		/// so the binary does not need re-formatting. Keeps repeated Fix-All
+		/// invocations idempotent.
+		/// </summary>
+		private static bool IsAlreadyFormatted(SyntaxNode root, BinaryExpressionSyntax binary, string opIndent)
+		{
+			var leftEndLine = binary.Left.GetLocation().GetLineSpan().EndLinePosition.Line;
+			var opLine = binary.OperatorToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+
+			if (leftEndLine == opLine)
+				return false;
+
+			// Operator is on a separate line; verify indentation matches so we
+			// don't skip a binary whose operator is mis-indented.
+			var opLineText = root.SyntaxTree.GetText().Lines[opLine].ToString();
+			var actualIndent = GetLeadingWhitespace(opLineText);
+
+			return actualIndent == opIndent;
+		}
+
+		private static string GetLeadingWhitespace(string lineText)
+		{
+			int i = 0;
+			while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' ')) i++;
+			return lineText.Substring(0, i);
+		}
+
+		/// <summary>
+		/// Walks down the left side of a binary expression chain to find the
+		/// leftmost leaf operand (the one that is NOT a logical binary).
+		/// </summary>
+		private static ExpressionSyntax GetLeftmostOperand(BinaryExpressionSyntax binary)
+		{
+			var current = binary;
+			while (current.Left is BinaryExpressionSyntax leftBin && IsLogicalBinary(leftBin))
+			{
+				current = leftBin;
+			}
+			return current.Left;
+		}
+
+		/// <summary>
+		/// Extracts meaningful trivia (comments) from a trivia list.
+		/// </summary>
+		private static IEnumerable<SyntaxTrivia> ExtractMeaningfulTrivia(IEnumerable<SyntaxTrivia> trivia)
+		{
+			return trivia.Where(t => t.IsKind(SyntaxKind.SingleLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia));
+		}
+
+		private static string GetIndent(SyntaxNode root, SyntaxNode node)
+		{
+			var line = node.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var text = root.SyntaxTree.GetText().Lines[line].ToString();
+			int i = 0;
+			while (i < text.Length && (text[i] == '\t' || text[i] == ' ')) i++;
+			return text.Substring(0, i);
+		}
+	}
+}

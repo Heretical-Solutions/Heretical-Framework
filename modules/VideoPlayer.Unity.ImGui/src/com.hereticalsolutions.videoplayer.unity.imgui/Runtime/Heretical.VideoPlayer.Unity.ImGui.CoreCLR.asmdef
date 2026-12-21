@@ -1,0 +1,23 @@
+{
+    "name": "Heretical.VideoPlayer.Unity.ImGui.CoreCLR",
+    "rootNamespace": "HereticalSolutions.VideoPlayer.Unity.ImGui",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR",
+        "Heretical.VideoPlayer.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.VideoPlayer.Interfaces.dll",
+        "HereticalSolutions.VideoPlayer.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.VideoPlayer.ImGui.dll",
+        "ImGuiNET.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

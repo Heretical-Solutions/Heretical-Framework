@@ -1,0 +1,17 @@
+{
+  "name": "com.hereticalsolutions.frustum.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "HereticalSolutions.Frustum.Unity (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR profile adapter for the Heretical Framework frustum stack: the live-pull CameraFrustumView over a Unity Camera, the engine-agnostic <-> UnityEngine value conversions (vectors, quaternions, matrices, planes, bounds), and the frustum gizmo drawing helpers. The agnostic HereticalSolutions.Frustum.Interfaces, HereticalSolutions.Frustum and HereticalSolutions.SpacePartitioning.Interfaces NuGet packages are consumed at project level first (Option-C); this adapter declares no package dependencies because UPM packages cannot resolve their own dependencies.",
+  "unity": "7000.0",
+  "keywords": [
+    "frustum",
+    "camera",
+    "gizmos",
+    "conversions",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md"
+}

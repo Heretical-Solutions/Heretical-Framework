@@ -1,0 +1,146 @@
+// ============================================================================
+// LINT0006 CODE FIX PROVIDER: Lambda Indentation Fixer
+// ============================================================================
+//
+// PURPOSE:
+//   Automatically fixes LINT0006 violations by completely rebuilding the
+//   trivia of lambda expressions so that the body is placed on a new line
+//   after => and indented one tab to the right.
+//
+// TRIVIA REBUILD STRATEGY:
+//   1. Find the lambda expression and extract arrow token
+//   2. Calculate correct body indentation from arrow line
+//   3. Strip ALL existing trailing trivia from arrow token
+//   4. Strip ALL existing leading trivia from body
+//   5. Reconstruct trivia with proper newlines and indentation
+//
+// TRANSFORMATION EXAMPLE:
+//
+//   BEFORE (violates LINT0006):
+//       .Any(set => set.Requirements.Any(...))
+//
+//   AFTER (fixed by this provider):
+//       .Any(set =>
+//           set.Requirements.Any(...))
+//
+// ============================================================================
+
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Composition;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CodeActions;
+using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace HereticalSolutions.Linter.CustomRules
+{
+	/// <summary>
+	/// Provides automatic code fixes for LINT0006 (Lambda Indentation).
+	/// </summary>
+	[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Lint0006CodeFixProvider))]
+	[Shared]
+	public class Lint0006CodeFixProvider : CodeFixProvider
+	{
+		public override ImmutableArray<string> FixableDiagnosticIds
+			=> ImmutableArray.Create(Lint0006LambdaIndentationAnalyzer.DiagnosticId);
+
+		public override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
+
+		public override async Task RegisterCodeFixesAsync(CodeFixContext context)
+		{
+			var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
+			var diagnostic = context.Diagnostics.First();
+			var token = root.FindToken(diagnostic.Location.SourceSpan.Start);
+			var lambda = token.Parent.AncestorsAndSelf().OfType<LambdaExpressionSyntax>().FirstOrDefault();
+			if (lambda == null) return;
+
+			context.RegisterCodeFix(
+				CodeAction.Create("Place lambda body on new line",
+					c => FixLambdaAsync(context.Document, lambda, c),
+					"LINT0006"), diagnostic);
+		}
+
+		private static async Task<Document> FixLambdaAsync(Document doc, LambdaExpressionSyntax lambda, CancellationToken ct)
+		{
+			var root = await doc.GetSyntaxRootAsync(ct).ConfigureAwait(false);
+
+			// Use the document's existing line ending so we don't inject
+			// mixed CRLF/LF terminators (which can surface as blank lines).
+			var eol = LinterTriviaHelpers.GetEndOfLine(root);
+
+			SyntaxToken arrowToken;
+			CSharpSyntaxNode body;
+
+			if (lambda is SimpleLambdaExpressionSyntax simple)
+			{
+				arrowToken = simple.ArrowToken;
+				body = simple.Body;
+			}
+			else if (lambda is ParenthesizedLambdaExpressionSyntax paren)
+			{
+				arrowToken = paren.ArrowToken;
+				body = paren.Body;
+			}
+			else
+			{
+				return doc;
+			}
+
+			// Calculate body indentation from arrow token's line
+			var arrowLine = arrowToken.GetLocation().GetLineSpan().StartLinePosition.Line;
+			var arrowLineText = root.SyntaxTree.GetText().Lines[arrowLine].ToString();
+			var arrowIndent = GetLeadingWhitespace(arrowLineText);
+			var bodyIndent = arrowIndent + "\t";
+
+			// Extract meaningful trivia from body (comments)
+			var meaningfulBodyLeading = ExtractMeaningfulTrivia(body.GetLeadingTrivia());
+
+			// Build new body leading trivia: newline + indent + any preserved comments
+			var newBodyLeadingTrivia = new List<SyntaxTrivia>();
+			newBodyLeadingTrivia.Add(eol);
+			newBodyLeadingTrivia.Add(SyntaxFactory.Whitespace(bodyIndent));
+			newBodyLeadingTrivia.AddRange(meaningfulBodyLeading);
+
+			// Use ReplaceTokens (plural) to perform ALL token replacements in a
+			// single pass. This avoids stale token references that occur when
+			// using sequential ReplaceToken calls.
+			var bodyFirstToken = body.GetFirstToken();
+			var newArrow = arrowToken.WithTrailingTrivia();
+			var newBodyFirst = bodyFirstToken.WithLeadingTrivia(newBodyLeadingTrivia);
+
+			var newRoot = root.ReplaceTokens(
+				new[] { arrowToken, bodyFirstToken },
+				(original, rewritten) =>
+				{
+					if (original == arrowToken) return newArrow;
+					if (original == bodyFirstToken) return newBodyFirst;
+					return rewritten;
+				});
+			return doc.WithSyntaxRoot(newRoot);
+		}
+
+		/// <summary>
+		/// Extracts meaningful trivia (comments) from a trivia list.
+		/// </summary>
+		private static IEnumerable<SyntaxTrivia> ExtractMeaningfulTrivia(IEnumerable<SyntaxTrivia> trivia)
+		{
+			return trivia.Where(t => t.IsKind(SyntaxKind.SingleLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineCommentTrivia)
+			                      || t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia)
+			                      || t.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia));
+		}
+
+		private static string GetLeadingWhitespace(string lineText)
+		{
+			int i = 0;
+			while (i < lineText.Length && (lineText[i] == '\t' || lineText[i] == ' ')) i++;
+			return lineText.Substring(0, i);
+		}
+	}
+}
