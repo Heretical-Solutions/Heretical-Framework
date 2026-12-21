@@ -110,7 +110,9 @@ def main():
         "unchanged": unchanged,
         "tag": tag
     }
-    (ROOT / "artifacts" / "package-changes.json").write_text(json.dumps(result, indent=2))
+    output_dir = ROOT / "artifacts"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "package-changes.json").write_text(json.dumps(result, indent=2))
 
 if __name__ == "__main__":
     main()
