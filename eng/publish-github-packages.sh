@@ -83,6 +83,7 @@ for item in manifest["packages"]:
             "dotnet", "pack", str(root / item["project"]),
             "--configuration", "Release", "--output", str(output),
             f"-p:RepositoryCommit={commit}",
+            "--force-evaluate",
         ],
         capture_output=True,
         text=True,
