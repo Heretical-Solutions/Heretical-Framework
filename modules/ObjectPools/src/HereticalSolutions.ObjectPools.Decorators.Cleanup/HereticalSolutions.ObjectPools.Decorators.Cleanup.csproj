@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools.Decorators.Cleanup</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools.Decorators.Cleanup</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.ObjectPools.Decorators.Cleanup</PackageId>
     <Description>Engine-independent cleanup decorators for the Heretical Framework ObjectPools: sync/async pool and lease-pool layers that run ICleanuppable.Cleanup on each element (or list Clear) across pop and push, plus the sync pool-builder extensions.</Description>
     <PackageTags>objectpools;pooling;decorators;cleanup;heretical-solutions</PackageTags>

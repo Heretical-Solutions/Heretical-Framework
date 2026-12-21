@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.Time.Timers.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization.Time.Timers</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Synchronization.Time.Timers.Interfaces</PackageId>
     <Description>Engine-independent timer contracts for Heretical Framework: the reusable timer state surface (float, tick, and wall-clock timers) and its value-math contract.</Description>
     <PackageTags>heretical;synchronization;timers;contracts;unity-compatible</PackageTags>

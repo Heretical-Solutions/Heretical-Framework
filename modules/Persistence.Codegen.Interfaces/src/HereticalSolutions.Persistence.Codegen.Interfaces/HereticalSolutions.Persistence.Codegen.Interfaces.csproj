@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Persistence.Codegen.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Persistence.Codegen</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Persistence.Codegen.Interfaces</PackageId>
     <Description>Contract for the Persistence source-generator marker: the GenerateVariantsAttribute that flags a partial class whose async, block, and async-block variant partials are supplied separately from its synchronous implementation.</Description>
     <PackageTags>heretical;persistence;codegen;contracts;unity-compatible</PackageTags>

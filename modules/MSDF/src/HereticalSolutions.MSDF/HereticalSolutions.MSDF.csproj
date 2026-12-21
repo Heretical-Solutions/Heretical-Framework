@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MSDF</AssemblyName>
     <RootNamespace>HereticalSolutions.MSDF</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.MSDF</PackageId>
     <Description>Engine-independent MSDF text core for Heretical Framework: bake-integrity hashing, charset construction, astral-safe kerning keys, immutable runtime font data with its mutable builder, the default text layouter (wrap, alignment, overflow, sprites, missing-glyph policy), the default rich-text parser, and the default text mesh builder.</Description>
     <PackageTags>heretical;msdf;text;unity-compatible</PackageTags>

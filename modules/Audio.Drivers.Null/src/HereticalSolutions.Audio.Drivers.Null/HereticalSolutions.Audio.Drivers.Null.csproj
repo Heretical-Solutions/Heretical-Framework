@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.Drivers.Null</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio.Drivers.Null</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Audio.Drivers.Null</PackageId>
     <Description>Engine-independent null (test) audio driver for Heretical Framework: an honest no-device driver over the full landed audio contract surface (IAudioDriver, ISpatialAudioDriver, IExternalVoiceSourceDriver) — simulated voice state and timing (one-shot stop at buffer end, looped wrap, unbounded external streams), synthetic device enumeration, driver-catalog registration, external pushed-PCM voice sources, listener pose holder, and buffer/source/voice templates. No native payload; no third-party dependencies.</Description>
     <PackageTags>heretical;audio;null;test;driver;unity-compatible</PackageTags>

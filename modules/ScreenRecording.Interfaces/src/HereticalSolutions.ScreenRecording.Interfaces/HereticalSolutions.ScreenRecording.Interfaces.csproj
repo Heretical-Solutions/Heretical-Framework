@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ScreenRecording.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.ScreenRecording</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.ScreenRecording.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework screen recording: the headless recorder lifecycle contract with live telemetry, timestamped video-frame and audio-buffer capture contracts over a shared clock, the video and muxing encoder contracts, recording configuration and capabilities, and the resolution, capture-region, display, audio-device, time-base, and recording-result value model.</Description>
     <PackageTags>heretical;screen-recording;capture;encoding;contracts;unity-compatible</PackageTags>

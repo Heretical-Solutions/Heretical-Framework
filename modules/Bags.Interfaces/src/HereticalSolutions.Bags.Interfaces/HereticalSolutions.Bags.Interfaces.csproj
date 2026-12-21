@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Bags.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Bags</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Bags.Interfaces</PackageId>
     <Description>Engine-independent bag contracts for Heretical Framework.</Description>
     <PackageTags>heretical;bags;collections;contracts;unity-compatible</PackageTags>

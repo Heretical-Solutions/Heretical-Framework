@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MeshGeneration.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.MeshGeneration</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.MeshGeneration.Interfaces</PackageId>
     <Description>Engine-independent mesh generation contracts for Heretical Framework: the mesh factory and lattice interfaces, the 2D profile contract with built-in circle, rectangle, and polyline profiles, the fluent mesh builder, and the engine-agnostic mesh data interchange.</Description>
     <PackageTags>heretical;mesh-generation;contracts;unity-compatible</PackageTags>

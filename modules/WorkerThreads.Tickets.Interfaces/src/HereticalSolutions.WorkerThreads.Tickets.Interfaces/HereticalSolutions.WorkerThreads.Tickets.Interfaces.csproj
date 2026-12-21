@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.WorkerThreads.Tickets.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.WorkerThreads.Tickets</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.WorkerThreads.Tickets.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework worker-thread ticket processing: the job-ticket and read-only ticket contracts, the ticket-worker contract, the worker-thread controller contract over the resource-handle registry, and the ticket status and worker-thread state enums.</Description>
     <PackageTags>heretical;workerthreads;worker-threads;tickets;contracts;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Delegates.Async.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Delegates.Async</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Delegates.Async.Interfaces</PackageId>
     <Description>Engine-independent asynchronous delegate contracts: async publishers, broadcasters, pingers, subscribables, subscriptions, invokables, and the async publisher/subscription factory contracts for Heretical Framework.</Description>
     <PackageTags>heretical;delegates;events;asynchronous;publishers;subscriptions;contracts;unity-compatible</PackageTags>

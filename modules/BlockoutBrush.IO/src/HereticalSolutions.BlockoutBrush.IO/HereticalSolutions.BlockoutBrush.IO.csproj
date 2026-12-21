@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.BlockoutBrush.IO</AssemblyName>
     <RootNamespace>HereticalSolutions.BlockoutBrush.IO</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.BlockoutBrush.IO</PackageId>
     <Description>Engine-independent blockout brush document IO for the Heretical Framework: the native .bmap format (stable key-order line-oriented serialization with depth/node-count DoS guards), Valve 220 .map export plus Valve 220 / Standard .map import with TrenchBroom-compatible face conventions, OBJ export over the MeshGeneration.IO fallback writer, and the extensible exporter/importer plugin registry over the BlockoutBrush document model.</Description>
     <PackageTags>heretical;blockoutbrush;io;bmap;map;valve220;obj;unity-compatible</PackageTags>

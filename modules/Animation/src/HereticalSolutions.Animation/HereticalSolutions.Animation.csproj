@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Animation</AssemblyName>
     <RootNamespace>HereticalSolutions.Animation</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Animation</PackageId>
     <Description>Engine-independent animation data for the Heretical Framework: time-domain Hermite curves (float, Vector2/3/4, Quaternion) with tangent modes and wrap behaviour, host-neutral channels and channel masks, clips with events and weighted blending, deterministic timelines with track blending and loop-aware event drain, and primitive-field DTO serialization to JSON and YAML.</Description>
     <PackageTags>heretical;animation;curves;clips;timelines;serialization;unity-compatible</PackageTags>

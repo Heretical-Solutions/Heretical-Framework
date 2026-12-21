@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.TypeConversion.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.TypeConversion</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.TypeConversion.Interfaces</PackageId>
     <Description>Engine-independent type-conversion contracts for Heretical Framework: the generic ITypeConverter&lt;TTarget&gt; conversion interface.</Description>
     <PackageTags>heretical;typeconversion;contracts;unity-compatible</PackageTags>

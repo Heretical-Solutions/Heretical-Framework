@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.Time.Timers.Persistence</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization.Time.Timers</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Synchronization.Time.Timers.Persistence</PackageId>
     <Description>Engine-independent, format-agnostic timer state snapshots for Heretical Framework: plain float, tick, and wall-clock timer DTOs with no serializer dependency.</Description>
     <PackageTags>heretical;synchronization;timers;persistence;unity-compatible</PackageTags>

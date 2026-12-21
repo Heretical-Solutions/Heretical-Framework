@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Physics.Jolt.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Physics.Jolt</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Physics.Jolt.Interfaces</PackageId>
     <Description>Engine-independent contracts for the Heretical Framework Jolt physics backend: the physics engine lifecycle, rigid body, and collision shape contracts, the motion/activation/quality/shape enums, and the physics layer configuration with its collision matrix.</Description>
     <PackageTags>heretical;physics;jolt;contracts;unity-compatible</PackageTags>

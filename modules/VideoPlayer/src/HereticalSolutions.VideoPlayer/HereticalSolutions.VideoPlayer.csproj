@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.VideoPlayer</AssemblyName>
     <RootNamespace>HereticalSolutions.VideoPlayer</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.VideoPlayer</PackageId>
     <Description>Engine-independent video player core: the player state machine with load/transport/loop/reconnect policy, the ordered playlist, the factory entry points, the frame-rate meter, pinned frame ring buffer, owner-thread marshaller, and stats implementation behind the landed HereticalSolutions.VideoPlayer.Interfaces contracts, plus the LibVLCSharp decode backend and its native-library bridge and the scripted mock backend used by tests.</Description>
     <PackageTags>heretical;videoplayer;video;libvlc;playback;unity-compatible</PackageTags>

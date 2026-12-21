@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Math</AssemblyName>
     <RootNamespace>HereticalSolutions.Math</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Math</PackageId>
     <Description>Engine-agnostic math primitives and System.Numerics helpers for Heretical Framework.</Description>
     <PackageTags>heretical;math;numerics;unity-compatible</PackageTags>

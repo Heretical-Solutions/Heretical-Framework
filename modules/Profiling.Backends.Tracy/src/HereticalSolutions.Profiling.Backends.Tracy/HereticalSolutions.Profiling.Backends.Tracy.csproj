@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Profiling.Backends.Tracy</AssemblyName>
     <RootNamespace>HereticalSolutions.Profiling.Backends.Tracy</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Profiling.Backends.Tracy</PackageId>
     <Description>Engine-independent Tracy profiler backend: an IProfilerBackend implementation that pushes/pops Tracy zones, plots, frame marks, messages, lock-contention, GPU-context and named-allocation events through the TracyClient P/Invoke binding, with per-thread LIFO zone stacks, connection-gated emission, and graceful degradation when the native is absent. The compiled native (linux-x64 TracyClient.so) is tracked under lib/tracy/0.11.1 with a provenance manifest and deployed by consumers; the package carries no native payload.</Description>
     <PackageTags>heretical;profiling;tracy;profiler;backend;native;unity-compatible</PackageTags>

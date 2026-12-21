@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.InputManagement.Silk</AssemblyName>
     <RootNamespace>HereticalSolutions.InputManagement.Silk</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.InputManagement.Silk</PackageId>
     <Description>Engine-independent Silk.NET SDL input backend for Heretical Framework: SDL2 gamepad detection with hot-plug and dynamic source enumeration, haptic/LED output devices, optional keyboard/mouse capture under the device-class filter, and timestamped event drain through the thread-safe input queue.</Description>
     <PackageTags>heretical;input;inputmanagement;sdl;silk;unity-compatible</PackageTags>

@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Animation.DI</AssemblyName>
     <RootNamespace>HereticalSolutions.Animation.DI</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Animation.DI</PackageId>
     <Description>Optional dependency-injection composition for the Heretical Framework Animation module: a binder that registers the animation clip library and the clip/timeline text serializer as singletons.</Description>
     <PackageTags>heretical;animation;dependency-injection;unity-compatible</PackageTags>

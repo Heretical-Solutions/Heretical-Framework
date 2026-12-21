@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DearImGui</AssemblyName>
     <RootNamespace>HereticalSolutions.DearImGui</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.DearImGui</PackageId>
     <Description>SDL2 software-renderer integration for Dear ImGui: the per-controller ImGui context lifecycle with multi-context safety, the SDL software-renderer draw path, and the surface/software-renderer/font-atlas rendering context.</Description>
     <PackageTags>heretical;dearimgui;imgui;sdl;immediate-mode-gui;unity-compatible</PackageTags>

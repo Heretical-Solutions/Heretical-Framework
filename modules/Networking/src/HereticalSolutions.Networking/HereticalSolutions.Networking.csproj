@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Networking</AssemblyName>
     <RootNamespace>HereticalSolutions.Networking</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Networking</PackageId>
     <Description>Engine-independent protocol-graph-driven netcode core for the Heretical Framework: the network engine (engine lifecycle, restrictive/permissive global guard, packet router, per-subsystem finite-state-machine executors, handler registry), the fluent engine builder with JSON protocol-config loading and graph validation, the named state base and FSM state-name extensions retargeted onto the accepted FSM contracts, and the serializable protocol-graph DTOs.</Description>
     <PackageTags>heretical;networking;netcode;engine;protocol-graph;fsm;unity-compatible</PackageTags>

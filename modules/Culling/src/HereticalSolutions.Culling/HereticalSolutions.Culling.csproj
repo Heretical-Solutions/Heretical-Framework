@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Culling</AssemblyName>
     <RootNamespace>HereticalSolutions.Culling</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Culling</PackageId>
     <Description>Engine-independent culling: linear/distance/frustum cullers, spatial-index broadphase traversal, shared filter chain, and the culling-group delta state machine.</Description>
     <PackageTags>culling;visibility;frustum;spatial;broadphase;heretical-solutions</PackageTags>

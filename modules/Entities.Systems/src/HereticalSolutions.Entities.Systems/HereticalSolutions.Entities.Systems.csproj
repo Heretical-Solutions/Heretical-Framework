@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Systems</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Systems</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Entities.Systems</PackageId>
     <Description>Frame-systems composition for Heretical Framework entities: ISystem context ticking composed into a FlowPipeline graph (named stages, registration-order systems with exception guards, compiled once), a sync-native wave executor that runs frozen graphs as strictly sequential dependency-ordered waves without Task machinery, and a fixed/variable timestep frame-loop driver. Depends on HereticalSolutions.FlowPipeline and HereticalSolutions.FlowPipeline.Interfaces.</Description>
     <PackageTags>heretical;entities;systems;frame-loop;flowpipeline;unity-compatible</PackageTags>

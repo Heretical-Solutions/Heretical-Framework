@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Messaging</AssemblyName>
     <RootNamespace>HereticalSolutions.Messaging</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Messaging</PackageId>
     <Description>Engine-independent messaging: the typed message bus with pooled message instances, mailbox posting, dynamic per-type channels, and the bus factory over the merged delegate, pool, repository, allocation, and logging contracts for Heretical Framework.</Description>
     <PackageTags>heretical;messaging;events;message-bus;pubsub;pooling;unity-compatible</PackageTags>

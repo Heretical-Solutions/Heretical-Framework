@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Physics.Bepu</AssemblyName>
     <RootNamespace>Heretical.Bepu</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Physics.Bepu</PackageId>
     <Description>Engine-independent Bepu physics simulation surface: the specialized narrow-phase pair-response callbacks (friction, contact-spring bounce, sensor skipping) and the gravity/damping pose-integrator callbacks over BepuPhysics 2.5.0-beta.33, sharing the per-pair contact material contract from HereticalSolutions.Physics.Bepu.Interfaces.</Description>
     <PackageTags>heretical;physics;bepu;bepuphysics;rigid-body;simulation;unity-compatible</PackageTags>

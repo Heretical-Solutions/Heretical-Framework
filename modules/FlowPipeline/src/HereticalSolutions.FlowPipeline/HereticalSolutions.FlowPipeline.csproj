@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.FlowPipeline</AssemblyName>
     <RootNamespace>HereticalSolutions.FlowPipeline</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.FlowPipeline</PackageId>
     <Description>Engine-independent flow pipeline implementation for Heretical Framework: the fluent graph builder, frozen graph snapshot, structural validator, node wrappers, async/sync pipeline compilers, component factory, and module composition manager.</Description>
     <PackageTags>heretical;flowpipeline;pipeline;graph;async;unity-compatible</PackageTags>

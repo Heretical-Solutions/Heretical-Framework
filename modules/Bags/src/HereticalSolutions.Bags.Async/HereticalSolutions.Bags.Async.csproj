@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Bags.Async</AssemblyName>
     <RootNamespace>HereticalSolutions.Bags.Async</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Bags.Async</PackageId>
     <Description>Engine-independent asynchronous bags for Heretical Framework.</Description>
     <PackageTags>heretical;bags;collections;asynchronous;unity-compatible</PackageTags>

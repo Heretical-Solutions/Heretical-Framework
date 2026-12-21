@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Networking.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Networking</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Networking.Interfaces</PackageId>
     <Description>Engine-independent transport-agnostic netcode contracts: the network engine lifecycle and runtime context, transport adapter/connection/event contracts, the handler registry, packet handling and the packet-id codec, subsystem state, the protocol-graph configuration, and the delivery-intent and transport-event enums.</Description>
     <PackageTags>heretical;networking;netcode;transport;contracts;unity-compatible</PackageTags>

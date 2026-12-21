@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Random.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.RandomGeneration</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Random.Interfaces</PackageId>
     <Description>Engine-independent random-generation contract for Heretical Framework.</Description>
     <PackageTags>heretical;random;contracts;unity-compatible</PackageTags>

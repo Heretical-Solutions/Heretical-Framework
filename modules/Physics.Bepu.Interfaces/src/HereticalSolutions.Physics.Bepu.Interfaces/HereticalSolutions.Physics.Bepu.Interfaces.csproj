@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Physics.Bepu.Interfaces</AssemblyName>
     <RootNamespace>Heretical.Bepu</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Physics.Bepu.Interfaces</PackageId>
     <Description>Engine-independent contracts for the Heretical Framework Bepu physics backend: the per-collidable contact material model (friction, bounciness, gravity scale) carried by the simulation's narrow-phase and pose-integrator callbacks.</Description>
     <PackageTags>heretical;physics;bepu;bepuphysics;contracts;unity-compatible</PackageTags>

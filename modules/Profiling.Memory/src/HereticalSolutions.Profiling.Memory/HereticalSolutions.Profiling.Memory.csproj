@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Profiling.Memory</AssemblyName>
     <RootNamespace>HereticalSolutions.Profiling</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Profiling.Memory</PackageId>
     <Description>Engine-independent memory profiler for Heretical Framework: a BCL garbage-collection-backed implementation of the IMemoryProfiler memory-profiling contracts — allocation and generation statistics, heap snapshot capture, and snapshot comparison.</Description>
     <PackageTags>profiling;memory;gc;heretical-solutions</PackageTags>

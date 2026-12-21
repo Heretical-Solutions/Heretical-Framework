@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.FSM</AssemblyName>
     <RootNamespace>HereticalSolutions.FSM</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.FSM</PackageId>
     <Description>Engine-independent finite state machine implementation for Heretical Framework: the generic state machine with queued event and immediate transitions, exit/enter ordering, hierarchical child machines, request pooling, the fluent builder, the factory, and the transition controller.</Description>
     <PackageTags>heretical;fsm;state-machine;unity-compatible</PackageTags>

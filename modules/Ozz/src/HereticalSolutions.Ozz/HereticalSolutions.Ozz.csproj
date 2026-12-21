@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Ozz</AssemblyName>
     <RootNamespace>HereticalSolutions.Ozz</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Ozz</PackageId>
     <Description>Engine-independent ozz-animation runtime base (Heretical first-party fork of guillaumeblanc/ozz-animation 0.16.0): the CppSharp-generated OzzC P/Invoke bindings for the ozz_c C API wrapper (namespace OzzC) plus the typed handle, marshalling, buffer, exception, and corrected-P/Invoke wrappers (namespace HereticalSolutions.Ozz.Runtime). The compiled natives (linux-x64 libozz_base_r.so, libozz_animation_r.so, libozz_geometry_r.so, libozz_c_r.so) are tracked under lib/ozz/0.16.0 with a provenance manifest and deployed by consumers; the package carries no native payload.</Description>
     <PackageTags>heretical;ozz;animation;skeletal;binding;native;unity-compatible</PackageTags>

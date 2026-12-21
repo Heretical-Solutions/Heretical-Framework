@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools.Decorators.Timers</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools.Decorators.Timers</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.ObjectPools.Decorators.Timers</PackageId>
     <Description>Engine-independent auto-return timer decorator for the Heretical Framework ObjectPools: a sync lease-pool layer that arms a pooled timer on pop and returns the lease to the pool on timeout, plus the lease metadata, duration pop argument, and factory.</Description>
     <PackageTags>objectpools;pooling;decorators;timers;heretical-solutions</PackageTags>

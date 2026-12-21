@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Repositories.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Repositories</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Repositories.Interfaces</PackageId>
     <Description>Engine-independent repository contracts: backing-agnostic read-only and mutable key/value repositories, Type-keyed instance repositories, and the dictionary/B+ tree/concurrent factory contracts.</Description>
     <PackageTags>repositories;key-value;instance-registry;b-plus-tree;contracts;heretical-solutions</PackageTags>

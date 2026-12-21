@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Messaging.Concurrent</AssemblyName>
     <RootNamespace>HereticalSolutions.Messaging.Concurrent</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Messaging.Concurrent</PackageId>
     <Description>Engine-independent thread-safe messaging: the lock-synchronized concurrent message bus over concurrent delegate factories, the concurrent channel factory, and the main-thread command surface for marshaling work back to the main thread for Heretical Framework.</Description>
     <PackageTags>heretical;messaging;events;message-bus;pubsub;concurrency;thread-safe;unity-compatible</PackageTags>

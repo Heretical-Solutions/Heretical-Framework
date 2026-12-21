@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Particles.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Particles</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Particles.Interfaces</PackageId>
     <Description>Engine-independent particle contracts: settings DTOs, curves/gradients, enums, the particle field/layout schema, and the runtime/render interfaces.</Description>
     <PackageTags>particles;vfx;simulation;curves;heretical-solutions</PackageTags>

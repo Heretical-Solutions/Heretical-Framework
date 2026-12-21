@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.Drivers.OpenALSoft</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio.Drivers.OpenALSoft</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Audio.Drivers.OpenALSoft</PackageId>
     <Description>OpenAL-Soft audio driver for Heretical Framework: the Silk.NET-backed IAudioDriver with spatial/HRTF/device-enumeration capability facets, PCM16-uploading buffers, transient voices, and the listener pose binding.</Description>
     <PackageTags>heretical;audio;openal;openal-soft;spatial;hrtf;unity-compatible</PackageTags>

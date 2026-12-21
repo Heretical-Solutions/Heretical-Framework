@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.SpatialAudio</AssemblyName>
     <RootNamespace>HereticalSolutions.SpatialAudio</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.SpatialAudio</PackageId>
     <Description>Engine-independent spatial audio façade for Heretical Framework: a peer consumer of Audio.Core and the audio drivers that owns spatial sources and listeners over an existing AudioEngine, caches driver-created buffers, publishes voice lifecycle events, and syncs source positions and listener pose into the driver ISpatialAudioDriver capability each frame.</Description>
     <PackageTags>heretical;spatial-audio;audio;3d-audio;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Profiling</AssemblyName>
     <RootNamespace>HereticalSolutions.Profiling</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Profiling</PackageId>
     <Description>Engine-independent profiling core: profiler sessions with named timing markers and disposable scopes, lock-free per-marker timing and allocation counters, a fixed-capacity frame history ring buffer, the always-available aggregate backend, and the session factory.</Description>
     <PackageTags>heretical;profiling;timing;markers;frame-history;unity-compatible</PackageTags>

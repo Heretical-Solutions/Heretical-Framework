@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Bags.Concurrent</AssemblyName>
     <RootNamespace>HereticalSolutions.Bags.Concurrent</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Bags.Concurrent</PackageId>
     <Description>Engine-independent lock-guarded bags for Heretical Framework.</Description>
     <PackageTags>heretical;bags;collections;concurrency;unity-compatible</PackageTags>

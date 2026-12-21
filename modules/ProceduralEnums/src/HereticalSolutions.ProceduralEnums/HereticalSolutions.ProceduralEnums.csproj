@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ProceduralEnums</AssemblyName>
     <RootNamespace>HereticalSolutions.ProceduralEnums</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.ProceduralEnums</PackageId>
     <Description>Engine-independent procedural enums for Heretical Framework: immutable singleton members, contiguous-index registries, a zero-allocation ulong-backed flag set, and an assembly-scanning registry factory, over the BCL-only contracts package.</Description>
     <PackageTags>procedural-enums;flags;bitmask;heretical-solutions</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Synchronization.Interfaces</PackageId>
     <Description>Engine-independent synchronization contracts for Heretical Framework: synchronizable/pulse provider contracts and the reusable synchronization-subscription subscriber contract.</Description>
     <PackageTags>heretical;synchronization;contracts;unity-compatible</PackageTags>

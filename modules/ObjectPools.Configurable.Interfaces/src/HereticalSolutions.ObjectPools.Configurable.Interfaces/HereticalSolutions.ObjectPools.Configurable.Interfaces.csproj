@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ObjectPools.Configurable.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.ObjectPools</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.ObjectPools.Configurable.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework configurable object pools: the IAllocationContextResizable&lt;T&gt; resize contract driven by an allocation context.</Description>
     <PackageTags>heretical;objectpools;configurable;contracts;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Prototypes</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Prototypes</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Entities.Prototypes</PackageId>
     <Description>JSON-driven prototype compilation for Heretical Framework entities: raw prototype definitions, multi-level inheritance resolution with cycle detection and factory-registry validation, the string-keyed component factory registry, reflection-based component construction, and registration of compiled prototypes into an entity manager's prototype repository.</Description>
     <PackageTags>heretical;entities;prototypes;unity-compatible</PackageTags>

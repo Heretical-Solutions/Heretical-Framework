@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Hierarchy.Associative.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Hierarchy.Associative</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Hierarchy.Associative.Interfaces</PackageId>
     <Description>Engine-independent associative hierarchy contracts for Heretical Framework: a keyed parent/child tree-node surface whose children are held in a repository contract, plus the subject accessor.</Description>
     <PackageTags>hierarchy;tree;graph;repository;contracts;heretical-solutions</PackageTags>

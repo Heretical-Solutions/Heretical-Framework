@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.VideoPlayer.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.VideoPlayer</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.VideoPlayer.Interfaces</PackageId>
     <Description>Engine-independent contracts for the Heretical Framework video player: the player, decode-backend, capability, stats, playlist, and texture-source contracts, the lifecycle/state/source-kind/pixel-format enums, the frame/track/source value carriers, the event payloads, and the player configuration.</Description>
     <PackageTags>heretical;videoplayer;video;contracts;unity-compatible</PackageTags>

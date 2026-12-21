@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DiligentScript.VM</AssemblyName>
     <RootNamespace>HereticalSolutions.DiligentScript.VM</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.DiligentScript.VM</PackageId>
     <Description>Engine-independent DiligentScript virtual machine: stack machine, fibers, resumptions, schedulers, host binding and the opcode table.</Description>
     <PackageTags>heretical;diligentscript;virtual-machine;scripting;unity-compatible</PackageTags>

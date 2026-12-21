@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MusicPlayer</AssemblyName>
     <RootNamespace>HereticalSolutions.MusicPlayer</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.MusicPlayer</PackageId>
     <Description>Engine-independent music player for Heretical Framework: the IAudioPlayer playback contract with waveform/FFT visualization data, the MathNet.Numerics FFT analyzer, WAV/OGG/MP3 PCM decoding, and the OpenAL-Soft-backed player implementation.</Description>
     <PackageTags>heretical;music;audio;player;fft;openal;decoding;unity-compatible</PackageTags>

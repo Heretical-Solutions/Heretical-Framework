@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Codegen</AssemblyName>
     <RootNamespace>HereticalSolutions.Codegen</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Codegen</PackageId>
     <Description>Engine-independent Scriban-templated code-generation toolkit for Heretical Framework: attribute-driven template generation with multi-path include loading, optional dotnet-format lint integration via the Linter module, SHA-256 .gmeta incremental-generation tracking, and a Roslyn incremental source generator that renders .scriban templates to .g.cs files beside the source.</Description>
     <PackageTags>heretical;codegen;scriban;templating;source-generator</PackageTags>

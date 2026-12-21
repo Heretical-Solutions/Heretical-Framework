@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.TextEnrichers.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Logging.Enrichment</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.TextEnrichers.Interfaces</PackageId>
     <Description>Engine-independent text-enrichment contracts for Heretical Framework.</Description>
     <PackageTags>heretical;text;enrichment;contracts;unity-compatible</PackageTags>

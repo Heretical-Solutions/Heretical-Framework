@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Repositories</AssemblyName>
     <RootNamespace>HereticalSolutions.Repositories</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Repositories</PackageId>
     <Description>Engine-independent repositories: dictionary-backed and B+ tree-backed key/value stores plus a Type-keyed instance registry, with value-cascading cleanup/dispose and shallow cloning.</Description>
     <PackageTags>repositories;key-value;instance-registry;b-plus-tree;heretical-solutions</PackageTags>

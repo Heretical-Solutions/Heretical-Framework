@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.ControlBoard</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio.ControlBoard</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Audio.ControlBoard</PackageId>
     <Description>Engine-independent audio control board implementation for the Heretical Framework: bus hierarchy with central mute/solo coordination, audio events with RTPC-driven playback settings, ducking (sidechain) rules, mixer snapshots with linear blending, bar/beat-synced music tracks with segment transitions, voice management with polyphony limits and stealing policies, procedural PCM sources, reference-counted soundbanks, and the middleware control-board façade over an AudioEngine.</Description>
     <PackageTags>heretical;audio;control-board;mixing;ducking;unity-compatible</PackageTags>

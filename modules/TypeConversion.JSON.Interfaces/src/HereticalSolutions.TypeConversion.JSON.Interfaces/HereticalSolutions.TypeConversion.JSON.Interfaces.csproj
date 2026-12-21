@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.TypeConversion.JSON.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.TypeConversion.JSON</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.TypeConversion.JSON.Interfaces</PackageId>
     <Description>Engine-independent JSON conversion contracts for Heretical Framework: the IJSONifier JSON text conversion interface.</Description>
     <PackageTags>heretical;typeconversion;json;contracts;unity-compatible</PackageTags>

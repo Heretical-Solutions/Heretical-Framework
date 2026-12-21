@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Volumes</AssemblyName>
     <RootNamespace>HereticalSolutions.Volumes</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Volumes</PackageId>
     <Description>Engine-independent volume shapes, composites, placed instances, spatial queries, and enter/exit tracking.</Description>
     <PackageTags>volumes;geometry;spatial;zones;tracking;heretical-solutions</PackageTags>

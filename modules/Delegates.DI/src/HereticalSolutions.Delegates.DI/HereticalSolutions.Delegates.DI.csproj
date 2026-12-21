@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Delegates.DI</AssemblyName>
     <RootNamespace>HereticalSolutions.Delegates.DI</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Delegates.DI</PackageId>
     <Description>Optional DI composition for the Heretical Framework Delegates publisher and subscription factories.</Description>
     <PackageTags>delegates;dependency-injection;heretical-solutions</PackageTags>

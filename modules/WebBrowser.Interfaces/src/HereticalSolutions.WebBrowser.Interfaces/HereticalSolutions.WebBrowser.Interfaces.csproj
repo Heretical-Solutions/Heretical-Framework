@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.WebBrowser.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.WebBrowser</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.WebBrowser.Interfaces</PackageId>
     <Description>Engine-independent contracts for the Heretical Framework web browser family: the IWebBrowser browser surface (navigation, history, bookmarks, scrolling, hyperlinks, user agents, render and lifecycle events), the IHTMLRenderer offscreen rendering surface over the Blitz engine, the pixel format and bookmark data contracts, and the document/render/navigation/error event arguments.</Description>
     <PackageTags>heretical;web-browser;html;blitz;contracts;unity-compatible</PackageTags>

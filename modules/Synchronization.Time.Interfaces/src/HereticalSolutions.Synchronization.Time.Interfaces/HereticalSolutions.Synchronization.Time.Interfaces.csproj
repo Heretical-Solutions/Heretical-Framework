@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.Time.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization.Time</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Synchronization.Time.Interfaces</PackageId>
     <Description>Engine-independent time-updater contracts for Heretical Framework: the float time-updater and pulse tick-updater trees, their descriptors, and the fixed-delta overflow policy.</Description>
     <PackageTags>heretical;synchronization;time;contracts;unity-compatible</PackageTags>

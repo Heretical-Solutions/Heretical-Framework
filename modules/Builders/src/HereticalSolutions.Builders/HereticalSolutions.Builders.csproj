@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Builders</AssemblyName>
     <RootNamespace>HereticalSolutions.Builders</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Builders</PackageId>
     <Description>Engine-independent fluent-builder base class for Heretical Framework.</Description>
     <PackageTags>heretical;builders;unity-compatible</PackageTags>

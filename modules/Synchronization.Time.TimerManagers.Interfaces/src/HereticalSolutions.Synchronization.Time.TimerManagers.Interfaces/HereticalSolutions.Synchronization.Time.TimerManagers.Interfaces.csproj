@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization.Time.TimerManagers</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces</PackageId>
     <Description>Engine-independent timer-manager contracts for Heretical Framework: the pooled timer manager and its timer handle.</Description>
     <PackageTags>heretical;synchronization;timers;contracts;unity-compatible</PackageTags>

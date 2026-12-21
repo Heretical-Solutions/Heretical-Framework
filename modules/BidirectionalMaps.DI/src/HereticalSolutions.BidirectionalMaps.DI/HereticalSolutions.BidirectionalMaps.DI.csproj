@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.BidirectionalMaps.DI</AssemblyName>
     <RootNamespace>HereticalSolutions.BidirectionalMaps.DI</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.BidirectionalMaps.DI</PackageId>
     <Description>Dependency-injection binder for Heretical Framework bidirectional maps.</Description>
     <PackageTags>heretical;bidirectional-maps;dependency-injection;unity-compatible</PackageTags>

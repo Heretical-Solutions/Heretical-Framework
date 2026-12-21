@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DiligentScript.Bytecode</AssemblyName>
     <RootNamespace>HereticalSolutions.DiligentScript.Bytecode</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.DiligentScript.Bytecode</PackageId>
     <Description>Engine-independent DiligentScript bytecode data model: values, instructions, programs, builder, verifier, assembler and disassembler.</Description>
     <PackageTags>heretical;diligentscript;bytecode;scripting;unity-compatible</PackageTags>

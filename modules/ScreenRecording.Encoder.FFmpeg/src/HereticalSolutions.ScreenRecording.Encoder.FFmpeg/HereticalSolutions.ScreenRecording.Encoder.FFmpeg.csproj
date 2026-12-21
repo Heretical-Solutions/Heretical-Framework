@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.ScreenRecording.Encoder.FFmpeg</AssemblyName>
     <RootNamespace>HereticalSolutions.ScreenRecording.Encoder.FFmpeg</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.ScreenRecording.Encoder.FFmpeg</PackageId>
     <Description>Engine-independent screen-recording muxing encoder backend for Heretical Framework: an IMuxingEncoder implementation over the first-party ffmpeg_wrapper C native and the pinned FFmpeg 8.1.2 LGPL-shared bundle (attachable natives downloaded and verified per ffmpeg-manifest.json — no native payload in the package), with manifest-driven bootstrap verification and runtime ABI, encoder, and GPL-absence validation.</Description>
     <PackageTags>heretical;screen-recording;encoding;ffmpeg;lgpl;muxing;vp9;unity-compatible</PackageTags>

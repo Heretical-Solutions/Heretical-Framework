@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Allocations.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Allocations</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Allocations.Interfaces</PackageId>
     <Description>Engine-independent allocation contracts for Heretical Framework.</Description>
     <PackageTags>heretical;allocations;contracts;unity-compatible</PackageTags>

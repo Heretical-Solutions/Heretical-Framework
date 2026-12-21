@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.ControlBoard.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio.ControlBoard</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Audio.ControlBoard.Interfaces</PackageId>
     <Description>Engine-independent contracts for the Heretical Framework audio control board: the control-board façade, bus hierarchy, audio events and instances, RTPCs, state groups and switches, snapshots, music tracks and segments, procedural sources, ducking rules, soundbanks, the voice manager, and the profiler.</Description>
     <PackageTags>heretical;audio;contracts;control-board;unity-compatible</PackageTags>

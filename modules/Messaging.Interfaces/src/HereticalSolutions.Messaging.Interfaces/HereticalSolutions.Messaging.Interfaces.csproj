@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Messaging.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Messaging</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Messaging.Interfaces</PackageId>
     <Description>Engine-independent messaging contracts: the typed message bus, sender, and subscribable surfaces, the pooled message lease currency, the pool allocation configuration, the bus factory contract, and the internal channel plumbing contracts for Heretical Framework.</Description>
     <PackageTags>heretical;messaging;events;message-bus;pubsub;contracts;unity-compatible</PackageTags>

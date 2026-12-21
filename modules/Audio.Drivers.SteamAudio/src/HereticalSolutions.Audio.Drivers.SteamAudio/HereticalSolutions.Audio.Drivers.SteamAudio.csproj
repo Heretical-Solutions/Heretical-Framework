@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Audio.Drivers.SteamAudio</AssemblyName>
     <RootNamespace>HereticalSolutions.Audio.Drivers.SteamAudio</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Audio.Drivers.SteamAudio</PackageId>
     <Description>Steam Audio (phonon) driver for Heretical Framework: the SteamAudioDriver (IAudioDriver + ISpatialAudioDriver + IHRTFDriver) rendering every playing voice through phonon distance attenuation and binaural HRTF (SADIE II) into a private SDL2 output sink, with driver-owned mono-downmixed/resampled buffers, sources, voices with native-effect lifecycle, listener pose, and driver-catalog registration. Degrades cleanly where the phonon native or an audio device is absent.</Description>
     <PackageTags>heretical;audio;steamaudio;phonon;hrtf;spatial;binaural;driver;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.IK.DI</AssemblyName>
     <RootNamespace>HereticalSolutions.IK.DI</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.IK.DI</PackageId>
     <Description>Optional dependency-injection composition for the Heretical Framework IK solver factory: the default factory that returns fresh concrete solvers, and a binder that registers it as the solver-factory singleton.</Description>
     <PackageTags>heretical;inverse-kinematics;ik;dependency-injection;unity-compatible</PackageTags>

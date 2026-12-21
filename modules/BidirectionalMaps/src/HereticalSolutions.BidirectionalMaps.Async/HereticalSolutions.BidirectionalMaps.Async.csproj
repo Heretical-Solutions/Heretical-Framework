@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.BidirectionalMaps.Async</AssemblyName>
     <RootNamespace>HereticalSolutions.BidirectionalMaps.Async</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.BidirectionalMaps.Async</PackageId>
     <Description>Engine-independent asynchronous bidirectional maps for Heretical Framework.</Description>
     <PackageTags>heretical;bidirectional-maps;collections;asynchronous;unity-compatible</PackageTags>

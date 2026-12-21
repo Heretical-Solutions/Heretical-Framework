@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Delegates.NonAlloc.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Delegates.NonAlloc</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Delegates.NonAlloc.Interfaces</PackageId>
     <Description>Engine-independent non-allocating delegate contracts: invokable wrapper contracts (no-args, single-arg, multiple-args, and generic single-arg), the non-allocating subscribable and subscription contracts, and the subscription activation/termination context contract for Heretical Framework.</Description>
     <PackageTags>heretical;delegates;non-allocating;events;publishers;subscriptions;invokables;contracts;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Entities.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework entities: canonical entity and prototype identity, entity descriptors with component, ownership, prototype, and reusable surfaces, entity managers, prototype repositories, and the staged spawn-pipeline request model.</Description>
     <PackageTags>heretical;entities;ecs;contracts;unity-compatible</PackageTags>

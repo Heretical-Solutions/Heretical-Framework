@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.SpacePartitioning</AssemblyName>
     <RootNamespace>HereticalSolutions.SpacePartitioning</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.SpacePartitioning</PackageId>
     <Description>Engine-independent loose trees, spatial grids, KD-trees, and dynamic/static BVHs.</Description>
     <PackageTags>spatial;quadtree;octree;bvh;kd-tree;heretical-solutions</PackageTags>

@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.SilkNETExtensions.Linux</AssemblyName>
     <RootNamespace>HereticalSolutions.SilkNETExtensions.Linux</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.SilkNETExtensions.Linux</PackageId>
     <Description>Linux-native SDL proxy loader for Silk.NET: an SDL2 context factory that resolves candidate SDL2 library names through Silk.NET.SDL's library-name container and loads them through a proxy LibraryLoader that reuses the process's already-loaded shared objects.</Description>
     <PackageTags>heretical;silknet;sdl;linux;native-loader;unity-compatible</PackageTags>

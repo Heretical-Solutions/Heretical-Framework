@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Blackboard</AssemblyName>
     <RootNamespace>HereticalSolutions.Blackboard</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Blackboard</PackageId>
     <Description>Engine-independent blackboard containers, comparisons, scopes, synchronization, and pooling-free concurrency for Heretical Framework.</Description>
     <PackageTags>heretical;blackboard;synchronization;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.AssetPipeline.ResourceHandling</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework asset-pipeline resource handling: the typed resource-handle registry contract for allocating, looking up, and removing class-typed resources behind struct-typed handles.</Description>
     <PackageTags>heretical;assetpipeline;resourcehandling;contracts;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Persistence.XML</AssemblyName>
     <RootNamespace>HereticalSolutions.Persistence.XML</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Persistence.XML</PackageId>
     <Description>BCL System.Xml persistence format for Heretical Framework: the XML whole-object serializer, its fluent builder extension, and the dictionary/embedded-value surrogates.</Description>
     <PackageTags>heretical;persistence;xml;unity-compatible</PackageTags>

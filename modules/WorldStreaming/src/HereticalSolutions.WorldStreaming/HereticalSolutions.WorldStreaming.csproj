@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.WorldStreaming</AssemblyName>
     <RootNamespace>HereticalSolutions.WorldStreaming</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.WorldStreaming</PackageId>
     <Description>Engine-independent world streaming core: anchors, the baked-manifest region index and deterministic JSON persistence, the scheduler with memory governor and eviction/scheduling policies, HLOD pyramids and LOD metrics, fake loaders and adapters, integrity/stats diagnostics, volume/frustum/grid streaming adapters, and the composition factory.</Description>
     <PackageTags>heretical;worldstreaming;streaming;hlod;loading;unity-compatible</PackageTags>

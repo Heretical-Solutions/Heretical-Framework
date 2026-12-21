@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Relations.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Relations</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Relations.Interfaces</PackageId>
     <Description>Engine-independent relations contracts for Heretical Framework: a bidirectional named-relation graph-node surface (the directed graph node and its read-only view) plus the relation descriptor the read surface exposes.</Description>
     <PackageTags>relations;graph;directed-graph;contracts;heretical-solutions</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Pathfinding.Navmesh.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Pathfinding.Navmesh</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Pathfinding.Navmesh.Interfaces</PackageId>
     <Description>Engine-independent contracts for Heretical Framework navmesh pathfinding: the queryable-navmesh contract (snap, bounds, lifetime), the bake-result-to-queryable source contract, the stateless pathfinder contract, the immutable path-result contract, and the request, corner, status, and query-settings value contracts.</Description>
     <PackageTags>heretical;pathfinding;navmesh;contracts;unity-compatible</PackageTags>

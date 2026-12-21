@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.MeshGeneration.IO</AssemblyName>
     <RootNamespace>HereticalSolutions.MeshGeneration.IO</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.MeshGeneration.IO</PackageId>
     <Description>Engine-independent mesh file IO for Heretical Framework: assimp-backed import/export (OBJ, STL, PLY, glTF 2, FBX, Collada) with native-availability probing, plus hand-rolled fallback writers (OBJ, binary/ASCII STL, PLY) that need no native dependency, over the MeshData interchange currency.</Description>
     <PackageTags>heretical;meshgeneration;io;assimp;obj;stl;ply;unity-compatible</PackageTags>

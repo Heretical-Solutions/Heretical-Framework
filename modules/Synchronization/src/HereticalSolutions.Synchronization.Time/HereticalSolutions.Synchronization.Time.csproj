@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Synchronization.Time</AssemblyName>
     <RootNamespace>HereticalSolutions.Synchronization.Time</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Synchronization.Time</PackageId>
     <Description>Engine-independent time-updater implementations for Heretical Framework: the float time updater and pulse tick updater with toggle/scale/negative-clamp/epsilon gating, bounded fixed-step quantization, and their factory.</Description>
     <PackageTags>heretical;synchronization;time;unity-compatible</PackageTags>

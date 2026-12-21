@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Profiling.DotnetTrace</AssemblyName>
     <RootNamespace>HereticalSolutions.Profiling.DotnetTrace</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Profiling.DotnetTrace</PackageId>
     <Description>Launches and manages dotnet-trace as an external process: availability probing, CPU/GC event-trace collection from a target .NET process, and SpeedScope conversion.</Description>
     <PackageTags>heretical;profiling;dotnet-trace;diagnostics;unity-compatible</PackageTags>

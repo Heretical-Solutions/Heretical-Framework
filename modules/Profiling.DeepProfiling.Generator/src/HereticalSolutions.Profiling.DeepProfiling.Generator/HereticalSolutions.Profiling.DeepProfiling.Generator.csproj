@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Profiling.DeepProfiling.Generator</AssemblyName>
     <RootNamespace>HereticalSolutions.Profiling.DeepProfiling.Generator</RootNamespace>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Profiling.DeepProfiling.Generator</PackageId>
     <Description>Roslyn source generator for the DeepProfiling attribute convention: emits profiling wrapper partial-method implementations for [DeepProfile]-marked classes and methods, packaged as a NuGet analyzer (analyzers/dotnet/cs) so consumers auto-wire it into csc with a plain PackageReference and no runtime reference.</Description>
     <PackageTags>heretical;profiling;deep-profiling;source-generator;roslyn;analyzer</PackageTags>

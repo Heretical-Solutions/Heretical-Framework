@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Publish packages that changed since the last tag, OR packages that are in the
-# manifest but not yet on the feed (initial population).
+# Publish packages that changed since the last tag, OR publish all manifest
+# packages if the feed is missing them (initial population).
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 CHANGE_FILE="$ROOT/artifacts/package-changes.json"
 MANIFEST="$ROOT/packaging/release-manifest.json"
+VERSION=$(python3 -c "import json; print(json.load(open('$MANIFEST'))['version'])")
 
 # Detect changed packages
 python3 "$ROOT/eng/per-package-publish.py"
@@ -15,68 +16,20 @@ if [[ ! -f "$CHANGE_FILE" ]]; then
   exit 1
 fi
 
-# Read changed packages and manifest version
 CHANGED=$(python3 -c "import json; data=json.load(open('$CHANGE_FILE')); print(' '.join(data['changed']))")
-VERSION=$(python3 -c "import json; print(json.load(open('$MANIFEST'))['version'])")
 
-if [[ -z "$CHANGED" ]]; then
-  printf 'No source changes since the last tag.\n'
-  printf 'Checking if all manifest packages are on the feed...\n'
-  
-  # Build a list of all packages in the manifest
-  ALL_PACKAGES=$(python3 -c "
-import json
-manifest = json.load(open('$MANIFEST'))
-for pkg in manifest['packages']:
-    print(pkg['id'])
-")
-  
-  # For each package, check if it's on the feed at the current version
-  MISSING=()
-  for pkg in $ALL_PACKAGES; do
-    # Use feed_versions.py to check if this package/version is published
-    if ! python3 "$ROOT/eng/feed_versions.py" \
-      --manifest "$MANIFEST" \
-      --version "$VERSION" \
-      --dry-run 2>&1 | grep -q "would publish.*$pkg\|FAILED.*$pkg"; then
-      # Package is already published (would show "would skip" or nothing)
-      continue
-    fi
-    
-    # Check if it actually failed (missing from feed)
-    if python3 "$ROOT/eng/feed_versions.py" \
-      --manifest "$MANIFEST" \
-      --version "$VERSION" \
-      --dry-run 2>&1 | grep -q "FAILED.*$pkg"; then
-      MISSING+=("$pkg")
-    fi
-  done
-  
-  if [[ ${#MISSING[@]} -eq 0 ]]; then
-    printf 'All %s manifest packages are already on the feed at version %s.\n' \
-      "$(python3 -c "import json; print(len(json.load(open('$MANIFEST'))['packages']))")" \
-      "$VERSION"
-    exit 0
-  fi
-  
-  printf '\nFound %s packages in the manifest that are missing from the feed:\n' "${#MISSING[@]}"
-  for pkg in "${MISSING[@]}"; do
+if [[ -n "$CHANGED" ]]; then
+  printf 'Source changes detected since last tag.\n'
+  printf 'Publishing %s changed package(s)...\n' "$(echo $CHANGED | wc -w)"
+  for pkg in $CHANGED; do
     printf '  %s\n' "$pkg"
   done
-  CHANGED="${MISSING[*]}"
-fi
-
-printf '\nPublishing %s package(s)...\n' "$(echo $CHANGED | wc -w)"
-for pkg in $CHANGED; do
-  printf '  %s\n' "$pkg"
-done
-
-# For each package, bump its version if it changed, or keep manifest version if initial publish
-for pkg in $CHANGED; do
-  printf '\n=== Processing %s ===\n' "$pkg"
   
-  # Find the package's current version from the manifest
-  CURRENT_VERSION=$(python3 -c "
+  # Bump and publish each changed package
+  for pkg in $CHANGED; do
+    printf '\n=== Processing %s ===\n' "$pkg"
+    
+    CURRENT_VERSION=$(python3 -c "
 import json
 manifest = json.load(open('$MANIFEST'))
 for pkg_info in manifest['packages']:
@@ -84,29 +37,113 @@ for pkg_info in manifest['packages']:
         print(pkg_info.get('version', '$VERSION'))
         break
 ")
-  
-  # Determine if we're bumping (source changed) or publishing existing (initial)
-  if echo "$CHANGED" | grep -q "^$pkg$"; then
-    # Source changed - bump patch version
+    
     IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT_VERSION"
     NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
     printf 'Bumping %s: %s -> %s\n' "$pkg" "$CURRENT_VERSION" "$NEW_VERSION"
     
-    # Update the csproj file
     CSPROJ=$(find "$ROOT/modules" -name "*.csproj" -path "*/$pkg/*" | head -1)
     if [[ -z "$CSPROJ" ]]; then
       printf 'error: could not find csproj for %s\n' "$pkg" >&2
       exit 1
     fi
     sed -i "s|<Version>[^<]*</Version>|<Version>$NEW_VERSION</Version>|" "$CSPROJ"
-  else
-    # Initial publish - use manifest version
-    NEW_VERSION="$CURRENT_VERSION"
-    printf 'Publishing %s v%s (initial)\n' "$pkg" "$NEW_VERSION"
-    CSPROJ=$(find "$ROOT/modules" -name "*.csproj" -path "*/$pkg/*" | head -1)
+    
+    printf 'Building %s...\n' "$pkg"
+    dotnet pack "$CSPROJ" \
+      --configuration Release \
+      --output "$ROOT/artifacts/packages" \
+      -p:RepositoryCommit=$(git -C "$ROOT" rev-parse HEAD) \
+      -p:RestoreForceEvaluate=true
+    
+    printf 'Publishing %s v%s...\n' "$pkg" "$NEW_VERSION"
+    dotnet nuget push "$ROOT/artifacts/packages/$pkg.$NEW_VERSION.nupkg" \
+      --source "https://nuget.pkg.github.com/Heretical-Solutions/index.json" \
+      --api-key "$GITHUB_TOKEN" \
+      --skip-duplicate
+    
+    printf '✓ Published %s v%s\n' "$pkg" "$NEW_VERSION"
+  done
+  
+  printf '\n=== Done ===\n'
+  printf 'Published %s changed package(s).\n' "$(echo $CHANGED | wc -w)"
+  exit 0
+fi
+
+printf 'No source changes since the last tag.\n'
+printf 'Checking feed for missing packages...\n'
+
+# Check what's on the feed vs what's in the manifest
+# Use feed_versions.py to query the actual feed
+python3 - "$ROOT" "$VERSION" <<'PY'
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+version = sys.argv[2]
+manifest = json.loads((root / "packaging/release-manifest.json").read_text())
+token = os.environ.get("GITHUB_TOKEN") or os.environ.get("HERETICAL_GITHUB_TOKEN") or ""
+
+if not token:
+    print("error: GITHUB_TOKEN required to check feed state", file=sys.stderr)
+    sys.exit(1)
+
+# Query the feed for each package
+feed_url = "https://nuget.pkg.github.com/Heretical-Solutions/index.json"
+missing = []
+present = []
+
+for i, pkg in enumerate(manifest["packages"], 1):
+    pkg_id = pkg["id"]
+    print(f"[{i}/{len(manifest['packages'])}] Checking {pkg_id}...", file=sys.stderr)
+    
+    # Use dotnet nuget to check if version exists
+    result = subprocess.run(
+        ["dotnet", "package", "search", pkg_id, "--source", feed_url, "--take", "1"],
+        capture_output=True,
+        text=True,
+    )
+    
+    # Check if the specific version is in the output
+    if version in result.stdout:
+        present.append(pkg_id)
+    else:
+        missing.append(pkg_id)
+
+print(f"\nFeed state: {len(present)} present, {len(missing)} missing", file=sys.stderr)
+
+if not missing:
+    print("All manifest packages are on the feed.", file=sys.stderr)
+    sys.exit(0)
+
+# Output missing packages for the shell script to process
+output_file = root / "artifacts" / "missing-packages.json"
+output_file.parent.mkdir(parents=True, exist_ok=True)
+output_file.write_text(json.dumps(missing, indent=2))
+print(f"\n{len(missing)} packages missing from feed. Writing to {output_file}", file=sys.stderr)
+PY
+
+MISSING_FILE="$ROOT/artifacts/missing-packages.json"
+if [[ ! -f "$MISSING_FILE" ]]; then
+  printf 'All packages are on the feed. Nothing to publish.\n'
+  exit 0
+fi
+
+MISSING=$(python3 -c "import json; print(' '.join(json.load(open('$MISSING_FILE'))))")
+printf '\nPublishing %s missing package(s) at version %s...\n' "$(echo $MISSING | wc -w)" "$VERSION"
+
+for pkg in $MISSING; do
+  printf '\n=== Publishing %s ===\n' "$pkg"
+  
+  CSPROJ=$(find "$ROOT/modules" -name "*.csproj" -path "*/$pkg/*" | head -1)
+  if [[ -z "$CSPROJ" ]]; then
+    printf 'error: could not find csproj for %s\n' "$pkg" >&2
+    exit 1
   fi
   
-  # Build and pack
   printf 'Building %s...\n' "$pkg"
   dotnet pack "$CSPROJ" \
     --configuration Release \
@@ -114,15 +151,14 @@ for pkg_info in manifest['packages']:
     -p:RepositoryCommit=$(git -C "$ROOT" rev-parse HEAD) \
     -p:RestoreForceEvaluate=true
   
-  # Publish
-  printf 'Publishing %s v%s...\n' "$pkg" "$NEW_VERSION"
-  dotnet nuget push "$ROOT/artifacts/packages/$pkg.$NEW_VERSION.nupkg" \
+  printf 'Publishing %s v%s...\n' "$pkg" "$VERSION"
+  dotnet nuget push "$ROOT/artifacts/packages/$pkg.$VERSION.nupkg" \
     --source "https://nuget.pkg.github.com/Heretical-Solutions/index.json" \
     --api-key "$GITHUB_TOKEN" \
     --skip-duplicate
   
-  printf '✓ Published %s v%s\n' "$pkg" "$NEW_VERSION"
+  printf '✓ Published %s v%s\n' "$pkg" "$VERSION"
 done
 
 printf '\n=== Done ===\n'
-printf 'Published %s package(s).\n' "$(echo $CHANGED | wc -w)"
+printf 'Published %s missing package(s).\n' "$(echo $MISSING | wc -w)"
