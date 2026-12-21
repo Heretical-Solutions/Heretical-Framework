@@ -1,28 +1,47 @@
 #!/usr/bin/env python3
 """Check if a package version exists on the GitHub Packages feed.
 
-Uses the flat-container download endpoint, which is the most reliable
-existence check: HTTP 200 = exists, 404 = missing, 401/403 = auth problem.
+Uses the same REST API endpoint as feed_versions.py:
+  GET https://api.github.com/orgs/{owner}/packages/nuget/{package_name}/versions
+
+This is the authoritative source. A package that has never been published
+returns HTTP 404 and is treated as "no published versions".
 
 Usage: check-feed-version.py <owner> <package_id> <version>
 Prints one of: exists | missing | error
 Exit code: 0 if exists, 1 if missing, 2 on error.
 """
+import json
 import os
 import sys
-import urllib.request
 import urllib.error
+import urllib.parse
+import urllib.request
+
+API_VERSION = "2022-11-28"
+
+
+def list_versions(owner, package_id, token):
+    """List all versions of a package via the GitHub REST API."""
+    quoted = urllib.parse.quote(package_id, safe="")
+    url = f"https://api.github.com/orgs/{owner}/packages/nuget/{quoted}/versions?state=active&per_page=100"
+    req = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": API_VERSION,
+        "User-Agent": "Heretical-Framework-Publish",
+    })
+    with urllib.request.urlopen(req, timeout=30) as response:
+        return json.loads(response.read().decode())
 
 
 def check(owner, package_id, version, token):
-    url = (
-        f"https://nuget.pkg.github.com/{owner}/download/"
-        f"{package_id.lower()}/{version}/{package_id.lower()}.{version}.nupkg"
-    )
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
     try:
-        with urllib.request.urlopen(req, timeout=15) as response:
-            return "exists" if response.status == 200 else "missing"
+        versions = list_versions(owner, package_id, token)
+        for v in versions:
+            if isinstance(v, dict) and v.get("name") == version:
+                return "exists"
+        return "missing"
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return "missing"
