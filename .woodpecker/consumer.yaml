@@ -1,0 +1,35 @@
+# Manually verify the published GitHub Packages feed with read-only credentials.
+# This workflow is never a consequence of validation, pushes, or PRs; create the
+# repository-scoped GITHUB_TOKEN/GITHUB_ACTOR secrets restricted to the manual event
+# and a read:packages token.
+#
+# The step always runs on a manual trigger and enforces the version guard loudly in
+# eng/verify-github-consumer.sh, so a consumer run surfaces its context and failures
+# instead of silently showing only the clone step.
+when:
+  - event: manual
+
+variables:
+  RELEASE_VERSION: 0.1.0-alpha.1
+
+steps:
+  verify-github-consumer:
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    environment:
+      RELEASE_VERSION: 0.1.0-alpha.1
+      GITHUB_TOKEN:
+        from_secret: GITHUB_TOKEN
+      GITHUB_ACTOR:
+        from_secret: GITHUB_ACTOR
+    commands:
+      - |
+        printf 'Consumer pipeline: event=manual version=%s branch=%s commit=%s\n' \
+          "$RELEASE_VERSION" "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
+      - eng/configure-github-nuget-ci.sh
+      - eng/verify-github-consumer.sh
+
+labels:
+  platform: linux/amd64
+  backend: docker
+  zone: local-checks
