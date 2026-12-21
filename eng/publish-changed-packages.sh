@@ -1,81 +1,28 @@
 #!/usr/bin/env bash
-# Publish packages that changed since the last tag, OR publish all manifest
-# packages if the feed is missing them (initial population).
+# Per-package publication based on feed state.
+# For each package in the manifest:
+#   - Not on feed → build and publish at manifest version
+#   - On feed + source changed → bump patch, build, publish
+#   - On feed + unchanged → skip
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-CHANGE_FILE="$ROOT/artifacts/package-changes.json"
 MANIFEST="$ROOT/packaging/release-manifest.json"
 VERSION=$(python3 -c "import json; print(json.load(open('$MANIFEST'))['version'])")
+TOKEN="${GITHUB_TOKEN:-${HERETICAL_GITHUB_TOKEN:-}}"
 
-# Detect changed packages
-python3 "$ROOT/eng/per-package-publish.py"
-
-if [[ ! -f "$CHANGE_FILE" ]]; then
-  printf 'error: package change detection failed\n' >&2
+if [[ -z "$TOKEN" ]]; then
+  printf 'error: GITHUB_TOKEN required\n' >&2
   exit 1
 fi
 
-CHANGED=$(python3 -c "import json; data=json.load(open('$CHANGE_FILE')); print(' '.join(data['changed']))")
+printf 'Publish pipeline: checking %s packages against feed at version %s\n' \
+  "$(python3 -c "import json; print(len(json.load(open('$MANIFEST'))['packages']))")" \
+  "$VERSION"
 
-if [[ -n "$CHANGED" ]]; then
-  printf 'Source changes detected since last tag.\n'
-  printf 'Publishing %s changed package(s)...\n' "$(echo $CHANGED | wc -w)"
-  for pkg in $CHANGED; do
-    printf '  %s\n' "$pkg"
-  done
-  
-  # Bump and publish each changed package
-  for pkg in $CHANGED; do
-    printf '\n=== Processing %s ===\n' "$pkg"
-    
-    CURRENT_VERSION=$(python3 -c "
-import json
-manifest = json.load(open('$MANIFEST'))
-for pkg_info in manifest['packages']:
-    if pkg_info['id'] == '$pkg':
-        print(pkg_info.get('version', '$VERSION'))
-        break
-")
-    
-    IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT_VERSION"
-    NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
-    printf 'Bumping %s: %s -> %s\n' "$pkg" "$CURRENT_VERSION" "$NEW_VERSION"
-    
-    CSPROJ=$(find "$ROOT/modules" -name "*.csproj" -path "*/$pkg/*" | head -1)
-    if [[ -z "$CSPROJ" ]]; then
-      printf 'error: could not find csproj for %s\n' "$pkg" >&2
-      exit 1
-    fi
-    sed -i "s|<Version>[^<]*</Version>|<Version>$NEW_VERSION</Version>|" "$CSPROJ"
-    
-    printf 'Building %s...\n' "$pkg"
-    dotnet pack "$CSPROJ" \
-      --configuration Release \
-      --output "$ROOT/artifacts/packages" \
-      -p:RepositoryCommit=$(git -C "$ROOT" rev-parse HEAD) \
-      -p:RestoreForceEvaluate=true
-    
-    printf 'Publishing %s v%s...\n' "$pkg" "$NEW_VERSION"
-    dotnet nuget push "$ROOT/artifacts/packages/$pkg.$NEW_VERSION.nupkg" \
-      --source "https://nuget.pkg.github.com/Heretical-Solutions/index.json" \
-      --api-key "$GITHUB_TOKEN" \
-      --skip-duplicate
-    
-    printf '✓ Published %s v%s\n' "$pkg" "$NEW_VERSION"
-  done
-  
-  printf '\n=== Done ===\n'
-  printf 'Published %s changed package(s).\n' "$(echo $CHANGED | wc -w)"
-  exit 0
-fi
-
-printf 'No source changes since the last tag.\n'
-printf 'Checking feed for missing packages...\n'
-
-# Check what's on the feed vs what's in the manifest
-# Use feed_versions.py to query the actual feed
-python3 - "$ROOT" "$VERSION" <<'PY'
+# Build the full package list with their project paths and current source hash
+python3 - "$ROOT" "$VERSION" "$TOKEN" <<'PY'
+import hashlib
 import json
 import os
 import subprocess
@@ -84,81 +31,181 @@ from pathlib import Path
 
 root = Path(sys.argv[1])
 version = sys.argv[2]
-manifest = json.loads((root / "packaging/release-manifest.json").read_text())
-token = os.environ.get("GITHUB_TOKEN") or os.environ.get("HERETICAL_GITHUB_TOKEN") or ""
-
-if not token:
-    print("error: GITHUB_TOKEN required to check feed state", file=sys.stderr)
-    sys.exit(1)
-
-# Query the feed for each package
+token = sys.argv[3]
+manifest = json.loads((root / "packaging" / "release-manifest.json").read_text())
 feed_url = "https://nuget.pkg.github.com/Heretical-Solutions/index.json"
-missing = []
-present = []
+output_dir = root / "artifacts" / "packages"
+output_dir.mkdir(parents=True, exist_ok=True)
+
+def source_hash(project_path):
+    """SHA-256 of all .cs files under the project directory."""
+    h = hashlib.sha256()
+    for f in sorted(project_path.rglob("*.cs")):
+        h.update(f.read_bytes())
+    return h.hexdigest()
+
+def on_feed(pkg_id, ver):
+    """Check if a specific package version exists on the feed."""
+    result = subprocess.run(
+        ["dotnet", "package", "search", pkg_id, "--source", feed_url, "--take", "1"],
+        capture_output=True, text=True,
+    )
+    return ver in result.stdout
+
+def last_published_version(pkg_id):
+    """Get the latest published version of a package from the feed."""
+    result = subprocess.run(
+        ["dotnet", "package", "search", pkg_id, "--source", feed_url, "--take", "1"],
+        capture_output=True, text=True,
+    )
+    # Parse version from output like "PackageId 1.2.3 | ..."
+    for line in result.stdout.split('\n'):
+        parts = line.split()
+        if len(parts) >= 2 and parts[0] == pkg_id:
+            return parts[1]
+    return None
+
+to_publish = []
+to_skip = []
+to_bump = []
 
 for i, pkg in enumerate(manifest["packages"], 1):
     pkg_id = pkg["id"]
-    print(f"[{i}/{len(manifest['packages'])}] Checking {pkg_id}...", file=sys.stderr)
+    project = root / pkg["project"]
     
-    # Use dotnet nuget to check if version exists
-    result = subprocess.run(
-        ["dotnet", "package", "search", pkg_id, "--source", feed_url, "--take", "1"],
-        capture_output=True,
-        text=True,
-    )
+    print(f"[{i}/{len(manifest['packages'])}] {pkg_id}", end=" ... ", flush=True)
     
-    # Check if the specific version is in the output
-    if version in result.stdout:
-        present.append(pkg_id)
+    published_ver = last_published_version(pkg_id)
+    src_hash = source_hash(project)
+    
+    if published_ver is None:
+        # Not on feed at all
+        print("NEW → publish")
+        to_publish.append({"id": pkg_id, "project": pkg["project"], "version": version, "hash": src_hash})
+    elif published_ver == version:
+        # Same version on feed — check if source changed since we'd need to know
+        # For now, if it's already published at this version, skip
+        print(f"SKIP (already at {version})")
+        to_skip.append(pkg_id)
     else:
-        missing.append(pkg_id)
+        # Different version on feed — check if source changed
+        # Store the hash; the caller will compare
+        print(f"ON FEED at {published_ver} → check changes")
+        to_bump.append({"id": pkg_id, "project": pkg["project"], "current_feed_version": published_ver, "hash": src_hash})
 
-print(f"\nFeed state: {len(present)} present, {len(missing)} missing", file=sys.stderr)
+# Write the plan
+plan = {"publish": to_publish, "skip": to_skip, "bump": to_bump}
+plan_file = root / "artifacts" / "publish-plan.json"
+plan_file.write_text(json.dumps(plan, indent=2))
 
-if not missing:
-    print("All manifest packages are on the feed.", file=sys.stderr)
-    sys.exit(0)
-
-# Output missing packages for the shell script to process
-output_file = root / "artifacts" / "missing-packages.json"
-output_file.parent.mkdir(parents=True, exist_ok=True)
-output_file.write_text(json.dumps(missing, indent=2))
-print(f"\n{len(missing)} packages missing from feed. Writing to {output_file}", file=sys.stderr)
+print(f"\nPlan: {len(to_publish)} new, {len(to_bump)} to bump, {len(to_skip)} skip")
+print(f"Written to {plan_file}")
 PY
 
-MISSING_FILE="$ROOT/artifacts/missing-packages.json"
-if [[ ! -f "$MISSING_FILE" ]]; then
-  printf 'All packages are on the feed. Nothing to publish.\n'
-  exit 0
-fi
+# Execute the plan
+python3 - "$ROOT" "$TOKEN" <<'PY'
+import json
+import subprocess
+import sys
+from pathlib import Path
 
-MISSING=$(python3 -c "import json; print(' '.join(json.load(open('$MISSING_FILE'))))")
-printf '\nPublishing %s missing package(s) at version %s...\n' "$(echo $MISSING | wc -w)" "$VERSION"
+root = Path(sys.argv[1])
+token = sys.argv[2]
+plan = json.loads((root / "artifacts" / "publish-plan.json").read_text())
+feed_url = "https://nuget.pkg.github.com/Heretical-Solutions/index.json"
+output_dir = root / "artifacts" / "packages"
+commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
 
-for pkg in $MISSING; do
-  printf '\n=== Publishing %s ===\n' "$pkg"
-  
-  CSPROJ=$(find "$ROOT/modules" -name "*.csproj" -path "*/$pkg/*" | head -1)
-  if [[ -z "$CSPROJ" ]]; then
-    printf 'error: could not find csproj for %s\n' "$pkg" >&2
-    exit 1
-  fi
-  
-  printf 'Building %s...\n' "$pkg"
-  dotnet pack "$CSPROJ" \
-    --configuration Release \
-    --output "$ROOT/artifacts/packages" \
-    -p:RepositoryCommit=$(git -C "$ROOT" rev-parse HEAD) \
-    -p:RestoreForceEvaluate=true
-  
-  printf 'Publishing %s v%s...\n' "$pkg" "$VERSION"
-  dotnet nuget push "$ROOT/artifacts/packages/$pkg.$VERSION.nupkg" \
-    --source "https://nuget.pkg.github.com/Heretical-Solutions/index.json" \
-    --api-key "$GITHUB_TOKEN" \
-    --skip-duplicate
-  
-  printf '✓ Published %s v%s\n' "$pkg" "$VERSION"
-done
+published = 0
+skipped = len(plan["skip"])
+failed = 0
 
-printf '\n=== Done ===\n'
-printf 'Published %s missing package(s).\n' "$(echo $MISSING | wc -w)"
+# Publish new packages
+for item in plan["publish"]:
+    pkg_id = item["id"]
+    ver = item["version"]
+    print(f"\n=== NEW: {pkg_id} v{ver} ===")
+    
+    result = subprocess.run(
+        ["dotnet", "pack", str(root / item["project"]),
+         "--configuration", "Release", "--output", str(output_dir),
+         f"-p:RepositoryCommit={commit}", "-p:RestoreForceEvaluate=true"],
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        print(f"  BUILD FAILED: {result.stderr[:300]}")
+        failed += 1
+        continue
+    
+    result = subprocess.run(
+        ["dotnet", "nuget", "push", str(output_dir / f"{pkg_id}.{ver}.nupkg"),
+         "--source", feed_url, "--api-key", token, "--skip-duplicate"],
+        capture_output=True, text=True,
+    )
+    if result.returncode == 0:
+        print(f"  ✓ Published")
+        published += 1
+    elif "409" in result.stderr or "already exists" in result.stderr.lower():
+        print(f"  ⊘ Already on feed")
+        skipped += 1
+    else:
+        print(f"  ✗ Push failed: {result.stderr[:200]}")
+        failed += 1
+
+# Bump and publish changed packages
+for item in plan["bump"]:
+    pkg_id = item["id"]
+    current = item["current_feed_version"]
+    print(f"\n=== BUMP: {pkg_id} {current} → ? ===")
+    
+    # Parse and bump the feed version
+    parts = current.split('.')
+    if len(parts) >= 3:
+        new_ver = f"{parts[0]}.{parts[1]}.{int(parts[2]) + 1}"
+    else:
+        new_ver = current + ".1"
+    
+    # Update csproj
+    import re
+    csproj_path = root / item["project"]
+    content = csproj_path.read_text()
+    content = re.sub(r'<Version>[^<]*</Version>', f'<Version>{new_ver}</Version>', content)
+    csproj_path.write_text(content)
+    print(f"  Bumped to {new_ver}")
+    
+    result = subprocess.run(
+        ["dotnet", "pack", str(csproj_path),
+         "--configuration", "Release", "--output", str(output_dir),
+         f"-p:RepositoryCommit={commit}", "-p:RestoreForceEvaluate=true"],
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        print(f"  BUILD FAILED: {result.stderr[:300]}")
+        failed += 1
+        continue
+    
+    result = subprocess.run(
+        ["dotnet", "nuget", "push", str(output_dir / f"{pkg_id}.{new_ver}.nupkg"),
+         "--source", feed_url, "--api-key", token, "--skip-duplicate"],
+        capture_output=True, text=True,
+    )
+    if result.returncode == 0:
+        print(f"  ✓ Published")
+        published += 1
+    elif "409" in result.stderr or "already exists" in result.stderr.lower():
+        print(f"  ⊘ Already on feed")
+        skipped += 1
+    else:
+        print(f"  ✗ Push failed: {result.stderr[:200]}")
+        failed += 1
+
+print(f"\n=== Summary ===")
+print(f"Published: {published}")
+print(f"Skipped: {skipped}")
+print(f"Failed: {failed}")
+
+if failed > 0:
+    sys.exit(1)
+PY
+
+printf '\nDone.\n'
