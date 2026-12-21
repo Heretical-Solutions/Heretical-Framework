@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "packaging" / "release-manifest.json"
 
 def get_latest_tag():
+    # Fetch tags first (CI clones may be shallow)
+    subprocess.run(["git", "fetch", "--tags"], capture_output=True, text=True, cwd=ROOT)
+    
     result = subprocess.run(
         ["git", "tag", "--sort=-v:refname"],
         capture_output=True, text=True
