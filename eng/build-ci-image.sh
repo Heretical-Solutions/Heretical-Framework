@@ -45,6 +45,20 @@ PY
 }
 
 check_tools() {
+  # Inside a CI container, we're already running in the image; run checks directly.
+  if ! command -v docker >/dev/null 2>&1; then
+    test "$(dotnet --version)" = "$(manifest_value dotnetVersion)"
+    test "$(python3 --version)" = "Python $(manifest_value pythonVersion)"
+    local net8_ref="/usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/$(manifest_value net8RefPackVersion)"
+    test -d "$net8_ref"
+    test -d "/usr/share/dotnet/packs/Microsoft.AspNetCore.App.Ref/$(manifest_value net8RefPackVersion)"
+    test -d "/usr/share/dotnet/packs/Microsoft.NETCore.App.Host.linux-x64/$(manifest_value net8RefPackVersion)"
+    dotnet --info >/dev/null
+    python3 -c "import json, pathlib, hashlib, zipfile, xml.etree.ElementTree"
+    python3 eng/check-sdk-policy.py --ci
+    test "$(sha256sum packaging/ci/Dockerfile | cut -d" " -f1)" = "$(manifest_value dockerfileSha256)"
+    return
+  fi
   docker run --rm --volume "$ROOT:/workspace:ro" --workdir /workspace \
     "$IMAGE_NAME" bash -euo pipefail -c '
     test "$(dotnet --version)" = "$1"
