@@ -177,6 +177,12 @@ if [[ -n "$(git -C "$ROOT" status --porcelain packaging/feed-state.json modules)
   git -C "$ROOT" add packaging/feed-state.json modules
   git -C "$ROOT" -c user.name="Heretical Framework CI" -c user.email="ci@heretical-solutions.com" \
     commit -m "chore: update feed-state.json after publication" || true
+  
+  # Configure git credentials for pushing (CI containers don't have them by default).
+  if [[ -n "${GITHUB_TOKEN:-}" && -n "${GITHUB_ACTOR:-}" ]]; then
+    git -C "$ROOT" remote set-url origin "https://${GITHUB_ACTOR}:${GITHUB_TOKEN}@github.com/Heretical-Solutions/Heretical-Framework.git"
+  fi
+  
   git -C "$ROOT" push origin "HEAD:${CI_COMMIT_BRANCH:-master}" || true
 fi
 
