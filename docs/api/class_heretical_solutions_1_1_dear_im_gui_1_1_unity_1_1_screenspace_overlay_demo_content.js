@@ -1,4 +1,0 @@
-var class_heretical_solutions_1_1_dear_im_gui_1_1_unity_1_1_screenspace_overlay_demo_content =
-[
-    [ "ScreenspaceOverlayDemoContent", "class_heretical_solutions_1_1_dear_im_gui_1_1_unity_1_1_screenspace_overlay_demo_content.html#a8fd6f09e00623d4dc5e2827b0dae16ca", null ]
-];

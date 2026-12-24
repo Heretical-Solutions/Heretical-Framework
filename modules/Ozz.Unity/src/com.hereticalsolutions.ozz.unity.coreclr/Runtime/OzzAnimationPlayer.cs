@@ -67,7 +67,7 @@ namespace HereticalSolutions.Ozz.Runtime
 				Speed = speed
 			};
 			layers.Add(layer);
-			EnsureSamplingContext(Math.Max(samplingCtxCapacity, anim.NumTracks));
+			EnsureSamplingContext(System.Math.Max(samplingCtxCapacity, anim.NumTracks));
 			return layers.Count - 1;
 		}
 
@@ -86,7 +86,7 @@ namespace HereticalSolutions.Ozz.Runtime
 				Additive = true
 			};
 			additiveLayers.Add(layer);
-			EnsureSamplingContext(Math.Max(samplingCtxCapacity, anim.NumTracks));
+			EnsureSamplingContext(System.Math.Max(samplingCtxCapacity, anim.NumTracks));
 			return additiveLayers.Count - 1;
 		}
 
@@ -305,7 +305,7 @@ namespace HereticalSolutions.Ozz.Runtime
 		private void EnsureSamplingContext(int maxTracks)
 		{
 			if (maxTracks <= samplingCtxCapacity && samplingCtx.IsValid) return;
-			int target = Math.Max(maxTracks, samplingCtxCapacity * 2);
+			int target = System.Math.Max(maxTracks, samplingCtxCapacity * 2);
 			if (!samplingCtx.IsValid)
 			{
 				samplingCtx = new OzzSamplingContextHandle(

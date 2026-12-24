@@ -1,6 +1,0 @@
-var namespace_heretical_solutions_1_1_delegates_1_1_async_1_1_factories =
-[
-    [ "AsyncPublisherFactory", "class_heretical_solutions_1_1_delegates_1_1_async_1_1_factories_1_1_async_publisher_factory.html", "class_heretical_solutions_1_1_delegates_1_1_async_1_1_factories_1_1_async_publisher_factory" ],
-    [ "AsyncSubscriptionFactory", "class_heretical_solutions_1_1_delegates_1_1_async_1_1_factories_1_1_async_subscription_factory.html", "class_heretical_solutions_1_1_delegates_1_1_async_1_1_factories_1_1_async_subscription_factory" ],
-    [ "PooledAsyncSubscriptionFactory", "class_heretical_solutions_1_1_delegates_1_1_async_1_1_factories_1_1_pooled_async_subscription_factory.html", "class_heretical_solutions_1_1_delegates_1_1_async_1_1_factories_1_1_pooled_async_subscription_factory" ]
-];

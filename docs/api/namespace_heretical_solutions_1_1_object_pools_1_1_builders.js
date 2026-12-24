@@ -1,7 +1,0 @@
-var namespace_heretical_solutions_1_1_object_pools_1_1_builders =
-[
-    [ "LeaseObjectPoolBuilder", "class_heretical_solutions_1_1_object_pools_1_1_builders_1_1_lease_object_pool_builder.html", "class_heretical_solutions_1_1_object_pools_1_1_builders_1_1_lease_object_pool_builder" ],
-    [ "LeasePoolBuilderContext", "class_heretical_solutions_1_1_object_pools_1_1_builders_1_1_lease_pool_builder_context.html", "class_heretical_solutions_1_1_object_pools_1_1_builders_1_1_lease_pool_builder_context" ],
-    [ "ObjectPoolBuilder", "class_heretical_solutions_1_1_object_pools_1_1_builders_1_1_object_pool_builder.html", "class_heretical_solutions_1_1_object_pools_1_1_builders_1_1_object_pool_builder" ],
-    [ "PoolBuilderContext", "class_heretical_solutions_1_1_object_pools_1_1_builders_1_1_pool_builder_context.html", "class_heretical_solutions_1_1_object_pools_1_1_builders_1_1_pool_builder_context" ]
-];

@@ -1,7 +1,0 @@
-var namespace_heretical_solutions_1_1_bidirectional_maps_1_1_async =
-[
-    [ "Factories", "namespace_heretical_solutions_1_1_bidirectional_maps_1_1_async_1_1_factories.html", "namespace_heretical_solutions_1_1_bidirectional_maps_1_1_async_1_1_factories" ],
-    [ "AsyncBidirectionalMap", "class_heretical_solutions_1_1_bidirectional_maps_1_1_async_1_1_async_bidirectional_map.html", "class_heretical_solutions_1_1_bidirectional_maps_1_1_async_1_1_async_bidirectional_map" ],
-    [ "IAsyncBidirectionalMap", "interface_heretical_solutions_1_1_bidirectional_maps_1_1_async_1_1_i_async_bidirectional_map.html", "interface_heretical_solutions_1_1_bidirectional_maps_1_1_async_1_1_i_async_bidirectional_map" ],
-    [ "IAsyncReadOnlyBidirectionalMap", "interface_heretical_solutions_1_1_bidirectional_maps_1_1_async_1_1_i_async_read_only_bidirectional_map.html", "interface_heretical_solutions_1_1_bidirectional_maps_1_1_async_1_1_i_async_read_only_bidirectional_map" ]
-];

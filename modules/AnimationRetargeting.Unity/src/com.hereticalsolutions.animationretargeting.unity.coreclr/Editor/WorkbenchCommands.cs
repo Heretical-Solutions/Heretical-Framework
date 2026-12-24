@@ -1,3 +1,4 @@
+#pragma warning disable CS0619 // EntityId implicit conversions are obsolete in Unity 7
 using System;
 using System.Collections.Generic;
 
@@ -127,17 +128,17 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				int index = _state.AddSkeletonEntry(
 					new SkeletonEntryState
 					{
-						InstanceId = component.GetInstanceID(),
+						InstanceId = component.GetEntityId(),
 						DisplayName = component.gameObject.name,
 						Enabled = component.enabled
 					});
 
-				if (component.GetInstanceID() == previousSourceId)
+				if (component.GetEntityId() == previousSourceId)
 				{
 					_state.SourceSkeletonIndex = index;
 				}
 
-				if (component.GetInstanceID() == previousTargetId)
+				if (component.GetEntityId() == previousTargetId)
 				{
 					_state.TargetSkeletonIndex = index;
 				}
@@ -154,9 +155,9 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 
 				var entry = new TrackEntryState
 				{
-					InstanceId = track.GetInstanceID(),
+					InstanceId = track.GetEntityId(),
 					SkeletonInstanceId = skeleton != null
-						? skeleton.GetInstanceID()
+						? skeleton.GetEntityId()
 						: 0,
 					DisplayName = track.gameObject.name,
 					ClipName = clip != null ? clip.name : "<none>",
@@ -164,7 +165,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				};
 
 				if (trackPlayback.TryGetValue(
-						track.GetInstanceID(),
+						track.GetEntityId(),
 						out (float Time, bool Playing) playback))
 				{
 					entry.Time = playback.Time;
@@ -173,7 +174,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 
 				int index = _state.AddTrackEntry(entry);
 
-				if (track.GetInstanceID() == previousActiveTrackId)
+				if (track.GetEntityId() == previousActiveTrackId)
 				{
 					_state.ActiveTrackIndex = index;
 				}
@@ -984,9 +985,9 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 			RetargetSkeletonComponent target,
 			TrackEntryState entry)
 		{
-			int sourceId = source.GetInstanceID();
+			int sourceId = source.GetEntityId();
 
-			int targetId = target.GetInstanceID();
+			int targetId = target.GetEntityId();
 
 			bool contextValid =
 				_session.PreviewContext != null
@@ -1975,7 +1976,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				return null;
 			}
 
-			return EditorUtility.InstanceIDToObject(instanceId) as T;
+			return EditorUtility.EntityIdToObject(instanceId) as T;
 		}
 
 		#endregion

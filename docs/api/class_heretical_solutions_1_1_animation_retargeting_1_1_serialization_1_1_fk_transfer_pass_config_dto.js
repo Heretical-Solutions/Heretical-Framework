@@ -1,5 +1,0 @@
-var class_heretical_solutions_1_1_animation_retargeting_1_1_serialization_1_1_fk_transfer_pass_config_dto =
-[
-    [ "TransferHipsTranslation", "class_heretical_solutions_1_1_animation_retargeting_1_1_serialization_1_1_fk_transfer_pass_config_dto.html#ac2377aac7bef5a05bedcdccfa7f0c8d1", null ],
-    [ "TransferRotations", "class_heretical_solutions_1_1_animation_retargeting_1_1_serialization_1_1_fk_transfer_pass_config_dto.html#a97514cd4291d42290f59ae56ac3e6c44", null ]
-];

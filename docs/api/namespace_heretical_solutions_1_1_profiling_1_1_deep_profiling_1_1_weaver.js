@@ -1,5 +1,0 @@
-var namespace_heretical_solutions_1_1_profiling_1_1_deep_profiling_1_1_weaver =
-[
-    [ "MSBuild", "namespace_heretical_solutions_1_1_profiling_1_1_deep_profiling_1_1_weaver_1_1_m_s_build.html", "namespace_heretical_solutions_1_1_profiling_1_1_deep_profiling_1_1_weaver_1_1_m_s_build" ],
-    [ "DeepProfileWeaverILPostProcessor", "class_heretical_solutions_1_1_profiling_1_1_deep_profiling_1_1_weaver_1_1_deep_profile_weaver_i_l_post_processor.html", "class_heretical_solutions_1_1_profiling_1_1_deep_profiling_1_1_weaver_1_1_deep_profile_weaver_i_l_post_processor" ]
-];

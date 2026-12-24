@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_bidirectional_maps_1_1_concurrent =
-[
-    [ "ConcurrentBidirectionalMap", "class_heretical_solutions_1_1_bidirectional_maps_1_1_concurrent_1_1_concurrent_bidirectional_map.html", "class_heretical_solutions_1_1_bidirectional_maps_1_1_concurrent_1_1_concurrent_bidirectional_map" ]
-];

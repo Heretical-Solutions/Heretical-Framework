@@ -13,7 +13,7 @@
         "HereticalSolutions.InputManagement.Interfaces.dll",
         "HereticalSolutions.InputManagement.dll",
         "HereticalSolutions.DearImGui.dll",
-        "ImGuiNET.dll"
+        "ImGui.NET.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": [],

@@ -1,5 +1,0 @@
-var interface_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_timers_1_1_i_contains_allocated_timer =
-[
-    [ "PushToPoolOnTimeoutSubscription", "interface_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_timers_1_1_i_contains_allocated_timer.html#ad9f4405b6025f380784d20ca71b7252a", null ],
-    [ "TimerHandle", "interface_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_timers_1_1_i_contains_allocated_timer.html#a8e51b6ee1bff0fde6c826932713bd838", null ]
-];

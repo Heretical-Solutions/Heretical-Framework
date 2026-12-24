@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_profiling_1_1_dotnet_counters =
-[
-    [ "DotnetCountersLauncher", "class_heretical_solutions_1_1_profiling_1_1_dotnet_counters_1_1_dotnet_counters_launcher.html", "class_heretical_solutions_1_1_profiling_1_1_dotnet_counters_1_1_dotnet_counters_launcher" ]
-];

@@ -1,8 +1,0 @@
-var namespace_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen =
-[
-    [ "ResonanceAudioDriver", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_audio_driver.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_audio_driver" ],
-    [ "ResonanceBuffer", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_buffer.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_buffer" ],
-    [ "ResonanceListener", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_listener.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_listener" ],
-    [ "ResonanceSource", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_source.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_source" ],
-    [ "ResonanceVoice", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_voice.html", "class_heretical_solutions_1_1_audio_1_1_drivers_1_1_resonance_audio_1_1_frozen_1_1_resonance_voice" ]
-];

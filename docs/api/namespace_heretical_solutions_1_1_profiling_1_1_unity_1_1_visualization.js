@@ -1,6 +1,0 @@
-var namespace_heretical_solutions_1_1_profiling_1_1_unity_1_1_visualization =
-[
-    [ "MemoryProfilingContent", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_visualization_1_1_memory_profiling_content.html", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_visualization_1_1_memory_profiling_content" ],
-    [ "ProfilingContent", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_visualization_1_1_profiling_content.html", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_visualization_1_1_profiling_content" ],
-    [ "ProfilingOverlayRenderer", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_visualization_1_1_profiling_overlay_renderer.html", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_visualization_1_1_profiling_overlay_renderer" ]
-];

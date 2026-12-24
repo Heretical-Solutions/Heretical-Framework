@@ -375,7 +375,7 @@ namespace HereticalSolutions.WebBrowser.UI
 
 			float thumbHeight = scrollbarHeight * viewportRatio;
 
-			thumbHeight = Math.Max(
+			thumbHeight = System.Math.Max(
 				thumbHeight,
 				30f); // Min 30px
 

@@ -1,4 +1,0 @@
-var interface_heretical_solutions_1_1_synchronization_1_1_time_1_1_timers_1_1_i_wall_clock_timer =
-[
-    [ "EstimatedFinishTimeUtc", "interface_heretical_solutions_1_1_synchronization_1_1_time_1_1_timers_1_1_i_wall_clock_timer.html#a5ff8cb9b7eb64b23780322c0f46bea9c", null ]
-];

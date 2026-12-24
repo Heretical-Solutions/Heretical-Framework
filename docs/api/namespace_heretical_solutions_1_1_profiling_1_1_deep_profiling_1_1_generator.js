@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_profiling_1_1_deep_profiling_1_1_generator =
-[
-    [ "DeepProfileGenerator", "class_heretical_solutions_1_1_profiling_1_1_deep_profiling_1_1_generator_1_1_deep_profile_generator.html", "class_heretical_solutions_1_1_profiling_1_1_deep_profiling_1_1_generator_1_1_deep_profile_generator" ]
-];

@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_screen_recording_1_1_audio =
-[
-    [ "AudioRendererCaptureSource", "class_heretical_solutions_1_1_screen_recording_1_1_audio_1_1_audio_renderer_capture_source.html", "class_heretical_solutions_1_1_screen_recording_1_1_audio_1_1_audio_renderer_capture_source" ]
-];

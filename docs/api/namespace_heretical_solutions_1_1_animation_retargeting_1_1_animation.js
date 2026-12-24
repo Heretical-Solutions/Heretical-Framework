@@ -1,5 +1,0 @@
-var namespace_heretical_solutions_1_1_animation_retargeting_1_1_animation =
-[
-    [ "IAnimationSampler", "interface_heretical_solutions_1_1_animation_retargeting_1_1_animation_1_1_i_animation_sampler.html", "interface_heretical_solutions_1_1_animation_retargeting_1_1_animation_1_1_i_animation_sampler" ],
-    [ "SampledTrack", "class_heretical_solutions_1_1_animation_retargeting_1_1_animation_1_1_sampled_track.html", "class_heretical_solutions_1_1_animation_retargeting_1_1_animation_1_1_sampled_track" ]
-];

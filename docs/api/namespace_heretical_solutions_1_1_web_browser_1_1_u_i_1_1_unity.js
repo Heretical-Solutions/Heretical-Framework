@@ -1,6 +1,0 @@
-var namespace_heretical_solutions_1_1_web_browser_1_1_u_i_1_1_unity =
-[
-    [ "WebBrowserOverlayGPURenderer", "class_heretical_solutions_1_1_web_browser_1_1_u_i_1_1_unity_1_1_web_browser_overlay_g_p_u_renderer.html", "class_heretical_solutions_1_1_web_browser_1_1_u_i_1_1_unity_1_1_web_browser_overlay_g_p_u_renderer" ],
-    [ "WebBrowserWorldspaceGPURenderer", "class_heretical_solutions_1_1_web_browser_1_1_u_i_1_1_unity_1_1_web_browser_worldspace_g_p_u_renderer.html", "class_heretical_solutions_1_1_web_browser_1_1_u_i_1_1_unity_1_1_web_browser_worldspace_g_p_u_renderer" ],
-    [ "WebBrowserWorldspaceRenderer", "class_heretical_solutions_1_1_web_browser_1_1_u_i_1_1_unity_1_1_web_browser_worldspace_renderer.html", "class_heretical_solutions_1_1_web_browser_1_1_u_i_1_1_unity_1_1_web_browser_worldspace_renderer" ]
-];

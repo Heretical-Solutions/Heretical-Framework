@@ -1,4 +1,0 @@
-var class_heretical_solutions_1_1_persistence_1_1_c_s_v_1_1_factories_1_1_c_s_v_persistence_factory =
-[
-    [ "BuildCSVSerializer", "class_heretical_solutions_1_1_persistence_1_1_c_s_v_1_1_factories_1_1_c_s_v_persistence_factory.html#a69c1e6d7d995280ab893f70e35024ebe", null ]
-];

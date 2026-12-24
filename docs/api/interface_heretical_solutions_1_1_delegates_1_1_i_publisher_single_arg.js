@@ -1,4 +1,0 @@
-var interface_heretical_solutions_1_1_delegates_1_1_i_publisher_single_arg =
-[
-    [ "Publish", "interface_heretical_solutions_1_1_delegates_1_1_i_publisher_single_arg.html#ad192bb1be72e4094d070c11f5d35345a", null ]
-];

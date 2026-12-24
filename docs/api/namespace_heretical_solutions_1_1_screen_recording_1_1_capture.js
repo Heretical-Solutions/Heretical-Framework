@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_screen_recording_1_1_capture =
-[
-    [ "AsyncGpuReadbackCaptureSource", "class_heretical_solutions_1_1_screen_recording_1_1_capture_1_1_async_gpu_readback_capture_source.html", "class_heretical_solutions_1_1_screen_recording_1_1_capture_1_1_async_gpu_readback_capture_source" ]
-];

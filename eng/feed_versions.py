@@ -161,7 +161,6 @@ def push_package(nupkg, feed_url, token, runner=subprocess.run):
         # Never print the token or put it in a URL.
         "--source", feed_url,
         "--api-key", token,
-        "--skip-duplicate",
     ]
     result = runner(command, capture_output=True, text=True)
     combined = (result.stdout or "") + (result.stderr or "")

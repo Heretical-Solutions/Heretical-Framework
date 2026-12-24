@@ -1,6 +1,0 @@
-var namespace_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor =
-[
-    [ "Factories", "namespace_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_factories.html", "namespace_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_factories" ],
-    [ "EditorPrefsMedium", "class_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_editor_prefs_medium.html", "class_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_editor_prefs_medium" ],
-    [ "EditorPrefsWithUUIDMedium", "class_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_editor_prefs_with_u_u_i_d_medium.html", "class_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_editor_prefs_with_u_u_i_d_medium" ]
-];

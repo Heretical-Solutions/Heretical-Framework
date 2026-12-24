@@ -1,5 +1,0 @@
-var class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_importers_1_1_asset_importer_exception =
-[
-    [ "AssetImporterException", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_importers_1_1_asset_importer_exception.html#a25e7a1748142538c4137c880b29ff395", null ],
-    [ "AssetImporterException", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_importers_1_1_asset_importer_exception.html#abbd4e3c0c2696811a5d70ba02a557ff3", null ]
-];

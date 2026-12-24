@@ -378,7 +378,7 @@ namespace HereticalSolutions.MusicPlayer.Editor
 				float dynamicBarWidth = (availableWidth - (BARSPACING * (FREQUENCYBARCOUNT - 1))) / FREQUENCYBARCOUNT;
 
 				// Ensure bar width is at least 2 pixels
-				dynamicBarWidth = Math.Max(
+				dynamicBarWidth = System.Math.Max(
 					dynamicBarWidth,
 					2f);
 
@@ -429,7 +429,7 @@ namespace HereticalSolutions.MusicPlayer.Editor
 
 					float segmentSpacing = 1f;
 
-					int segmentsCount = (int)Math.Floor(height / (segmentHeight + segmentSpacing));
+					int segmentsCount = (int)System.Math.Floor(height / (segmentHeight + segmentSpacing));
 
 					for (int j = 0; j < segmentsCount; j++)
 					{

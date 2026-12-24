@@ -517,7 +517,7 @@ namespace HereticalSolutions.Networking.FileTransfer.Unity.Editor
 			// Sample the (potentially huge) chunk map down to MaxChunkCells
 			// cells; a cell's color is the highest-priority state present in
 			// its bucket (Failed > InFlight > Pending > Written).
-			int cellCount = Math.Min(map.Count, MaxChunkCells);
+			int cellCount = System.Math.Min(map.Count, MaxChunkCells);
 
 			float cellWidth = mapRect.width / cellCount;
 

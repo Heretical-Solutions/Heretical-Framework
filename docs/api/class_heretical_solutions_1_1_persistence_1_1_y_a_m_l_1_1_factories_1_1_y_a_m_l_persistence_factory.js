@@ -1,4 +1,0 @@
-var class_heretical_solutions_1_1_persistence_1_1_y_a_m_l_1_1_factories_1_1_y_a_m_l_persistence_factory =
-[
-    [ "BuildYAMLSerializer", "class_heretical_solutions_1_1_persistence_1_1_y_a_m_l_1_1_factories_1_1_y_a_m_l_persistence_factory.html#ac33c2f09208f7593a1c545f5c25b716f", null ]
-];

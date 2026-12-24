@@ -375,7 +375,7 @@ namespace HereticalSolutions.InputManagement.Unity
 		{
 			int deviceHandle = touchDevice.Handle;
 
-			int count = Math.Min(
+			int count = System.Math.Min(
 				Input.touchCount,
 				MAX_TOUCH_POINTS);
 
@@ -447,7 +447,7 @@ namespace HereticalSolutions.InputManagement.Unity
 		/// <inheritdoc/>
 		public int DrainEvents(Span<InputSourceEvent> buffer)
 		{
-			int count = Math.Min(
+			int count = System.Math.Min(
 				eventBuffer.Count,
 				buffer.Length);
 

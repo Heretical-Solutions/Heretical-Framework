@@ -10,7 +10,8 @@
         "HereticalSolutions.Persistence.Interfaces.dll",
         "HereticalSolutions.Persistence.dll",
         "HereticalSolutions.Builders.dll",
-        "HereticalSolutions.Logging.Interfaces.dll"
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.ExtensionsHelpers.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": [],

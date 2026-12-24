@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_networking_1_1_e_c_s_1_1_components =
-[
-    [ "Serialization", "namespace_heretical_solutions_1_1_networking_1_1_e_c_s_1_1_components_1_1_serialization.html", "namespace_heretical_solutions_1_1_networking_1_1_e_c_s_1_1_components_1_1_serialization" ]
-];

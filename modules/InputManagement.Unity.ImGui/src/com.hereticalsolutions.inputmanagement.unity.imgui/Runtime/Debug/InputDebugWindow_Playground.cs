@@ -237,9 +237,9 @@ namespace HereticalSolutions.InputManagement.Debug
 		{
 			// Centered bipolar bar for -1..1.
 
-			float normalized = Math.Clamp(value, -1f, 1f);
+			float normalized = System.Math.Clamp(value, -1f, 1f);
 
-			float fill = Math.Abs(normalized);
+			float fill = System.Math.Abs(normalized);
 
 			ImGui.ProgressBar(
 				fill,

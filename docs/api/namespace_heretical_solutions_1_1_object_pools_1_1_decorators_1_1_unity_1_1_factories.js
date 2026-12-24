@@ -1,4 +1,0 @@
-var namespace_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_unity_1_1_factories =
-[
-    [ "UnityDecoratorPoolFactory", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_unity_1_1_factories_1_1_unity_decorator_pool_factory.html", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_unity_1_1_factories_1_1_unity_decorator_pool_factory" ]
-];

@@ -1,4 +1,0 @@
-var class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_unity_1_1_world_rotation_argument =
-[
-    [ "Rotation", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_unity_1_1_world_rotation_argument.html#a225e2eda864a3b7778886593469fd56f", null ]
-];

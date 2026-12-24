@@ -2,7 +2,8 @@
     "name": "Heretical.InputManagement.Unity.CoreCLR",
     "rootNamespace": "HereticalSolutions.InputManagement.Unity",
     "references": [
-        "Heretical.Logging.Unity.CoreCLR"
+        "Heretical.Logging.Unity.CoreCLR",
+        "UnityEngine.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

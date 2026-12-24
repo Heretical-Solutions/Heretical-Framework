@@ -1,5 +1,0 @@
-var namespace_heretical_solutions_1_1_animation_retargeting_1_1_baking =
-[
-    [ "BatchBakeRequest", "class_heretical_solutions_1_1_animation_retargeting_1_1_baking_1_1_batch_bake_request.html", "class_heretical_solutions_1_1_animation_retargeting_1_1_baking_1_1_batch_bake_request" ],
-    [ "RetargetValidationReport", "class_heretical_solutions_1_1_animation_retargeting_1_1_baking_1_1_retarget_validation_report.html", "class_heretical_solutions_1_1_animation_retargeting_1_1_baking_1_1_retarget_validation_report" ]
-];

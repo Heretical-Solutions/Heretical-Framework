@@ -1,5 +1,0 @@
-var class_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_factories_1_1_persistence_factory_unity_editor =
-[
-    [ "BuildEditorPrefsMedium", "class_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_factories_1_1_persistence_factory_unity_editor.html#a04b03645aabd484114c1dbcef3c00ced", null ],
-    [ "BuildEditorPrefsWithUUIDMedium< TUUID >", "class_heretical_solutions_1_1_persistence_1_1_unity_1_1_editor_1_1_factories_1_1_persistence_factory_unity_editor.html#aecef0788ae002f5934de7bfcd7d13524", null ]
-];

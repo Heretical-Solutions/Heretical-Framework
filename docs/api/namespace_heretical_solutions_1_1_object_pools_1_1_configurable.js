@@ -1,8 +1,0 @@
-var namespace_heretical_solutions_1_1_object_pools_1_1_configurable =
-[
-    [ "Factories", "namespace_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_factories.html", "namespace_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_factories" ],
-    [ "ConfigurableLinkedListPool", "class_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_configurable_linked_list_pool.html", "class_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_configurable_linked_list_pool" ],
-    [ "ConfigurablePackedArrayPool", "class_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_configurable_packed_array_pool.html", "class_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_configurable_packed_array_pool" ],
-    [ "ConfigurableQueuePool", "class_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_configurable_queue_pool.html", "class_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_configurable_queue_pool" ],
-    [ "ConfigurableStackPool", "class_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_configurable_stack_pool.html", "class_heretical_solutions_1_1_object_pools_1_1_configurable_1_1_configurable_stack_pool" ]
-];

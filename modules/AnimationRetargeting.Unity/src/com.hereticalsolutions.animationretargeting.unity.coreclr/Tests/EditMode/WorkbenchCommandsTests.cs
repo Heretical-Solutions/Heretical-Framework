@@ -150,7 +150,7 @@ namespace HereticalSolutions.AnimationRetargeting.Tests.UnityLayer
 			for (int i = 0; i < _state.Skeletons.Count; i++)
 			{
 				if (_state.Skeletons[i].InstanceId
-					== component.GetInstanceID())
+					== component.GetEntityId())
 				{
 					return i;
 				}
@@ -246,7 +246,7 @@ namespace HereticalSolutions.AnimationRetargeting.Tests.UnityLayer
 			Assert.AreEqual(1f, _state.Tracks[0].Duration, 1e-4f);
 
 			Assert.AreEqual(
-				_sourceSkeleton.GetInstanceID(),
+				_sourceSkeleton.GetEntityId(),
 				_state.Tracks[0].SkeletonInstanceId,
 				"The track references the skeleton on its GameObject.");
 
@@ -457,7 +457,7 @@ namespace HereticalSolutions.AnimationRetargeting.Tests.UnityLayer
 			_commands.AutoMap();
 
 			_commands.SelectBone(
-				_targetSkeleton.GetInstanceID(),
+				_targetSkeleton.GetEntityId(),
 				"Pelvis/Spine0",
 				EBonePickMode.Single);
 
@@ -466,7 +466,7 @@ namespace HereticalSolutions.AnimationRetargeting.Tests.UnityLayer
 
 			// Subtree (ctrl): the whole branch below the bone joins.
 			_commands.SelectBone(
-				_targetSkeleton.GetInstanceID(),
+				_targetSkeleton.GetEntityId(),
 				"Pelvis/Spine0/Neck0",
 				EBonePickMode.Subtree);
 
@@ -476,7 +476,7 @@ namespace HereticalSolutions.AnimationRetargeting.Tests.UnityLayer
 
 			// Toggle (shift): removes a member.
 			_commands.SelectBone(
-				_targetSkeleton.GetInstanceID(),
+				_targetSkeleton.GetEntityId(),
 				"Pelvis/Spine0/Neck0/Head",
 				EBonePickMode.Toggle);
 
@@ -486,7 +486,7 @@ namespace HereticalSolutions.AnimationRetargeting.Tests.UnityLayer
 
 			// Select all (ctrl+shift).
 			_commands.SelectBone(
-				_targetSkeleton.GetInstanceID(),
+				_targetSkeleton.GetEntityId(),
 				"Pelvis",
 				EBonePickMode.SelectAll);
 

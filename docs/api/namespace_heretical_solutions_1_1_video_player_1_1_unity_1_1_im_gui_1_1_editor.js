@@ -1,5 +1,0 @@
-var namespace_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_editor =
-[
-    [ "SdlVideoTextureSource", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_editor_1_1_sdl_video_texture_source.html", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_editor_1_1_sdl_video_texture_source" ],
-    [ "VideoPlayerEditorWindow", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_editor_1_1_video_player_editor_window.html", null ]
-];

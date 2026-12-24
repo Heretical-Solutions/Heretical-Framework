@@ -1,9 +1,0 @@
-var namespace_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui =
-[
-    [ "Editor", "namespace_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_editor.html", "namespace_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_editor" ],
-    [ "ImGuiVideoPlayerDrawable", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_im_gui_video_player_drawable.html", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_im_gui_video_player_drawable" ],
-    [ "UnityGpuVideoTextureSource", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_unity_gpu_video_texture_source.html", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_unity_gpu_video_texture_source" ],
-    [ "VideoPlayerHostWiring", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_video_player_host_wiring.html", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_video_player_host_wiring" ],
-    [ "VideoPlayerOverlayRenderer", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_video_player_overlay_renderer.html", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_video_player_overlay_renderer" ],
-    [ "VideoPlayerWorldspaceRenderer", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_video_player_worldspace_renderer.html", "class_heretical_solutions_1_1_video_player_1_1_unity_1_1_im_gui_1_1_video_player_worldspace_renderer" ]
-];

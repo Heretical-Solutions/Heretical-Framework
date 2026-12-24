@@ -1,6 +1,0 @@
-var namespace_heretical_solutions_1_1_animation_retargeting_1_1_retargeting =
-[
-    [ "PoseRetargeter", "class_heretical_solutions_1_1_animation_retargeting_1_1_retargeting_1_1_pose_retargeter.html", "class_heretical_solutions_1_1_animation_retargeting_1_1_retargeting_1_1_pose_retargeter" ],
-    [ "RetargetContext", "class_heretical_solutions_1_1_animation_retargeting_1_1_retargeting_1_1_retarget_context.html", "class_heretical_solutions_1_1_animation_retargeting_1_1_retargeting_1_1_retarget_context" ],
-    [ "RetargetSettings", "class_heretical_solutions_1_1_animation_retargeting_1_1_retargeting_1_1_retarget_settings.html", "class_heretical_solutions_1_1_animation_retargeting_1_1_retargeting_1_1_retarget_settings" ]
-];

@@ -1,4 +1,0 @@
-var class_heretical_solutions_1_1_messaging_1_1_concurrent_1_1_factories_1_1_concurrent_message_bus_factory =
-[
-    [ "BuildMessageBus", "class_heretical_solutions_1_1_messaging_1_1_concurrent_1_1_factories_1_1_concurrent_message_bus_factory.html#acc051903487e155c7992dc05f041c845", null ]
-];

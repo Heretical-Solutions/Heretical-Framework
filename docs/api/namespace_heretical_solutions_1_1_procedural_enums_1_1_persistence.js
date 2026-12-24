@@ -1,7 +1,0 @@
-var namespace_heretical_solutions_1_1_procedural_enums_1_1_persistence =
-[
-    [ "IProcEnumRegistryArgument", "interface_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_i_proc_enum_registry_argument.html", "interface_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_i_proc_enum_registry_argument" ],
-    [ "ProcEnumFlagsVisitor", "class_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_proc_enum_flags_visitor.html", "class_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_proc_enum_flags_visitor" ],
-    [ "ProcEnumMemberVisitor", "class_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_proc_enum_member_visitor.html", "class_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_proc_enum_member_visitor" ],
-    [ "ProcEnumRegistryArgument", "class_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_proc_enum_registry_argument.html", "class_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_proc_enum_registry_argument" ]
-];

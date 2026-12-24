@@ -1,5 +1,0 @@
-var namespace_heretical_solutions_1_1_diligent_script_1_1_unity =
-[
-    [ "DiligentBindingsAsset", "class_heretical_solutions_1_1_diligent_script_1_1_unity_1_1_diligent_bindings_asset.html", "class_heretical_solutions_1_1_diligent_script_1_1_unity_1_1_diligent_bindings_asset" ],
-    [ "DiligentScriptHostBehaviour", "class_heretical_solutions_1_1_diligent_script_1_1_unity_1_1_diligent_script_host_behaviour.html", "class_heretical_solutions_1_1_diligent_script_1_1_unity_1_1_diligent_script_host_behaviour" ]
-];

@@ -1,4 +1,0 @@
-var class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_recipes_1_1_recipe_graph_exception =
-[
-    [ "RecipeGraphException", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_recipes_1_1_recipe_graph_exception.html#af5f27a8f2113bd88126a2236faf3e39c", null ]
-];

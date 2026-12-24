@@ -1,5 +1,0 @@
-var namespace_heretical_solutions_1_1_procedural_enums_1_1_factories =
-[
-    [ "IProcEnumFactory", "interface_heretical_solutions_1_1_procedural_enums_1_1_factories_1_1_i_proc_enum_factory.html", "interface_heretical_solutions_1_1_procedural_enums_1_1_factories_1_1_i_proc_enum_factory" ],
-    [ "ProcEnumFactory", "class_heretical_solutions_1_1_procedural_enums_1_1_factories_1_1_proc_enum_factory.html", "class_heretical_solutions_1_1_procedural_enums_1_1_factories_1_1_proc_enum_factory" ]
-];
