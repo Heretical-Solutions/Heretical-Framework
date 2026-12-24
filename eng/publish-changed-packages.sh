@@ -44,9 +44,15 @@ state = json.loads(state_file.read_text()) if state_file.exists() else {}
 check = root / "eng" / "check-feed-version.py"
 
 def source_hash(project_path):
+    """Hash all source files that affect the package (cs, asmdef, json, etc)."""
     h = hashlib.sha256()
-    for f in sorted(project_path.rglob("*.cs")):
-        h.update(f.read_bytes())
+    # Hash all code and config files, excluding build output
+    exclude_dirs = {'.git', 'bin', 'obj', 'artifacts'}
+    for f in sorted(project_path.rglob("*")):
+        if f.is_file() and not any(part in exclude_dirs for part in f.parts):
+            # Only hash text files that affect compilation/packaging
+            if f.suffix in {'.cs', '.asmdef', '.json', '.props', '.targets', '.rsp', '.md', '.txt'}:
+                h.update(f.read_bytes())
     return h.hexdigest()
 
 def on_feed(pkg_id, ver):
@@ -55,6 +61,15 @@ def on_feed(pkg_id, ver):
         capture_output=True, text=True, env=os.environ,
     )
     return r.stdout.strip() == "exists"
+
+def get_latest_version(pkg_id):
+    """Get the latest published version of a package from the feed."""
+    r = subprocess.run(
+        ["python3", str(root / "eng" / "get-latest-version.py"), pkg_id],
+        capture_output=True, text=True, env=os.environ,
+    )
+    ver = r.stdout.strip()
+    return ver if ver and ver != "null" else None
 
 plan = {"publish": [], "skip": [], "bump": [], "state": {}}
 
@@ -68,25 +83,25 @@ for i, pkg in enumerate(manifest["packages"], 1):
 
     print(f"[{i}/{len(manifest['packages'])}] {pkg_id}", end=" ... ", flush=True)
 
-    if rec_ver and on_feed(pkg_id, rec_ver):
-        # Published before per our record. Compare source hash.
-        if rec_hash == cur_hash:
-            print(f"SKIP (unchanged, at {rec_ver})")
+    # Get the latest published version from the feed (not from our record)
+    latest_feed_ver = get_latest_version(pkg_id)
+    
+    if latest_feed_ver:
+        # Package exists on feed. Check if source changed since that version.
+        # We don't have the old source hash, so we must assume it changed if
+        # we have no record, or compare against our record if we do.
+        if rec_ver and rec_hash == cur_hash and rec_ver == latest_feed_ver:
+            print(f"SKIP (unchanged, at {latest_feed_ver})")
             plan["skip"].append(pkg_id)
-            plan["state"][pkg_id] = {"version": rec_ver, "hash": cur_hash}
+            plan["state"][pkg_id] = {"version": latest_feed_ver, "hash": cur_hash}
         else:
-            # Source changed -> bump the published version's patch.
-            parts = rec_ver.split(".")
-            new_ver = ".".join(parts[:2]) + "." + str(int(parts[2]) + 1) if len(parts) >= 3 and parts[2].isdigit() else rec_ver + ".1"
-            print(f"BUMP ({rec_ver} -> {new_ver}, source changed)")
-            plan["bump"].append({"id": pkg_id, "project": pkg["project"], "from": rec_ver, "to": new_ver})
+            # Source changed or no record -> bump from the latest feed version
+            parts = latest_feed_ver.split(".")
+            new_ver = ".".join(parts[:2]) + "." + str(int(parts[2]) + 1) if len(parts) >= 3 and parts[2].isdigit() else latest_feed_ver + ".1"
+            reason = "source changed" if rec_hash and rec_hash != cur_hash else "no record or version mismatch"
+            print(f"BUMP ({latest_feed_ver} -> {new_ver}, {reason})")
+            plan["bump"].append({"id": pkg_id, "project": pkg["project"], "from": latest_feed_ver, "to": new_ver})
             plan["state"][pkg_id] = {"version": new_ver, "hash": cur_hash}
-    elif on_feed(pkg_id, version):
-        # No record, but the manifest version is already on the feed (e.g. from a
-        # prior run). Establish the baseline without rebuilding.
-        print(f"SKIP (already on feed at {version}, establishing baseline)")
-        plan["skip"].append(pkg_id)
-        plan["state"][pkg_id] = {"version": version, "hash": cur_hash}
     else:
         # Not published at all -> publish at the manifest version.
         print(f"NEW (publish at {version})")
