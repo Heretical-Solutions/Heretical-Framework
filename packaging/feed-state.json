@@ -1,994 +1,994 @@
 {
   "HereticalSolutions.Allocations": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Allocations.Async": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Allocations.Async.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Allocations.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Animation": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Animation.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Animation.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AnimationRetargeting": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AnimationRetargeting.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AnimationRetargeting.ImGui": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AnimationRetargeting.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.Archives": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.Baking": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.Processing": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.Remote": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.ResourceHandling": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.ResourceHandling.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.Runtime": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.Tracking": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.VFS": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.AssetPipeline.VFS.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Asynchronous": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.ControlBoard": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.ControlBoard.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Core": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Drivers.MiniAudio": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Drivers.Null": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Drivers.OpenALSoft": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Drivers.SDL2": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Drivers.SoLoud": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Drivers.SteamAudio": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Audio.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Bags": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Bags.Async": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Bags.Async.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Bags.Concurrent": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Bags.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Bags.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Bags.NonAlloc": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BidirectionalMaps": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BidirectionalMaps.Async": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BidirectionalMaps.Async.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BidirectionalMaps.Concurrent": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BidirectionalMaps.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BidirectionalMaps.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Blackboard": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Blackboard.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Blitz.Native": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BlockoutBrush": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BlockoutBrush.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.BlockoutBrush.IO": {
-    "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "version": "0.1.0-alpha.1.1",
+    "commit": "decdd3b6a6437db75fbc5ee017d57c2f0bf2bf36"
   },
   "HereticalSolutions.BlockoutBrush.IO.glTF": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Builders": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Codegen": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Collections": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Collections.Concurrent": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Collections.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Collections.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Collections.Unmanaged": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Culling": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Culling.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DAG": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DAG.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DearImGui": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Delegates": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Delegates.Async": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Delegates.Async.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Delegates.Concurrent": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Delegates.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Delegates.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Delegates.NonAlloc.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DI.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DiligentScript.Bytecode": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DiligentScript.Lang": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DiligentScript.Node": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.DiligentScript.VM": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Entities": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Entities.ArchECS": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Entities.Events": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Entities.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Entities.Multiworld": {
-    "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "version": "0.1.0-alpha.2",
+    "commit": "fcbbef9ae1a8e81ba4e68e1966298ea219f5f276"
   },
   "HereticalSolutions.Entities.Prototypes": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Entities.Snapshots": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Entities.Systems": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Entities.Universe.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ExtensionsHelpers": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FileTracking": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FloatingOrigin": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FloatingOrigin.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FloatingOrigin.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FlowPipeline": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FlowPipeline.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FlowPipeline.Persistence": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Frustum": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Frustum.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FSM": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FSM.Concurrent": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.FSM.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Grid": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Grid.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Hierarchy": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Hierarchy.Associative": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Hierarchy.Associative.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Hierarchy.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.IK": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.IK.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.IK.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.InputManagement": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.InputManagement.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.InputManagement.Silk": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.LifetimeManagement": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.LifetimeManagement.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Linter": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Logging": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Logging.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Logging.Persistence": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Math": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Math.Helpers": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MeshGeneration": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MeshGeneration.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MeshGeneration.IO": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MeshGeneration.Persistence": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Messaging": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Messaging.Concurrent": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Messaging.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Metadata": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Metadata.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MSDF": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MSDF.Baking.MsdfSharp": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MSDF.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MusicPlayer": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MVVM": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.MVVM.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Native.Linux": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Navmesh": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Navmesh.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Networking": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Networking.ECS.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Networking.FileTransfer": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Networking.FileTransfer.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Networking.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Networking.LiteEntitySystem": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Networking.LiteNetLib": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Configurable": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Configurable.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Decorators": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Decorators.Address": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Decorators.Adoption": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Decorators.Cleanup": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Decorators.Timers": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Decorators.Variants": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ObjectPools.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Ozz": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Particles": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Particles.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Pathfinding.Navmesh.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Persistence": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Persistence.Codegen.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Persistence.CSV": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Persistence.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Persistence.JSON": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Persistence.Protobuf": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Persistence.XML": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Persistence.YAML": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Physics.Bepu": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Physics.Bepu.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Physics.Jolt.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Physics.Jolt.Primitives": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Physics.Jolt.Queries": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ProceduralEnums": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ProceduralEnums.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ProceduralEnums.Persistence": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.Backends.Tracy": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.Benchmarks": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.DeepProfiling": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.DeepProfiling.Generator": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.DeepProfiling.Weaver.MSBuild": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.DeepProfiling.Weaving": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.DotnetCounters": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.DotnetTrace": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Profiling.Memory": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Quests": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Random": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Random.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Readline": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Readline.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Readline.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Relations": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Relations.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Repositories": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Repositories.Async": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Repositories.Async.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Repositories.Concurrent": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Repositories.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Repositories.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Repositories.Persistence": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Repositories.TypeExtensions": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ScreenRecording": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ScreenRecording.Encoder.FFmpeg": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ScreenRecording.Encoder.Raw": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.ScreenRecording.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.SilkNETExtensions.Linux": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.SpacePartitioning": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.SpacePartitioning.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.SpatialAudio": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Splines": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Splines.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Splines.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Stateful.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.DI": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.Time": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.Time.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.Time.TimerManagers": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.Time.Timers": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.Time.Timers.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Synchronization.Time.Timers.Persistence": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.TextEnrichers": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.TextEnrichers.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.TypeConversion": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.TypeConversion.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.TypeConversion.JSON": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.TypeConversion.JSON.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.TypeDatabases": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.TypeDatabases.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.UUID.Generation": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.UUID.Generation.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.UUID.Mapping": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.UUID.Mapping.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.VideoPlayer": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.VideoPlayer.ImGui": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.VideoPlayer.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Volumes": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.Volumes.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.WebBrowser": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.WebBrowser.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.WorkerThreads.Tickets": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.WorkerThreads.Tickets.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.WorldStreaming": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   },
   "HereticalSolutions.WorldStreaming.Interfaces": {
     "version": "0.1.0-alpha.1",
-    "commit": "cd0e4dc24899c6fc775abc64a84c31891ff1fb5a"
+    "commit": "53715ca385918b20ead134074061e361cdea37d3"
   }
 }
