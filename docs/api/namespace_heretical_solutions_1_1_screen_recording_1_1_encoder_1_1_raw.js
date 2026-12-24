@@ -1,0 +1,6 @@
+var namespace_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw =
+[
+    [ "RawMuxingEncoder", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_muxing_encoder.html", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_muxing_encoder" ],
+    [ "RawMuxingEncoderFactory", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_muxing_encoder_factory.html", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_muxing_encoder_factory" ],
+    [ "RawRecordingCapabilities", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_recording_capabilities.html", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_recording_capabilities" ]
+];

@@ -1,0 +1,4 @@
+var class_heretical_solutions_1_1_persistence_1_1_protobuf_1_1_factories_1_1_protobuf_persistence_factory =
+[
+    [ "BuildProtobufSerializer", "class_heretical_solutions_1_1_persistence_1_1_protobuf_1_1_factories_1_1_protobuf_persistence_factory.html#aa2ce950d8c4a9fef3c5581a008ba36d5", null ]
+];

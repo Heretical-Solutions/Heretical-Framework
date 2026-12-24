@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_variants_1_1_factories =
+[
+    [ "VariantDecoratorPoolFactory", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_variants_1_1_factories_1_1_variant_decorator_pool_factory.html", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_variants_1_1_factories_1_1_variant_decorator_pool_factory" ]
+];

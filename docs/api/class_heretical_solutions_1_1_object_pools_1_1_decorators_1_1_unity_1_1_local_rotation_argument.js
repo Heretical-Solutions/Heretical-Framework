@@ -1,0 +1,4 @@
+var class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_unity_1_1_local_rotation_argument =
+[
+    [ "Rotation", "class_heretical_solutions_1_1_object_pools_1_1_decorators_1_1_unity_1_1_local_rotation_argument.html#a3fb56a4c278cf3ca443900389e4ae763", null ]
+];

@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_persistence_1_1_protobuf_1_1_factories =
+[
+    [ "ProtobufPersistenceFactory", "class_heretical_solutions_1_1_persistence_1_1_protobuf_1_1_factories_1_1_protobuf_persistence_factory.html", "class_heretical_solutions_1_1_persistence_1_1_protobuf_1_1_factories_1_1_protobuf_persistence_factory" ]
+];

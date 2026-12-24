@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_messaging_1_1_concurrent_1_1_factories =
+[
+    [ "ConcurrentMessageBusFactory", "class_heretical_solutions_1_1_messaging_1_1_concurrent_1_1_factories_1_1_concurrent_message_bus_factory.html", "class_heretical_solutions_1_1_messaging_1_1_concurrent_1_1_factories_1_1_concurrent_message_bus_factory" ]
+];

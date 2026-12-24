@@ -1,0 +1,19 @@
+var namespace_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor =
+[
+    [ "HlodProxyBakerWindow", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_hlod_proxy_baker_window.html", null ],
+    [ "HlodProxyBakeSettings", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_hlod_proxy_bake_settings.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_hlod_proxy_bake_settings" ],
+    [ "HlodProxyNode", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_hlod_proxy_node.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_hlod_proxy_node" ],
+    [ "HlodProxyReport", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_hlod_proxy_report.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_hlod_proxy_report" ],
+    [ "ManifestBakeAsset", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_manifest_bake_asset.html", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_manifest_bake_asset" ],
+    [ "ManifestBakeCell", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_manifest_bake_cell.html", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_manifest_bake_cell" ],
+    [ "ManifestBakeReport", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_manifest_bake_report.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_manifest_bake_report" ],
+    [ "ManifestBakerWindow", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_manifest_baker_window.html", null ],
+    [ "MissingContentReport", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_missing_content_report.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_missing_content_report" ],
+    [ "RendererSliceInfo", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_renderer_slice_info.html", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_renderer_slice_info" ],
+    [ "StreamingCellAuthoring", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_streaming_cell_authoring.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_streaming_cell_authoring" ],
+    [ "StreamingDebuggerWindow", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_streaming_debugger_window.html", null ],
+    [ "WorldSliceCell", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_world_slice_cell.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_world_slice_cell" ],
+    [ "WorldSliceItem", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_world_slice_item.html", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_world_slice_item" ],
+    [ "WorldSliceResult", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_world_slice_result.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_world_slice_result" ],
+    [ "WorldSliceSettings", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_world_slice_settings.html", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_world_slice_settings" ]
+];

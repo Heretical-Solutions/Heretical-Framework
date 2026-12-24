@@ -1,0 +1,25 @@
+var namespace_heretical_solutions_1_1_profiling =
+[
+    [ "Backends", "namespace_heretical_solutions_1_1_profiling_1_1_backends.html", "namespace_heretical_solutions_1_1_profiling_1_1_backends" ],
+    [ "Benchmarks", "namespace_heretical_solutions_1_1_profiling_1_1_benchmarks.html", null ],
+    [ "DeepProfiling", "namespace_heretical_solutions_1_1_profiling_1_1_deep_profiling.html", "namespace_heretical_solutions_1_1_profiling_1_1_deep_profiling" ],
+    [ "DotnetCounters", "namespace_heretical_solutions_1_1_profiling_1_1_dotnet_counters.html", "namespace_heretical_solutions_1_1_profiling_1_1_dotnet_counters" ],
+    [ "DotnetTrace", "namespace_heretical_solutions_1_1_profiling_1_1_dotnet_trace.html", "namespace_heretical_solutions_1_1_profiling_1_1_dotnet_trace" ],
+    [ "Memory", "namespace_heretical_solutions_1_1_profiling_1_1_memory.html", "namespace_heretical_solutions_1_1_profiling_1_1_memory" ],
+    [ "Unity", "namespace_heretical_solutions_1_1_profiling_1_1_unity.html", "namespace_heretical_solutions_1_1_profiling_1_1_unity" ],
+    [ "AggregateBackend", "class_heretical_solutions_1_1_profiling_1_1_aggregate_backend.html", "class_heretical_solutions_1_1_profiling_1_1_aggregate_backend" ],
+    [ "FrameHistoryBuffer", "class_heretical_solutions_1_1_profiling_1_1_frame_history_buffer.html", "class_heretical_solutions_1_1_profiling_1_1_frame_history_buffer" ],
+    [ "FrameSnapshot", "struct_heretical_solutions_1_1_profiling_1_1_frame_snapshot.html", "struct_heretical_solutions_1_1_profiling_1_1_frame_snapshot" ],
+    [ "IFrameHistory", "interface_heretical_solutions_1_1_profiling_1_1_i_frame_history.html", "interface_heretical_solutions_1_1_profiling_1_1_i_frame_history" ],
+    [ "IProfilerBackend", "interface_heretical_solutions_1_1_profiling_1_1_i_profiler_backend.html", "interface_heretical_solutions_1_1_profiling_1_1_i_profiler_backend" ],
+    [ "IProfilerSession", "interface_heretical_solutions_1_1_profiling_1_1_i_profiler_session.html", "interface_heretical_solutions_1_1_profiling_1_1_i_profiler_session" ],
+    [ "IProfilingMarker", "interface_heretical_solutions_1_1_profiling_1_1_i_profiling_marker.html", "interface_heretical_solutions_1_1_profiling_1_1_i_profiling_marker" ],
+    [ "IProfilingScope", "interface_heretical_solutions_1_1_profiling_1_1_i_profiling_scope.html", null ],
+    [ "MarkerSnapshot", "struct_heretical_solutions_1_1_profiling_1_1_marker_snapshot.html", "struct_heretical_solutions_1_1_profiling_1_1_marker_snapshot" ],
+    [ "ProfilerSession", "class_heretical_solutions_1_1_profiling_1_1_profiler_session.html", "class_heretical_solutions_1_1_profiling_1_1_profiler_session" ],
+    [ "ProfilingBackendException", "class_heretical_solutions_1_1_profiling_1_1_profiling_backend_exception.html", "class_heretical_solutions_1_1_profiling_1_1_profiling_backend_exception" ],
+    [ "ProfilingException", "class_heretical_solutions_1_1_profiling_1_1_profiling_exception.html", "class_heretical_solutions_1_1_profiling_1_1_profiling_exception" ],
+    [ "ProfilingScope", "struct_heretical_solutions_1_1_profiling_1_1_profiling_scope.html", "struct_heretical_solutions_1_1_profiling_1_1_profiling_scope" ],
+    [ "ProfilingSessionException", "class_heretical_solutions_1_1_profiling_1_1_profiling_session_exception.html", "class_heretical_solutions_1_1_profiling_1_1_profiling_session_exception" ],
+    [ "ProfilingSnapshot", "class_heretical_solutions_1_1_profiling_1_1_profiling_snapshot.html", "class_heretical_solutions_1_1_profiling_1_1_profiling_snapshot" ]
+];

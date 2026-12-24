@@ -1,0 +1,26 @@
+var class_heretical_solutions_1_1_entities_1_1_a_entity_manager =
+[
+    [ "AddSpawnStage", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#ac83a51b21dd132576c1ab63e4dd6ebee", null ],
+    [ "CreateDescriptor", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a4f599064010312ecc719eba3a75eb178", null ],
+    [ "DestroyNativeEntity", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a6f140b6a82d9386cdf29ac34412cd193", null ],
+    [ "HasEntity", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a70f147b131ea42d37b962d08272c85d9", null ],
+    [ "IsRegistered", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a09fa24e058f8812f842ece23355d88f1", null ],
+    [ "OnRollbackError", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a79106c5e98936cfecc46e1f5e8960aff", null ],
+    [ "QueryIsAlive", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#aceb3a23a3c54da2909addcae4ff92d43", null ],
+    [ "Spawn", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a32ebb6b9c682c51dbbf02ed566c2f455", null ],
+    [ "TryApplyCloneSource", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a33e7c07d1213db4d63dd53efbe3e74d7", null ],
+    [ "TryApplyOverrides", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a95f26048d89703c37dda92fd3956eb95", null ],
+    [ "TryApplyPrototype", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#acc1a36dca3a674951f7c489c75152d39", null ],
+    [ "TryCreateNativeEntity", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a76bb90624d92c61db3e060bf0cb5256a", null ],
+    [ "TryDespawn", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a1de067d4ea639f0208a078c41f0ee0d2", null ],
+    [ "TryDespawnToStasis", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a9a5a0e4c52dbee8d19445c9899f9ca0c", null ],
+    [ "TryGetEntity", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a7233f97e932ebb2186d692a073d94cb1", null ],
+    [ "TryGetEntityById", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#ae3b797e9300c522089b82d824378f741", null ],
+    [ "TryRespawn", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#aa61201a794d53fccc0d415a2805cb3c6", null ],
+    [ "TrySeedTransform", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a7a9367e0c2a453b1fc7bd69369ee9811", null ],
+    [ "TrySpawn", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a7a56bc5ad3e8065fc98b0ef26dec55ba", null ],
+    [ "AllEntities", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#ade4997b09a86f4f0ad7b729ea6ac9e9e", null ],
+    [ "AllRefs", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a6292968d46c7f134d363a22d340cfe45", null ],
+    [ "ViewBinder", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a851a2ed9798b387e13f5863039f29800", null ],
+    [ "WorldId", "class_heretical_solutions_1_1_entities_1_1_a_entity_manager.html#a88256d1f7a6c5f7c37ff9c1642a8873e", null ]
+];
