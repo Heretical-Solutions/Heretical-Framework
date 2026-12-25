@@ -83,8 +83,8 @@ namespace HereticalSolutions.Physics.Jolt.Unity
                 var r = collideScratch[c];
                 if (!r.BodyID2.IsValid || r.BodyID2.ID == selfID.ID) continue;
 
-                uint lo = Math.Min(selfID.ID, r.BodyID2.ID);
-                uint hi = Math.Max(selfID.ID, r.BodyID2.ID);
+                uint lo = System.Math.Min(selfID.ID, r.BodyID2.ID);
+                uint hi = System.Math.Max(selfID.ID, r.BodyID2.ID);
                 ulong key = ((ulong)lo << 32) | hi;
                 if (curContacts.ContainsKey(key)) continue;
 

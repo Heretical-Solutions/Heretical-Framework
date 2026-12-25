@@ -11,7 +11,7 @@
     "overrideReferences": true,
     "precompiledReferences": [
         "HereticalSolutions.Particles.Interfaces.dll",
-        "ImGuiNET.dll",
+        "ImGui.NET.dll",
         "HereticalSolutions.Logging.Interfaces.dll"
     ],
     "autoReferenced": true,

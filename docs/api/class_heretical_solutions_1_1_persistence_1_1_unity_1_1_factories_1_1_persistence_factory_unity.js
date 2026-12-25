@@ -1,0 +1,4 @@
+var class_heretical_solutions_1_1_persistence_1_1_unity_1_1_factories_1_1_persistence_factory_unity =
+[
+    [ "BuildPlayerPrefsMedium", "class_heretical_solutions_1_1_persistence_1_1_unity_1_1_factories_1_1_persistence_factory_unity.html#ad7349a3fd73e2051b23ecc6354c0fbbe", null ]
+];

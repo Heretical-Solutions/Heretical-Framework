@@ -1,0 +1,8 @@
+var namespace_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers =
+[
+    [ "Factories", "namespace_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_factories.html", "namespace_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_factories" ],
+    [ "ITimerHandle", "interface_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_i_timer_handle.html", "interface_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_i_timer_handle" ],
+    [ "ITimerManager", "interface_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_i_timer_manager.html", "interface_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_i_timer_manager" ],
+    [ "TimerHandle", "class_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_timer_handle.html", "class_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_timer_handle" ],
+    [ "TimerManager", "class_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_timer_manager.html", "class_heretical_solutions_1_1_synchronization_1_1_time_1_1_timer_managers_1_1_timer_manager" ]
+];

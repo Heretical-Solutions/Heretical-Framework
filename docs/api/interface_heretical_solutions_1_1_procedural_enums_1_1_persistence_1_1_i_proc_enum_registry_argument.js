@@ -1,0 +1,4 @@
+var interface_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_i_proc_enum_registry_argument =
+[
+    [ "Registry", "interface_heretical_solutions_1_1_procedural_enums_1_1_persistence_1_1_i_proc_enum_registry_argument.html#aa8f47ec3e894bd30e37c05d7983d7357", null ]
+];

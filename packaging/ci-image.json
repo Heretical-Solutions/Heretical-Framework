@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "image": "heretical-framework-ci:0.2.0",
-  "imageId": "sha256:784b61371934e5acfbba42a3213f59714a382a146bdd3ba8d56b9977c5e76683",
+  "imageId": "sha256:68229720e0683b4ad703d16ddc8485450895ac429bec710c6e742712fae6a95d",
   "base": "mcr.microsoft.com/dotnet/sdk:10.0.301@sha256:ea8bde36c11b6e7eec2656d0e59101d4462f6bd630730f2c8201ed0572b295d5",
   "dotnetVersion": "10.0.301",
   "pythonVersion": "3.12.3",
   "net8RefPackVersion": "8.0.28",
-  "dockerfileSha256": "d7b61ceeaa3b35b977016df3c663a1746eb6ea4766c6df7a90c13e96d24bffb1",
+  "dockerfileSha256": "32f6de53433c76e91998955d661e6dfcd89d38f269d0ac47b5ba713b9898176e",
   "pull": false
 }

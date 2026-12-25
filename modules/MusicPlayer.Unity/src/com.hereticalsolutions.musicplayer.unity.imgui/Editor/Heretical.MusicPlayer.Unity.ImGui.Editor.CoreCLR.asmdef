@@ -18,7 +18,7 @@
         "HereticalSolutions.Logging.Interfaces.dll",
         "HereticalSolutions.Logging.dll",
         "HereticalSolutions.MusicPlayer.dll",
-        "ImGuiNET.dll"
+        "ImGui.NET.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": [],

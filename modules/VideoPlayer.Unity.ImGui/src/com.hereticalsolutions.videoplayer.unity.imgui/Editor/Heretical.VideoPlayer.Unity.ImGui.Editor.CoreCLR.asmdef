@@ -22,7 +22,8 @@
         "HereticalSolutions.VideoPlayer.ImGui.dll",
         "HereticalSolutions.DearImGui.dll",
         "Silk.NET.SDL.dll",
-        "Silk.NET.Maths.dll"
+        "Silk.NET.Maths.dll",
+        "Silk.NET.Core.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": [],

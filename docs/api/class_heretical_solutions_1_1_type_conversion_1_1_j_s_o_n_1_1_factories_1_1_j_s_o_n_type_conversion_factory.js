@@ -1,0 +1,5 @@
+var class_heretical_solutions_1_1_type_conversion_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_type_conversion_factory =
+[
+    [ "BuildJSONifier", "class_heretical_solutions_1_1_type_conversion_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_type_conversion_factory.html#a840a2199f8289176492f74f437f77e51", null ],
+    [ "BuildStringConverterWithJSONifier", "class_heretical_solutions_1_1_type_conversion_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_type_conversion_factory.html#aa7fd0092e8e347132a8e947ea28095a9", null ]
+];

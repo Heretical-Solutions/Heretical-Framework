@@ -14,7 +14,7 @@
         "HereticalSolutions.VideoPlayer.dll",
         "HereticalSolutions.Logging.Interfaces.dll",
         "HereticalSolutions.VideoPlayer.ImGui.dll",
-        "ImGuiNET.dll"
+        "ImGui.NET.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": [],

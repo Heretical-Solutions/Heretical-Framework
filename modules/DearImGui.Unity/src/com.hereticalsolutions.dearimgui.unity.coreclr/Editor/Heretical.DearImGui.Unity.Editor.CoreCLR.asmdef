@@ -14,7 +14,7 @@
     "precompiledReferences": [
         "HereticalSolutions.DearImGui.dll",
         "HereticalSolutions.Logging.Interfaces.dll",
-        "ImGuiNET.dll",
+        "ImGui.NET.dll",
         "Silk.NET.SDL.dll"
     ],
     "autoReferenced": true,

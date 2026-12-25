@@ -735,16 +735,6 @@
       "project": "modules/Networking.LiteNetLib/src/HereticalSolutions.Networking.LiteNetLib/HereticalSolutions.Networking.LiteNetLib.csproj"
     },
     {
-      "id": "HereticalSolutions.Networking.Relevance",
-      "version": "0.1.0-alpha.1",
-      "project": "modules/Networking.Relevance/src/HereticalSolutions.Networking.Relevance/HereticalSolutions.Networking.Relevance.csproj"
-    },
-    {
-      "id": "HereticalSolutions.Networking.Relevance.Interfaces",
-      "version": "0.1.0-alpha.1",
-      "project": "modules/Networking.Relevance.Interfaces/src/HereticalSolutions.Networking.Relevance.Interfaces/HereticalSolutions.Networking.Relevance.Interfaces.csproj"
-    },
-    {
       "id": "HereticalSolutions.ObjectPools",
       "version": "0.1.0-alpha.1",
       "project": "modules/ObjectPools/src/HereticalSolutions.ObjectPools/HereticalSolutions.ObjectPools.csproj"

@@ -1,0 +1,5 @@
+var namespace_heretical_solutions_1_1_video_player_1_1_lib_v_l_c =
+[
+    [ "LibVLCCapabilities", "class_heretical_solutions_1_1_video_player_1_1_lib_v_l_c_1_1_lib_v_l_c_capabilities.html", "class_heretical_solutions_1_1_video_player_1_1_lib_v_l_c_1_1_lib_v_l_c_capabilities" ],
+    [ "LibVLCVideoPlayerBackend", "class_heretical_solutions_1_1_video_player_1_1_lib_v_l_c_1_1_lib_v_l_c_video_player_backend.html", "class_heretical_solutions_1_1_video_player_1_1_lib_v_l_c_1_1_lib_v_l_c_video_player_backend" ]
+];

@@ -1,9 +1,10 @@
 # Immutable Framework validation image: .NET SDK plus Python for provenance/package tooling.
 # The base SDK already supplies .NET; Python is installed once at image build time.
+# Doxygen is installed for API documentation generation.
 FROM mcr.microsoft.com/dotnet/sdk:10.0.301@sha256:ea8bde36c11b6e7eec2656d0e59101d4462f6bd630730f2c8201ed0572b295d5
 
 LABEL org.opencontainers.image.title="Heretical Framework CI" \
-      org.opencontainers.image.description="Pinned .NET SDK and Python for Framework validation" \
+      org.opencontainers.image.description="Pinned .NET SDK, Python, and Doxygen for Framework validation" \
       org.opencontainers.image.vendor="Heretical Solutions" \
       heretical.ci.dotnet-version="10.0.301" \
       heretical.ci.python-version="3.12.3" \
@@ -15,8 +16,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         python3=3.12.3-0ubuntu2.1 \
         python3-minimal=3.12.3-0ubuntu2.1 \
-        python3.12=3.12.3-1ubuntu0.17 \
-        python3.12-minimal=3.12.3-1ubuntu0.17 \
+        python3.12=3.12.3-1ubuntu0.19 \
+        python3.12-minimal=3.12.3-1ubuntu0.19 \
+        doxygen=1.9.8+ds-2ubuntu0.1 \
     && rm -rf /var/lib/apt/lists/*
 
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \

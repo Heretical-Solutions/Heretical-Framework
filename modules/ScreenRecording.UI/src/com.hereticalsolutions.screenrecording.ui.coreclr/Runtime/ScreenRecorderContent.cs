@@ -101,12 +101,12 @@ namespace HereticalSolutions.ScreenRecording.UI
 			int[] res = { resolutionWidth, resolutionHeight };
 			if (ImGui.InputInt2("Resolution", ref res[0]))
 			{
-				resolutionWidth = Math.Max(16, res[0]);
-				resolutionHeight = Math.Max(16, res[1]);
+				resolutionWidth = System.Math.Max(16, res[0]);
+				resolutionHeight = System.Math.Max(16, res[1]);
 			}
 
 			ImGui.InputInt("Frame rate", ref frameRate);
-			frameRate = Math.Clamp(frameRate, 1, 240);
+			frameRate = System.Math.Clamp(frameRate, 1, 240);
 
 			ImGui.Combo("Codec", ref codecIndex, CodecNames, CodecNames.Length);
 

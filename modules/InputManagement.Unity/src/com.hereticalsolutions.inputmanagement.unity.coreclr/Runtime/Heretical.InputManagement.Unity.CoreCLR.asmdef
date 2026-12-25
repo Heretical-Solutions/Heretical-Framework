@@ -2,12 +2,13 @@
     "name": "Heretical.InputManagement.Unity.CoreCLR",
     "rootNamespace": "HereticalSolutions.InputManagement.Unity",
     "references": [
-        "Heretical.Logging.Unity.CoreCLR"
+        "Heretical.Logging.Unity.CoreCLR",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
-    "overrideReferences": true,
+    "overrideReferences": false,
     "precompiledReferences": [
         "HereticalSolutions.InputManagement.Interfaces.dll",
         "HereticalSolutions.InputManagement.dll",

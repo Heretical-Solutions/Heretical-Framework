@@ -1,3 +1,4 @@
+#pragma warning disable CS0619 // EntityId implicit conversions are obsolete in Unity 7
 using System;
 using System.Collections.Generic;
 
@@ -158,8 +159,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				}
 
 				RetargetSkeletonComponent component =
-					EditorUtility.InstanceIDToObject(entry.InstanceId)
-						as RetargetSkeletonComponent;
+					_commands.ResolveByInstanceId<RetargetSkeletonComponent>(entry.InstanceId);
 
 				if (component == null)
 				{
@@ -223,7 +223,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				FocusType.Passive);
 
 			_pickMap[controlId] = new BonePick(
-				component.GetInstanceID(),
+				_commands.RegisterEntityId(component.GetEntityId()),
 				boneId);
 
 			float handleSize =
@@ -409,8 +409,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				state.Skeletons[state.TargetSkeletonIndex];
 
 			RetargetSkeletonComponent component =
-				EditorUtility.InstanceIDToObject(entry.InstanceId)
-					as RetargetSkeletonComponent;
+				_commands.ResolveByInstanceId<RetargetSkeletonComponent>(entry.InstanceId);
 
 			if (component == null)
 			{

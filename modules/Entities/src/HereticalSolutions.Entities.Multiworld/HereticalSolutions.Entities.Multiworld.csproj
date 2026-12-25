@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Multiworld</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Multiworld</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <PackageId>HereticalSolutions.Entities.Multiworld</PackageId>
     <Description>Engine-independent multiworld entity coordination: a named world registry mapping world ids to entity managers with optional name lookup, an authority-to-projection sync bridge that mirrors declared component types between entity managers, an entity universe coordinator with canonical generation-safe references, eager primary domain memberships, explicit secondary attachments, deferred lifecycle protocols, a tick-aligned structural command queue, component ownership registration, registered projections, and compensating despawn, universe relations composed over the relation-graph node contracts with canonical generation-safe endpoints, liveness-validated adds, per-domain endpoint resolution, wildcard relation enumeration, and explicit cleanup cascades, and universe snapshot capture/restore/replay — including relation edges — composed over the per-domain snapshot ring buffers behind a quiescent capture barrier.</Description>
     <PackageTags>entities;multiworld;world-registry;world-bridge;universe;heretical</PackageTags>

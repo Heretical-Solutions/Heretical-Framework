@@ -1,0 +1,4 @@
+var class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_muxing_encoder_factory =
+[
+    [ "Create", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_muxing_encoder_factory.html#a767a2c276172e13dbb2d242104825a42", null ]
+];

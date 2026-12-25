@@ -127,7 +127,7 @@ namespace HereticalSolutions.AnimationRetargeting.Tests.UnityLayer
 			for (int i = 0; i < _state.Skeletons.Count; i++)
 			{
 				if (_state.Skeletons[i].InstanceId
-					== _skeleton.GetInstanceID())
+					== _skeleton.GetEntityId())
 				{
 					return i;
 				}

@@ -18,79 +18,25 @@ if [[ ! -f "$CONFIG" ]]; then
 fi
 python3 "$ROOT/eng/release-manifest.py" --verify
 VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8"))["version"])' "$MANIFEST")"
-EXPECTED_PACKAGES=(
-  HereticalSolutions.Allocations
-  HereticalSolutions.Allocations.Async
-  HereticalSolutions.Allocations.Async.Interfaces
-  HereticalSolutions.Allocations.Interfaces
-  HereticalSolutions.Asynchronous
-  HereticalSolutions.Builders
-  HereticalSolutions.Logging.Interfaces
-  HereticalSolutions.Metadata.Interfaces
-  HereticalSolutions.MVVM
-  HereticalSolutions.MVVM.Interfaces
-  HereticalSolutions.LifetimeManagement.Interfaces
-  HereticalSolutions.Logging
-  HereticalSolutions.SpacePartitioning
-  HereticalSolutions.SpacePartitioning.Interfaces
-  HereticalSolutions.FloatingOrigin
-  HereticalSolutions.FloatingOrigin.Interfaces
-  HereticalSolutions.FloatingOrigin.DI
-  HereticalSolutions.DI.Interfaces
-  HereticalSolutions.Frustum
-  HereticalSolutions.Frustum.Interfaces
-  HereticalSolutions.Volumes
-  HereticalSolutions.Volumes.Interfaces
-  HereticalSolutions.Grid
-  HereticalSolutions.Grid.Interfaces
-  HereticalSolutions.Culling
-  HereticalSolutions.Culling.Interfaces
-  HereticalSolutions.Particles
-  HereticalSolutions.Particles.Interfaces
-  HereticalSolutions.Networking.FileTransfer
-  HereticalSolutions.Networking.FileTransfer.Interfaces
-  HereticalSolutions.ObjectPools
-  HereticalSolutions.ObjectPools.Interfaces
-  HereticalSolutions.ObjectPools.DI
-  HereticalSolutions.ObjectPools.Decorators
-  HereticalSolutions.ObjectPools.Decorators.Adoption
-  HereticalSolutions.ObjectPools.Decorators.Cleanup
-  HereticalSolutions.ObjectPools.Decorators.Timers
-  HereticalSolutions.Collections
-  HereticalSolutions.Collections.Interfaces
-  HereticalSolutions.Collections.DI
-  HereticalSolutions.Collections.Concurrent
-  HereticalSolutions.Collections.Unmanaged
-  HereticalSolutions.Readline
-  HereticalSolutions.Readline.Interfaces
-  HereticalSolutions.Readline.DI
-  HereticalSolutions.Repositories
-  HereticalSolutions.Repositories.Interfaces
-  HereticalSolutions.Repositories.DI
-  HereticalSolutions.Repositories.Async
-  HereticalSolutions.Repositories.Async.Interfaces
-  HereticalSolutions.Repositories.Concurrent
-  HereticalSolutions.Repositories.TypeExtensions
-  HereticalSolutions.Stateful.Interfaces
-  HereticalSolutions.Delegates
-  HereticalSolutions.Delegates.Interfaces
-  HereticalSolutions.Delegates.Async.Interfaces
-  HereticalSolutions.Delegates.Async
-  HereticalSolutions.Delegates.Concurrent
-  HereticalSolutions.Delegates.DI
-  HereticalSolutions.Bags.NonAlloc
-  HereticalSolutions.Bags.Interfaces
-  HereticalSolutions.Synchronization.DI
-  HereticalSolutions.Synchronization.Interfaces
-  HereticalSolutions.Synchronization.Time
-  HereticalSolutions.Synchronization.Time.Interfaces
-  HereticalSolutions.Synchronization.Time.TimerManagers
-  HereticalSolutions.Synchronization.Time.TimerManagers.Interfaces
-  HereticalSolutions.Synchronization.Time.Timers
-  HereticalSolutions.Synchronization.Time.Timers.Interfaces
-  HereticalSolutions.Synchronization.Time.Timers.Persistence
-  HereticalSolutions.FSM.Interfaces
-)
+# Enforce the version guard loudly instead of via a silent step-level evaluate gate:
+# the coordinated manifest is the source of truth, and any explicit RELEASE_VERSION
+# must match it. In CI an explicit version is required, so a consumer run cannot
+# pass by having been silently skipped.
+REQUESTED_VERSION="${RELEASE_VERSION:-}"
+if [[ -n "$REQUESTED_VERSION" && "$REQUESTED_VERSION" != "$VERSION" ]]; then
+  printf 'error: RELEASE_VERSION=%s does not match the coordinated manifest version %s\n' \
+    "$REQUESTED_VERSION" "$VERSION" >&2
+  exit 2
+fi
+if [[ -z "$REQUESTED_VERSION" && -n "${CI:-}" ]]; then
+  printf 'error: consumer verification requires an explicit RELEASE_VERSION (manifest version %s)\n' \
+    "$VERSION" >&2
+  exit 2
+fi
+# The expected consumer closure is DERIVED from the real dependency graph (the
+# consumer's PackageReferences walked through the modules' ProjectReference
+# edges), not hard-coded, so it cannot drift when the graph changes. It is
+# computed by eng/consumer-closure.py once the consumer project exists below.
 rm -rf -- "$CONSUMER"
 mkdir -p -- "$CONSUMER"
 cp -- "$CONFIG" "$CONSUMER/NuGet.config"
@@ -157,6 +103,19 @@ cat > "$CONSUMER/PackageConsumer.csproj" <<EOF
   </ItemGroup>
 </Project>
 EOF
+# Derive the expected first-party closure from the consumer's PackageReferences
+# walked through the modules' ProjectReference graph, so it tracks the real
+# edges (e.g. ObjectPools -> Metadata, Synchronization.Time -> Math.Helpers)
+# instead of a hand-maintained list that drifts when the graph changes.
+python3 "$ROOT/eng/consumer-closure.py" "$CONSUMER/PackageConsumer.csproj" \
+  > "$CONSUMER/expected-package-closure.txt"
+mapfile -t EXPECTED_PACKAGES < "$CONSUMER/expected-package-closure.txt"
+if [[ ${#EXPECTED_PACKAGES[@]} -eq 0 ]]; then
+  printf 'error: derived an empty consumer package closure\n' >&2
+  exit 2
+fi
+printf 'Consumer verification: version=%s selected-packages=%d config=%s\n' \
+  "$VERSION" "${#EXPECTED_PACKAGES[@]}" "$CONFIG"
 cat > "$CONSUMER/Program.cs" <<'EOF'
 using System;
 using System.Collections.Generic;
@@ -172,6 +131,7 @@ using HereticalSolutions.Bags.Factories;
 using HereticalSolutions.Collections;
 using HereticalSolutions.Collections.DI;
 using HereticalSolutions.Collections.Factories;
+using HereticalSolutions.Collections.Concurrent;
 using HereticalSolutions.Collections.Concurrent.Factories;
 using HereticalSolutions.Collections.Unmanaged;
 using HereticalSolutions.Culling;
@@ -730,10 +690,10 @@ if (!githubRouter.RemoveChild(0) || githubRouter.ChildPools.Count != 0)
 // unmanaged pool allocates and frees over a caller-owned Marshal.AllocHGlobal
 // block released in finally (the pool never owns the memory). Real-feed
 // verification of this block requires the published coordinated release.
-var githubConcurrentFactory = new ConcurrentCollectionFactory(
+var githubCollectionConcurrentFactory = new ConcurrentCollectionFactory(
     new CollectionFactory(new PoolCoreFactory(), null),
     null);
-IBPlusTree<int> githubConcurrentTree = githubConcurrentFactory.BuildConcurrentBPlusTree<int>();
+IBPlusTree<int> githubConcurrentTree = githubCollectionConcurrentFactory.BuildConcurrentBPlusTree<int>();
 for (var githubConcurrentKey = 0; githubConcurrentKey < 64; githubConcurrentKey++)
     githubConcurrentTree.Insert(githubConcurrentKey);
 if (!githubConcurrentTree.Search(42) || githubConcurrentTree.Count != 64)
@@ -749,11 +709,11 @@ foreach (var githubConcurrentSnapshotKey in githubConcurrentTree.All)
 }
 if (githubConcurrentSeen != 63 || githubConcurrentSum != 2016 - 42)
     throw new Exception("GitHub Collections.Concurrent snapshot failed.");
-IBPlusTreeMap<int, string> githubConcurrentMap = githubConcurrentFactory.BuildConcurrentBPlusTreeMap<int, string>();
+IBPlusTreeMap<int, string> githubConcurrentMap = githubCollectionConcurrentFactory.BuildConcurrentBPlusTreeMap<int, string>();
 githubConcurrentMap.TryInsert(5, "five");
 if (!githubConcurrentMap.Search(5, out var githubConcurrentMapped) || githubConcurrentMapped != "five")
     throw new Exception("GitHub Collections.Concurrent map failed.");
-IConcurrentCircularBuffer<int> githubConcurrentBuffer = githubConcurrentFactory.BuildMPMCCircularBuffer<int>(4);
+IConcurrentCircularBuffer<int> githubConcurrentBuffer = githubCollectionConcurrentFactory.BuildMPMCCircularBuffer<int>(4);
 if (!githubConcurrentBuffer.TryProduce(7)
     || !githubConcurrentBuffer.TryConsume(out var githubConcurrentConsumed)
     || githubConcurrentConsumed != 7)
@@ -1315,3 +1275,5 @@ python3 "$ROOT/eng/verify-feed-consumer.py" \
 for tfm in net10.0; do
   dotnet run --project "$CONSUMER/PackageConsumer.csproj" --configuration Release --no-restore --framework "$tfm"
 done
+printf 'Consumer summary: %d selected packages verified at %s against %s (passed)\n' \
+  "${#EXPECTED_PACKAGES[@]}" "$VERSION" "Heretical-Solutions"

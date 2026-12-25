@@ -12,7 +12,7 @@
     "precompiledReferences": [
         "HereticalSolutions.MSDF.Interfaces.dll",
         "HereticalSolutions.MSDF.dll",
-        "ImGuiNET.dll"
+        "ImGui.NET.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": [],

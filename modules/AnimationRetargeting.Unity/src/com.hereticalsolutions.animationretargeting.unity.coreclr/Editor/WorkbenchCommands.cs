@@ -1,3 +1,4 @@
+#pragma warning disable CS0619 // EntityId implicit conversions are obsolete in Unity 7
 using System;
 using System.Collections.Generic;
 
@@ -57,6 +58,9 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 	public sealed class WorkbenchCommands : IWorkbenchCommands
 	{
 		private readonly WorkbenchState _state;
+		/// <summary>Maps engine-independent int bridge handles to Unity EntityId values.</summary>
+		private readonly Dictionary<int, EntityId> _entityIdMap = new();
+		private int _nextBridgeId = 1;
 
 		private readonly WorkbenchSession _session;
 
@@ -127,17 +131,17 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				int index = _state.AddSkeletonEntry(
 					new SkeletonEntryState
 					{
-						InstanceId = component.GetInstanceID(),
+						InstanceId = RegisterEntityId(component.GetEntityId()),
 						DisplayName = component.gameObject.name,
 						Enabled = component.enabled
 					});
 
-				if (component.GetInstanceID() == previousSourceId)
+				if (RegisterEntityId(component.GetEntityId()) == previousSourceId)
 				{
 					_state.SourceSkeletonIndex = index;
 				}
 
-				if (component.GetInstanceID() == previousTargetId)
+				if (RegisterEntityId(component.GetEntityId()) == previousTargetId)
 				{
 					_state.TargetSkeletonIndex = index;
 				}
@@ -154,9 +158,9 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 
 				var entry = new TrackEntryState
 				{
-					InstanceId = track.GetInstanceID(),
+					InstanceId = RegisterEntityId(track.GetEntityId()),
 					SkeletonInstanceId = skeleton != null
-						? skeleton.GetInstanceID()
+						? RegisterEntityId(skeleton.GetEntityId())
 						: 0,
 					DisplayName = track.gameObject.name,
 					ClipName = clip != null ? clip.name : "<none>",
@@ -164,7 +168,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				};
 
 				if (trackPlayback.TryGetValue(
-						track.GetInstanceID(),
+						RegisterEntityId(track.GetEntityId()),
 						out (float Time, bool Playing) playback))
 				{
 					entry.Time = playback.Time;
@@ -173,7 +177,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 
 				int index = _state.AddTrackEntry(entry);
 
-				if (track.GetInstanceID() == previousActiveTrackId)
+				if (RegisterEntityId(track.GetEntityId()) == previousActiveTrackId)
 				{
 					_state.ActiveTrackIndex = index;
 				}
@@ -984,9 +988,9 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 			RetargetSkeletonComponent target,
 			TrackEntryState entry)
 		{
-			int sourceId = source.GetInstanceID();
+			int sourceId = RegisterEntityId(source.GetEntityId());
 
-			int targetId = target.GetInstanceID();
+			int targetId = RegisterEntityId(target.GetEntityId());
 
 			bool contextValid =
 				_session.PreviewContext != null
@@ -1967,7 +1971,7 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				_state.Tracks[trackIndex].InstanceId);
 		}
 
-		private static T ResolveByInstanceId<T>(int instanceId)
+		internal T ResolveByInstanceId<T>(int instanceId)
 			where T : Component
 		{
 			if (instanceId == 0)
@@ -1975,8 +1979,38 @@ namespace HereticalSolutions.AnimationRetargeting.Unity.EditorTools
 				return null;
 			}
 
-			return EditorUtility.InstanceIDToObject(instanceId) as T;
+			if (_entityIdMap.TryGetValue(instanceId, out var entityId))
+			{
+				return EditorUtility.EntityIdToObject(entityId) as T;
+			}
+
+			return null;
 		}
+
+		/// <summary>
+		/// Registers an EntityId and returns a stable int bridge handle.
+		/// Returns 0 if entityId is invalid.
+		/// </summary>
+		internal int RegisterEntityId(EntityId entityId)
+		{
+			if (!entityId.IsValid())
+			{
+				return 0;
+			}
+			// Check if already registered
+			foreach (var kvp in _entityIdMap)
+			{
+				if (kvp.Value.Equals(entityId))
+				{
+					return kvp.Key;
+				}
+			}
+			int id = _nextBridgeId++;
+			_entityIdMap[id] = entityId;
+			return id;
+		}
+
+
 
 		#endregion
 	}

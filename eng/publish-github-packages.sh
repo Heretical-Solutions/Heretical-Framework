@@ -42,6 +42,16 @@ if [[ "$DRY_RUN" == 0 && -z "${GITHUB_TOKEN:-}" ]]; then
   printf 'error: publication requires a GitHub classic PAT in GITHUB_TOKEN with write:packages scope\n' >&2
   exit 2
 fi
+# Emit a visible banner so a publish run can never look like a bare clone, and
+# enforce the master branch guard loudly (CI provides CI_COMMIT_BRANCH; a local
+# checkout reports its branch) instead of silently skipping the only step.
+BRANCH="${CI_COMMIT_BRANCH:-$(git -C "$ROOT" branch --show-current)}"
+printf 'Publish run: version=%s branch=%s commit=%s dry-run=%s\n' \
+  "$VERSION" "${BRANCH:-<detached>}" "$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || printf 'unknown')" "$DRY_RUN"
+if [[ "$DRY_RUN" == 0 && "$BRANCH" != "master" ]]; then
+  printf 'error: coordinated publication must run from master, found %s\n' "${BRANCH:-<detached>}" >&2
+  exit 2
+fi
 if [[ "$DRY_RUN" == 0 ]]; then
   # Publication is always gated on the full coordinated preflight, including every module
   # suite and the full-manifest package inspection. There is no bypass.
@@ -93,35 +103,19 @@ python3 "$ROOT/eng/release-manifest.py" --verify
 # payload hygiene, and provenance. Fails closed.
 python3 "$ROOT/eng/inspect-release-packages.py"
 
-python3 - "$ROOT" "$VERSION" "$DRY_RUN" <<'PY'
-import json
-import os
-from pathlib import Path
-import subprocess
-import sys
-
-root = Path(sys.argv[1])
-version = sys.argv[2]
-dry_run = sys.argv[3] == "1"
-manifest = json.loads((root / "packaging/release-manifest.json").read_text(encoding="utf-8"))
-for item in manifest["packages"]:
-    package = root / "artifacts/packages" / f"{item['id']}.{version}.nupkg"
-    if not package.exists():
-        raise RuntimeError(f"Required package is missing: {package}")
-    print(("Would push " if dry_run else "Publishing ") + str(package))
-    if not dry_run:
-        command = [
-            "dotnet", "nuget", "push", str(package),
-            "--source", "https://nuget.pkg.github.com/Heretical-Solutions/index.json",
-        ]
-        # GitHub Packages requires the classic PAT as the API key.
-        # Never print the token or put it in a URL; the protected CI secret is used only here.
-        command += ["--api-key", os.environ["GITHUB_TOKEN"]]
-        # An explicitly supplied local config remains supported for interactive publication.
-        if os.environ.get("GITHUB_NUGET_CONFIG"):
-            command += ["--configfile", os.environ["GITHUB_NUGET_CONFIG"]]
-        subprocess.run(command, check=True)
-PY
+# Feed-aware, idempotent publication: publish only versions not already on the
+# feed, and skip versions that are already published (GitHub Packages versions
+# are immutable). A dry run prints exactly which packages would be published
+# versus skipped against the current feed state without uploading anything.
+if [[ "$DRY_RUN" == 1 ]]; then
+  python3 "$ROOT/eng/feed_versions.py" \
+    --manifest "$ROOT/packaging/release-manifest.json" \
+    --version "$VERSION" --dry-run
+else
+  python3 "$ROOT/eng/feed_versions.py" \
+    --manifest "$ROOT/packaging/release-manifest.json" \
+    --version "$VERSION" --publish
+fi
 if [[ "$DRY_RUN" == 1 ]]; then
   printf 'Dry run only: no package was pushed.\n'
 else

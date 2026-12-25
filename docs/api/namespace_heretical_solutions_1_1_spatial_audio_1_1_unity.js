@@ -1,0 +1,6 @@
+var namespace_heretical_solutions_1_1_spatial_audio_1_1_unity =
+[
+    [ "SpatialAudioListenerUnity", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_listener_unity.html", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_listener_unity" ],
+    [ "SpatialAudioSourceUnity", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_source_unity.html", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_source_unity" ],
+    [ "SpatialAudioUnityBootstrap", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_unity_bootstrap.html", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_unity_bootstrap" ]
+];

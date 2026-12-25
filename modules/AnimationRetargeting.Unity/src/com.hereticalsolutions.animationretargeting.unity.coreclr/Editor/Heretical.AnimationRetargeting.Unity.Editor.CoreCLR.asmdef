@@ -25,7 +25,7 @@
         "HereticalSolutions.IK.dll",
         "HereticalSolutions.IK.DI.dll",
         "HereticalSolutions.Math.dll",
-        "ImGuiNET.dll"
+        "ImGui.NET.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": [],
