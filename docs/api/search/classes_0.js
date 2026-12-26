@@ -180,6 +180,7 @@ var searchData=
   ['audiozonedata_177',['AudioZoneData',['../class_heretical_solutions_1_1_volumes_1_1_audio_zone_data.html',1,'HereticalSolutions::Volumes']]],
   ['autocompleteengine_178',['AutoCompleteEngine',['../class_heretical_solutions_1_1_readline_1_1_auto_complete_engine.html',1,'HereticalSolutions::Readline']]],
   ['autocompleteresult_179',['AutoCompleteResult',['../struct_heretical_solutions_1_1_readline_1_1_auto_complete_result.html',1,'HereticalSolutions::Readline']]],
-  ['aview_180',['AView',['../class_heretical_solutions_1_1_m_v_v_m_1_1_a_view.html',1,'HereticalSolutions::MVVM']]],
-  ['aviewmodel_181',['AViewModel',['../class_heretical_solutions_1_1_m_v_v_m_1_1_a_view_model.html',1,'HereticalSolutions::MVVM']]]
+  ['autofacresolvablecontainer_180',['AutofacResolvableContainer',['../class_heretical_solutions_1_1_d_i_1_1_autofac_resolvable_container.html',1,'HereticalSolutions::DI']]],
+  ['aview_181',['AView',['../class_heretical_solutions_1_1_m_v_v_m_1_1_a_view.html',1,'HereticalSolutions::MVVM']]],
+  ['aviewmodel_182',['AViewModel',['../class_heretical_solutions_1_1_m_v_v_m_1_1_a_view_model.html',1,'HereticalSolutions::MVVM']]]
 ];

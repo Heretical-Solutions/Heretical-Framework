@@ -10,6 +10,7 @@ var searchData=
   ['workerthreads_20tickets_20interfaces_7',['WorkerThreads.Tickets.Interfaces',['../module_workerthreads_tickets_interfaces.html',1,'']]],
   ['worldstreaming_8',['WorldStreaming',['../module_worldstreaming.html',1,'']]],
   ['worldstreaming_20interfaces_9',['WorldStreaming.Interfaces',['../module_worldstreaming_interfaces.html',1,'']]],
-  ['worldstreaming_20unity_10',['WorldStreaming.Unity',['../module_worldstreaming_unity.html',1,'']]],
-  ['worldstreaming_20unity_20editor_11',['WorldStreaming.Unity.Editor',['../module_worldstreaming_unity_editor.html',1,'']]]
+  ['worldstreaming_20sample_20unity_10',['WorldStreaming.Sample.Unity',['../module_worldstreaming_sample_unity.html',1,'']]],
+  ['worldstreaming_20unity_11',['WorldStreaming.Unity',['../module_worldstreaming_unity.html',1,'']]],
+  ['worldstreaming_20unity_20editor_12',['WorldStreaming.Unity.Editor',['../module_worldstreaming_unity_editor.html',1,'']]]
 ];

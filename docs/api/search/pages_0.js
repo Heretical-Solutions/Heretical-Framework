@@ -43,5 +43,6 @@ var searchData=
   ['audio_20drivers_20soloud_40',['Audio.Drivers.SoLoud',['../module_audio_drivers_soloud.html',1,'']]],
   ['audio_20drivers_20steamaudio_41',['Audio.Drivers.SteamAudio',['../module_audio_drivers_steamaudio.html',1,'']]],
   ['audio_20interfaces_42',['Audio.Interfaces',['../module_audio_interfaces.html',1,'']]],
-  ['audio_20unity_43',['ScreenRecording.Audio.Unity',['../module_screenrecording_audio_unity.html',1,'']]]
+  ['audio_20unity_43',['ScreenRecording.Audio.Unity',['../module_screenrecording_audio_unity.html',1,'']]],
+  ['autofac_44',['DI.Autofac',['../module_di_autofac.html',1,'']]]
 ];

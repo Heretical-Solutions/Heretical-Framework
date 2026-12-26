@@ -1,6 +1,7 @@
 var namespace_heretical_solutions_1_1_d_i =
 [
     [ "Internal", "namespace_heretical_solutions_1_1_d_i_1_1_internal.html", null ],
+    [ "AutofacResolvableContainer", "class_heretical_solutions_1_1_d_i_1_1_autofac_resolvable_container.html", "class_heretical_solutions_1_1_d_i_1_1_autofac_resolvable_container" ],
     [ "BinderAttribute", "class_heretical_solutions_1_1_d_i_1_1_binder_attribute.html", "class_heretical_solutions_1_1_d_i_1_1_binder_attribute" ],
     [ "BinderCycleException", "class_heretical_solutions_1_1_d_i_1_1_binder_cycle_exception.html", null ],
     [ "BinderDependencyException", "class_heretical_solutions_1_1_d_i_1_1_binder_dependency_exception.html", null ],
@@ -34,8 +35,10 @@ var namespace_heretical_solutions_1_1_d_i =
     [ "IResolvableContainer", "interface_heretical_solutions_1_1_d_i_1_1_i_resolvable_container.html", "interface_heretical_solutions_1_1_d_i_1_1_i_resolvable_container" ],
     [ "IScopedResolver", "interface_heretical_solutions_1_1_d_i_1_1_i_scoped_resolver.html", null ],
     [ "ListBinderSource", "class_heretical_solutions_1_1_d_i_1_1_list_binder_source.html", "class_heretical_solutions_1_1_d_i_1_1_list_binder_source" ],
+    [ "MicrosoftDiResolvableContainer", "class_heretical_solutions_1_1_d_i_1_1_microsoft_di_resolvable_container.html", "class_heretical_solutions_1_1_d_i_1_1_microsoft_di_resolvable_container" ],
     [ "ModuleException", "class_heretical_solutions_1_1_d_i_1_1_module_exception.html", null ],
     [ "ReflectionBinderSource", "class_heretical_solutions_1_1_d_i_1_1_reflection_binder_source.html", "class_heretical_solutions_1_1_d_i_1_1_reflection_binder_source" ],
+    [ "ServiceNotRegisteredException", "class_heretical_solutions_1_1_d_i_1_1_service_not_registered_exception.html", "class_heretical_solutions_1_1_d_i_1_1_service_not_registered_exception" ],
     [ "EContainerFeature", "namespace_heretical_solutions_1_1_d_i.html#a62b76ac26467512acc79ce3a1b0b13de", [
       [ "ScopedLifetime", "namespace_heretical_solutions_1_1_d_i.html#a62b76ac26467512acc79ce3a1b0b13dea59d90155b41406a20e40d5f03b9c4966", null ],
       [ "KeyedBindings", "namespace_heretical_solutions_1_1_d_i.html#a62b76ac26467512acc79ce3a1b0b13dea1ff0e00e78435ef2b2b3d99e4d664fdf", null ],

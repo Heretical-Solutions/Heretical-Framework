@@ -2,9 +2,58 @@ var annotated_dup =
 [
     [ "Heretical", "namespace_heretical.html", [
       [ "Bepu", "namespace_heretical_1_1_bepu.html", [
+        [ "BepuBallSocketMotorJoint", "class_heretical_1_1_bepu_1_1_bepu_ball_socket_motor_joint.html", null ],
+        [ "BepuBody", "class_heretical_1_1_bepu_1_1_bepu_body.html", null ],
+        [ "BepuCharacterController", "class_heretical_1_1_bepu_1_1_bepu_character_controller.html", null ],
+        [ "BepuContact", "struct_heretical_1_1_bepu_1_1_bepu_contact.html", null ],
+        [ "BepuDistanceJoint", "class_heretical_1_1_bepu_1_1_bepu_distance_joint.html", null ],
+        [ "BepuHingeJoint", "class_heretical_1_1_bepu_1_1_bepu_hinge_joint.html", null ],
+        [ "BepuHit", "struct_heretical_1_1_bepu_1_1_bepu_hit.html", null ],
+        [ "BepuJoint", "class_heretical_1_1_bepu_1_1_bepu_joint.html", null ],
         [ "BepuMaterial", "struct_heretical_1_1_bepu_1_1_bepu_material.html", null ],
         [ "BepuNarrowPhaseCallbacks", "struct_heretical_1_1_bepu_1_1_bepu_narrow_phase_callbacks.html", null ],
-        [ "BepuPoseIntegratorCallbacks", "struct_heretical_1_1_bepu_1_1_bepu_pose_integrator_callbacks.html", null ]
+        [ "BepuPointJoint", "class_heretical_1_1_bepu_1_1_bepu_point_joint.html", null ],
+        [ "BepuPoseIntegratorCallbacks", "struct_heretical_1_1_bepu_1_1_bepu_pose_integrator_callbacks.html", null ],
+        [ "BepuSensorReporter", "class_heretical_1_1_bepu_1_1_bepu_sensor_reporter.html", null ],
+        [ "BepuShapeDef", "class_heretical_1_1_bepu_1_1_bepu_shape_def.html", null ],
+        [ "BepuSliderJoint", "class_heretical_1_1_bepu_1_1_bepu_slider_joint.html", null ],
+        [ "BepuSpringJoint", "class_heretical_1_1_bepu_1_1_bepu_spring_joint.html", null ],
+        [ "BepuTestShooter", "class_heretical_1_1_bepu_1_1_bepu_test_shooter.html", null ],
+        [ "BepuWorld", "class_heretical_1_1_bepu_1_1_bepu_world.html", null ],
+        [ "IBepuContactListener", "interface_heretical_1_1_bepu_1_1_i_bepu_contact_listener.html", null ]
+      ] ],
+      [ "Jolt", "namespace_heretical_1_1_jolt.html", [
+        [ "IJoltCharacter", "interface_heretical_1_1_jolt_1_1_i_jolt_character.html", null ],
+        [ "IJoltContactListener", "interface_heretical_1_1_jolt_1_1_i_jolt_contact_listener.html", null ],
+        [ "JoltBody", "class_heretical_1_1_jolt_1_1_jolt_body.html", null ],
+        [ "JoltCharacterController", "class_heretical_1_1_jolt_1_1_jolt_character_controller.html", null ],
+        [ "JoltCharacterDriver", "class_heretical_1_1_jolt_1_1_jolt_character_driver.html", null ],
+        [ "JoltConeJoint", "class_heretical_1_1_jolt_1_1_jolt_cone_joint.html", null ],
+        [ "JoltContact", "struct_heretical_1_1_jolt_1_1_jolt_contact.html", null ],
+        [ "JoltDistanceJoint", "class_heretical_1_1_jolt_1_1_jolt_distance_joint.html", null ],
+        [ "JoltFixedJoint", "class_heretical_1_1_jolt_1_1_jolt_fixed_joint.html", null ],
+        [ "JoltGearJoint", "class_heretical_1_1_jolt_1_1_jolt_gear_joint.html", null ],
+        [ "JoltGizmoRenderer", "class_heretical_1_1_jolt_1_1_jolt_gizmo_renderer.html", null ],
+        [ "JoltHingeJoint", "class_heretical_1_1_jolt_1_1_jolt_hinge_joint.html", null ],
+        [ "JoltHit", "struct_heretical_1_1_jolt_1_1_jolt_hit.html", null ],
+        [ "JoltJoint", "class_heretical_1_1_jolt_1_1_jolt_joint.html", null ],
+        [ "JoltPointJoint", "class_heretical_1_1_jolt_1_1_jolt_point_joint.html", null ],
+        [ "JoltSensorReporter", "class_heretical_1_1_jolt_1_1_jolt_sensor_reporter.html", null ],
+        [ "JoltShapeDef", "class_heretical_1_1_jolt_1_1_jolt_shape_def.html", null ],
+        [ "JoltSixDoFJoint", "class_heretical_1_1_jolt_1_1_jolt_six_do_f_joint.html", null ],
+        [ "JoltSliderJoint", "class_heretical_1_1_jolt_1_1_jolt_slider_joint.html", null ],
+        [ "JoltSwingTwistJoint", "class_heretical_1_1_jolt_1_1_jolt_swing_twist_joint.html", null ],
+        [ "JoltTestShooter", "class_heretical_1_1_jolt_1_1_jolt_test_shooter.html", null ],
+        [ "JoltWorld", "class_heretical_1_1_jolt_1_1_jolt_world.html", null ]
+      ] ],
+      [ "Msdf", "namespace_heretical_1_1_msdf.html", [
+        [ "MsdfFontAsset", "class_heretical_1_1_msdf_1_1_msdf_font_asset.html", null ],
+        [ "MsdfFontMetrics", "struct_heretical_1_1_msdf_1_1_msdf_font_metrics.html", null ],
+        [ "MsdfGlyphMetrics", "struct_heretical_1_1_msdf_1_1_msdf_glyph_metrics.html", null ],
+        [ "MsdfMeshData", "struct_heretical_1_1_msdf_1_1_msdf_mesh_data.html", null ],
+        [ "MsdfText", "class_heretical_1_1_msdf_1_1_msdf_text.html", null ],
+        [ "MsdfTextInput", "struct_heretical_1_1_msdf_1_1_msdf_text_input.html", null ],
+        [ "MsdfTypingDemo", "class_heretical_1_1_msdf_1_1_msdf_typing_demo.html", null ]
       ] ]
     ] ],
     [ "HereticalSolutions", "namespace_heretical_solutions.html", [
@@ -971,6 +1020,7 @@ var annotated_dup =
         [ "SubscriptionTwoArgs", "class_heretical_solutions_1_1_delegates_1_1_subscription_two_args.html", "class_heretical_solutions_1_1_delegates_1_1_subscription_two_args" ]
       ] ],
       [ "DI", "namespace_heretical_solutions_1_1_d_i.html", [
+        [ "AutofacResolvableContainer", "class_heretical_solutions_1_1_d_i_1_1_autofac_resolvable_container.html", "class_heretical_solutions_1_1_d_i_1_1_autofac_resolvable_container" ],
         [ "BinderAttribute", "class_heretical_solutions_1_1_d_i_1_1_binder_attribute.html", "class_heretical_solutions_1_1_d_i_1_1_binder_attribute" ],
         [ "BinderCycleException", "class_heretical_solutions_1_1_d_i_1_1_binder_cycle_exception.html", null ],
         [ "BinderDependencyException", "class_heretical_solutions_1_1_d_i_1_1_binder_dependency_exception.html", null ],
@@ -1004,8 +1054,10 @@ var annotated_dup =
         [ "IResolvableContainer", "interface_heretical_solutions_1_1_d_i_1_1_i_resolvable_container.html", "interface_heretical_solutions_1_1_d_i_1_1_i_resolvable_container" ],
         [ "IScopedResolver", "interface_heretical_solutions_1_1_d_i_1_1_i_scoped_resolver.html", null ],
         [ "ListBinderSource", "class_heretical_solutions_1_1_d_i_1_1_list_binder_source.html", "class_heretical_solutions_1_1_d_i_1_1_list_binder_source" ],
+        [ "MicrosoftDiResolvableContainer", "class_heretical_solutions_1_1_d_i_1_1_microsoft_di_resolvable_container.html", "class_heretical_solutions_1_1_d_i_1_1_microsoft_di_resolvable_container" ],
         [ "ModuleException", "class_heretical_solutions_1_1_d_i_1_1_module_exception.html", null ],
-        [ "ReflectionBinderSource", "class_heretical_solutions_1_1_d_i_1_1_reflection_binder_source.html", "class_heretical_solutions_1_1_d_i_1_1_reflection_binder_source" ]
+        [ "ReflectionBinderSource", "class_heretical_solutions_1_1_d_i_1_1_reflection_binder_source.html", "class_heretical_solutions_1_1_d_i_1_1_reflection_binder_source" ],
+        [ "ServiceNotRegisteredException", "class_heretical_solutions_1_1_d_i_1_1_service_not_registered_exception.html", "class_heretical_solutions_1_1_d_i_1_1_service_not_registered_exception" ]
       ] ],
       [ "DiligentScript", "namespace_heretical_solutions_1_1_diligent_script.html", [
         [ "Lang", "namespace_heretical_solutions_1_1_diligent_script_1_1_lang.html", [
@@ -2651,6 +2703,24 @@ var annotated_dup =
         [ "IReadOnlyOneToOneMap", "interface_heretical_solutions_1_1_repositories_1_1_i_read_only_one_to_one_map.html", null ],
         [ "IReadOnlyRepository", "interface_heretical_solutions_1_1_repositories_1_1_i_read_only_repository.html", "interface_heretical_solutions_1_1_repositories_1_1_i_read_only_repository" ],
         [ "IRepository", "interface_heretical_solutions_1_1_repositories_1_1_i_repository.html", "interface_heretical_solutions_1_1_repositories_1_1_i_repository" ]
+      ] ],
+      [ "Samples", "namespace_heretical_solutions_1_1_samples.html", [
+        [ "WorldStreamingMonorail", "namespace_heretical_solutions_1_1_samples_1_1_world_streaming_monorail.html", [
+          [ "FbxAsciiModel", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_fbx_ascii_model.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_fbx_ascii_model" ],
+          [ "MonorailAssetSpec", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_asset_spec.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_asset_spec" ],
+          [ "MonorailFbxAsciiImporter", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_fbx_ascii_importer.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_fbx_ascii_importer" ],
+          [ "MonorailInstanceKey", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_instance_key.html", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_instance_key" ],
+          [ "MonorailLevelPlan", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_level_plan.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_level_plan" ],
+          [ "MonorailLoopDriver", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_loop_driver.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_loop_driver" ],
+          [ "MonorailPlacedInstanceAdapter", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placed_instance_adapter.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placed_instance_adapter" ],
+          [ "MonorailPlacement", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placement.html", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placement" ],
+          [ "MonorailPlacementTable", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placement_table.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placement_table" ],
+          [ "MonorailRuntimeCellLoader", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_runtime_cell_loader.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_runtime_cell_loader" ],
+          [ "MonorailSliceSettings", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_slice_settings.html", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_slice_settings" ],
+          [ "MonorailStation", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_station.html", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_station" ],
+          [ "MonorailStreamingRig", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_streaming_rig.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_streaming_rig" ],
+          [ "ProceduralMesh", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_procedural_mesh.html", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_procedural_mesh" ]
+        ] ]
       ] ],
       [ "ScreenRecording", "namespace_heretical_solutions_1_1_screen_recording.html", [
         [ "Audio", "namespace_heretical_solutions_1_1_screen_recording_1_1_audio.html", [

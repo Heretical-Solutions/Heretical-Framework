@@ -126,7 +126,10 @@ var hierarchy =
     [ "HereticalSolutions.Entities.Bench.Streams.BenchVelocity", "struct_heretical_solutions_1_1_entities_1_1_bench_1_1_streams_1_1_bench_velocity.html", null ],
     [ "HereticalSolutions.Entities.Bench.Universe.BenchVelocity", "struct_heretical_solutions_1_1_entities_1_1_bench_1_1_universe_1_1_bench_velocity.html", null ],
     [ "HereticalSolutions.Entities.Bench.Universe.BenchWorldTargetRef", "struct_heretical_solutions_1_1_entities_1_1_bench_1_1_universe_1_1_bench_world_target_ref.html", null ],
+    [ "Heretical.Bepu.BepuContact", "struct_heretical_1_1_bepu_1_1_bepu_contact.html", null ],
+    [ "Heretical.Bepu.BepuHit", "struct_heretical_1_1_bepu_1_1_bepu_hit.html", null ],
     [ "Heretical.Bepu.BepuMaterial", "struct_heretical_1_1_bepu_1_1_bepu_material.html", null ],
+    [ "Heretical.Bepu.BepuShapeDef", "class_heretical_1_1_bepu_1_1_bepu_shape_def.html", null ],
     [ "HereticalSolutions.DI.BinderModulePlan", "class_heretical_solutions_1_1_d_i_1_1_binder_module_plan.html", null ],
     [ "HereticalSolutions.DI.BinderPlan", "class_heretical_solutions_1_1_d_i_1_1_binder_plan.html", null ],
     [ "HereticalSolutions.DI.BinderPlanEntry", "class_heretical_solutions_1_1_d_i_1_1_binder_plan_entry.html", null ],
@@ -233,6 +236,9 @@ var hierarchy =
     [ "HereticalSolutions.AnimationRetargeting.ImGui.CurvesTabState", "class_heretical_solutions_1_1_animation_retargeting_1_1_im_gui_1_1_curves_tab_state.html", null ],
     [ "HereticalSolutions.DAG.Factories.DAGFactory", "class_heretical_solutions_1_1_d_a_g_1_1_factories_1_1_d_a_g_factory.html", null ],
     [ "HereticalSolutions.Persistence.DataConversionContext", "struct_heretical_solutions_1_1_persistence_1_1_data_conversion_context.html", null ],
+    [ "DebugRenderer", null, [
+      [ "Heretical.Jolt.JoltGizmoRenderer", "class_heretical_1_1_jolt_1_1_jolt_gizmo_renderer.html", null ]
+    ] ],
     [ "HereticalSolutions.AssetPipeline.DependencyEdge", "struct_heretical_solutions_1_1_asset_pipeline_1_1_dependency_edge.html", null ],
     [ "HereticalSolutions.AssetPipeline.Processing.Cache.DerivedCacheSettings", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_cache_1_1_derived_cache_settings.html", null ],
     [ "HereticalSolutions.AssetPipeline.Processing.Cache.DerivedCacheStats", "struct_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_cache_1_1_derived_cache_stats.html", null ],
@@ -379,6 +385,7 @@ var hierarchy =
     [ "HereticalSolutions.Culling.Unity.CullingGroupBehaviour.Entry", "class_heretical_solutions_1_1_culling_1_1_unity_1_1_culling_group_behaviour_1_1_entry.html", null ],
     [ "HereticalSolutions.DiligentScript.DiligentDebugMap.Entry", "struct_heretical_solutions_1_1_diligent_script_1_1_diligent_debug_map_1_1_entry.html", null ],
     [ "HereticalSolutions.MSDF.Unity.MSDFSpriteAtlasAsset.Entry", "struct_heretical_solutions_1_1_m_s_d_f_1_1_unity_1_1_m_s_d_f_sprite_atlas_asset_1_1_entry.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailPlacementTable.Entry", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placement_table_1_1_entry.html", null ],
     [ "HereticalSolutions.WorldStreaming.ResidentRegistry.Entry", "class_heretical_solutions_1_1_world_streaming_1_1_resident_registry_1_1_entry.html", null ],
     [ "HereticalSolutions.WorldStreaming.Unity.StreamingPrefabRegistry.Entry", "struct_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_streaming_prefab_registry_1_1_entry.html", null ],
     [ "HereticalSolutions.Entities.ArchECS.ArchEntityStream< T0, T1 >.Enumerator", "struct_heretical_solutions_1_1_entities_1_1_arch_e_c_s_1_1_arch_entity_stream_1_1_enumerator.html", null ],
@@ -439,7 +446,8 @@ var hierarchy =
         [ "HereticalSolutions.DI.BinderValidationException", "class_heretical_solutions_1_1_d_i_1_1_binder_validation_exception.html", null ],
         [ "HereticalSolutions.DI.ContainerCapabilityException", "class_heretical_solutions_1_1_d_i_1_1_container_capability_exception.html", null ],
         [ "HereticalSolutions.DI.ContainerPhaseException", "class_heretical_solutions_1_1_d_i_1_1_container_phase_exception.html", null ],
-        [ "HereticalSolutions.DI.ModuleException", "class_heretical_solutions_1_1_d_i_1_1_module_exception.html", null ]
+        [ "HereticalSolutions.DI.ModuleException", "class_heretical_solutions_1_1_d_i_1_1_module_exception.html", null ],
+        [ "HereticalSolutions.DI.ServiceNotRegisteredException", "class_heretical_solutions_1_1_d_i_1_1_service_not_registered_exception.html", null ]
       ] ],
       [ "HereticalSolutions.DiligentScript.VM.DiligentRuntimeFaultException", "class_heretical_solutions_1_1_diligent_script_1_1_v_m_1_1_diligent_runtime_fault_exception.html", null ],
       [ "HereticalSolutions.DiligentScript.VM.DiligentSuspensionException", "class_heretical_solutions_1_1_diligent_script_1_1_v_m_1_1_diligent_suspension_exception.html", null ],
@@ -470,6 +478,7 @@ var hierarchy =
     [ "HereticalSolutions.Particles.ExternalForcesSettings", "struct_heretical_solutions_1_1_particles_1_1_external_forces_settings.html", null ],
     [ "HereticalSolutions.BlockoutBrush.FacePolygon", "class_heretical_solutions_1_1_blockout_brush_1_1_face_polygon.html", null ],
     [ "HereticalSolutions.BlockoutBrush.SetMaterialCommand.FaceTarget", "struct_heretical_solutions_1_1_blockout_brush_1_1_set_material_command_1_1_face_target.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.FbxAsciiModel", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_fbx_ascii_model.html", null ],
     [ "HereticalSolutions.ScreenRecording.Encoder.FFmpeg.FFmpegBootstrapper", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_f_fmpeg_1_1_f_fmpeg_bootstrapper.html", null ],
     [ "HereticalSolutions.ScreenRecording.Encoder.FFmpeg.FFmpegBootstrapResult", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_f_fmpeg_1_1_f_fmpeg_bootstrap_result.html", null ],
     [ "HereticalSolutions.ScreenRecording.Encoder.FFmpeg.FFmpegEnvironmentReport", "struct_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_f_fmpeg_1_1_f_fmpeg_environment_report.html", null ],
@@ -588,9 +597,11 @@ var hierarchy =
     [ "HereticalSolutions.AssetPipeline.Processing.Importers.IAssetImporter", "interface_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_importers_1_1_i_asset_importer.html", [
       [ "HereticalSolutions.AssetPipeline.Processing.Importers.PpmImporter", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_importers_1_1_ppm_importer.html", null ],
       [ "HereticalSolutions.AssetPipeline.Processing.Importers.RawImporter", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_importers_1_1_raw_importer.html", null ],
-      [ "HereticalSolutions.AssetPipeline.Processing.Importers.TextImporter", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_importers_1_1_text_importer.html", null ]
+      [ "HereticalSolutions.AssetPipeline.Processing.Importers.TextImporter", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_importers_1_1_text_importer.html", null ],
+      [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailFbxAsciiImporter", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_fbx_ascii_importer.html", null ]
     ] ],
     [ "HereticalSolutions.WorldStreaming.IAssetInstanceAdapter", "interface_heretical_solutions_1_1_world_streaming_1_1_i_asset_instance_adapter.html", [
+      [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailPlacedInstanceAdapter", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placed_instance_adapter.html", null ],
       [ "HereticalSolutions.WorldStreaming.FakeAssetInstanceAdapter", "class_heretical_solutions_1_1_world_streaming_1_1_fake_asset_instance_adapter.html", null ],
       [ "HereticalSolutions.WorldStreaming.Unity.AdditiveSceneActivationAdapter", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_additive_scene_activation_adapter.html", null ],
       [ "HereticalSolutions.WorldStreaming.Unity.CompositeInstanceAdapter", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_composite_instance_adapter.html", null ],
@@ -616,6 +627,7 @@ var hierarchy =
       ] ]
     ] ],
     [ "HereticalSolutions.AssetPipeline.IAssetRecord", "interface_heretical_solutions_1_1_asset_pipeline_1_1_i_asset_record.html", null ],
+    [ "HereticalSolutions.AssetPipeline.IAssetRef< Mesh >", "interface_heretical_solutions_1_1_asset_pipeline_1_1_i_asset_ref.html", null ],
     [ "HereticalSolutions.AssetPipeline.IAssetRef< object >", "interface_heretical_solutions_1_1_asset_pipeline_1_1_i_asset_ref.html", null ],
     [ "HereticalSolutions.Hierarchy.Associative.IAssociativeHierarchySubject< TKey, TValue >", "interface_heretical_solutions_1_1_hierarchy_1_1_associative_1_1_i_associative_hierarchy_subject.html", null ],
     [ "HereticalSolutions.Allocations.Async.IAsyncAllocationCallback< T >", "interface_heretical_solutions_1_1_allocations_1_1_async_1_1_i_async_allocation_callback.html", [
@@ -827,6 +839,9 @@ var hierarchy =
     [ "HereticalSolutions.Bags.Factories.IBagFactory", "interface_heretical_solutions_1_1_bags_1_1_factories_1_1_i_bag_factory.html", [
       [ "HereticalSolutions.Bags.Factories.BagFactory", "class_heretical_solutions_1_1_bags_1_1_factories_1_1_bag_factory.html", null ]
     ] ],
+    [ "Heretical.Bepu.IBepuContactListener", "interface_heretical_1_1_bepu_1_1_i_bepu_contact_listener.html", [
+      [ "Heretical.Bepu.BepuSensorReporter", "class_heretical_1_1_bepu_1_1_bepu_sensor_reporter.html", null ]
+    ] ],
     [ "HereticalSolutions.BidirectionalMaps.Factories.IBidirectionalMapFactory", "interface_heretical_solutions_1_1_bidirectional_maps_1_1_factories_1_1_i_bidirectional_map_factory.html", [
       [ "HereticalSolutions.BidirectionalMaps.Factories.BidirectionalMapFactory", "class_heretical_solutions_1_1_bidirectional_maps_1_1_factories_1_1_bidirectional_map_factory.html", null ]
     ] ],
@@ -930,10 +945,13 @@ var hierarchy =
         [ "HereticalSolutions.DI.IIoCContainer", "interface_heretical_solutions_1_1_d_i_1_1_i_io_c_container.html", null ]
       ] ],
       [ "HereticalSolutions.DI.IResolvableContainer", "interface_heretical_solutions_1_1_d_i_1_1_i_resolvable_container.html", [
-        [ "HereticalSolutions.DI.IIoCContainer", "interface_heretical_solutions_1_1_d_i_1_1_i_io_c_container.html", null ]
+        [ "HereticalSolutions.DI.AutofacResolvableContainer", "class_heretical_solutions_1_1_d_i_1_1_autofac_resolvable_container.html", null ],
+        [ "HereticalSolutions.DI.IIoCContainer", "interface_heretical_solutions_1_1_d_i_1_1_i_io_c_container.html", null ],
+        [ "HereticalSolutions.DI.MicrosoftDiResolvableContainer", "class_heretical_solutions_1_1_d_i_1_1_microsoft_di_resolvable_container.html", null ]
       ] ]
     ] ],
     [ "HereticalSolutions.WorldStreaming.ICellContentLoader", "interface_heretical_solutions_1_1_world_streaming_1_1_i_cell_content_loader.html", [
+      [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailRuntimeCellLoader", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_runtime_cell_loader.html", null ],
       [ "HereticalSolutions.WorldStreaming.FakeCellContentLoader", "class_heretical_solutions_1_1_world_streaming_1_1_fake_cell_content_loader.html", null ],
       [ "HereticalSolutions.WorldStreaming.SimulatedAsyncCellLoader", "class_heretical_solutions_1_1_world_streaming_1_1_simulated_async_cell_loader.html", null ],
       [ "HereticalSolutions.WorldStreaming.Unity.AssetRuntimeCellLoader", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_asset_runtime_cell_loader.html", null ],
@@ -1723,6 +1741,7 @@ var hierarchy =
         [ "HereticalSolutions.ProceduralEnums.ProcEnum< TValue, TEnum >", "class_heretical_solutions_1_1_procedural_enums_1_1_proc_enum.html", null ]
       ] ],
       [ "HereticalSolutions.ProceduralEnums.ProcEnumFlags< TValue, TEnum >", "struct_heretical_solutions_1_1_procedural_enums_1_1_proc_enum_flags.html", null ],
+      [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailInstanceKey", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_instance_key.html", null ],
       [ "HereticalSolutions.ScreenRecording.AudioDevice", "struct_heretical_solutions_1_1_screen_recording_1_1_audio_device.html", null ],
       [ "HereticalSolutions.ScreenRecording.CaptureRegion", "struct_heretical_solutions_1_1_screen_recording_1_1_capture_region.html", null ],
       [ "HereticalSolutions.ScreenRecording.Display", "struct_heretical_solutions_1_1_screen_recording_1_1_display.html", null ],
@@ -2025,6 +2044,9 @@ var hierarchy =
     [ "HereticalSolutions.Delegates.IInvokableTwoArgs< T1, T2 >", "interface_heretical_solutions_1_1_delegates_1_1_i_invokable_two_args.html", [
       [ "HereticalSolutions.Delegates.ISubscriptionTwoArgs< T1, T2 >", "interface_heretical_solutions_1_1_delegates_1_1_i_subscription_two_args.html", null ]
     ] ],
+    [ "Heretical.Jolt.IJoltCharacter", "interface_heretical_1_1_jolt_1_1_i_jolt_character.html", [
+      [ "Heretical.Jolt.JoltCharacterController", "class_heretical_1_1_jolt_1_1_jolt_character_controller.html", null ]
+    ] ],
     [ "HereticalSolutions.Physics.Jolt.IJoltCollisionShape", "interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_collision_shape.html", [
       [ "HereticalSolutions.Physics.Jolt.JoltBoxShape", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_box_shape.html", null ],
       [ "HereticalSolutions.Physics.Jolt.JoltCapsuleShape", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_capsule_shape.html", null ],
@@ -2032,6 +2054,9 @@ var hierarchy =
       [ "HereticalSolutions.Physics.Jolt.JoltCylinderShape", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_cylinder_shape.html", null ],
       [ "HereticalSolutions.Physics.Jolt.JoltMeshShape", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_mesh_shape.html", null ],
       [ "HereticalSolutions.Physics.Jolt.JoltSphereShape", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_sphere_shape.html", null ]
+    ] ],
+    [ "Heretical.Jolt.IJoltContactListener", "interface_heretical_1_1_jolt_1_1_i_jolt_contact_listener.html", [
+      [ "Heretical.Jolt.JoltSensorReporter", "class_heretical_1_1_jolt_1_1_jolt_sensor_reporter.html", null ]
     ] ],
     [ "HereticalSolutions.Physics.Jolt.Unity.IJoltContactListener", "interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_unity_1_1_i_jolt_contact_listener.html", [
       [ "HereticalSolutions.Physics.Jolt.Unity.JoltSensorReporter", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_unity_1_1_jolt_sensor_reporter.html", null ]
@@ -2093,6 +2118,7 @@ var hierarchy =
     [ "HereticalSolutions.WorldStreaming.ILoadedContent", "interface_heretical_solutions_1_1_world_streaming_1_1_i_loaded_content.html", [
       [ "HereticalSolutions.WorldStreaming.FakeCellContentLoader.FakeLoadedContent", "class_heretical_solutions_1_1_world_streaming_1_1_fake_cell_content_loader_1_1_fake_loaded_content.html", null ],
       [ "HereticalSolutions.WorldStreaming.Unity.IUnityLoadedContent", "interface_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_i_unity_loaded_content.html", [
+        [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailRuntimeCellLoader.MonorailCellContent", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_runtime_cell_loader_1_1_monorail_cell_content.html", null ],
         [ "HereticalSolutions.WorldStreaming.Unity.AssetRuntimeCellLoader.AssetRuntimeLoadedContent", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_asset_runtime_cell_loader_1_1_asset_runtime_loaded_content.html", null ],
         [ "HereticalSolutions.WorldStreaming.Unity.DirectPrefabCellLoader.DirectPrefabLoadedContent", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_direct_prefab_cell_loader_1_1_direct_prefab_loaded_content.html", null ],
         [ "HereticalSolutions.WorldStreaming.Unity.ResourcesCellLoader.ResourcesLoadedContent", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_resources_cell_loader_1_1_resources_loaded_content.html", null ]
@@ -2240,6 +2266,7 @@ var hierarchy =
       [ "HereticalSolutions.ScreenRecording.Encoder.Raw.RawMuxingEncoderFactory", "class_heretical_solutions_1_1_screen_recording_1_1_encoder_1_1_raw_1_1_raw_muxing_encoder_factory.html", null ]
     ] ],
     [ "INarrowPhaseCallbacks", null, [
+      [ "Heretical.Bepu.BepuNarrowPhaseCallbacks", "struct_heretical_1_1_bepu_1_1_bepu_narrow_phase_callbacks.html", null ],
       [ "Heretical.Bepu.BepuNarrowPhaseCallbacks", "struct_heretical_1_1_bepu_1_1_bepu_narrow_phase_callbacks.html", null ]
     ] ],
     [ "HereticalSolutions.Navmesh.INavmesh", "interface_heretical_solutions_1_1_navmesh_1_1_i_navmesh.html", [
@@ -2470,6 +2497,7 @@ var hierarchy =
       [ "HereticalSolutions.ObjectPools.Factories.PoolStorageFactory", "class_heretical_solutions_1_1_object_pools_1_1_factories_1_1_pool_storage_factory.html", null ]
     ] ],
     [ "IPoseIntegratorCallbacks", null, [
+      [ "Heretical.Bepu.BepuPoseIntegratorCallbacks", "struct_heretical_1_1_bepu_1_1_bepu_pose_integrator_callbacks.html", null ],
       [ "Heretical.Bepu.BepuPoseIntegratorCallbacks", "struct_heretical_1_1_bepu_1_1_bepu_pose_integrator_callbacks.html", null ]
     ] ],
     [ "HereticalSolutions.Networking.FileTransfer.IPositionalSink", "interface_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_i_positional_sink.html", [
@@ -3159,11 +3187,14 @@ var hierarchy =
     [ "IYamlTypeConverter", null, [
       [ "HereticalSolutions.Animation.Serialization.RoundTripFloatYamlTypeConverter", "class_heretical_solutions_1_1_animation_1_1_serialization_1_1_round_trip_float_yaml_type_converter.html", null ]
     ] ],
+    [ "Heretical.Jolt.JoltContact", "struct_heretical_1_1_jolt_1_1_jolt_contact.html", null ],
     [ "HereticalSolutions.Physics.Jolt.Unity.JoltContact", "struct_heretical_solutions_1_1_physics_1_1_jolt_1_1_unity_1_1_jolt_contact.html", null ],
+    [ "Heretical.Jolt.JoltHit", "struct_heretical_1_1_jolt_1_1_jolt_hit.html", null ],
     [ "HereticalSolutions.Physics.Jolt.JoltHit", "struct_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_hit.html", null ],
     [ "HereticalSolutions.Physics.Jolt.JoltLayerConfiguration", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_layer_configuration.html", null ],
     [ "HereticalSolutions.Physics.Jolt.JoltLayerEntry", "struct_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_layer_entry.html", null ],
     [ "HereticalSolutions.Physics.Jolt.JoltRaycastHit", "struct_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_raycast_hit.html", null ],
+    [ "Heretical.Jolt.JoltShapeDef", "class_heretical_1_1_jolt_1_1_jolt_shape_def.html", null ],
     [ "HereticalSolutions.Physics.Jolt.JoltShapeDef", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_shape_def.html", null ],
     [ "HereticalSolutions.Persistence.JSON.Factories.JSONPersistenceFactory", "class_heretical_solutions_1_1_persistence_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_persistence_factory.html", null ],
     [ "HereticalSolutions.TypeConversion.JSON.Factories.JSONTypeConversionFactory", "class_heretical_solutions_1_1_type_conversion_1_1_j_s_o_n_1_1_factories_1_1_j_s_o_n_type_conversion_factory.html", null ],
@@ -3266,6 +3297,38 @@ var hierarchy =
     [ "HereticalSolutions.WorldStreaming.Unity.Editor.MissingContentReport", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_1_1_missing_content_report.html", null ],
     [ "HereticalSolutions.AssetPipeline.Unity.Editor.ManifestDriftReport.MissingProduct", "class_heretical_solutions_1_1_asset_pipeline_1_1_unity_1_1_editor_1_1_manifest_drift_report_1_1_missing_product.html", null ],
     [ "MonoBehaviour", null, [
+      [ "Heretical.Bepu.BepuBody", "class_heretical_1_1_bepu_1_1_bepu_body.html", null ],
+      [ "Heretical.Bepu.BepuCharacterController", "class_heretical_1_1_bepu_1_1_bepu_character_controller.html", null ],
+      [ "Heretical.Bepu.BepuJoint", "class_heretical_1_1_bepu_1_1_bepu_joint.html", [
+        [ "Heretical.Bepu.BepuBallSocketMotorJoint", "class_heretical_1_1_bepu_1_1_bepu_ball_socket_motor_joint.html", null ],
+        [ "Heretical.Bepu.BepuDistanceJoint", "class_heretical_1_1_bepu_1_1_bepu_distance_joint.html", null ],
+        [ "Heretical.Bepu.BepuHingeJoint", "class_heretical_1_1_bepu_1_1_bepu_hinge_joint.html", null ],
+        [ "Heretical.Bepu.BepuPointJoint", "class_heretical_1_1_bepu_1_1_bepu_point_joint.html", null ],
+        [ "Heretical.Bepu.BepuSliderJoint", "class_heretical_1_1_bepu_1_1_bepu_slider_joint.html", null ],
+        [ "Heretical.Bepu.BepuSpringJoint", "class_heretical_1_1_bepu_1_1_bepu_spring_joint.html", null ]
+      ] ],
+      [ "Heretical.Bepu.BepuSensorReporter", "class_heretical_1_1_bepu_1_1_bepu_sensor_reporter.html", null ],
+      [ "Heretical.Bepu.BepuTestShooter", "class_heretical_1_1_bepu_1_1_bepu_test_shooter.html", null ],
+      [ "Heretical.Bepu.BepuWorld", "class_heretical_1_1_bepu_1_1_bepu_world.html", null ],
+      [ "Heretical.Jolt.JoltBody", "class_heretical_1_1_jolt_1_1_jolt_body.html", null ],
+      [ "Heretical.Jolt.JoltCharacterController", "class_heretical_1_1_jolt_1_1_jolt_character_controller.html", null ],
+      [ "Heretical.Jolt.JoltCharacterDriver", "class_heretical_1_1_jolt_1_1_jolt_character_driver.html", null ],
+      [ "Heretical.Jolt.JoltJoint", "class_heretical_1_1_jolt_1_1_jolt_joint.html", [
+        [ "Heretical.Jolt.JoltConeJoint", "class_heretical_1_1_jolt_1_1_jolt_cone_joint.html", null ],
+        [ "Heretical.Jolt.JoltDistanceJoint", "class_heretical_1_1_jolt_1_1_jolt_distance_joint.html", null ],
+        [ "Heretical.Jolt.JoltFixedJoint", "class_heretical_1_1_jolt_1_1_jolt_fixed_joint.html", null ],
+        [ "Heretical.Jolt.JoltGearJoint", "class_heretical_1_1_jolt_1_1_jolt_gear_joint.html", null ],
+        [ "Heretical.Jolt.JoltHingeJoint", "class_heretical_1_1_jolt_1_1_jolt_hinge_joint.html", null ],
+        [ "Heretical.Jolt.JoltPointJoint", "class_heretical_1_1_jolt_1_1_jolt_point_joint.html", null ],
+        [ "Heretical.Jolt.JoltSixDoFJoint", "class_heretical_1_1_jolt_1_1_jolt_six_do_f_joint.html", null ],
+        [ "Heretical.Jolt.JoltSliderJoint", "class_heretical_1_1_jolt_1_1_jolt_slider_joint.html", null ],
+        [ "Heretical.Jolt.JoltSwingTwistJoint", "class_heretical_1_1_jolt_1_1_jolt_swing_twist_joint.html", null ]
+      ] ],
+      [ "Heretical.Jolt.JoltSensorReporter", "class_heretical_1_1_jolt_1_1_jolt_sensor_reporter.html", null ],
+      [ "Heretical.Jolt.JoltTestShooter", "class_heretical_1_1_jolt_1_1_jolt_test_shooter.html", null ],
+      [ "Heretical.Jolt.JoltWorld", "class_heretical_1_1_jolt_1_1_jolt_world.html", null ],
+      [ "Heretical.Msdf.MsdfText", "class_heretical_1_1_msdf_1_1_msdf_text.html", null ],
+      [ "Heretical.Msdf.MsdfTypingDemo", "class_heretical_1_1_msdf_1_1_msdf_typing_demo.html", null ],
       [ "HereticalSolutions.AnimationRetargeting.Unity.LocatorComponent", "class_heretical_solutions_1_1_animation_retargeting_1_1_unity_1_1_locator_component.html", null ],
       [ "HereticalSolutions.AnimationRetargeting.Unity.RetargetSkeletonComponent", "class_heretical_solutions_1_1_animation_retargeting_1_1_unity_1_1_retarget_skeleton_component.html", null ],
       [ "HereticalSolutions.AnimationRetargeting.Unity.RetargetTrackComponent", "class_heretical_solutions_1_1_animation_retargeting_1_1_unity_1_1_retarget_track_component.html", null ],
@@ -3357,6 +3420,8 @@ var hierarchy =
       [ "HereticalSolutions.Profiling.Unity.ProfilingBootstrap", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_profiling_bootstrap.html", null ],
       [ "HereticalSolutions.Profiling.Unity.TracyDiagnostics", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_tracy_diagnostics.html", null ],
       [ "HereticalSolutions.Profiling.Unity.TracyFrameImage", "class_heretical_solutions_1_1_profiling_1_1_unity_1_1_tracy_frame_image.html", null ],
+      [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailLoopDriver", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_loop_driver.html", null ],
+      [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailStreamingRig", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_streaming_rig.html", null ],
       [ "HereticalSolutions.ScreenRecording.ScreenRecorderBehaviour", "class_heretical_solutions_1_1_screen_recording_1_1_screen_recorder_behaviour.html", null ],
       [ "HereticalSolutions.SpatialAudio.Unity.SpatialAudioListenerUnity", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_listener_unity.html", null ],
       [ "HereticalSolutions.SpatialAudio.Unity.SpatialAudioSourceUnity", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_source_unity.html", null ],
@@ -3372,7 +3437,17 @@ var hierarchy =
       [ "HereticalSolutions.WorldStreaming.Unity.Samples.MonorailStreamingBootstrap", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_samples_1_1_monorail_streaming_bootstrap.html", null ],
       [ "HereticalSolutions.WorldStreaming.Unity.WorldStreamerBehaviour", "class_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_world_streamer_behaviour.html", null ]
     ] ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailAssetSpec", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_asset_spec.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailLevelPlan", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_level_plan.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailPlacement", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placement.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailPlacementTable", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_placement_table.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailSliceSettings", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_slice_settings.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailStation", "struct_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_station.html", null ],
     [ "HereticalSolutions.MSDF.MSDFFontBuilder", "class_heretical_solutions_1_1_m_s_d_f_1_1_m_s_d_f_font_builder.html", null ],
+    [ "Heretical.Msdf.MsdfFontMetrics", "struct_heretical_1_1_msdf_1_1_msdf_font_metrics.html", null ],
+    [ "Heretical.Msdf.MsdfGlyphMetrics", "struct_heretical_1_1_msdf_1_1_msdf_glyph_metrics.html", null ],
+    [ "Heretical.Msdf.MsdfMeshData", "struct_heretical_1_1_msdf_1_1_msdf_mesh_data.html", null ],
+    [ "Heretical.Msdf.MsdfTextInput", "struct_heretical_1_1_msdf_1_1_msdf_text_input.html", null ],
     [ "HereticalSolutions.WorldStreaming.StreamingScheduler.MutableCounters", "class_heretical_solutions_1_1_world_streaming_1_1_streaming_scheduler_1_1_mutable_counters.html", null ],
     [ "HereticalSolutions.Navmesh.NavmeshBakeInfo", "struct_heretical_solutions_1_1_navmesh_1_1_navmesh_bake_info.html", null ],
     [ "HereticalSolutions.Navmesh.NavmeshBounds", "struct_heretical_solutions_1_1_navmesh_1_1_navmesh_bounds.html", null ],
@@ -3513,6 +3588,7 @@ var hierarchy =
     [ "HereticalSolutions.Volumes.PostProcessVolumeData", "class_heretical_solutions_1_1_volumes_1_1_post_process_volume_data.html", null ],
     [ "HereticalSolutions.AnimationRetargeting.Unity.EditorTools.PreviewSession", "class_heretical_solutions_1_1_animation_retargeting_1_1_unity_1_1_editor_tools_1_1_preview_session.html", null ],
     [ "HereticalSolutions.Networking.FileTransfer.ProbeResult", "struct_heretical_solutions_1_1_networking_1_1_file_transfer_1_1_probe_result.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.ProceduralMesh", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_procedural_mesh.html", null ],
     [ "HereticalSolutions.InputManagement.DTOs.ProcessorDTO", "class_heretical_solutions_1_1_input_management_1_1_d_t_os_1_1_processor_d_t_o.html", null ],
     [ "HereticalSolutions.AssetPipeline.Processing.Recipes.Product", "class_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_recipes_1_1_product.html", null ],
     [ "HereticalSolutions.InputManagement.ProfileService", "class_heretical_solutions_1_1_input_management_1_1_profile_service.html", null ],
@@ -3570,6 +3646,7 @@ var hierarchy =
     [ "HereticalSolutions.AnimationRetargeting.Retargeting.RetargetSettings", "class_heretical_solutions_1_1_animation_retargeting_1_1_retargeting_1_1_retarget_settings.html", null ],
     [ "HereticalSolutions.AnimationRetargeting.Baking.RetargetValidationReport", "class_heretical_solutions_1_1_animation_retargeting_1_1_baking_1_1_retarget_validation_report.html", null ],
     [ "HereticalSolutions.Audio.ReverbSettings", "struct_heretical_solutions_1_1_audio_1_1_reverb_settings.html", null ],
+    [ "HereticalSolutions.Samples.WorldStreamingMonorail.MonorailRigFactory.Rig", "class_heretical_solutions_1_1_samples_1_1_world_streaming_monorail_1_1_monorail_rig_factory_1_1_rig.html", null ],
     [ "HereticalSolutions.AnimationRetargeting.Mapping.RootMotionSettings", "class_heretical_solutions_1_1_animation_retargeting_1_1_mapping_1_1_root_motion_settings.html", null ],
     [ "HereticalSolutions.AnimationRetargeting.Serialization.RootMotionSettingsDto", "class_heretical_solutions_1_1_animation_retargeting_1_1_serialization_1_1_root_motion_settings_dto.html", null ],
     [ "HereticalSolutions.Particles.RotationBySpeedSettings", "struct_heretical_solutions_1_1_particles_1_1_rotation_by_speed_settings.html", null ],
@@ -3582,6 +3659,7 @@ var hierarchy =
     [ "HereticalSolutions.AnimationRetargeting.Animation.SampledTrack", "class_heretical_solutions_1_1_animation_retargeting_1_1_animation_1_1_sampled_track.html", null ],
     [ "HereticalSolutions.AssetPipeline.Processing.DTOs.SceneNodeDto", "struct_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os_1_1_scene_node_dto.html", null ],
     [ "ScriptableObject", null, [
+      [ "Heretical.Msdf.MsdfFontAsset", "class_heretical_1_1_msdf_1_1_msdf_font_asset.html", null ],
       [ "HereticalSolutions.Audio.Unity.AudioEventAsset", "class_heretical_solutions_1_1_audio_1_1_unity_1_1_audio_event_asset.html", null ],
       [ "HereticalSolutions.Audio.Unity.BusAsset", "class_heretical_solutions_1_1_audio_1_1_unity_1_1_bus_asset.html", null ],
       [ "HereticalSolutions.Audio.Unity.RtpcAsset", "class_heretical_solutions_1_1_audio_1_1_unity_1_1_rtpc_asset.html", null ],

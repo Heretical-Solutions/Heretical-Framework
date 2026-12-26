@@ -57,6 +57,7 @@ var namespace_heretical_solutions =
     [ "Readline", "namespace_heretical_solutions_1_1_readline.html", "namespace_heretical_solutions_1_1_readline" ],
     [ "Relations", "namespace_heretical_solutions_1_1_relations.html", "namespace_heretical_solutions_1_1_relations" ],
     [ "Repositories", "namespace_heretical_solutions_1_1_repositories.html", "namespace_heretical_solutions_1_1_repositories" ],
+    [ "Samples", "namespace_heretical_solutions_1_1_samples.html", "namespace_heretical_solutions_1_1_samples" ],
     [ "ScreenRecording", "namespace_heretical_solutions_1_1_screen_recording.html", "namespace_heretical_solutions_1_1_screen_recording" ],
     [ "SilkNETExtensions", "namespace_heretical_solutions_1_1_silk_n_e_t_extensions.html", "namespace_heretical_solutions_1_1_silk_n_e_t_extensions" ],
     [ "SpacePartitioning", "namespace_heretical_solutions_1_1_space_partitioning.html", "namespace_heretical_solutions_1_1_space_partitioning" ],

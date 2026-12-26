@@ -219,7 +219,7 @@ $(document).ready(function(){initNavTree('_hlod_proxy_baker_8cs_source.html','')
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>                        },</div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>                        node =&gt;</div>
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>                        {</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>                            <a class="code hl_enumvalue" href="namespace_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os.html#a21c8ed45b31673e0d0235231dca22b82a710fdb6adb881b408116ef95335e1961">Mesh</a> merged = MergeSubtree(</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>                            Mesh merged = MergeSubtree(</div>
 <div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>                                node, slice, renderers, nodeByKey);</div>
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
 <div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>                            <span class="keywordflow">if</span> (merged == <span class="keyword">null</span>)</div>
@@ -289,7 +289,7 @@ $(document).ready(function(){initNavTree('_hlod_proxy_baker_8cs_source.html','')
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>            <span class="keywordflow">return</span> triangles;</div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        }</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keyword">public</span> <span class="keyword">static</span> <a class="code hl_enumvalue" href="namespace_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os.html#a21c8ed45b31673e0d0235231dca22b82a710fdb6adb881b408116ef95335e1961">Mesh</a> MergeSubtree(</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keyword">public</span> <span class="keyword">static</span> Mesh MergeSubtree(</div>
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            HlodProxyNode node,</div>
 <div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            WorldSliceResult slice,</div>
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            IReadOnlyList&lt;RendererSliceInfo&gt; renderers,</div>
@@ -320,7 +320,7 @@ $(document).ready(function(){initNavTree('_hlod_proxy_baker_8cs_source.html','')
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                    <span class="keywordflow">if</span> (filter == <span class="keyword">null</span> || filter.sharedMesh == <span class="keyword">null</span>)</div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                        <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span> </div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>                    <a class="code hl_enumvalue" href="namespace_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os.html#a21c8ed45b31673e0d0235231dca22b82a710fdb6adb881b408116ef95335e1961">Mesh</a> mesh = filter.sharedMesh;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>                    Mesh mesh = filter.sharedMesh;</div>
 <div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
 <div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>                    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> s = 0; s &lt; mesh.subMeshCount; s++)</div>
 <div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>                    {</div>
@@ -338,7 +338,7 @@ $(document).ready(function(){initNavTree('_hlod_proxy_baker_8cs_source.html','')
 <div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>            <span class="keywordflow">if</span> (combine.Count == 0)</div>
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>                <span class="keywordflow">return</span> <span class="keyword">null</span>;</div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>            var merged = <span class="keyword">new</span> <a class="code hl_enumvalue" href="namespace_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os.html#a21c8ed45b31673e0d0235231dca22b82a710fdb6adb881b408116ef95335e1961">Mesh</a></div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>            var merged = <span class="keyword">new</span> Mesh</div>
 <div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            {</div>
 <div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>                name = $<span class="stringliteral">&quot;{node.Key}_merged&quot;</span>,</div>
 <div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            };</div>
@@ -495,7 +495,6 @@ $(document).ready(function(){initNavTree('_hlod_proxy_baker_8cs_source.html','')
 <div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    }</div>
 <div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>}</div>
 <div class="ttc" id="anamespace_heretical_solutions_1_1_animation_retargeting_1_1_im_gui_html_a3df0e3c9c5b967fa8e235ec61a9a1ceea93e695d74f4b9f89be0024c12e496c54"><div class="ttname"><a href="namespace_heretical_solutions_1_1_animation_retargeting_1_1_im_gui.html#a3df0e3c9c5b967fa8e235ec61a9a1ceea93e695d74f4b9f89be0024c12e496c54">HereticalSolutions.AnimationRetargeting.ImGui.EWorkbenchTab.Bake</a></div><div class="ttdeci">@ Bake</div><div class="ttdoc">Bake settings + bake action + result link.</div></div>
-<div class="ttc" id="anamespace_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os_html_a21c8ed45b31673e0d0235231dca22b82a710fdb6adb881b408116ef95335e1961"><div class="ttname"><a href="namespace_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os.html#a21c8ed45b31673e0d0235231dca22b82a710fdb6adb881b408116ef95335e1961">HereticalSolutions.AssetPipeline.Processing.DTOs.EDtoKind.Mesh</a></div><div class="ttdeci">@ Mesh</div><div class="ttdoc">Mesh geometry (IMeshDto).</div></div>
 <div class="ttc" id="anamespace_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os_html_a21c8ed45b31673e0d0235231dca22b82ad92a8333dd3ccb895cc65f7455b71206"><div class="ttname"><a href="namespace_heretical_solutions_1_1_asset_pipeline_1_1_processing_1_1_d_t_os.html#a21c8ed45b31673e0d0235231dca22b82ad92a8333dd3ccb895cc65f7455b71206">HereticalSolutions.AssetPipeline.Processing.DTOs.EDtoKind.Material</a></div><div class="ttdeci">@ Material</div><div class="ttdoc">Material (IMaterialDto).</div></div>
 <div class="ttc" id="anamespace_heretical_solutions_1_1_space_partitioning_html"><div class="ttname"><a href="namespace_heretical_solutions_1_1_space_partitioning.html">HereticalSolutions.SpacePartitioning</a></div><div class="ttdef"><b>Definition</b> <a href="_a_a_b_b2_8cs_source.html#l00004">AABB2.cs:5</a></div></div>
 <div class="ttc" id="anamespace_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor_html"><div class="ttname"><a href="namespace_heretical_solutions_1_1_world_streaming_1_1_unity_1_1_editor.html">HereticalSolutions.WorldStreaming.Unity.Editor</a></div><div class="ttdef"><b>Definition</b> <a href="_missing_content_auditor_8cs_source.html#l00008">MissingContentAuditor.cs:9</a></div></div>
