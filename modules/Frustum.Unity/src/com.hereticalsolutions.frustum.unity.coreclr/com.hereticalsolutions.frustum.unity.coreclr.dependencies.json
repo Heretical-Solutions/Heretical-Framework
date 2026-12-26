@@ -1,0 +1,9 @@
+{
+  "packageName": "com.hereticalsolutions.frustum.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Frustum",
+    "HereticalSolutions.Frustum.Interfaces",
+    "HereticalSolutions.SpacePartitioning.Interfaces"
+  ],
+  "upmDependencies": []
+}

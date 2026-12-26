@@ -1,0 +1,25 @@
+{
+  "packageName": "com.hereticalsolutions.worldstreaming.sample.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.AssetPipeline.Archives",
+    "HereticalSolutions.AssetPipeline.Baking",
+    "HereticalSolutions.AssetPipeline.Interfaces",
+    "HereticalSolutions.AssetPipeline.Processing",
+    "HereticalSolutions.AssetPipeline.Runtime",
+    "HereticalSolutions.AssetPipeline.Tracking",
+    "HereticalSolutions.SpacePartitioning",
+    "HereticalSolutions.SpacePartitioning.Interfaces",
+    "HereticalSolutions.WorldStreaming",
+    "HereticalSolutions.WorldStreaming.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.assetpipeline.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.worldstreaming.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

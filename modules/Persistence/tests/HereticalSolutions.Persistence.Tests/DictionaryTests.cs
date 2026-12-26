@@ -13,7 +13,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class DictionaryTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Test]
 		public void TypedDictionary_SeqBinary_RoundTrips()

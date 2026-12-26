@@ -1,6 +1,6 @@
 {
-    "name": "Heretical.ScreenRecordingV2.Capture.Unity.CoreCLR",
-    "rootNamespace": "HereticalSolutions.ScreenRecording.V2.Capture",
+    "name": "Heretical.ScreenRecording.Capture.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.ScreenRecording.Capture",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

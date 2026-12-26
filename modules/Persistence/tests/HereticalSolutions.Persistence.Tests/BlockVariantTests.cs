@@ -12,7 +12,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class BlockVariantTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Test]
 		public void Primitive_SeqBinary_Block_RoundTrips()

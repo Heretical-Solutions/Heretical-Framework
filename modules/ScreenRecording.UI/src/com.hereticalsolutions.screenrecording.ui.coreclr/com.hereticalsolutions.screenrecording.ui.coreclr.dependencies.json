@@ -1,0 +1,17 @@
+{
+  "packageName": "com.hereticalsolutions.screenrecording.ui.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.ScreenRecording.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.screenrecording.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

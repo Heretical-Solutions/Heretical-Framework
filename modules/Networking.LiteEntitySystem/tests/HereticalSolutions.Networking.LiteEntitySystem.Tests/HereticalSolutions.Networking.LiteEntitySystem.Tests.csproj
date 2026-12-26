@@ -16,8 +16,14 @@
   <ItemGroup>
     <ProjectReference Include="../../src/HereticalSolutions.Networking.LiteEntitySystem/HereticalSolutions.Networking.LiteEntitySystem.csproj" />
     <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Prototypes/HereticalSolutions.Entities.Prototypes.csproj" />
     <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Universe.Interfaces/HereticalSolutions.Entities.Universe.Interfaces.csproj" />
     <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Multiworld/HereticalSolutions.Entities.Multiworld.csproj" />
     <ProjectReference Include="../../../Entities.ArchECS/src/HereticalSolutions.Entities.ArchECS/HereticalSolutions.Entities.ArchECS.csproj" />
+    <!-- Test-only: the static-catalog network proof sets up real intrinsic
+         registries and builds the versioned public catalog, so the proof harness
+         consumes the flyweight core (registry + catalog builder) directly. The
+         distributed LES adapter package itself stays flyweight-contracts-only. -->
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Flyweight/HereticalSolutions.Entities.Flyweight.csproj" />
   </ItemGroup>
 </Project>

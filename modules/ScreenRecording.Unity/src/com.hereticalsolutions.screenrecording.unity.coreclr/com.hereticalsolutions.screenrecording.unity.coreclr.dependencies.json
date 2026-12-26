@@ -1,0 +1,9 @@
+{
+  "packageName": "com.hereticalsolutions.screenrecording.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.ScreenRecording",
+    "HereticalSolutions.ScreenRecording.Encoder.FFmpeg",
+    "HereticalSolutions.ScreenRecording.Interfaces"
+  ],
+  "upmDependencies": []
+}

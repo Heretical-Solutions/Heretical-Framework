@@ -3,7 +3,7 @@
     "rootNamespace": "HereticalSolutions.MSDF.Unity.ImGui.Editor",
     "references": [
         "Heretical.MSDF.Unity.ImGui.CoreCLR",
-        "Heretical.MSDFV2.Unity.CoreCLR",
+        "Heretical.MSDF.Unity.CoreCLR",
         "Heretical.DearImGui.Unity.CoreCLR",
         "Heretical.DearImGui.Unity.Editor.CoreCLR"
     ],

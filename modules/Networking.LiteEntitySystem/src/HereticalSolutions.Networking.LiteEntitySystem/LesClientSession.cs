@@ -23,6 +23,7 @@ namespace HereticalSolutions.Networking.LiteEntitySystem
 		private LiteNetManager netManager;
 		private ClientEntityManager entityManager;
 		private bool connectionEstablished;
+		private bool transportStatisticsEnabled;
 
 		/// <summary>
 		/// Creates a client session.
@@ -73,6 +74,43 @@ namespace HereticalSolutions.Networking.LiteEntitySystem
 		public LesInboundPacketFilter InboundDropFilter { get; set; }
 
 		/// <summary>
+		/// Transport observability seam: enables or disables the hosted transport's
+		/// built-in packet and byte counters so a measurement harness can read real
+		/// wire counts. Connection approval, the replication path, and packet
+		/// handling are unchanged; only the counters are toggled. Setting this
+		/// before <see cref="Connect"/> is retained and applied when the transport
+		/// is created.
+		/// </summary>
+		public bool TransportStatisticsEnabled
+		{
+			get => netManager != null ? netManager.EnableStatistics : transportStatisticsEnabled;
+			set
+			{
+				transportStatisticsEnabled = value;
+				if (netManager != null)
+					netManager.EnableStatistics = value;
+			}
+		}
+
+		/// <summary>
+		/// Reads a point-in-time snapshot of the hosted transport's packet and byte
+		/// counters, or a zero snapshot when no transport is hosted yet. Counters
+		/// are only nonzero while <see cref="TransportStatisticsEnabled"/> is true.
+		/// </summary>
+		/// <returns>The transport counter snapshot.</returns>
+		public LesTransportStatistics ReadTransportStatistics()
+		{
+			if (netManager == null)
+				return default;
+
+			return new LesTransportStatistics(
+				netManager.Statistics.PacketsSent,
+				netManager.Statistics.PacketsReceived,
+				netManager.Statistics.BytesSent,
+				netManager.Statistics.BytesReceived);
+		}
+
+		/// <summary>
 		/// Starts the transport and connects to the server.
 		/// </summary>
 		/// <param name="address">The server address.</param>
@@ -86,6 +124,7 @@ namespace HereticalSolutions.Networking.LiteEntitySystem
 
 			netManager = new LiteNetManager(this);
 			netManager.AutoRecycle = true;
+			netManager.EnableStatistics = transportStatisticsEnabled;
 			netManager.Start();
 
 			var peer = netManager.Connect(address, port, connectionKey ?? string.Empty);

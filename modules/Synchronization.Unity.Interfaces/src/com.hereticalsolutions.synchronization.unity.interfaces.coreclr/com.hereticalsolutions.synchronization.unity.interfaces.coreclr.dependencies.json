@@ -1,0 +1,7 @@
+{
+  "packageName": "com.hereticalsolutions.synchronization.unity.interfaces.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Synchronization.Time.Interfaces"
+  ],
+  "upmDependencies": []
+}

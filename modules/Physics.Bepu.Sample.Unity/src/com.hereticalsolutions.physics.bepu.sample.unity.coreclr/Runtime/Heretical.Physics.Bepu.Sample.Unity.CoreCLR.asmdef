@@ -1,0 +1,18 @@
+{
+    "name": "Heretical.Physics.Bepu.Sample.Unity.CoreCLR",
+    "rootNamespace": "Heretical.Bepu.Samples",
+    "references": [
+        "BepuPhysics",
+        "BepuUtilities",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

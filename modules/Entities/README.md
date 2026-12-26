@@ -11,8 +11,10 @@ folder collects the implementation packages.
 |---|---|
 | `HereticalSolutions.Entities.Snapshots` | Snapshot/resimulation/determinism-audit layer: per-tick world snapshot capture (boxed component copies under a declared copy policy, ownership, and declared capture exclusions), snapshot ring buffer with ref-id-ordered capture and full-reconcile restore that reports failure honestly, an external-snapshot store seam (`TryStore`) retaining externally captured snapshots under the same retention, eviction, and capacity rules and restoring them through the same reconcile path and copy policy, tick-history ring with late-record rejection, resimulation driver with a defined end-of-tick snapshot and half-open replay contract, and a BCL-only IL-scanning determinism auditor that flags non-deterministic APIs (UnityEngine.Random, Time.deltaTime, unseeded System.Random, Guid.NewGuid, wall-clock) and iteration-order-sensitive collection enumeration. Depends on `HereticalSolutions.Entities.Interfaces`. |
 | `HereticalSolutions.Entities` | Core entity implementation: the abstract entity descriptor (`AEntityDescriptor` — identity, prototype link with applied-override deviation set, ownership, stasis, pooling via `Initialize`/`Reset`), the core entity manager (`AEntityManager` — generation-counter ref allocation with ABA safety, descriptor registry, staged spawn pipeline with transactional rollback, teardown protocol, disposal), the prototype repository (`PrototypeRepository`, `PrototypeRepository<T>`), the spawn-pipeline hooks (`ISpawnStage`, `IPostSpawnHandler`, `IViewBinder`, `SpawnContext`), and the pooled spawn-request runtime (`SpawnRequestPool`). Depends on `HereticalSolutions.Entities.Interfaces`, `HereticalSolutions.ObjectPools.Interfaces`, `HereticalSolutions.ObjectPools`, `HereticalSolutions.Allocations`. |
-| `HereticalSolutions.Entities.Prototypes` | JSON-driven prototype compilation: raw prototype definitions, multi-level inheritance resolution with cycle detection and factory-registry validation, the string-keyed component factory registry, reflection-based component construction, and registration of compiled prototypes into an `IPrototypeRepository`. Depends on `HereticalSolutions.Entities.Interfaces` and Newtonsoft.Json 13.0.3 (exact). |
-| `HereticalSolutions.Entities.Multiworld` | Multi-world bridge/registry layer: world registry (optional string-name lookup, int world ids), a one-way world bridge that mirrors entities across worlds (spawn-on-new-authority, full-generation-safe authority→projection mappings, component add/replace/remove mirroring per pass, despawn-on-authority-death or required-marker-loss, re-projection when a mapped target is lost, registered copy policies for reference-type and entity-reference-carrying components, once-per-frame sync-stage drive, full-copy/no-dirty-tracking, bounded-duplication/not-shared-state, single-threaded non-reentrant contract, idempotent per-authority projection removal as the lifecycle cleanup seam), and an entity universe coordinator (`EntityUniverse` — canonical generation-safe references, eager primary domain memberships, explicit secondary attachments with deferred attach/detach protocols whose delayed completions are rejected by operation token, one-owning-domain component registration, scope/world-routing policies, tombstone-then-destroy despawn with registered-projection cleanup, a tick-aligned structural command queue with a fixed catch-up budget and deferral overflow, attach idempotency for the same operation id, universe-managed bridge-projection and projected-component registration with a one-way ownership policy, canonical cross-domain projection resolution, and a declared change-tracking layer (`EntityChangeTracker` — explicit-recording, system-declared-write, and snapshot-comparison policies selected at construction, structural versions kept separate from value changes, pending records drained in sequence order; `TrackedEntityDescriptor` recording wrapper; change-driven `WorldBridge.SyncChanges` as an additive seam over the full-copy path). Versioned universe-snapshot persistence (`UniverseSnapshotPersistence`) saves a captured complete declared universe state into a self-contained versioned payload behind the capture barrier — a versioned DTO envelope with an explicit schema version, component types carried as consumer-resolved names, and component values serialized as captured under the declared copy policies — and loads it back through the settled restore transaction, rejecting unsupported schema versions, foreign universes, and corrupt or truncated payloads honestly before any state is written. Universe relations compose the engine-agnostic relation-graph node contracts into first-class universe state on the coordinator — canonical generation-safe relation endpoints with liveness-validated adds, per-domain resolver-mediated endpoint resolution, wildcard relation enumeration in both directions, explicit bidirectional cleanup cascades, keep-stale-and-reject composition with universe despawn, and relation-edge capture in universe snapshots. Depends on `HereticalSolutions.Entities.Interfaces`, `HereticalSolutions.Entities.Universe.Interfaces`, `HereticalSolutions.Entities.Snapshots`, `HereticalSolutions.Relations.Interfaces`, `HereticalSolutions.Relations`, and `HereticalSolutions.Repositories`. |
+| `HereticalSolutions.Entities.Prototypes` | JSON-driven prototype compilation: raw prototype definitions, multi-level inheritance resolution with cycle detection and factory-registry validation, the string-keyed component factory registry, reflection-based component construction, per-component-type prototype default policies (`PrototypeDefaultPolicies`, `IComponentCopier` — deep-copy materialization or explicit shared-immutable declaration for class-valued defaults), and registration of compiled prototypes into an `IPrototypeRepository`. Depends on `HereticalSolutions.Entities.Interfaces` and Newtonsoft.Json 13.0.3 (exact). |
+| `HereticalSolutions.Entities.Flyweight.Interfaces` | Engine-independent contracts for shared intrinsic content: the stable intrinsic definition identity (`IntrinsicDefinitionId`), the generation-safe intrinsic record reference (`IntrinsicRef` — issuing-registry epoch, record slot, slot generation, exact revision), resolved record metadata (`IntrinsicRecordInfo` — definition, revision, SHA-256 content hash, owning domain), the publication component entry (`IntrinsicComponentEntry`), the domain-scoped typed registry contract (`IIntrinsicRegistry` — component registration, immutable record publication, retained revisions, unboxed typed reads, definition/revision resolution, lifetime leases, generation-bumping retirement), the lifetime lease handle (`IntrinsicLease`), and the reference-payload deep-freeze/canonicalization policy (`IFlyweightPayloadPolicy`), and the flyweight snapshot contracts — the captured registry state (`IntrinsicRegistrySnapshot` with its `IntrinsicComponentRegistrationSnapshot` / `IntrinsicRecordSnapshot` capture types and the versioned component-value encode/decode), the binding declarations (`IntrinsicBindingSnapshot` / `IntrinsicDomainBindingSnapshot`), and the snapshot participation contracts (`IFlyweightRegistrySnapshotSource` capture/validate/restore/retention-lease/decode and `IFlyweightBindingSnapshotSource` binding capture/lease-rebuild). BCL-only; no framework or backend dependencies. |
+| `HereticalSolutions.Entities.Flyweight` | Domain-scoped typed registry of immutable intrinsic records (`IntrinsicRegistry`): generation-safe references with registry epochs and slot generations, stable definition identities with retained immutable revisions, SHA-256 content hashes over canonical component encoding (schema version, definition identity, revision, and field-wise canonical value bytes — no padding, no uninitialized memory), typed per-component row tables with unboxed `ref readonly` reads, component registration enforcing one schema id per component type and one owning domain per record, deep-freeze/canonicalization policies for reference payloads, rejection of live entity references anywhere in a component's value graph (including array element types and generic collection arguments) and of pointer-typed or `IntPtr`/`UIntPtr` payloads as built-in, lifetime leases with underflow/overflow/duplicate/stale-release contract failures, and explicit retirement that bumps the slot generation so stale references stay invalid. The registry also participates in universe snapshots (the snapshot partial): it captures its complete semantic state (component catalog, every published record with its pinned content hash, and the allocator state), validates a candidate restore before any write (schema version, registry epoch, catalog compatibility, pinned content hashes recomputed from the captured values, and allocator sanity), restores exactly into the same registry, holds all-or-nothing snapshot retention leases on the captured records, and decodes policy payloads through its own component registrations. Engine-independent: no ECS backend, no networking, no Unity dependencies. Depends on `HereticalSolutions.Entities.Flyweight.Interfaces`, `HereticalSolutions.Entities.Interfaces`, and `HereticalSolutions.Entities.Universe.Interfaces` (live-entity-reference rejection). |
+| `HereticalSolutions.Entities.Multiworld` | Multi-world bridge/registry layer: world registry (optional string-name lookup, int world ids), a one-way world bridge that mirrors entities across worlds (spawn-on-new-authority, full-generation-safe authority→projection mappings, component add/replace/remove mirroring per pass, despawn-on-authority-death or required-marker-loss, re-projection when a mapped target is lost, registered copy policies for reference-type and entity-reference-carrying components, once-per-frame sync-stage drive, full-copy/no-dirty-tracking, bounded-duplication/not-shared-state, single-threaded non-reentrant contract, idempotent per-authority projection removal as the lifecycle cleanup seam), and an entity universe coordinator (`EntityUniverse` — canonical generation-safe references, eager primary domain memberships, explicit secondary attachments with deferred attach/detach protocols whose delayed completions are rejected by operation token, one-owning-domain component registration, scope/world-routing policies, tombstone-then-destroy despawn with registered-projection cleanup, a tick-aligned structural command queue with a fixed catch-up budget and deferral overflow, attach idempotency for the same operation id, universe-managed bridge-projection and projected-component registration with a one-way ownership policy, canonical cross-domain projection resolution, and a declared change-tracking layer (`EntityChangeTracker` — explicit-recording, system-declared-write, and snapshot-comparison policies selected at construction, structural versions kept separate from value changes, pending records drained in sequence order; `TrackedEntityDescriptor` recording wrapper; change-driven `WorldBridge.SyncChanges` as an additive seam over the full-copy path). Versioned universe-snapshot persistence (`UniverseSnapshotPersistence`) saves a captured complete declared universe state into a self-contained versioned payload behind the capture barrier — a versioned DTO envelope with an explicit schema version, component types carried as consumer-resolved names, and component values serialized as captured under the declared copy policies — and loads it back through the settled restore transaction, rejecting unsupported schema versions, foreign universes, and corrupt or truncated payloads honestly before any state is written. Universe relations compose the engine-agnostic relation-graph node contracts into first-class universe state on the coordinator — canonical generation-safe relation endpoints with liveness-validated adds, per-domain resolver-mediated endpoint resolution, wildcard relation enumeration in both directions, explicit bidirectional cleanup cascades, keep-stale-and-reject composition with universe despawn, and relation-edge capture in universe snapshots, and flyweight snapshot participation — the universe snapshot carries the participating intrinsic registries' semantic state and every resolvable binding declaration, semantic structural equality compares them by stable content identity rather than operational bookkeeping, the snapshot store attaches registries and binding surfaces with capture retention leases, pre-write validation, exact registry restore, and lease reconstruction, and the versioned persistence format carries the flyweight sections through a readonly-field struct converter so binding components and their record references restore exactly. Depends on `HereticalSolutions.Entities.Interfaces`, `HereticalSolutions.Entities.Universe.Interfaces`, `HereticalSolutions.Entities.Snapshots`, `HereticalSolutions.Entities.Flyweight.Interfaces`, `HereticalSolutions.Relations.Interfaces`, `HereticalSolutions.Relations`, and `HereticalSolutions.Repositories`. |
 | `HereticalSolutions.Entities.Universe.Interfaces` | Entity universe contracts: the canonical universe entity reference (`UniverseEntityRef` — a generation-safe logical identity separate from backend-native, domain-entity, and network identities), the domain membership record (`DomainMembership` — canonical reference, domain id, full domain entity reference, lifecycle state, operation token), and the domain membership state vocabulary (`EDomainMembershipState`). Also carries the change-record contract (`EntityChangeRecord` — domain entity reference, component type, change kind, monotonic sequence; `EEntityChangeKind` — entity spawned/despawned and component added/removed/changed, structural vs value distinction). BCL-only over `HereticalSolutions.Entities.Interfaces`. |
 
 ## Entity identity and liveness
@@ -346,6 +348,182 @@ snapshot and replays the recorded input stream across all domains.
   domain ring retains its own last `Capacity` ticks. Restoring an evicted or
   pruned tick fails honestly.
 
+## Flyweight intrinsic registry
+
+`HereticalSolutions.Entities.Flyweight` (contracts in
+`HereticalSolutions.Entities.Flyweight.Interfaces`) is the domain-scoped typed
+registry of immutable shared content records. The contracts are
+backend-neutral: no ECS backend, no networking, no Unity references.
+
+- **Records, not entities.** A record is shared immutable content (a
+  definition's component values), retained by registry lifetime, leases, and
+  bindings — it is not a gameplay entity and carries no native backend handle.
+- **Identity.** `IntrinsicDefinitionId` is the stable logical content identity
+  (revisions share it); `IntrinsicRef` is the generation-safe local handle to
+  exactly one record revision in exactly one registry (issuing-registry epoch,
+  slot, slot generation, revision). A stale, foreign, retired, or
+  revision-mismatched reference never resolves.
+- **Registration before publication.** Each component type registers a stable
+  schema id, its owning domain, and — for reference payloads — a
+  deep-freeze/canonicalization policy. Unmanaged value types and strings need
+  no policy. Conflicting schema ids, conflicting ownership, a policy supplied
+  for a built-in payload, live `EntityRef`/`UniverseEntityRef` values anywhere
+  in a component's value graph (nested structs, array elements, and generic
+  collection arguments included), and pointer-typed or `IntPtr`/`UIntPtr`
+  payloads (non-canonicalizable under the field-wise encoding) are rejected at
+  registration.
+- **Immutable revisions.** Publication validates schema, domain uniformity,
+  and payload contracts, freezes policy payloads (later caller mutation cannot
+  alter the record), computes the record's SHA-256 content hash over the
+  canonical component encoding, and stores the values in the component's typed
+  table. `PublishRevision` creates a new revision; previous revisions are
+  retained and keep resolving their exact content until explicitly retired.
+- **Typed reads.** `GetComponent<T>` returns a `ref readonly T` straight into
+  the typed row storage — no boxing — valid until the next structural change.
+- **Resolution support for backends.** Alongside typed reads the registry
+  exposes component schema-id, stable registry-local ordinal, and component-type
+  lookups, record component-id enumeration, and copy-out typed reads, so a
+  backend binding/deviation surface can resolve effective component state without
+  boxing. Resolved record metadata (`IntrinsicRecordInfo`) carries the record's
+  single owning domain. The Arch ECS backend's binding surface (see the
+  `HereticalSolutions.Entities.ArchECS` README) consumes these to attach an
+  entity to one record, resolve deviation/suppression/intrinsic effective state,
+  retain bound records through leases, and report effective changes.
+- **Lifetime.** `AcquireLease` retains a record against retirement; releasing
+  an unissued, duplicate, stale, or foreign lease, reference-count
+  underflow/overflow, and retirement with live references are contract
+  failures. `TryRetire` is refused while leased; retirement bumps the slot
+  generation so stale references stay invalid before and after slot reuse.
+- **Single-consumer.** Registration, publication, and retirement are boundary
+  operations; the registry is not thread-safe.
+
+Consumer-visible behavior change (prototype defaults): class-valued prototype
+component defaults are no longer silently aliased across spawned entities and
+the shared prototype list. Backends materialize them per spawn through the
+registered `PrototypeDefaultPolicies` deep-copy policy or an explicit
+shared-immutable declaration, and reject class-valued defaults without either
+(see the `HereticalSolutions.Entities.ArchECS` module README). Value-type
+defaults are unaffected.
+
+## Flyweight snapshots and persistence
+
+The flyweight surface participates in universe snapshots and the versioned
+persistence format, so a captured universe rolls back the shared intrinsic
+content its bindings depend on — not just the binding components:
+
+- **Registry snapshot participation.** Each participating intrinsic registry
+  captures its complete semantic state — the component catalog, every published
+  record with its definition identity, revision, component values, and pinned
+  SHA-256 content hash, and the registry allocator state. A candidate restore is
+  validated before any write (schema version, registry epoch, catalog
+  compatibility, pinned content hashes recomputed from the captured values, and
+  allocator sanity); a missing record, a content-hash mismatch, or a catalog
+  incompatibility fails the restore honestly and writes nothing. Restore rebuilds
+  the registry exactly into the same instance, and operational registry state
+  (live reference counts, outstanding leases, table row indices) is never
+  serialized — it is reconstructed at restore, which invalidates every
+  pre-restore lease.
+- **Snapshot retention.** A captured snapshot holds retention leases on the
+  records it declares, acquired all-or-nothing, so a record a snapshot depends on
+  cannot be retired while that snapshot is retained. The leases are released when
+  the snapshot is overwritten, evicted, pruned, or cleared.
+- **Binding declarations.** The binding surface declares its resolvable bindings
+  (exact record references, binding versions, and suppression state) so the
+  snapshot names which registry records it retains and validates. A binding whose
+  record does not resolve is entity-local state, not registry content, and travels
+  with the domain's world snapshot. After a restore the binding surface rebuilds
+  its retention leases.
+- **Payload representation.** Dynamic records are captured as their full
+  canonical component values, each pinned by a content hash that the restore
+  recomputes and verifies; the retained-content manifest representation is a later
+  optimization, not a correctness dependency. Policy payloads travel through the
+  registry's versioned component-value encoding.
+- **Persistence.** The versioned universe save carries the flyweight registry
+  sections and binding declarations alongside the canonical universe state. A
+  readonly-field struct converter reconstructs the binding component and its
+  record reference (the runtime serializer does not write readonly fields back on
+  deserialization by default). A loaded record whose flyweight sections do not
+  validate is rejected before any ring write; a record payload whose value cannot
+  round-trip through the JSON format fails content-hash validation honestly rather
+  than restoring incorrectly.
+
+Restore never substitutes defaults and never resolves "latest by definition
+name": a snapshot that cannot validate its declared records fails before it
+writes, and a stale or retired record reference does not resolve after restore.
+
+## Static public intrinsic catalog
+
+`IntrinsicCatalogBuilder` (in `HereticalSolutions.Entities.Flyweight`) builds a
+versioned public intrinsic catalog (`IntrinsicCatalog` / `IntrinsicCatalogEntry` in
+`HereticalSolutions.Entities.Flyweight.Interfaces`) from the registry's live published
+records. The catalog is the source a network wire references: a replicated flyweight
+binding references a catalog entry by a compact alias instead of resending the full record
+payload, which is the bandwidth-saving mechanism the networking track measures.
+
+- **Default-deny visibility.** The builder catalogs exactly the live revisions of the
+  definitions the caller declares public (the allow-list). A record outside the allow-list
+  is never cataloged and never replicated — a record can never leak into public catalog
+  content by omission — and an allow-listed definition with no live published revision fails
+  the build honestly.
+- **Entry identity and wire representation.** Each entry carries its exact definition
+  identity and revision, the pinned SHA-256 content hash, the component schema (sorted
+  schema ids with the parallel registry-local ordinals suppression is keyed by), the owning
+  domain, and the wire representation — the canonical encoding of every component value
+  (payload policy when registered, built-in canonical encoding otherwise), reproduced so the
+  entry's bytes correspond exactly to its pinned content hash.
+- **Deterministic aliases and manifest.** Aliases are assigned deterministically from the
+  entry order (definition identity ordinally, then revision), so two processes building the
+  same catalog content assign identical aliases and compute identical manifest hashes without
+  negotiation; an alias is catalog-scoped content identity, never a durable registry handle.
+  The manifest hash is a SHA-256 digest over the catalog's canonical encoding (schema version,
+  catalog version, and every entry in alias order), so two catalogs agreeing on schema
+  version, catalog version, and manifest hash carry identical content.
+- **Immutable and validated.** The catalog is immutable once built: a duplicate alias or a
+  duplicate definition identity is rejected at construction, lookups resolve by alias or by
+  exact definition identity and revision (never "latest by name"), and an alias outside the
+  catalog resolves to nothing — the caller fails honestly rather than substituting.
+
+## Dynamic catalog and predicted deviations
+
+`IntrinsicDynamicCatalogPublisher` and `IntrinsicDynamicCatalogReceiver` (in
+`HereticalSolutions.Entities.Flyweight`) extend the publication-time baseline catalog at
+runtime: the server catalogs newly published record revisions and new definitions, and
+receivers extend their shipped baseline with the produced updates. `IntrinsicCatalogUpdate`
+(in `HereticalSolutions.Entities.Flyweight.Interfaces`) carries a delta (new entries with
+server-assigned aliases, extending a base version) or a full catalog (a resync), with the
+manifest hash over the full catalog's canonical encoding at the produced version.
+
+- **Server-authoritative alias negotiation.** The publishing server assigns every alias:
+  existing entries keep theirs, new entries receive fresh ones, and a receiver applies the
+  delivered aliases without renegotiating the baseline. A receiver never authors catalog
+  content — it only applies server updates.
+- **Exact chaining, honest negotiation.** A delta applies only when its base version matches
+  the receiver's current catalog version exactly; a stale or diverged receiver is refused
+  with a counted reason and requires a full-catalog resync — never a silent adoption and
+  never a substitution. Every applied update's manifest hash is recomputed over the full
+  catalog and must match; a schema-version mismatch, an unknown component schema, a content
+  divergence, or a revision-chain divergence all fail honestly.
+- **Record materialization from the wire.** Each new entry's record is decoded from the
+  entry's canonical wire representation (`IntrinsicCanonicalDecoder` — the exact counterpart
+  of the built-in canonical encoding), re-encoded to verify the decode round-trips
+  byte-identically, published at the entry's exact revision, and validated against the
+  entry's pinned content hash. Re-applying an entry whose record is already published is
+  idempotent while the content hash matches, so a resync never double-publishes.
+  Dynamically cataloged records must use the built-in canonical encoding — a record carrying
+  a payload policy is refused honestly, because a receiver cannot materialize
+  policy-encoded content without a decode contract.
+- **Default-deny visibility, bounded content.** Only definitions on the declared public
+  allow-list can be dynamically cataloged — a non-public record never enters catalog or
+  replicated content, even at runtime. Record wire bytes, catalog entry count, and update
+  size are bounded; a bound violation fails publication honestly rather than growing
+  unbounded catalog content.
+- **The predicted-deviation boundary.** The receiver's binding-reference resolution
+  (`TryResolveBindingReference`) resolves a replicated binding's catalog alias into the
+  receiver's exact local record with the pinned content hash verified — the same exact,
+  honest resolution the static catalog provides, now covering runtime-cataloged content.
+  A stale receiver's catalog lacks the alias: the reference fails honestly and nothing
+  resolves "latest by name".
+
 ## Dependencies
 
 `HereticalSolutions.Entities.Interfaces` (entity identity, entity descriptors,
@@ -353,11 +531,17 @@ entity managers, and the spawn-pipeline request contracts); for the universe
 coordinator, `HereticalSolutions.Entities.Universe.Interfaces` (canonical
 references, domain membership records, membership states),
 `HereticalSolutions.Entities.Snapshots` (the per-domain snapshot ring buffers
-the universe snapshots compose), and for the universe relations
+the universe snapshots compose), `HereticalSolutions.Entities.Flyweight.Interfaces`
+(the flyweight snapshot contracts the universe snapshot's flyweight sections
+compose), and for the universe relations
 `HereticalSolutions.Relations.Interfaces` and `HereticalSolutions.Relations`
 (the relation-graph node contracts and implementation the relation surface
 composes) plus `HereticalSolutions.Repositories` (the repository-construction
-surface backing the composed relation nodes). Beyond these first-party edges
+surface backing the composed relation nodes). The flyweight registry depends on
+`HereticalSolutions.Entities.Flyweight.Interfaces` (same module),
+`HereticalSolutions.Entities.Interfaces`, and
+`HereticalSolutions.Entities.Universe.Interfaces` (live-entity-reference
+rejection); its contracts package is BCL-only. Beyond these first-party edges
 the packages are BCL-only (`System`, `System.Collections.Generic`) and target
 `net10.0`.
 

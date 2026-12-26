@@ -2,7 +2,7 @@
     "name": "Heretical.MSDF.Unity.ImGui.CoreCLR",
     "rootNamespace": "HereticalSolutions.MSDF.Unity.ImGui",
     "references": [
-        "Heretical.MSDFV2.Unity.CoreCLR",
+        "Heretical.MSDF.Unity.CoreCLR",
         "Heretical.DearImGui.Unity.CoreCLR"
     ],
     "includePlatforms": [],

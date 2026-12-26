@@ -1,0 +1,23 @@
+{
+  "name": "com.hereticalsolutions.worldstreaming.sample.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "Heretical Solutions WorldStreaming Unity Sample (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR sample package for the Heretical Framework world-streaming stack: the Monorail world-streaming demonstration — a fully procedural, vertex-colored mini-city baked into per-category AP3 archives and streamed via the chunk-grid/LOD orchestration. Includes the complete sample (procedural mesh generation, FBX ASCII reader/writer, asset builders, level layout/plan/manifest composer, runtime streaming rig, editor menus for generation/baking), the Monorail.unity scene, pre-baked AP3 archives, raw FBX source assets, and the VertexColorUnlit shader. Drop the scene into your project and press Play. The package co-installs the AssetPipeline.Unity and WorldStreaming.Unity adapters; the engine-independent AssetPipeline.*, SpacePartitioning.*, and WorldStreaming.* NuGet packages are consumed at project level first (Option-C). No vendored DLLs, no natives.",
+  "unity": "7000.0",
+  "keywords": [
+    "world-streaming",
+    "asset-pipeline",
+    "monorail",
+    "procedural",
+    "sample",
+    "demo",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.assetpipeline.unity.coreclr": "0.1.0-alpha.1",
+    "com.hereticalsolutions.worldstreaming.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

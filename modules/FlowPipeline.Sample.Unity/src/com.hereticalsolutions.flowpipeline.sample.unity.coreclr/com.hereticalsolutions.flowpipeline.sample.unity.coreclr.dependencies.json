@@ -1,0 +1,20 @@
+{
+  "packageName": "com.hereticalsolutions.flowpipeline.sample.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.FlowPipeline",
+    "HereticalSolutions.FlowPipeline.Interfaces",
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Logging.Unity",
+    "HereticalSolutions.Metadata",
+    "HereticalSolutions.Metadata.Interfaces",
+    "HereticalSolutions.Repositories",
+    "HereticalSolutions.Repositories.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

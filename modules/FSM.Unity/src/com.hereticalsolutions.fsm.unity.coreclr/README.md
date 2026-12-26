@@ -1,30 +1,28 @@
-# com.hereticalsolutions.fsmv2.unity.coreclr
+# com.hereticalsolutions.fsm.unity.coreclr
 
 Unity 7 CoreCLR profile adapter for the Heretical Framework finite state machine
-(FSM) stack — the **complete** `FSMV2.Unity` adapter: the coroutine, scene, and
+(FSM) stack — the **complete** `FSM.Unity` adapter: the coroutine, scene, and
 updateable states **plus** the animation layer (`IAnimationHandler`,
 `IAnimatedState`, `AnimatedTransitionController`).
 
-- Ported from `Assets/Scripts/Framework/FSMV2.Unity/` at source pin
+- Ported from `Assets/Scripts/Framework/FSM.Unity/` at source pin
   `e095e8099479b0028f83e968934f43380af4cd0d`. All six files land **byte-identical**
-  to the pin (namespace `HereticalSolutions.FSM.V2.Unity` preserved as authored);
+  to the pin (namespace `HereticalSolutions.FSM.Unity` preserved as authored);
   the retained `.meta` files keep their pinned Unity-generated GUIDs.
-- Runtime assembly: `Heretical.FSMV2.Unity.CoreCLR`
-  (rootNamespace `HereticalSolutions.FSM.V2.Unity`).
+- Runtime assembly: `Heretical.FSM.Unity.CoreCLR`
+  (rootNamespace `HereticalSolutions.FSM.Unity`).
 - Supported runtime: Unity 7000.0 CoreCLR editor (net10.0 dependency profile). The
   legacy Mono/netstandard profile, when authored, ships separately as
-  `com.hereticalsolutions.fsmv2.unity` and must not be installed together with this one.
+  `com.hereticalsolutions.fsm.unity` and must not be installed together with this one.
 
 ## Relationship to the landed FSM.Unity pilot
 
 `com.hereticalsolutions.fsm.unity.coreclr` (`modules/FSM.Unity/`, landed 2026-12-12)
 was a focused Option-C recipe validation that ported only the three state classes and
 deferred the animation layer, normalising the namespace to `HereticalSolutions.FSM.Unity`.
-This package is the full V2 adapter: it keeps the source generation identity
-(`FSMV2.Unity`, namespace `HereticalSolutions.FSM.V2.Unity`) so the two packages never
-define duplicate type identities, and it lands the animation layer the pilot deferred
+This package is the full FSM adapter: it lands the animation layer the pilot deferred
 (the `HereticalSolutions.FSM` impl + `HereticalSolutions.Logging` closure had landed by
-2026-12-18). Do not install both packages in the same project; the V2 package
+2026-12-18). Do not install both packages in the same project; this package
 supersedes the pilot.
 
 ## Dependencies and provenance (Option-C native-NuGet recipe)
@@ -57,7 +55,7 @@ After the project-level restore, run the consuming project's
 
 ## Scope
 
-The adapter ports the six `FSMV2.Unity` files:
+The adapter ports the six `FSM.Unity` files:
 
 - `IAnimationHandler` — async animation-playback contract over `AsyncExecutionContext`.
 - `IAnimatedState` — `IFSMState` with enter/exit `IAnimationHandler` properties.

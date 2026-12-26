@@ -1,0 +1,14 @@
+{
+  "packageName": "com.hereticalsolutions.splines.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Math",
+    "HereticalSolutions.Splines",
+    "HereticalSolutions.Splines.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.math.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

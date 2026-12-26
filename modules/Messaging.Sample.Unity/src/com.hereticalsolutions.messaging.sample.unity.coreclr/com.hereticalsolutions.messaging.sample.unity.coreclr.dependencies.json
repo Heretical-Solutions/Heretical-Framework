@@ -1,0 +1,25 @@
+{
+  "packageName": "com.hereticalsolutions.messaging.sample.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Delegates",
+    "HereticalSolutions.Delegates.Interfaces",
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Logging.Unity",
+    "HereticalSolutions.Messaging",
+    "HereticalSolutions.Messaging.Interfaces",
+    "HereticalSolutions.Metadata",
+    "HereticalSolutions.Metadata.Interfaces",
+    "HereticalSolutions.ObjectPools",
+    "HereticalSolutions.ObjectPools.Configurable",
+    "HereticalSolutions.ObjectPools.Interfaces",
+    "HereticalSolutions.Repositories",
+    "HereticalSolutions.Repositories.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

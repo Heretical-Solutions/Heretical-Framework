@@ -1,0 +1,9 @@
+{
+  "packageName": "com.hereticalsolutions.networking.filetransfer.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Networking.FileTransfer",
+    "HereticalSolutions.Networking.FileTransfer.Interfaces"
+  ],
+  "upmDependencies": []
+}

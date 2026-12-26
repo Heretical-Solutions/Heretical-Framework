@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+using HereticalSolutions.Entities.Flyweight;
 using HereticalSolutions.Entities.Snapshots;
 using HereticalSolutions.Entities.Universe;
 
@@ -117,6 +118,14 @@ namespace HereticalSolutions.Entities.Multiworld
 	/// - Every participating domain's entity state, composed through the
 	///   domain's per-domain <see cref="WorldSnapshot"/> at the same tick
 	///   (projections included, under the single-manager copy policy).
+	/// - The flyweight registry snapshots and binding declarations: the
+	///   participating intrinsic registries' complete semantic state
+	///   (component catalog, every published record with its pinned content
+	///   hash, and the allocator state) and every resolvable binding's
+	///   exact record reference, binding version, and suppression state.
+	///   Derived caches and operational registry state (live reference
+	///   counts, outstanding leases, table row indices) are outside the
+	///   snapshot contract and are reconstructed at restore.
 	///
 	/// Outside the snapshot contract (documented exclusions, inherited from
 	/// the single-manager contract and the universe design): RNG state,
@@ -181,17 +190,42 @@ namespace HereticalSolutions.Entities.Multiworld
 		public UniverseDomainSnapshot[] Domains;
 
 		/// <summary>
+		/// The captured flyweight registry snapshots (component catalog, every
+		/// published record with its pinned content hash, and the registry
+		/// allocator state), sorted by registry epoch. Empty (never null after
+		/// capture) when no flyweight registry participates. Operational
+		/// registry state (live reference counts, outstanding leases, table row
+		/// indices) is deliberately absent: it is reconstructed at restore.
+		/// </summary>
+		public IntrinsicRegistrySnapshot[] FlyweightRegistries;
+
+		/// <summary>
+		/// The captured flyweight binding declarations per domain, sorted by
+		/// domain id: the exact record references the bindings hold, with
+		/// binding versions and suppression state. The declarations name which
+		/// registry records the snapshot retains and validates; the binding
+		/// components themselves travel with each domain's world snapshot.
+		/// </summary>
+		public IntrinsicDomainBindingSnapshot[] FlyweightBindings;
+
+		/// <summary>
 		/// Structural equality against another snapshot: the complete declared
 		/// state — universe id, canonical records with every membership
 		/// (reference, scope, primary domain, state, and token), the allocator
 		/// and token-counter state, the ownership registry, the projection
 		/// definitions, the attach ledger, the relation edges, the
-		/// bridge-projection source domains, and every domain's world snapshot
+		/// bridge-projection source domains, every domain's world snapshot
 		/// under the supplied component comparer (the single-manager
-		/// structural equality). The tick and schema version are capture
-		/// metadata and are not part of the structural comparison, mirroring
-		/// the single-manager contract. Used by rollback/replay determinism
-		/// checks to compare complete declared state.
+		/// structural equality), and the flyweight sections — registry
+		/// snapshots compare by stable content identity (catalog, record
+		/// definitions/revisions, pinned content hashes, and allocator state)
+		/// and binding declarations by their semantic state (record reference,
+		/// version, and suppression), never by operational bookkeeping such as
+		/// live reference counts or cache generations. The tick and schema
+		/// version are capture metadata and are not part of the structural
+		/// comparison, mirroring the single-manager contract. Used by
+		/// rollback/replay determinism checks to compare complete declared
+		/// state.
 		/// </summary>
 		public bool StateEquals(UniverseSnapshot other, IEqualityComparer<object> componentComparer = null)
 		{
@@ -263,6 +297,9 @@ namespace HereticalSolutions.Entities.Multiworld
 					return false;
 			}
 
+			if (!FlyweightRegistriesEqual(FlyweightRegistries, other.FlyweightRegistries)) return false;
+			if (!FlyweightBindingsEqual(FlyweightBindings, other.FlyweightBindings)) return false;
+
 			return true;
 		}
 
@@ -314,6 +351,173 @@ namespace HereticalSolutions.Entities.Multiworld
 		}
 
 		private static bool RelationsEqual(UniverseRelationEdge[] left, UniverseRelationEdge[] right)
+		{
+			int countA = left?.Length ?? 0;
+			int countB = right?.Length ?? 0;
+			if (countA != countB) return false;
+
+			for (int i = 0; i < countA; i++)
+				if (left[i] != right[i]) return false;
+
+			return true;
+		}
+
+		private static bool FlyweightRegistriesEqual(
+			IntrinsicRegistrySnapshot[] left,
+			IntrinsicRegistrySnapshot[] right)
+		{
+			int countA = left?.Length ?? 0;
+			int countB = right?.Length ?? 0;
+			if (countA != countB) return false;
+
+			for (int i = 0; i < countA; i++)
+			{
+				var a = left[i];
+				var b = right[i];
+
+				if (a == null || b == null)
+				{
+					if (a != b) return false;
+					continue;
+				}
+
+				if (a.SchemaVersion != b.SchemaVersion) return false;
+				if (a.RegistryEpoch != b.RegistryEpoch) return false;
+				if (a.SlotCount != b.SlotCount) return false;
+				if (!UintArrayEqual(a.Generations, b.Generations)) return false;
+				if (!IntArrayEqual(a.FreeSlots, b.FreeSlots)) return false;
+
+				int registrationsA = a.Registrations?.Length ?? 0;
+				int registrationsB = b.Registrations?.Length ?? 0;
+				if (registrationsA != registrationsB) return false;
+
+				for (int j = 0; j < registrationsA; j++)
+				{
+					var registrationA = a.Registrations[j];
+					var registrationB = b.Registrations[j];
+
+					if (registrationA == null || registrationB == null)
+					{
+						if (registrationA != registrationB) return false;
+						continue;
+					}
+
+					if (registrationA.ComponentId != registrationB.ComponentId) return false;
+					if (registrationA.ComponentType != registrationB.ComponentType) return false;
+					if (registrationA.Ordinal != registrationB.Ordinal) return false;
+					if (registrationA.OwningDomain != registrationB.OwningDomain) return false;
+					if (registrationA.HasPayloadPolicy != registrationB.HasPayloadPolicy) return false;
+				}
+
+				// Records compare by stable content identity (slot, generation,
+				// definition, revision, component schema ids, owning domain,
+				// and the pinned content hash); the captured payloads are not
+				// compared object-by-object because the hash pins the content.
+				int recordsA = a.Records?.Length ?? 0;
+				int recordsB = b.Records?.Length ?? 0;
+				if (recordsA != recordsB) return false;
+
+				for (int j = 0; j < recordsA; j++)
+				{
+					var recordA = a.Records[j];
+					var recordB = b.Records[j];
+
+					if (recordA == null || recordB == null)
+					{
+						if (recordA != recordB) return false;
+						continue;
+					}
+
+					if (recordA.Slot != recordB.Slot) return false;
+					if (recordA.Generation != recordB.Generation) return false;
+					if (recordA.DefinitionId != recordB.DefinitionId) return false;
+					if (recordA.Revision != recordB.Revision) return false;
+					if (recordA.OwningDomain != recordB.OwningDomain) return false;
+					if (!UintArrayEqual(recordA.ComponentIds, recordB.ComponentIds)) return false;
+					if (!ByteArrayEqual(recordA.ContentHash, recordB.ContentHash)) return false;
+				}
+			}
+
+			return true;
+		}
+
+		private static bool FlyweightBindingsEqual(
+			IntrinsicDomainBindingSnapshot[] left,
+			IntrinsicDomainBindingSnapshot[] right)
+		{
+			int countA = left?.Length ?? 0;
+			int countB = right?.Length ?? 0;
+			if (countA != countB) return false;
+
+			for (int i = 0; i < countA; i++)
+			{
+				var a = left[i];
+				var b = right[i];
+
+				if (a == null || b == null)
+				{
+					if (a != b) return false;
+					continue;
+				}
+
+				if (a.DomainId != b.DomainId) return false;
+
+				int bindingsA = a.Bindings?.Length ?? 0;
+				int bindingsB = b.Bindings?.Length ?? 0;
+				if (bindingsA != bindingsB) return false;
+
+				for (int j = 0; j < bindingsA; j++)
+				{
+					var bindingA = a.Bindings[j];
+					var bindingB = b.Bindings[j];
+
+					if (bindingA == null || bindingB == null)
+					{
+						if (bindingA != bindingB) return false;
+						continue;
+					}
+
+					if (bindingA.EntityId != bindingB.EntityId) return false;
+					if (bindingA.EntityGeneration != bindingB.EntityGeneration) return false;
+					if (bindingA.EntityWorldId != bindingB.EntityWorldId) return false;
+					if (bindingA.RecordRegistryEpoch != bindingB.RecordRegistryEpoch) return false;
+					if (bindingA.RecordSlot != bindingB.RecordSlot) return false;
+					if (bindingA.RecordGeneration != bindingB.RecordGeneration) return false;
+					if (bindingA.RecordRevision != bindingB.RecordRevision) return false;
+					if (bindingA.Version != bindingB.Version) return false;
+					if (bindingA.SuppressionMask != bindingB.SuppressionMask) return false;
+					if (!IntArrayEqual(bindingA.SuppressionSpill, bindingB.SuppressionSpill)) return false;
+				}
+			}
+
+			return true;
+		}
+
+		private static bool UintArrayEqual(uint[] left, uint[] right)
+		{
+			int countA = left?.Length ?? 0;
+			int countB = right?.Length ?? 0;
+			if (countA != countB) return false;
+
+			for (int i = 0; i < countA; i++)
+				if (left[i] != right[i]) return false;
+
+			return true;
+		}
+
+		private static bool IntArrayEqual(int[] left, int[] right)
+		{
+			int countA = left?.Length ?? 0;
+			int countB = right?.Length ?? 0;
+			if (countA != countB) return false;
+
+			for (int i = 0; i < countA; i++)
+				if (left[i] != right[i]) return false;
+
+			return true;
+		}
+
+		private static bool ByteArrayEqual(byte[] left, byte[] right)
 		{
 			int countA = left?.Length ?? 0;
 			int countB = right?.Length ?? 0;

@@ -1,0 +1,26 @@
+{
+    "name": "Heretical.FlowPipeline.Sample.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Samples.FlowPipeline",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.FlowPipeline.dll",
+        "HereticalSolutions.FlowPipeline.Interfaces.dll",
+        "HereticalSolutions.Repositories.dll",
+        "HereticalSolutions.Repositories.Interfaces.dll",
+        "HereticalSolutions.Metadata.dll",
+        "HereticalSolutions.Metadata.Interfaces.dll",
+        "HereticalSolutions.Logging.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Logging.Unity.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

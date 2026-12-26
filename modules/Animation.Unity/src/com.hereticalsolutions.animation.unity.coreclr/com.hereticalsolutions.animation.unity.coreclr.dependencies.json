@@ -1,0 +1,14 @@
+{
+  "packageName": "com.hereticalsolutions.animation.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Animation",
+    "HereticalSolutions.Animation.Interfaces",
+    "HereticalSolutions.Math"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.math.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

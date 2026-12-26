@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Entities.Flyweight</AssemblyName>
+    <RootNamespace>HereticalSolutions.Entities.Flyweight</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Entities.Flyweight</PackageId>
+    <Description>Domain-scoped typed registry of immutable intrinsic records: generation-safe intrinsic references, stable definition identities with retained revisions, SHA-256 content hashes over canonical component encoding, typed per-component tables with unboxed read-only reads, component registration with deep-freeze/canonicalization policies for reference payloads, lifetime leases with contract-failure detection, and generation-bumping retirement. Engine-independent: no ECS backend, no networking, no Unity dependencies. Depends on HereticalSolutions.Entities.Flyweight.Interfaces, HereticalSolutions.Entities.Interfaces, and HereticalSolutions.Entities.Universe.Interfaces.</Description>
+    <PackageTags>heretical;entities;flyweight;intrinsics;registry;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HereticalSolutions.Entities.Flyweight.Interfaces/HereticalSolutions.Entities.Flyweight.Interfaces.csproj" />
+    <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
+    <ProjectReference Include="../HereticalSolutions.Entities.Universe.Interfaces/HereticalSolutions.Entities.Universe.Interfaces.csproj" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

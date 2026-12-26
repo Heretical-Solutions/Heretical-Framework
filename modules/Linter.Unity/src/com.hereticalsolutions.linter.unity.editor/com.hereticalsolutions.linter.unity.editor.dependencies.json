@@ -1,0 +1,22 @@
+{
+  "packageName": "com.hereticalsolutions.linter.unity.editor",
+  "nugetDependencies": [
+    "HereticalSolutions.Linter",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Logging.Persistence",
+    "HereticalSolutions.Persistence",
+    "HereticalSolutions.Persistence.Interfaces",
+    "HereticalSolutions.Repositories",
+    "HereticalSolutions.Repositories.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.persistence.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

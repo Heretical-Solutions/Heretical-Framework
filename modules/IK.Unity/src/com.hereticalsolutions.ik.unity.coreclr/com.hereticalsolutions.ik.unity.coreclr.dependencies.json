@@ -1,0 +1,15 @@
+{
+  "packageName": "com.hereticalsolutions.ik.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.IK",
+    "HereticalSolutions.IK.Interfaces",
+    "HereticalSolutions.Math",
+    "HereticalSolutions.Synchronization.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.math.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

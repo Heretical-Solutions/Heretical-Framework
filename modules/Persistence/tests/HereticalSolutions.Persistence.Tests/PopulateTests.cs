@@ -11,7 +11,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class PopulateTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Serializable]
 		public class MutableDTO

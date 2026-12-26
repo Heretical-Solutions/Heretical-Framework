@@ -1,0 +1,16 @@
+{
+  "packageName": "com.hereticalsolutions.inputmanagement.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.InputManagement",
+    "HereticalSolutions.InputManagement.Interfaces",
+    "HereticalSolutions.InputManagement.Silk",
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

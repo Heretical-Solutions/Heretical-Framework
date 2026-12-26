@@ -1,19 +1,19 @@
-# com.hereticalsolutions.screenrecordingv2.capture.unity.coreclr
+# com.hereticalsolutions.screenrecording.capture.unity.coreclr
 
 Unity 7 CoreCLR profile adapter for the Heretical Framework screen recording stack — the
-`ScreenRecordingV2.Capture.Unity` sub-adapter: the `AsyncGPUReadback` (asynchronous,
+`ScreenRecording.Capture.Unity` sub-adapter: the `AsyncGPUReadback` (asynchronous,
 non-stalling) `ICaptureSource` video capture source over the shared `RecordingClock` and
 pooled video frames.
 
-- Ported from `Assets/Scripts/Framework/ScreenRecordingV2.Capture.Unity/` at source pin
+- Ported from `Assets/Scripts/Framework/ScreenRecording.Capture.Unity/` at source pin
   `e095e8099479b0028f83e968934f43380af4cd0d`. Both `.cs` files land **byte-identical** to
-  the pin (namespace `HereticalSolutions.ScreenRecording.V2.Capture` preserved as authored);
+  the pin (namespace `HereticalSolutions.ScreenRecording.Capture` preserved as authored);
   the retained `.meta` files keep their pinned Unity-generated GUIDs.
-- Runtime assembly: `Heretical.ScreenRecordingV2.Capture.Unity.CoreCLR`
-  (rootNamespace `HereticalSolutions.ScreenRecording.V2.Capture`).
+- Runtime assembly: `Heretical.ScreenRecording.Capture.Unity.CoreCLR`
+  (rootNamespace `HereticalSolutions.ScreenRecording.Capture`).
 - Supported runtime: Unity 7000.0 CoreCLR editor (net10.0 dependency profile). The legacy
   Mono/netstandard profile, when authored, ships separately as
-  `com.hereticalsolutions.screenrecordingv2.capture.unity` and must not be installed
+  `com.hereticalsolutions.screenrecording.capture.unity` and must not be installed
   together with this one.
 
 ## Dependencies and provenance (Option-C native-NuGet recipe)
@@ -48,7 +48,7 @@ bare references.
 
 ## Scope
 
-The adapter ports the two `ScreenRecordingV2.Capture.Unity` files:
+The adapter ports the two `ScreenRecording.Capture.Unity` files:
 
 - `AsyncGpuReadbackCaptureSource` — captures timestamped `IVideoFrame`s from a Unity
   `Camera` using `AsyncGPUReadback`: renders the frame into a private `RenderTexture`,
@@ -56,17 +56,17 @@ The adapter ports the two `ScreenRecordingV2.Capture.Unity` files:
   the previous readback on the next pump, flips rows (Unity RT origin is bottom-left), and
   pushes pooled frames via `ICaptureSource.FrameReady`. Main-thread pumped
   (`PumpMainThread`); works in EditMode as well as PlayMode.
-- `ScreenRecordingV2CaptureMarker` — the source folder's assembly marker (module name +
+- `ScreenRecordingCaptureMarker` — the source folder's assembly marker (module name +
   stage constants), landed byte-identical as authored.
 
 ## Relationship to the blocked main adapter
 
-`ScreenRecordingV2.Unity` (the main recorder adapter that composes capture + audio +
-encoder) is **blocked**: its encoder dependency (`ScreenRecordingV2.Encoder.FFmpeg`) was
+`ScreenRecording.Unity` (the main recorder adapter that composes capture + audio +
+encoder) is **blocked**: its encoder dependency (`ScreenRecording.Encoder.FFmpeg`) was
 dropped by the owner on 2026-12-18. This capture sub-adapter has no encoder dependency and
 lands independently; the future main adapter will consume it through the
 `HereticalSolutions.ScreenRecording.Interfaces` contracts. The sibling
-`ScreenRecordingV2.Audio.Unity` sub-adapter is a separate batch 10 assignment.
+`ScreenRecording.Audio.Unity` sub-adapter is a separate batch 10 assignment.
 
 ## Tests
 

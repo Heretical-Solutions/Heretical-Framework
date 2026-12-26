@@ -1,0 +1,18 @@
+{
+  "packageName": "com.hereticalsolutions.audio.controlboard.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Audio.ControlBoard",
+    "HereticalSolutions.Audio.ControlBoard.Interfaces",
+    "HereticalSolutions.Audio.Core",
+    "HereticalSolutions.Audio.Drivers.MiniAudio",
+    "HereticalSolutions.Audio.Drivers.Null",
+    "HereticalSolutions.Audio.Drivers.OpenALSoft",
+    "HereticalSolutions.Audio.Drivers.ResonanceAudio.Frozen",
+    "HereticalSolutions.Audio.Drivers.SDL2",
+    "HereticalSolutions.Audio.Drivers.SoLoud",
+    "HereticalSolutions.Audio.Drivers.SteamAudio",
+    "HereticalSolutions.Audio.Interfaces",
+    "HereticalSolutions.Logging.Interfaces"
+  ],
+  "upmDependencies": []
+}

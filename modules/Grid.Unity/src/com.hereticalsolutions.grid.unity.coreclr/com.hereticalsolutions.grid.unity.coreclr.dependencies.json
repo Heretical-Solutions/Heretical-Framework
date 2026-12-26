@@ -1,0 +1,7 @@
+{
+  "packageName": "com.hereticalsolutions.grid.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Grid.Interfaces"
+  ],
+  "upmDependencies": []
+}

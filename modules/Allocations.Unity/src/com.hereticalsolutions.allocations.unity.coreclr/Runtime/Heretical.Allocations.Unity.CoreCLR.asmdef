@@ -1,0 +1,14 @@
+{
+    "name": "Heretical.Allocations.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Allocations.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

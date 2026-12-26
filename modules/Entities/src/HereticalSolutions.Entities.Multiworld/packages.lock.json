@@ -8,6 +8,9 @@
           "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
         }
       },
+      "hereticalsolutions.entities.flyweight.interfaces": {
+        "type": "Project"
+      },
       "hereticalsolutions.entities.interfaces": {
         "type": "Project"
       },

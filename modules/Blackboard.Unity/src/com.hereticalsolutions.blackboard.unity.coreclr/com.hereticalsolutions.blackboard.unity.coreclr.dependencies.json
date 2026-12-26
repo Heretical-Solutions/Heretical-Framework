@@ -1,0 +1,8 @@
+{
+  "packageName": "com.hereticalsolutions.blackboard.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Blackboard",
+    "HereticalSolutions.Blackboard.Interfaces"
+  ],
+  "upmDependencies": []
+}

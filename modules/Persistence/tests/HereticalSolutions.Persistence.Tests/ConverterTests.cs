@@ -14,7 +14,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class ConverterTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Test]
 		public void StringFallback_ConvertsNonString_ToStringMedium()

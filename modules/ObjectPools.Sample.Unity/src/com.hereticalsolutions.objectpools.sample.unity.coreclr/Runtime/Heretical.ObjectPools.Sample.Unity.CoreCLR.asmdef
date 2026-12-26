@@ -1,0 +1,30 @@
+{
+    "name": "Heretical.ObjectPools.Sample.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Samples.ObjectPools",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Allocations.dll",
+        "HereticalSolutions.Allocations.Interfaces.dll",
+        "HereticalSolutions.Repositories.dll",
+        "HereticalSolutions.Repositories.Interfaces.dll",
+        "HereticalSolutions.ObjectPools.dll",
+        "HereticalSolutions.ObjectPools.Interfaces.dll",
+        "HereticalSolutions.ObjectPools.Managed.dll",
+        "HereticalSolutions.ObjectPools.Decorators.Unity.dll",
+        "HereticalSolutions.Metadata.dll",
+        "HereticalSolutions.Metadata.Interfaces.dll",
+        "HereticalSolutions.Logging.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Logging.Unity.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

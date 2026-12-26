@@ -1,0 +1,8 @@
+{
+  "packageName": "com.hereticalsolutions.metadata.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Metadata",
+    "HereticalSolutions.Metadata.Interfaces"
+  ],
+  "upmDependencies": []
+}

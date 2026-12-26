@@ -1,0 +1,12 @@
+{
+  "packageName": "com.hereticalsolutions.particles.sample.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Particles.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.particles.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

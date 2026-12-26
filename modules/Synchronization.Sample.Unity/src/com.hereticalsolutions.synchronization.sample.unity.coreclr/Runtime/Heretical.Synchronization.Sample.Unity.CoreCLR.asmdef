@@ -1,0 +1,28 @@
+{
+    "name": "Heretical.Synchronization.Sample.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Samples.Synchronization",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Synchronization.dll",
+        "HereticalSolutions.Synchronization.Interfaces.dll",
+        "HereticalSolutions.Synchronization.Time.dll",
+        "HereticalSolutions.Synchronization.Time.Timers.dll",
+        "HereticalSolutions.Repositories.dll",
+        "HereticalSolutions.Repositories.Interfaces.dll",
+        "HereticalSolutions.Metadata.dll",
+        "HereticalSolutions.Metadata.Interfaces.dll",
+        "HereticalSolutions.Logging.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Logging.Unity.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,10 @@
+{
+  "packageName": "com.hereticalsolutions.assetpipeline.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.AssetPipeline.Archives",
+    "HereticalSolutions.AssetPipeline.Interfaces",
+    "HereticalSolutions.AssetPipeline.Processing",
+    "HereticalSolutions.AssetPipeline.Runtime"
+  ],
+  "upmDependencies": []
+}

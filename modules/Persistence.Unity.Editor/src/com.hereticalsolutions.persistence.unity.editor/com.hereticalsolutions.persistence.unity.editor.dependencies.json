@@ -1,0 +1,10 @@
+{
+  "packageName": "com.hereticalsolutions.persistence.unity.editor",
+  "nugetDependencies": [
+    "HereticalSolutions.Builders",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Persistence",
+    "HereticalSolutions.Persistence.Interfaces"
+  ],
+  "upmDependencies": []
+}

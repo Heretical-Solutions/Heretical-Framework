@@ -1,0 +1,17 @@
+{
+  "packageName": "com.hereticalsolutions.particles.ui.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Particles.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.particles.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

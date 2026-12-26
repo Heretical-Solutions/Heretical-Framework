@@ -24,7 +24,7 @@ namespace HereticalSolutions.Persistence.Tests
 
 	[TestFixture]
 	public class ProtobufSerializerTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		private ProtobufPersistenceFactory protobufFactory;
 

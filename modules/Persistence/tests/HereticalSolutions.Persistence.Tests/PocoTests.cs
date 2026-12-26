@@ -10,7 +10,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class PocoTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Serializable]
 		public class SimpleDTO

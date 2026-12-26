@@ -1,0 +1,14 @@
+{
+  "packageName": "com.hereticalsolutions.worldstreaming.unity.editor",
+  "nugetDependencies": [
+    "HereticalSolutions.SpacePartitioning.Interfaces",
+    "HereticalSolutions.WorldStreaming",
+    "HereticalSolutions.WorldStreaming.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.worldstreaming.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

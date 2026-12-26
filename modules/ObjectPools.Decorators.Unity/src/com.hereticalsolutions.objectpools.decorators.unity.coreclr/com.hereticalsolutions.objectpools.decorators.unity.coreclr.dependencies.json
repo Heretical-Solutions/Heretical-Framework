@@ -1,0 +1,10 @@
+{
+  "packageName": "com.hereticalsolutions.objectpools.decorators.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Builders",
+    "HereticalSolutions.ObjectPools",
+    "HereticalSolutions.ObjectPools.Decorators",
+    "HereticalSolutions.ObjectPools.Interfaces"
+  ],
+  "upmDependencies": []
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Heretical.Physics.Jolt.Sample.Unity.CoreCLR",
+    "rootNamespace": "Heretical.Jolt.Samples",
+    "references": [
+        "JoltPhysicsSharp",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

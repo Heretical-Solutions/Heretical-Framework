@@ -1,7 +1,11 @@
+using System;
+
 using System.Collections.Generic;
 
 using Arch.Core;
 using Arch.Core.Extensions;
+
+using HereticalSolutions.Entities.Prototypes;
 
 namespace HereticalSolutions.Entities.ArchECS
 {
@@ -10,7 +14,12 @@ namespace HereticalSolutions.Entities.ArchECS
 	/// native-entity hooks — registry, refs, pipeline and teardown come from
 	/// AEntityManager.
 	/// Prototypes: the prototype repository stores IReadOnlyList&lt;object&gt;
-	/// component default values.
+	/// component default values. Value-type defaults are copied into backend
+	/// storage per spawn; class-valued defaults are materialized per spawn
+	/// through a registered deep-copy policy or promoted only when their type
+	/// is explicitly declared shared immutable, and are otherwise rejected
+	/// rather than aliased across spawned entities and the shared prototype
+	/// list.
 	/// </summary>
 	public class ArchECSEntityManager : AEntityManager
 	{
@@ -18,11 +27,14 @@ namespace HereticalSolutions.Entities.ArchECS
 
 		private readonly bool ownsWorld;
 
-		public ArchECSEntityManager(World world = null, int worldId = 0)
+		private readonly PrototypeDefaultPolicies defaultPolicies;
+
+		public ArchECSEntityManager(World world = null, int worldId = 0, PrototypeDefaultPolicies defaultPolicies = null)
 			: base(worldId)
 		{
 			this.world = world ?? World.Create();
 			ownsWorld = world == null;
+			this.defaultPolicies = defaultPolicies;
 		}
 
 		public World World => world;
@@ -89,11 +101,64 @@ namespace HereticalSolutions.Entities.ArchECS
 					return false;
 				}
 
-				world.Add(entity, component);
+				if (!TryResolveSpawnDefault(component, componentType, out var spawnDefault, out reason))
+					return false;
+
+				world.Add(entity, spawnDefault);
 			}
 
 			reason = null;
 			return true;
+		}
+
+		/// <summary>
+		/// Resolve the value added for one prototype default component:
+		/// value-type defaults are copied into backend storage per spawn by the
+		/// backend itself; class-valued defaults are promoted only when their
+		/// type is declared shared immutable, otherwise materialized through the
+		/// registered deep-copy policy; anything else is rejected rather than
+		/// aliased across spawns.
+		/// </summary>
+		private bool TryResolveSpawnDefault(
+			object component,
+			Type componentType,
+			out object spawnDefault,
+			out string reason)
+		{
+			spawnDefault = null;
+
+			if (componentType.IsValueType)
+			{
+				spawnDefault = component;
+				reason = null;
+				return true;
+			}
+
+			if (defaultPolicies != null && defaultPolicies.IsSharedImmutable(componentType))
+			{
+				spawnDefault = component;
+				reason = null;
+				return true;
+			}
+
+			if (defaultPolicies != null && defaultPolicies.TryGetCopier(componentType, out var copier))
+			{
+				var copy = copier.Copy(component);
+
+				if (copy == null || copy.GetType() != componentType)
+				{
+					reason = $"Copier for component {componentType.Name} returned null or a mismatched type";
+					return false;
+				}
+
+				spawnDefault = copy;
+				reason = null;
+				return true;
+			}
+
+			reason =
+				$"Prototype component {componentType.Name} is a class-valued default without a registered deep-copy policy or shared-immutable declaration";
+			return false;
 		}
 
 		protected override bool TryApplyCloneSource(SpawnContext context, out string reason)

@@ -138,8 +138,22 @@
         "dependencies": {
           "Arch": "[2.1.0, 2.1.0]",
           "HereticalSolutions.Entities": "[0.1.0-alpha.1, )",
-          "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )"
+          "HereticalSolutions.Entities.Flyweight.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Prototypes": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Universe.Interfaces": "[0.1.0-alpha.1, )"
         }
+      },
+      "hereticalsolutions.entities.flyweight": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Entities.Flyweight.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Universe.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.entities.flyweight.interfaces": {
+        "type": "Project"
       },
       "hereticalsolutions.entities.interfaces": {
         "type": "Project"
@@ -147,12 +161,20 @@
       "hereticalsolutions.entities.multiworld": {
         "type": "Project",
         "dependencies": {
+          "HereticalSolutions.Entities.Flyweight.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Entities.Snapshots": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Entities.Universe.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Relations": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Relations.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Repositories": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.entities.prototypes": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )",
+          "Newtonsoft.Json": "[13.0.3, 13.0.3]"
         }
       },
       "hereticalsolutions.entities.snapshots": {
@@ -191,6 +213,7 @@
       "hereticalsolutions.networking.liteentitysystem": {
         "type": "Project",
         "dependencies": {
+          "HereticalSolutions.Entities.Flyweight.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Entities.Multiworld": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Entities.Universe.Interfaces": "[0.1.0-alpha.1, )",

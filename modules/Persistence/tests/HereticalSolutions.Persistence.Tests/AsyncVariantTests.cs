@@ -16,7 +16,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class AsyncVariantTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Test]
 		public async Task TypedDictionary_SeqBinary_Async_RoundTrips()

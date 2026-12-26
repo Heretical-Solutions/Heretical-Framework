@@ -17,7 +17,7 @@ namespace HereticalSolutions.Persistence.Tests
 
 	[TestFixture]
 	public class YAMLSerializerTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		private YAMLPersistenceFactory yamlFactory;
 

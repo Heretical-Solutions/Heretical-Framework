@@ -77,8 +77,24 @@
           "HereticalSolutions.ObjectPools.Interfaces": "[0.1.0-alpha.1, )"
         }
       },
+      "hereticalsolutions.entities.flyweight.interfaces": {
+        "type": "Project"
+      },
       "hereticalsolutions.entities.interfaces": {
         "type": "Project"
+      },
+      "hereticalsolutions.entities.prototypes": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )",
+          "Newtonsoft.Json": "[13.0.3, 13.0.3]"
+        }
+      },
+      "hereticalsolutions.entities.universe.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )"
+        }
       },
       "hereticalsolutions.lifetimemanagement.interfaces": {
         "type": "Project"
@@ -119,6 +135,12 @@
           "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Metadata.Interfaces": "[0.1.0-alpha.1, )"
         }
+      },
+      "Newtonsoft.Json": {
+        "type": "CentralTransitive",
+        "requested": "[13.0.3, 13.0.3]",
+        "resolved": "13.0.3",
+        "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
       }
     }
   }

@@ -190,7 +190,7 @@ namespace HereticalSolutions.Networking.LiteEntitySystem.Tests
 			Require(Server.Start(0));
 
 			ServerUniverse = new EntityUniverse(universeId: 1);
-			SimulationWorld = new ArchECSEntityManager();
+			SimulationWorld = new ArchECSEntityManager(defaultPolicies: ProbeDefaultPolicies.Create());
 			Require(ServerUniverse.TryRegisterDomain(SimulationDomainId, SimulationWorld));
 
 			SimulationWorld.Prototypes.TryAddPrototype(
@@ -245,7 +245,7 @@ namespace HereticalSolutions.Networking.LiteEntitySystem.Tests
 			state.Session = new LesClientSession(typesMap, HeaderByte);
 
 			state.Universe = new EntityUniverse(universeId: 2);
-			state.ProjectionWorld = new ArchECSEntityManager();
+			state.ProjectionWorld = new ArchECSEntityManager(defaultPolicies: ProbeDefaultPolicies.Create());
 			Require(state.Universe.TryRegisterDomain(ProjectionDomainId, state.ProjectionWorld));
 
 			state.ProjectionWorld.Prototypes.TryAddPrototype(

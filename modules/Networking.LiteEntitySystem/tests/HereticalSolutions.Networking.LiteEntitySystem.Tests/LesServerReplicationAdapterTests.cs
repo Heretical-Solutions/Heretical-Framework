@@ -28,7 +28,7 @@ namespace HereticalSolutions.Networking.LiteEntitySystem.Tests
 			entityManager = new ServerEntityManager(
 				ProbeTypes.Build(), LesIntegrationFixture.HeaderByte, 60, ServerSendRate.EqualToFPS);
 			universe = new EntityUniverse(universeId: 1);
-			world = new ArchECSEntityManager();
+			world = new ArchECSEntityManager(defaultPolicies: ProbeDefaultPolicies.Create());
 			Assert.That(universe.TryRegisterDomain(LesIntegrationFixture.SimulationDomainId, world));
 			world.Prototypes.TryAddPrototype(
 				new PrototypeRef("probe"),

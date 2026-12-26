@@ -1,0 +1,7 @@
+{
+  "packageName": "com.hereticalsolutions.screenrecording.editor",
+  "nugetDependencies": [
+    "HereticalSolutions.ScreenRecording.Encoder.FFmpeg"
+  ],
+  "upmDependencies": []
+}

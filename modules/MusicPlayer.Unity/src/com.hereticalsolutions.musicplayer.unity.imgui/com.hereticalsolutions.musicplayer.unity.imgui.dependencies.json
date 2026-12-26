@@ -1,0 +1,19 @@
+{
+  "packageName": "com.hereticalsolutions.musicplayer.unity.imgui",
+  "nugetDependencies": [
+    "HereticalSolutions.DearImGui",
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.MusicPlayer"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "packageName": "com.hereticalsolutions.math.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Math"
+  ],
+  "upmDependencies": []
+}

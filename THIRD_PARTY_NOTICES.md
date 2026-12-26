@@ -869,6 +869,14 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
 
 ### SilkNETExtensions.Linux — Silk.NET.Core 2.23.0 (direct) + Silk.NET.SDL 2.23.0
 
+> **Removed 2026-12-25.** This module was removed from the product. The proxy
+> loader was a workaround for Unity's old Mono runtime; Unity 7 CoreCLR uses
+> .NET 10 with proper native library support, and the migrated DearImGui path
+> uses the standard `Sdl.GetApi()` without the proxy loader. The published
+> package `HereticalSolutions.SilkNETExtensions.Linux` 0.1.0-alpha.1 remains
+> on the public feed (immutable). The Silk.NET dependency set below is still
+> consumed by the DearImGui module.
+
 - `HereticalSolutions.SilkNETExtensions.Linux` (landed 2026-12-14, owner-approved
   2026-12-14 batch 5; decision ID assigned at integration) introduces **no new third-party
   package**: it consumes the already-landed Silk.NET dependency set. `Silk.NET.Core` 2.23.0

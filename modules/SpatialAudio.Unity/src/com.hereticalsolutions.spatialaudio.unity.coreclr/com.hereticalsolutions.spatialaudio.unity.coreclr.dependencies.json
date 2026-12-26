@@ -1,0 +1,10 @@
+{
+  "packageName": "com.hereticalsolutions.spatialaudio.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Audio.Core",
+    "HereticalSolutions.Audio.Interfaces",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.SpatialAudio"
+  ],
+  "upmDependencies": []
+}
