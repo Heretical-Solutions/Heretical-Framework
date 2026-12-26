@@ -375,9 +375,19 @@
       "project": "modules/DI/src/HereticalSolutions.DI/HereticalSolutions.DI.csproj"
     },
     {
+      "id": "HereticalSolutions.DI.Autofac",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/DI.Autofac/src/HereticalSolutions.DI.Autofac/HereticalSolutions.DI.Autofac.csproj"
+    },
+    {
       "id": "HereticalSolutions.DI.Interfaces",
       "version": "0.1.0-alpha.1",
       "project": "modules/DI.Interfaces/src/HereticalSolutions.DI.Interfaces/HereticalSolutions.DI.Interfaces.csproj"
+    },
+    {
+      "id": "HereticalSolutions.DI.Microsoft",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/DI.Microsoft/src/HereticalSolutions.DI.Microsoft/HereticalSolutions.DI.Microsoft.csproj"
     },
     {
       "id": "HereticalSolutions.DiligentScript.Bytecode",

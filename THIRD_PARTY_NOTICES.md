@@ -1874,6 +1874,66 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
   and CPM does not floor transitives). See `docs/migration/third-party-ledger.md` and the module
   README.
 
+### DI.Microsoft — Microsoft.Extensions.DependencyInjection 10.0.16
+
+- `HereticalSolutions.DI.Microsoft` (an **authored** module — the Framework's first concrete DI
+  container backend over the landed `HereticalSolutions.DI.Interfaces` contracts) introduces
+  Microsoft.Extensions.DependencyInjection, exact-pinned `[10.0.16]` (exact-only) in the root
+  `Directory.Packages.props`; within the module it is declared **only** in
+  `modules/DI.Microsoft/src/HereticalSolutions.DI.Microsoft` — the smallest project that
+  consumes it. Neither `HereticalSolutions.DI.Interfaces` nor `HereticalSolutions.DI` carries it.
+- MIT (nuspec `<license type="expression">MIT</license>`; the package bundles no license file);
+  the exact upstream text was captured from the `dotnet/dotnet` repository `LICENSE.TXT` at the
+  nuspec-recorded commit `70751fcf866e05a69b085a8d9e233b5da81aef80` ("Copyright (c) .NET
+  Foundation and Contributors"; repository copy LF-normalized per `text=auto`) at
+  `licenses/Microsoft.Extensions.DependencyInjection-10.0.16-LICENSE.txt`.
+- Measured `net10.0` transitive closure from the committed lock:
+  `Microsoft.Extensions.DependencyInjection.Abstractions` 10.0.16 — the same MIT expression and
+  the same .NET Foundation text, covered by the captured license; no other transitive package
+  resolves on `net10.0`.
+- NuGet SHA-256: `microsoft.extensions.dependencyinjection.10.0.16.nupkg`
+  `68bb743999b51a8133e3471ddd26b6f362147b07f523114a37eff5e7b34898f7`;
+  `microsoft.extensions.dependencyinjection.abstractions.10.0.16.nupkg`
+  `21dad509c3aadc685fbc2582c0025cd47b8e8aac3e22298c427b6a88e8713b9a`.
+- Version election: 10.0.16 is the latest stable 10.0.x on nuget.org at landing; the excluded
+  Unity source shadow project `DIV2.MicrosoftDI` was observed at 10.0.3 (same 10.0 line) —
+  reviewed and not elected (this module is authored, not imported).
+- The package conveys only first-party assemblies/XML documentation, the product MIT license,
+  and the module README; the Microsoft.Extensions.DependencyInjection package itself remains a
+  declared dependency, not a conveyed payload.
+
+### DI.Autofac — Autofac 7.1.0
+
+- `HereticalSolutions.DI.Autofac` (an **authored** module — the Framework's Autofac DI
+  container backend over the landed `HereticalSolutions.DI.Interfaces` contracts, promoted
+  from the Engine repository's engine-local Autofac backend) introduces Autofac,
+  exact-pinned `[7.1.0]` (exact-only) in the root `Directory.Packages.props`; within the
+  module it is declared **only** in `modules/DI.Autofac/src/HereticalSolutions.DI.Autofac` —
+  the smallest project that consumes it. Neither `HereticalSolutions.DI.Interfaces` nor
+  `HereticalSolutions.DI` carries it.
+- MIT (nuspec `<license type="expression">MIT</license>`; the package bundles no license
+  file); the exact upstream text was captured from the `autofac/Autofac` repository `LICENSE`
+  at the nuspec-recorded tag `v7.1.0` / commit
+  `331a693bfe6f4b344dca81890634f0a6945d6ba7` ("Copyright © 2014 Autofac Project"; repository
+  copy LF-normalized per `text=auto`) at
+  `licenses/Autofac-7.1.0-LICENSE.txt`.
+- Measured `net10.0` transitive closure from the committed lock: **empty** — Autofac 7.1.0
+  declares `System.Diagnostics.DiagnosticSource` 4.7.1 for its `net6.0`/`net7.0`/
+  `netstandard2.1` asset groups, but that package is in-box on `net10.0` and is filtered out
+  of the restore graph (the same in-box-filtering precedent as NVorbis); no other transitive
+  package resolves on `net10.0`.
+- NuGet SHA-256: `autofac.7.1.0.nupkg`
+  `f54268360ffa015d08db189e31ebf29707cfbbc034a9ca4858f259160cd3eb00`.
+- Version election: 7.1.0 is the version the Engine currently pins and locks, so integrating
+  this module keeps the Engine's resolved Autofac version unchanged; the excluded Unity source
+  shadow project `DIV2.Autofac` was observed at 9.1.0 via NuGetForUnity, and 9.1.0 is
+  published on nuget.org — bumping this module to 9.1.0 is a follow-up election (it would
+  move the Engine to a new Autofac major version at integration), reviewed and not taken here
+  (this module is authored, not imported).
+- The package conveys only first-party assemblies/XML documentation, the product MIT license,
+  and the module README; the Autofac package itself remains a declared dependency, not a
+  conveyed payload.
+
 ## Runtime tracked native binaries
 
 ### Audio.Drivers.MiniAudio — miniaudio 0.11.25 (tracked `libminiaudio.so`, linux-x64)
