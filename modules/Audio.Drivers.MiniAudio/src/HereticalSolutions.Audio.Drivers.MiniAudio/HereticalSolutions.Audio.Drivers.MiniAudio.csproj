@@ -20,6 +20,7 @@
     <ProjectReference Include="../../../Audio.Core/src/HereticalSolutions.Audio.Core/HereticalSolutions.Audio.Core.csproj" />
     <ProjectReference Include="../../../Audio.Interfaces/src/HereticalSolutions.Audio.Interfaces/HereticalSolutions.Audio.Interfaces.csproj" />
     <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+    <InternalsVisibleTo Include="HereticalSolutions.SpatialAudio.MiniAudio" />
   </ItemGroup>
 
   <ItemGroup>

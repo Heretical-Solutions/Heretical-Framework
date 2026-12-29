@@ -11,7 +11,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class MediumTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Test]
 		public void MemoryStream_Buffer_LengthEqualsWrittenLength()

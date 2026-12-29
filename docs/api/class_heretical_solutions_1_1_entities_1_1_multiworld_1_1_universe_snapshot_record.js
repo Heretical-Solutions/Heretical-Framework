@@ -6,6 +6,8 @@ var class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_
     [ "CanonicalGenerations", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#a8285435eae120ef4956f800279b53b81", null ],
     [ "ComponentOwnerships", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#a0d290623a3415d4a2493a7707dacd002", null ],
     [ "Domains", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#a9d20e04080a5efafe0e301d0bb4f054f", null ],
+    [ "FlyweightBindings", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#adf1217fa0e22f5f59dcc6c02eda63f25", null ],
+    [ "FlyweightRegistries", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#a7b7b2e2cba131446407b8ca691d9fbe3", null ],
     [ "NextCanonicalId", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#a862bcbf0235241869c920282637c9297", null ],
     [ "NextMembershipToken", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#ad2028d12ef3593ad9f316658ee4d6744", null ],
     [ "ProjectedComponents", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#acb90ef0950b2c08dd25b9503b4de55ee", null ],

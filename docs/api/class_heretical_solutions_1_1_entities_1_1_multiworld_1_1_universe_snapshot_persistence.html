@@ -138,12 +138,12 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Versioned persistence for universe snapshots: serializes a captured complete declared universe state into a self-contained versioned payload and restores a payload through the settled restore transaction. </p>
-<p>The persisted format is a versioned DTO envelope (UniverseSnapshotRecord) — not the raw in-memory record: component types are carried as names resolved by the consumer-supplied resolver at load, and component values are carried as the serialized captured values produced under the domains' declared copy policies. </p>
+<p>The persisted format is a versioned DTO envelope (UniverseSnapshotRecord) — not the raw in-memory record: component types are carried as names resolved by the consumer-supplied resolver at load, and component values are carried as the serialized captured values produced under the domains' declared copy policies. The flyweight registry payloads ride as a versioned encoded string decoded at load through the target registry's own component registrations; a registry section whose registry is not attached, or whose payloads do not decode, rejects the record before any write. </p>
 <p>Serialization boundary: </p><ul>
 <li>
 Save captures through the store's capture barrier — the universe must be quiescent (no pending structural command, despawn in progress, in-flight deferred attach/detach, or in-flight scheduled work) — and serializes the captured snapshot. Persistence does not bypass the barrier.  </li>
 <li>
-Load validates the envelope (schema version, universe id, structural integrity — every declared collection must be present —, component-type resolution), the complete restore plan, and that the captured domains cover every domain registered on the universe before any ring write, retains the record and its per-domain world snapshots under the same retention rules as a capture, then applies the captured state and reconciles every domain through the settled restore transaction — one reconcile engine and one copy-policy path.  </li>
+Load validates the envelope (schema version, universe id, structural integrity — every declared collection must be present —, component-type resolution, and the flyweight sections: every registry section must pair with an attached registry source whose payloads decode through its component registrations), the complete restore plan, and that the captured domains cover every domain registered on the universe before any ring write, retains the record and its per-domain world snapshots under the same retention rules as a capture, then applies the captured state and reconciles every domain through the settled restore transaction — one reconcile engine and one copy-policy path.  </li>
 <li>
 The target universe must be configured to match the captured record: the same universe id, its domains registered with the captured world identities, and the captured component-ownership registrations, projected-component definitions, and bridge-projection registrations present (the settled restore-plan validation).  </li>
 </ul>
@@ -151,7 +151,7 @@ The target universe must be configured to match the captured record: the same un
 <p>Reference-type values are persisted as serialized captured values: a translator-isolated value round-trips as an isolated copy, and a shareable value round-trips as a new instance carrying the captured value — the in-memory aliasing promise does not extend across a persistence boundary. </p>
 <p>Single-threaded contract: drive save and load from one thread, like the universe and the snapshot store. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00386">386</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00571">571</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a90181478fc5940f32d6ee2974d8e19c2" name="a90181478fc5940f32d6ee2974d8e19c2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a90181478fc5940f32d6ee2974d8e19c2">&#9670;&#160;</a></span>UniverseSnapshotPersistence()</h2>
@@ -202,7 +202,7 @@ The target universe must be configured to match the captured record: the same un
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00408">408</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00594">594</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -250,7 +250,7 @@ The target universe must be configured to match the captured record: the same un
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00491">491</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00677">677</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -295,7 +295,7 @@ The target universe must be configured to match the captured record: the same un
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00438">438</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00624">624</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>

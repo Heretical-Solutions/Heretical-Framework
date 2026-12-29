@@ -1,0 +1,22 @@
+{
+  "name": "com.hereticalsolutions.physics.bepu.sample.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "Heretical Solutions Physics Bepu Unity Sample (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR sample package for the Heretical Framework Bepu physics stack: BepuScene, a demonstration scene showcasing the BepuPhysics2 wrapper with rigid bodies, joints, character controller, and test shooter. The package includes the complete Bepu runtime adapter (BepuBody, BepuWorld, joints, queries, sensor reporter, character controller, test helpers) and a sample scene. Drop the scene into your project and press Play. The package co-installs the BepuPhysics NuGet dependency (Apache 2.0) projected at build time; no vendored DLLs, no natives.",
+  "unity": "7000.0",
+  "keywords": [
+    "physics",
+    "bepu",
+    "bepuphysics",
+    "rigidbody",
+    "joint",
+    "character",
+    "sample",
+    "demo",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {}
+}

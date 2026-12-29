@@ -280,6 +280,16 @@
       "project": "modules/Builders/src/HereticalSolutions.Builders/HereticalSolutions.Builders.csproj"
     },
     {
+      "id": "HereticalSolutions.CharacterAnimation",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/CharacterAnimation/src/HereticalSolutions.CharacterAnimation/HereticalSolutions.CharacterAnimation.csproj"
+    },
+    {
+      "id": "HereticalSolutions.CharacterAnimation.Interfaces",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/CharacterAnimation.Interfaces/src/HereticalSolutions.CharacterAnimation.Interfaces/HereticalSolutions.CharacterAnimation.Interfaces.csproj"
+    },
+    {
       "id": "HereticalSolutions.Codegen",
       "version": "0.1.0-alpha.1",
       "project": "modules/Codegen/src/HereticalSolutions.Codegen/HereticalSolutions.Codegen.csproj"
@@ -375,9 +385,19 @@
       "project": "modules/DI/src/HereticalSolutions.DI/HereticalSolutions.DI.csproj"
     },
     {
+      "id": "HereticalSolutions.DI.Autofac",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/DI.Autofac/src/HereticalSolutions.DI.Autofac/HereticalSolutions.DI.Autofac.csproj"
+    },
+    {
       "id": "HereticalSolutions.DI.Interfaces",
       "version": "0.1.0-alpha.1",
       "project": "modules/DI.Interfaces/src/HereticalSolutions.DI.Interfaces/HereticalSolutions.DI.Interfaces.csproj"
+    },
+    {
+      "id": "HereticalSolutions.DI.Microsoft",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/DI.Microsoft/src/HereticalSolutions.DI.Microsoft/HereticalSolutions.DI.Microsoft.csproj"
     },
     {
       "id": "HereticalSolutions.DiligentScript.Bytecode",
@@ -415,6 +435,26 @@
       "project": "modules/Entities.Events/src/HereticalSolutions.Entities.Events/HereticalSolutions.Entities.Events.csproj"
     },
     {
+      "id": "HereticalSolutions.Entities.Flyweight",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Entities/src/HereticalSolutions.Entities.Flyweight/HereticalSolutions.Entities.Flyweight.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Entities.Flyweight.Interfaces",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Entities/src/HereticalSolutions.Entities.Flyweight.Interfaces/HereticalSolutions.Entities.Flyweight.Interfaces.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Entities.Hierarchy",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Entities.Hierarchy/src/HereticalSolutions.Entities.Hierarchy/HereticalSolutions.Entities.Hierarchy.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Entities.Hierarchy.Interfaces",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Entities.Hierarchy.Interfaces/src/HereticalSolutions.Entities.Hierarchy.Interfaces/HereticalSolutions.Entities.Hierarchy.Interfaces.csproj"
+    },
+    {
       "id": "HereticalSolutions.Entities.Interfaces",
       "version": "0.1.0-alpha.1",
       "project": "modules/Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj"
@@ -438,6 +478,21 @@
       "id": "HereticalSolutions.Entities.Systems",
       "version": "0.1.0-alpha.1",
       "project": "modules/Entities.Systems/src/HereticalSolutions.Entities.Systems/HereticalSolutions.Entities.Systems.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Entities.Transform",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Entities.Transform/src/HereticalSolutions.Entities.Transform/HereticalSolutions.Entities.Transform.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Entities.Transform.ArchECS",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Entities.Transform.ArchECS/src/HereticalSolutions.Entities.Transform.ArchECS/HereticalSolutions.Entities.Transform.ArchECS.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Entities.Transform.Interfaces",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Entities.Transform.Interfaces/src/HereticalSolutions.Entities.Transform.Interfaces/HereticalSolutions.Entities.Transform.Interfaces.csproj"
     },
     {
       "id": "HereticalSolutions.Entities.Universe.Interfaces",
@@ -518,6 +573,16 @@
       "id": "HereticalSolutions.Grid.Interfaces",
       "version": "0.1.0-alpha.1",
       "project": "modules/Grid.Interfaces/src/HereticalSolutions.Grid.Interfaces/HereticalSolutions.Grid.Interfaces.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Handles",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Handles/src/HereticalSolutions.Handles/HereticalSolutions.Handles.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Handles.Interfaces",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Handles.Interfaces/src/HereticalSolutions.Handles.Interfaces/HereticalSolutions.Handles.Interfaces.csproj"
     },
     {
       "id": "HereticalSolutions.Hierarchy",
@@ -683,11 +748,6 @@
       "id": "HereticalSolutions.MVVM.Interfaces",
       "version": "0.1.0-alpha.1",
       "project": "modules/MVVM.Interfaces/src/HereticalSolutions.MVVM.Interfaces/HereticalSolutions.MVVM.Interfaces.csproj"
-    },
-    {
-      "id": "HereticalSolutions.Native.Linux",
-      "version": "0.1.0-alpha.1",
-      "project": "modules/Native.Linux/src/HereticalSolutions.Native.Linux/HereticalSolutions.Native.Linux.csproj"
     },
     {
       "id": "HereticalSolutions.Navmesh",
@@ -858,6 +918,11 @@
       "id": "HereticalSolutions.Physics.Bepu.Interfaces",
       "version": "0.1.0-alpha.1",
       "project": "modules/Physics.Bepu.Interfaces/src/HereticalSolutions.Physics.Bepu.Interfaces/HereticalSolutions.Physics.Bepu.Interfaces.csproj"
+    },
+    {
+      "id": "HereticalSolutions.Physics.Jolt",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/Physics.Jolt/src/HereticalSolutions.Physics.Jolt/HereticalSolutions.Physics.Jolt.csproj"
     },
     {
       "id": "HereticalSolutions.Physics.Jolt.Interfaces",
@@ -1045,11 +1110,6 @@
       "project": "modules/ScreenRecording.Interfaces/src/HereticalSolutions.ScreenRecording.Interfaces/HereticalSolutions.ScreenRecording.Interfaces.csproj"
     },
     {
-      "id": "HereticalSolutions.SilkNETExtensions.Linux",
-      "version": "0.1.0-alpha.1",
-      "project": "modules/SilkNETExtensions.Linux/src/HereticalSolutions.SilkNETExtensions.Linux/HereticalSolutions.SilkNETExtensions.Linux.csproj"
-    },
-    {
       "id": "HereticalSolutions.SpacePartitioning",
       "version": "0.1.0-alpha.1",
       "project": "modules/SpacePartitioning/src/HereticalSolutions.SpacePartitioning/HereticalSolutions.SpacePartitioning.csproj"
@@ -1063,6 +1123,11 @@
       "id": "HereticalSolutions.SpatialAudio",
       "version": "0.1.0-alpha.1",
       "project": "modules/SpatialAudio/src/HereticalSolutions.SpatialAudio/HereticalSolutions.SpatialAudio.csproj"
+    },
+    {
+      "id": "HereticalSolutions.SpatialAudio.MiniAudio",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/SpatialAudio.MiniAudio/src/HereticalSolutions.SpatialAudio.MiniAudio/HereticalSolutions.SpatialAudio.MiniAudio.csproj"
     },
     {
       "id": "HereticalSolutions.Splines",
@@ -1138,6 +1203,16 @@
       "id": "HereticalSolutions.TextEnrichers.Interfaces",
       "version": "0.1.0-alpha.1",
       "project": "modules/TextEnrichers.Interfaces/src/HereticalSolutions.TextEnrichers.Interfaces/HereticalSolutions.TextEnrichers.Interfaces.csproj"
+    },
+    {
+      "id": "HereticalSolutions.TextureGeneration",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/TextureGeneration/src/HereticalSolutions.TextureGeneration/HereticalSolutions.TextureGeneration.csproj"
+    },
+    {
+      "id": "HereticalSolutions.TextureGeneration.Interfaces",
+      "version": "0.1.0-alpha.1",
+      "project": "modules/TextureGeneration.Interfaces/src/HereticalSolutions.TextureGeneration.Interfaces/HereticalSolutions.TextureGeneration.Interfaces.csproj"
     },
     {
       "id": "HereticalSolutions.TypeConversion",

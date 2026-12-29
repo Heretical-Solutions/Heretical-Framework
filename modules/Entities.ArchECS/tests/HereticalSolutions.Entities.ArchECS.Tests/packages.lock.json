@@ -126,10 +126,35 @@
         "dependencies": {
           "Arch": "[2.1.0, 2.1.0]",
           "HereticalSolutions.Entities": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Flyweight.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Prototypes": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Entities.Universe.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.entities.flyweight.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.entities.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Handles.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.entities.prototypes": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )",
+          "Newtonsoft.Json": "[13.0.3, 13.0.3]"
+        }
+      },
+      "hereticalsolutions.entities.universe.interfaces": {
+        "type": "Project",
+        "dependencies": {
           "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )"
         }
       },
-      "hereticalsolutions.entities.interfaces": {
+      "hereticalsolutions.handles.interfaces": {
         "type": "Project"
       },
       "hereticalsolutions.lifetimemanagement.interfaces": {

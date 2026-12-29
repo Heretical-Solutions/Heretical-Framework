@@ -1,0 +1,24 @@
+var namespace_heretical_solutions_1_1_entities_1_1_flyweight =
+[
+    [ "IFlyweightBindingSnapshotSource", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_flyweight_binding_snapshot_source.html", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_flyweight_binding_snapshot_source" ],
+    [ "IFlyweightPayloadPolicy", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_flyweight_payload_policy.html", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_flyweight_payload_policy" ],
+    [ "IFlyweightRegistrySnapshotSource", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_flyweight_registry_snapshot_source.html", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_flyweight_registry_snapshot_source" ],
+    [ "IIntrinsicDynamicCatalogApplier", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_intrinsic_dynamic_catalog_applier.html", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_intrinsic_dynamic_catalog_applier" ],
+    [ "IIntrinsicRegistry", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_intrinsic_registry.html", "interface_heretical_solutions_1_1_entities_1_1_flyweight_1_1_i_intrinsic_registry" ],
+    [ "IntrinsicBindingSnapshot", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_binding_snapshot.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_binding_snapshot" ],
+    [ "IntrinsicCatalog", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_catalog.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_catalog" ],
+    [ "IntrinsicCatalogEntry", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_catalog_entry.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_catalog_entry" ],
+    [ "IntrinsicCatalogUpdate", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_catalog_update.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_catalog_update" ],
+    [ "IntrinsicComponentEntry", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_component_entry.html", null ],
+    [ "IntrinsicComponentRegistrationSnapshot", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_component_registration_snapshot.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_component_registration_snapshot" ],
+    [ "IntrinsicDefinitionId", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_definition_id.html", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_definition_id" ],
+    [ "IntrinsicDomainBindingSnapshot", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_domain_binding_snapshot.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_domain_binding_snapshot" ],
+    [ "IntrinsicDynamicCatalogPublisher", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_dynamic_catalog_publisher.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_dynamic_catalog_publisher" ],
+    [ "IntrinsicDynamicCatalogReceiver", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_dynamic_catalog_receiver.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_dynamic_catalog_receiver" ],
+    [ "IntrinsicLease", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_lease.html", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_lease" ],
+    [ "IntrinsicRecordInfo", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_record_info.html", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_record_info" ],
+    [ "IntrinsicRecordSnapshot", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_record_snapshot.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_record_snapshot" ],
+    [ "IntrinsicRef", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_ref.html", "struct_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_ref" ],
+    [ "IntrinsicRegistry", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_registry.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_registry" ],
+    [ "IntrinsicRegistrySnapshot", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_registry_snapshot.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_registry_snapshot" ]
+];

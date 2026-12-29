@@ -1,0 +1,22 @@
+{
+  "packageName": "com.hereticalsolutions.synchronization.sample.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Logging.Unity",
+    "HereticalSolutions.Metadata",
+    "HereticalSolutions.Metadata.Interfaces",
+    "HereticalSolutions.Repositories",
+    "HereticalSolutions.Repositories.Interfaces",
+    "HereticalSolutions.Synchronization",
+    "HereticalSolutions.Synchronization.Interfaces",
+    "HereticalSolutions.Synchronization.Time",
+    "HereticalSolutions.Synchronization.Time.Timers"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

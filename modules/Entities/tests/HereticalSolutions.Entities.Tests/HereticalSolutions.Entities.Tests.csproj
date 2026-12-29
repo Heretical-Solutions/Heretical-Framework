@@ -12,6 +12,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/HereticalSolutions.Entities/HereticalSolutions.Entities.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Entities.Flyweight/HereticalSolutions.Entities.Flyweight.csproj" />
+    <ProjectReference Include="../../src/HereticalSolutions.Entities.Flyweight.Interfaces/HereticalSolutions.Entities.Flyweight.Interfaces.csproj" />
     <ProjectReference Include="../../src/HereticalSolutions.Entities.Multiworld/HereticalSolutions.Entities.Multiworld.csproj" />
     <ProjectReference Include="../../src/HereticalSolutions.Entities.Prototypes/HereticalSolutions.Entities.Prototypes.csproj" />
     <ProjectReference Include="../../src/HereticalSolutions.Entities.Snapshots/HereticalSolutions.Entities.Snapshots.csproj" />

@@ -1,0 +1,16 @@
+{
+  "packageName": "com.hereticalsolutions.quests.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Quests",
+    "HereticalSolutions.Repositories",
+    "HereticalSolutions.Repositories.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

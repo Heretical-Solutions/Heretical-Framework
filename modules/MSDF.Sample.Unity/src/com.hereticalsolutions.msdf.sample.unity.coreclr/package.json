@@ -1,0 +1,20 @@
+{
+  "name": "com.hereticalsolutions.msdf.sample.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "Heretical Solutions MSDF Unity Sample (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR sample package for the Heretical Framework MSDF text stack: MsdfTextDemo, a demonstration scene showcasing world-space MSDF text rendering with a typing demo. The package includes the complete MSDF runtime adapter (MsdfText, MsdfTypingDemo, MsdfFontAsset, MsdfInput, MsdfTextLayout), the MSDF text shader, and a pre-baked Roboto-Regular font asset. Drop the scene into your project and press Play. The package is pure UnityEngine at runtime; no MsdfGenSharp dependency (font atlas baking is an editor-only concern). No vendored DLLs, no natives.",
+  "unity": "7000.0",
+  "keywords": [
+    "msdf",
+    "text",
+    "font",
+    "rendering",
+    "sample",
+    "demo",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {}
+}

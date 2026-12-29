@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.Handles</AssemblyName>
+    <RootNamespace>HereticalSolutions.Handles</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.Handles</PackageId>
+    <Description>Engine-independent resource handles for Heretical Framework: the generation-stamped Handle&lt;T&gt; value type and the slot-recycling HandleRegistry&lt;T&gt; with per-slot generation counters, so stale handles fail resolution instead of aliasing recycled slots.</Description>
+    <PackageTags>heretical;handles;registry;generation-stamped;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Handles.Interfaces/src/HereticalSolutions.Handles.Interfaces/HereticalSolutions.Handles.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+</Project>

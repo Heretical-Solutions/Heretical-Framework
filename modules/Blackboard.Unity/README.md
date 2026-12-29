@@ -1,14 +1,14 @@
-# BlackboardV2.Unity — UPM adapter module (Unity 7 CoreCLR profile)
+# Blackboard.Unity — UPM adapter module (Unity 7 CoreCLR profile)
 
 Port of the Unity-facing BlackboardV2.Unity folder into a Git-installable UPM **source**
 package, in the standard module layout:
 
 ```text
-modules/BlackboardV2.Unity/
+modules/Blackboard.Unity/
 ├── migration.json                 # provenance: source pin, hashes, authored files
 ├── README.md                      # this file
 └── src/
-    └── com.hereticalsolutions.blackboardv2.unity.coreclr/   # the actual UPM package root
+    └── com.hereticalsolutions.blackboard.unity.coreclr/   # the actual UPM package root
         ├── package.json
         ├── LICENSE.md, README.md
         ├── Runtime/               # asmdef + the ported adapter sources (retained GUIDs)

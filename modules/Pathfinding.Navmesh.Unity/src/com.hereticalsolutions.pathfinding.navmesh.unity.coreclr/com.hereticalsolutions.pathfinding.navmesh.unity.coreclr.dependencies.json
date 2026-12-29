@@ -1,0 +1,18 @@
+{
+  "packageName": "com.hereticalsolutions.pathfinding.navmesh.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Navmesh",
+    "HereticalSolutions.Pathfinding.Navmesh.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.navmesh.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

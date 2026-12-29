@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
+using HereticalSolutions.Entities.Flyweight;
 using HereticalSolutions.Entities.Snapshots;
 using HereticalSolutions.Entities.Universe;
 
@@ -27,13 +31,20 @@ namespace HereticalSolutions.Entities.Multiworld
 	/// queued-attach idempotency ledger; the universe relation edges (source
 	/// canonical reference, key, and target canonical reference); and every
 	/// domain's world snapshot (entities, components under the domains'
-	/// declared copy policies, and declared capture exclusions).
+	/// declared copy policies, and declared capture exclusions); and the
+	/// flyweight sections — every participating intrinsic registry's component
+	/// catalog, record identities with pinned content hashes, the versioned
+	/// encoded component-value payloads, and the registry allocator state, plus
+	/// every domain's flyweight binding declarations.
 	/// </para>
 	/// <para>
 	/// Outside the persisted contract — the same exclusions as the snapshot
 	/// contract: RNG state, system-internal state, event queues, network state,
 	/// view bindings, prototype links, stasis membership, and bridge projection
-	/// mappings are NOT persisted.
+	/// mappings are NOT persisted. Operational registry state (live reference
+	/// counts, outstanding leases, table row indices) is NOT persisted either:
+	/// a restore invalidates every pre-restore lease, and bindings plus
+	/// snapshot retention re-acquire their leases afterward.
 	/// </para>
 	/// </summary>
 	public sealed class UniverseSnapshotRecord
@@ -83,6 +94,21 @@ namespace HereticalSolutions.Entities.Multiworld
 
 		/// <summary>Every registered domain's captured world snapshot.</summary>
 		public PersistedUniverseDomain[] Domains;
+
+		/// <summary>
+		/// The flyweight registry snapshots (component catalog, every published
+		/// record's identity and pinned content hash, the versioned encoded
+		/// component-value payloads, and the registry allocator state), sorted
+		/// by registry epoch.
+		/// </summary>
+		public PersistedIntrinsicRegistry[] FlyweightRegistries;
+
+		/// <summary>
+		/// The flyweight binding declarations per domain (exact record
+		/// references, binding versions, and suppression state), sorted by
+		/// domain id.
+		/// </summary>
+		public PersistedIntrinsicDomainBinding[] FlyweightBindings;
 	}
 
 	/// <summary>
@@ -325,6 +351,159 @@ namespace HereticalSolutions.Entities.Multiworld
 	}
 
 	/// <summary>
+	/// One persisted component registration of a flyweight registry snapshot:
+	/// the component schema id, the component type name, the registration
+	/// ordinal, the owning component-ownership domain, and whether a
+	/// deep-freeze/canonicalization payload policy was registered.
+	/// </summary>
+	public struct PersistedIntrinsicComponentRegistration
+	{
+		/// <summary>The component schema id (1-based; 0 is reserved).</summary>
+		public uint ComponentId;
+
+		/// <summary>The component type's full name (or type name when the full
+		/// name is unavailable).</summary>
+		public string ComponentType;
+
+		/// <summary>The registration ordinal at capture time.</summary>
+		public int Ordinal;
+
+		/// <summary>The owning component-ownership domain.</summary>
+		public string OwningDomain;
+
+		/// <summary>Whether a deep-freeze/canonicalization policy was registered.</summary>
+		public bool HasPayloadPolicy;
+	}
+
+	/// <summary>
+	/// One persisted published record of a flyweight registry snapshot: the
+	/// slot and generation of its registry handle, its exact definition identity
+	/// and revision, its component schema ids (sorted ascending), its pinned
+	/// content hash, and its owning component-ownership domain. The component
+	/// values themselves live in the registry's versioned encoded payload
+	/// (opaque to this envelope) and are decoded through the target registry's
+	/// own component registrations at load.
+	/// </summary>
+	public struct PersistedIntrinsicRecord
+	{
+		/// <summary>The registry slot holding the record.</summary>
+		public int Slot;
+
+		/// <summary>The slot's generation at capture time.</summary>
+		public uint Generation;
+
+		/// <summary>The record's intrinsic definition identity value.</summary>
+		public string DefinitionId;
+
+		/// <summary>The record's revision.</summary>
+		public uint Revision;
+
+		/// <summary>The record's component schema ids, sorted ascending.</summary>
+		public uint[] ComponentIds;
+
+		/// <summary>The pinned SHA-256 content hash over the canonical encoding.</summary>
+		public byte[] ContentHash;
+
+		/// <summary>The record's owning component-ownership domain.</summary>
+		public string OwningDomain;
+	}
+
+	/// <summary>
+	/// One persisted flyweight registry snapshot: the flyweight schema version,
+	/// the issuing registry's epoch, the component catalog, every published
+	/// record's identity and pinned content hash, the versioned encoded
+	/// component-value payloads, and the registry allocator state (slot count,
+	/// per-slot generations, and the free-slot stack, top of stack first).
+	/// </summary>
+	public sealed class PersistedIntrinsicRegistry
+	{
+		/// <summary>The flyweight snapshot schema version.</summary>
+		public int SchemaVersion;
+
+		/// <summary>The issuing registry's epoch.</summary>
+		public uint RegistryEpoch;
+
+		/// <summary>The component registrations, sorted by component schema id.</summary>
+		public PersistedIntrinsicComponentRegistration[] Registrations;
+
+		/// <summary>The published records, sorted by slot.</summary>
+		public PersistedIntrinsicRecord[] Records;
+
+		/// <summary>
+		/// The versioned encoded component-value payloads: a JSON array parallel
+		/// to the records, whose entries are JSON string arrays parallel to each
+		/// record's component schema ids, every leaf being the JSON of one
+		/// component value. Decoded through the target registry's own component
+		/// registrations at load.
+		/// </summary>
+		public string EncodedComponentValues;
+
+		/// <summary>The slot count at capture time.</summary>
+		public int SlotCount;
+
+		/// <summary>The generation of every slot ever issued, indexed by slot.</summary>
+		public uint[] Generations;
+
+		/// <summary>The free slots at capture time, top of stack first.</summary>
+		public int[] FreeSlots;
+	}
+
+	/// <summary>
+	/// One persisted flyweight binding declaration: the bound entity's domain
+	/// reference primitives, the exact record reference the binding holds, the
+	/// binding version, and the current suppression state.
+	/// </summary>
+	public struct PersistedIntrinsicBinding
+	{
+		/// <summary>The bound entity's domain reference id.</summary>
+		public long EntityId;
+
+		/// <summary>The bound entity's domain reference generation.</summary>
+		public int EntityGeneration;
+
+		/// <summary>The bound entity's domain reference world id.</summary>
+		public int EntityWorldId;
+
+		/// <summary>The referenced record's registry epoch.</summary>
+		public uint RecordRegistryEpoch;
+
+		/// <summary>The referenced record's registry slot.</summary>
+		public int RecordSlot;
+
+		/// <summary>The referenced record's slot generation.</summary>
+		public uint RecordGeneration;
+
+		/// <summary>The referenced record's revision.</summary>
+		public uint RecordRevision;
+
+		/// <summary>The binding version at capture time.</summary>
+		public uint Version;
+
+		/// <summary>The inline suppression mask.</summary>
+		public ulong SuppressionMask;
+
+		/// <summary>
+		/// The out-of-band suppressed component ordinals, sorted ascending; null
+		/// when empty.
+		/// </summary>
+		public int[] SuppressionSpill;
+	}
+
+	/// <summary>
+	/// One persisted domain's flyweight binding declarations: the domain id and
+	/// every resolvable binding on that domain, sorted by the entity's domain
+	/// reference.
+	/// </summary>
+	public sealed class PersistedIntrinsicDomainBinding
+	{
+		/// <summary>The captured domain id.</summary>
+		public int DomainId;
+
+		/// <summary>The domain's binding declarations.</summary>
+		public PersistedIntrinsicBinding[] Bindings;
+	}
+
+	/// <summary>
 	/// Versioned persistence for universe snapshots: serializes a captured
 	/// complete declared universe state into a self-contained versioned payload
 	/// and restores a payload through the settled restore transaction.
@@ -333,7 +512,11 @@ namespace HereticalSolutions.Entities.Multiworld
 	/// (<see cref="UniverseSnapshotRecord"/>) — not the raw in-memory record:
 	/// component types are carried as names resolved by the consumer-supplied
 	/// resolver at load, and component values are carried as the serialized
-	/// captured values produced under the domains' declared copy policies.
+	/// captured values produced under the domains' declared copy policies. The
+	/// flyweight registry payloads ride as a versioned encoded string decoded at
+	/// load through the target registry's own component registrations; a
+	/// registry section whose registry is not attached, or whose payloads do not
+	/// decode, rejects the record before any write.
 	/// </para>
 	/// <para>
 	/// Serialization boundary:
@@ -348,11 +531,13 @@ namespace HereticalSolutions.Entities.Multiworld
 	/// <item><description>
 	/// <see cref="Load"/> validates the envelope (schema version, universe id,
 	/// structural integrity — every declared collection must be present —,
-	/// component-type resolution), the complete restore plan, and that the
-	/// captured domains cover every domain registered on the universe before
-	/// any ring write, retains the record and its per-domain world snapshots
-	/// under the same retention rules as a capture, then applies the captured
-	/// state and reconciles every domain through the settled restore
+	/// component-type resolution, and the flyweight sections: every registry
+	/// section must pair with an attached registry source whose payloads decode
+	/// through its component registrations), the complete restore plan, and
+	/// that the captured domains cover every domain registered on the universe
+	/// before any ring write, retains the record and its per-domain world
+	/// snapshots under the same retention rules as a capture, then applies the
+	/// captured state and reconciles every domain through the settled restore
 	/// transaction — one reconcile engine and one copy-policy path.
 	/// </description></item>
 	/// <item><description>
@@ -387,7 +572,8 @@ namespace HereticalSolutions.Entities.Multiworld
 	{
 		private static readonly JsonSerializerOptions SerializerOptions = new JsonSerializerOptions
 		{
-			IncludeFields = true
+			IncludeFields = true,
+			Converters = { new ReadonlyFieldStructConverterFactory() }
 		};
 
 		private readonly UniverseSnapshotStore _store;
@@ -558,7 +744,9 @@ namespace HereticalSolutions.Entities.Multiworld
 				: (int[])snapshot.RegisteredBridgeSourceDomains.Clone(),
 			AttachLedger = ToLedgerRecords(snapshot.AttachLedger),
 			Relations = ToRelationRecords(snapshot.Relations),
-			Domains = ToDomainRecords(snapshot.Domains)
+			Domains = ToDomainRecords(snapshot.Domains),
+			FlyweightRegistries = ToFlyweightRegistryRecords(snapshot.FlyweightRegistries),
+			FlyweightBindings = ToFlyweightBindingRecords(snapshot.FlyweightBindings)
 		};
 		}
 
@@ -717,6 +905,136 @@ namespace HereticalSolutions.Entities.Multiworld
 		return records;
 		}
 
+		private static PersistedIntrinsicRegistry[] ToFlyweightRegistryRecords(IntrinsicRegistrySnapshot[] snapshots)
+		{
+		var count = snapshots?.Length ?? 0;
+		var records = new PersistedIntrinsicRegistry[count];
+
+		for (int i = 0; i < count; i++)
+		{
+			var snapshot = snapshots[i];
+
+			if (snapshot == null)
+			{
+				records[i] = null;
+				continue;
+			}
+
+			var registrationCount = snapshot.Registrations?.Length ?? 0;
+			var registrations = new PersistedIntrinsicComponentRegistration[registrationCount];
+
+			for (int j = 0; j < registrationCount; j++)
+			{
+				var registration = snapshot.Registrations[j];
+
+				registrations[j] = registration == null
+					? default
+					: new PersistedIntrinsicComponentRegistration
+					{
+						ComponentId = registration.ComponentId,
+						ComponentType = registration.ComponentType,
+						Ordinal = registration.Ordinal,
+						OwningDomain = registration.OwningDomain,
+						HasPayloadPolicy = registration.HasPayloadPolicy
+					};
+			}
+
+			var persistedRecordCount = snapshot.Records?.Length ?? 0;
+			var persistedRecords = new PersistedIntrinsicRecord[persistedRecordCount];
+
+			for (int j = 0; j < persistedRecordCount; j++)
+			{
+				var record = snapshot.Records[j];
+
+				persistedRecords[j] = record == null
+					? default
+					: new PersistedIntrinsicRecord
+					{
+						Slot = record.Slot,
+						Generation = record.Generation,
+						DefinitionId = record.DefinitionId,
+						Revision = record.Revision,
+						ComponentIds = record.ComponentIds == null
+							? Array.Empty<uint>()
+							: (uint[])record.ComponentIds.Clone(),
+						ContentHash = record.ContentHash == null
+							? Array.Empty<byte>()
+							: (byte[])record.ContentHash.Clone(),
+						OwningDomain = record.OwningDomain
+					};
+			}
+
+			records[i] = new PersistedIntrinsicRegistry
+			{
+				SchemaVersion = snapshot.SchemaVersion,
+				RegistryEpoch = snapshot.RegistryEpoch,
+				Registrations = registrations,
+				Records = persistedRecords,
+				EncodedComponentValues = IntrinsicRegistrySnapshot.EncodeComponentValues(snapshot),
+				SlotCount = snapshot.SlotCount,
+				Generations = snapshot.Generations == null
+					? Array.Empty<uint>()
+					: (uint[])snapshot.Generations.Clone(),
+				FreeSlots = snapshot.FreeSlots == null
+					? Array.Empty<int>()
+					: (int[])snapshot.FreeSlots.Clone()
+			};
+		}
+
+		return records;
+		}
+
+		private static PersistedIntrinsicDomainBinding[] ToFlyweightBindingRecords(IntrinsicDomainBindingSnapshot[] sections)
+		{
+		var count = sections?.Length ?? 0;
+		var records = new PersistedIntrinsicDomainBinding[count];
+
+		for (int i = 0; i < count; i++)
+		{
+			var section = sections[i];
+
+			if (section == null)
+			{
+				records[i] = null;
+				continue;
+			}
+
+			var bindingCount = section.Bindings?.Length ?? 0;
+			var bindings = new PersistedIntrinsicBinding[bindingCount];
+
+			for (int j = 0; j < bindingCount; j++)
+			{
+				var binding = section.Bindings[j];
+
+				bindings[j] = binding == null
+					? default
+					: new PersistedIntrinsicBinding
+					{
+						EntityId = binding.EntityId,
+						EntityGeneration = binding.EntityGeneration,
+						EntityWorldId = binding.EntityWorldId,
+						RecordRegistryEpoch = binding.RecordRegistryEpoch,
+						RecordSlot = binding.RecordSlot,
+						RecordGeneration = binding.RecordGeneration,
+						RecordRevision = binding.RecordRevision,
+						Version = binding.Version,
+						SuppressionMask = binding.SuppressionMask,
+						SuppressionSpill = binding.SuppressionSpill == null
+							? null
+							: (int[])binding.SuppressionSpill.Clone()
+					};
+			}
+
+			records[i] = new PersistedIntrinsicDomainBinding
+			{
+				DomainId = section.DomainId,
+				Bindings = bindings
+			};
+		}
+
+		return records;
+		}
+
 		private static PersistedWorld ToWorldRecord(WorldSnapshot world)
 		{
 		if (world == null)
@@ -798,7 +1116,9 @@ namespace HereticalSolutions.Entities.Multiworld
 			|| record.RegisteredBridgeSourceDomains == null
 			|| record.AttachLedger == null
 			|| record.Relations == null
-			|| record.Domains == null)
+			|| record.Domains == null
+			|| record.FlyweightRegistries == null
+			|| record.FlyweightBindings == null)
 			return null;
 
 		var snapshot = new UniverseSnapshot
@@ -920,7 +1240,149 @@ namespace HereticalSolutions.Entities.Multiworld
 
 		snapshot.Domains = domains;
 
+		var flyweightRegistries = FromFlyweightRegistryRecords(record.FlyweightRegistries);
+		if (flyweightRegistries == null)
+			return null;
+
+		snapshot.FlyweightRegistries = flyweightRegistries;
+
+		var flyweightBindings = FromFlyweightBindingRecords(record.FlyweightBindings);
+		if (flyweightBindings == null)
+			return null;
+
+		snapshot.FlyweightBindings = flyweightBindings;
+
 		return snapshot;
+		}
+
+		private IntrinsicRegistrySnapshot[] FromFlyweightRegistryRecords(PersistedIntrinsicRegistry[] records)
+		{
+		var count = records.Length;
+		var snapshots = new IntrinsicRegistrySnapshot[count];
+
+		for (int i = 0; i < count; i++)
+		{
+			ref var record = ref records[i];
+
+			if (record == null
+				|| record.Registrations == null
+				|| record.Records == null
+				|| record.Generations == null
+				|| record.FreeSlots == null
+				|| record.EncodedComponentValues == null)
+				return null;
+
+			var registrations = new IntrinsicComponentRegistrationSnapshot[record.Registrations.Length];
+
+			for (int j = 0; j < record.Registrations.Length; j++)
+			{
+				ref var persisted = ref record.Registrations[j];
+
+				registrations[j] = new IntrinsicComponentRegistrationSnapshot
+				{
+					ComponentId = persisted.ComponentId,
+					ComponentType = persisted.ComponentType,
+					Ordinal = persisted.Ordinal,
+					OwningDomain = persisted.OwningDomain,
+					HasPayloadPolicy = persisted.HasPayloadPolicy
+				};
+			}
+
+			var persistedRecords = new IntrinsicRecordSnapshot[record.Records.Length];
+
+			for (int j = 0; j < record.Records.Length; j++)
+			{
+				ref var persisted = ref record.Records[j];
+
+				persistedRecords[j] = new IntrinsicRecordSnapshot
+				{
+					Slot = persisted.Slot,
+					Generation = persisted.Generation,
+					DefinitionId = persisted.DefinitionId,
+					Revision = persisted.Revision,
+					ComponentIds = persisted.ComponentIds == null
+						? Array.Empty<uint>()
+						: (uint[])persisted.ComponentIds.Clone(),
+					ComponentValues = null,
+					ContentHash = persisted.ContentHash == null
+						? Array.Empty<byte>()
+						: (byte[])persisted.ContentHash.Clone(),
+					OwningDomain = persisted.OwningDomain
+				};
+			}
+
+			var snapshot = new IntrinsicRegistrySnapshot
+			{
+				SchemaVersion = record.SchemaVersion,
+				RegistryEpoch = record.RegistryEpoch,
+				Registrations = registrations,
+				Records = persistedRecords,
+				SlotCount = record.SlotCount,
+				Generations = (uint[])record.Generations.Clone(),
+				FreeSlots = (int[])record.FreeSlots.Clone()
+			};
+
+			// Decode the versioned payloads through the attached registry that
+			// issued this epoch: a record whose registry is not attached, or
+			// whose payloads do not decode through its component registrations,
+			// is rejected before any write — never substituted or defaulted.
+			var source = _store.FindFlyweightRegistrySource(snapshot.RegistryEpoch);
+
+			if (source == null)
+				return null;
+
+			if (!source.TryDecodeSnapshotRecords(snapshot, record.EncodedComponentValues, out _))
+				return null;
+
+			snapshots[i] = snapshot;
+		}
+
+		return snapshots;
+		}
+
+		private IntrinsicDomainBindingSnapshot[] FromFlyweightBindingRecords(PersistedIntrinsicDomainBinding[] records)
+		{
+		var count = records.Length;
+		var sections = new IntrinsicDomainBindingSnapshot[count];
+
+		for (int i = 0; i < count; i++)
+		{
+			ref var record = ref records[i];
+
+			if (record == null || record.Bindings == null)
+				return null;
+
+			var bindings = new IntrinsicBindingSnapshot[record.Bindings.Length];
+
+			for (int j = 0; j < record.Bindings.Length; j++)
+			{
+				ref var persisted = ref record.Bindings[j];
+
+				bindings[j] = new IntrinsicBindingSnapshot
+				{
+					EntityId = persisted.EntityId,
+					EntityGeneration = persisted.EntityGeneration,
+					EntityWorldId = persisted.EntityWorldId,
+					RecordRegistryEpoch = persisted.RecordRegistryEpoch,
+					RecordSlot = persisted.RecordSlot,
+					RecordGeneration = persisted.RecordGeneration,
+					RecordRevision = persisted.RecordRevision,
+					Version = persisted.Version,
+					SuppressionMask = persisted.SuppressionMask,
+					SuppressionSpill = persisted.SuppressionSpill == null
+						? null
+						: (int[])persisted.SuppressionSpill.Clone()
+				};
+			}
+
+			sections[i] = new IntrinsicDomainBindingSnapshot
+			{
+				DomainId = record.DomainId,
+				Bindings = bindings
+			};
+		}
+
+		return sections;
 		}
 
 		private static CanonicalEntitySnapshot[] FromCanonicalRecords(PersistedCanonicalEntity[] records)
@@ -1047,6 +1509,153 @@ namespace HereticalSolutions.Entities.Multiworld
 			return null;
 
 		return _resolveComponentType(typeName);
+		}
+	}
+
+	/// <summary>
+	/// Factory for the readonly-field struct converter: resolves every value
+	/// type carrying public readonly instance fields to a per-type converter.
+	/// </summary>
+	internal sealed class ReadonlyFieldStructConverterFactory : JsonConverterFactory
+	{
+		public override bool CanConvert(Type typeToConvert)
+		{
+			if (!typeToConvert.IsValueType || typeToConvert.IsPrimitive || typeToConvert.IsEnum)
+				return false;
+
+			foreach (var field in typeToConvert.GetFields(BindingFlags.Instance | BindingFlags.Public))
+			{
+				if (field.IsInitOnly)
+					return true;
+			}
+
+			return false;
+		}
+
+		public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options)
+			=> (JsonConverter)Activator.CreateInstance(
+				typeof(ReadonlyFieldStructConverter<>).MakeGenericType(typeToConvert));
+	}
+
+	/// <summary>
+	/// JSON converter for value types carrying public readonly instance fields:
+	/// the JSON serializer writes those fields but does not write them back on
+	/// deserialization (readonly fields are not settable by the serializer), so
+	/// a persisted value of such a type would otherwise restore as its default.
+	/// The flyweight binding component and the record reference it holds are
+	/// exactly such types, and this converter is what makes a persisted binding
+	/// restore its exact record reference, version, and suppression state. The
+	/// converter reproduces the serializer's public-field payload shape and
+	/// reconstructs values through the type's constructor when the payload fully
+	/// describes it, or through field reflection otherwise. Types without public
+	/// readonly fields are untouched by this converter.
+	/// </summary>
+	internal sealed class ReadonlyFieldStructConverter<T> : JsonConverter<T>
+		where T : struct
+	{
+		public override T Read(
+			ref Utf8JsonReader reader,
+			Type typeToConvert,
+			JsonSerializerOptions options)
+		{
+			var properties = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase);
+
+			while (reader.Read())
+			{
+				if (reader.TokenType == JsonTokenType.EndObject)
+					break;
+
+				if (reader.TokenType != JsonTokenType.PropertyName)
+					continue;
+
+				var name = reader.GetString();
+				reader.Read();
+				properties[name] = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+			}
+
+			var type = typeof(T);
+
+			// Prefer a constructor the payload fully describes: every parameter
+			// matched case-insensitively against a payload property.
+			foreach (var constructor in type.GetConstructors())
+			{
+				var parameters = constructor.GetParameters();
+				var arguments = new object[parameters.Length];
+				var fullyDescribed = true;
+
+				for (int i = 0; i < parameters.Length; i++)
+				{
+					var parameter = parameters[i];
+
+					if (properties.TryGetValue(parameter.Name, out var element))
+					{
+						arguments[i] = DeserializeFieldValue(element, parameter.ParameterType, options);
+					}
+					else
+					{
+						fullyDescribed = false;
+						arguments[i] = parameter.ParameterType.IsValueType
+							? Activator.CreateInstance(parameter.ParameterType)
+							: null;
+					}
+				}
+
+				if (fullyDescribed)
+					return (T)constructor.Invoke(arguments);
+			}
+
+			// Otherwise reconstruct through field reflection: the payload's
+			// matching properties are set on an uninitialized instance.
+			var instance = RuntimeHelpers.GetUninitializedObject(type);
+
+			foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public))
+			{
+				if (properties.TryGetValue(field.Name, out var element))
+					field.SetValue(instance, DeserializeFieldValue(element, field.FieldType, options));
+			}
+
+			return (T)instance;
+		}
+
+		public override void Write(
+			Utf8JsonWriter writer,
+			T value,
+			JsonSerializerOptions options)
+		{
+			writer.WriteStartObject();
+
+			foreach (var field in typeof(T).GetFields(BindingFlags.Instance | BindingFlags.Public))
+			{
+				var fieldValue = field.GetValue(value);
+
+				writer.WritePropertyName(field.Name);
+
+				if (fieldValue == null)
+				{
+					writer.WriteNullValue();
+				}
+				else if (field.FieldType.IsValueType)
+				{
+					JsonSerializer.Serialize(writer, fieldValue, field.FieldType, options);
+				}
+				else
+				{
+					JsonSerializer.Serialize(writer, fieldValue, fieldValue.GetType(), options);
+				}
+			}
+
+			writer.WriteEndObject();
+		}
+
+		private static object DeserializeFieldValue(
+			JsonElement element,
+			Type fieldType,
+			JsonSerializerOptions options)
+		{
+			if (element.ValueKind == JsonValueKind.Null)
+				return fieldType.IsValueType ? Activator.CreateInstance(fieldType) : null;
+
+			return JsonSerializer.Deserialize(element.GetRawText(), fieldType, options);
 		}
 	}
 }

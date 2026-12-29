@@ -8,8 +8,14 @@
           "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
         }
       },
-      "hereticalsolutions.entities.interfaces": {
+      "hereticalsolutions.entities.flyweight.interfaces": {
         "type": "Project"
+      },
+      "hereticalsolutions.entities.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Handles.Interfaces": "[0.1.0-alpha.1, )"
+        }
       },
       "hereticalsolutions.entities.snapshots": {
         "type": "Project",
@@ -22,6 +28,9 @@
         "dependencies": {
           "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )"
         }
+      },
+      "hereticalsolutions.handles.interfaces": {
+        "type": "Project"
       },
       "hereticalsolutions.lifetimemanagement.interfaces": {
         "type": "Project"

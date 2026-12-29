@@ -35,8 +35,11 @@ force speculative interface design without a second consumer).
 - Package version: `0.1.0-alpha.1` (initial pre-release; unpublished)
 - Target frameworks: `net10.0`
 - Runtime dependencies (first-party): `HereticalSolutions.Entities.Interfaces`,
-  `HereticalSolutions.Entities.Universe.Interfaces`, `HereticalSolutions.Entities.Multiworld`
-  `0.1.0-alpha.1` (project references)
+  `HereticalSolutions.Entities.Universe.Interfaces`, `HereticalSolutions.Entities.Multiworld`,
+  and `HereticalSolutions.Entities.Flyweight.Interfaces`
+  `0.1.0-alpha.1` (project references). The flyweight contracts edge carries the
+  backend-neutral static-catalog network-proof surface (the versioned public intrinsic
+  catalog and its definition identity); the catalog contracts stay replication-library-free.
 - Runtime dependencies (third-party): `LiteEntitySystem` `[1.3.0]` (Apache-2.0, exact pin —
   owner-approved dependency election 2026-12-20) and `LiteNetLib` `[2.1.5]` (MIT — the
   landed exact CPM floor; the session composition binds the LiteNetLib API directly, and
@@ -86,7 +89,8 @@ ports, `127.0.0.1`/`::1` binds only) and exercises the server-authoritative slic
 
 ## Prediction and interest management
 
-The prediction and interest slice extends the same suite (64 tests total) over the
+The prediction and interest slice extends the same suite (76 tests total across the
+server-authoritative, prediction/interest, and static-catalog slices) over the
 server-authoritative proof:
 
 - immediate local prediction: an owned pawn flagged for local prediction applies its
@@ -118,6 +122,93 @@ server-authoritative proof:
   a mid-session unsubscribe freezes delivery at the next boundary and a resubscribe resumes
   it with the current gated value; the ungrouped field still delivers to the uninterested
   client (field visibility composes with interest); the owner exemption is preserved.
+
+## Static-catalog network proof
+
+The static-catalog slice extends the same suite over the flyweight track's first network
+stage: a versioned public intrinsic catalog lets a replicated flyweight binding travel as a
+compact catalog reference instead of the full record payload. The server owns the catalog;
+clients verify it and resolve references against it:
+
+- catalog ownership and manifest: `LesFlyweightCatalogServer` owns the versioned public
+  catalog, writes its manifest (schema version, catalog version, manifest hash) into a
+  replicated anchor (`IFlyweightCatalogAnchor` + the unmanaged `CatalogManifestHash`), and
+  resolves the compact alias a bound record replicates as — a record whose definition
+  revision the catalog does not carry fails honestly and is never replicated under a
+  substituted identity;
+- connection verification and resolution: `LesFlyweightCatalogSync` verifies the server
+  manifest against the client's expected catalog (schema version, catalog version, and
+  manifest hash must all match) before any reference resolves, then resolves a replicated
+  alias into the client's exact local record with the pinned content hash verified. While
+  unverified — before the manifest arrives or after any mismatch — no reference resolves;
+  every unknown alias, missing local record, or content-hash mismatch fails honestly with a
+  counted reason, and nothing resolves "latest by name";
+- the catalog is publication-time static: it is built once from the registry's
+  allow-listed public records (default-deny — a non-public record is never cataloged or
+  replicated) and never mutated for a session;
+- sync-group composition: the catalog reference rides the existing replication path; a
+  sync-group-disabled client still receives the ungated reference while the group's own
+  gated field stops (field visibility composes; no whole-entity interest is attempted);
+- measured bandwidth: `FlyweightBandwidthTests` measures the catalog-reference replication
+  over real LES loopback transport against both baselines the design names — the
+  full-default payload path and the existing PrototypeKey compact-key path — counting real
+  wire bytes and packets per phase (initial spawn, steady local-state updates, late-join
+  resync) through a transport observability seam (`LesTransportStatistics`, enabled per
+  session without touching connection approval or the replication path). The measured
+  finding is honest: the catalog reference beats the full-default payload path, but against
+  a well-behaved PrototypeKey baseline — which already replicates a compact key and avoids
+  resending defaults — the catalog reference carries a suppression mask plus a one-time
+  catalog manifest, so it costs more, not less. Its value is shared runtime resolution,
+  versioning, and dynamic content, not a claimed bandwidth saving over the compact-key
+  baseline.
+
+## Dynamic catalog and sparse predicted deviations
+
+The dynamic-catalog and sparse-deviation slices extend the suite over the flyweight track's
+runtime network stage: the catalog grows at runtime instead of being publication-time static,
+and flyweight deviations replicate sparsely over the prediction lifecycle instead of riding
+the full record payload.
+
+- **runtime catalog delivery**: `LesFlyweightDynamicCatalogServer` delivers a catalog update
+  produced by the authoritative backend-neutral publisher through a replicated anchor
+  (`IFlyweightDynamicCatalogAnchor` + the bounded fixed-capacity `FlyweightCatalogUpdateWire`
+  riding the reliable replication stream's raw-byte field synchronization). A delivery whose
+  canonical encoding exceeds the wire capacity is refused honestly with a counted reason; the
+  single-field anchor carrier delivers at most one update per replication tick, so a publisher
+  paces updates accordingly.
+- **honest client application**: `LesFlyweightDynamicCatalogSync` reads the anchor's update,
+  decodes it, and applies it through the backend-neutral catalog applier seam
+  (`IIntrinsicDynamicCatalogApplier`): application is idempotent per delivery sequence, a
+  replayed or stale sequence is ignored, an undecodable payload fails honestly, and an
+  applier refusal — a stale base version, a manifest mismatch, an unknown component schema,
+  a content divergence — propagates with its counted reason and leaves the sequence unapplied
+  so the update can be redelivered. A stale receiver requires the full-catalog resync the
+  server delivers through the same seam.
+- **sparse deviation replication**: `LesFlyweightDeviationPublisher` publishes a bound
+  entity's deviation state through the consumer's declared wire fields — an inherited
+  component sends its overridden state and never the shared intrinsic payload, an overridden
+  component sends its full current override value beside it. `LesFlyweightDeviationApplier`
+  applies the replicated (or locally predicted) state to the projection: an override is set
+  or replaced, a return to the inherited state is an explicit replicated state that reverts
+  (never an omitted value), application is state-based and idempotent, and a full state and
+  incremental changes converge the projection to identical content. An override equal to the
+  intrinsic value is still an override — the replicated state is authoritative, never derived
+  from value comparison.
+- **the prediction boundary**: predicted deviation state rides the prediction lifecycle's
+  rollback-tracked wire fields — a client-local prediction the projection applies before
+  server confirmation; when the server's authoritative state diverges, the rollback window
+  fires and the predicted deviation is discarded, the projection converges to the
+  server-authoritative state through the same idempotent application surface, and the
+  predicted value is never adopted. The client's prediction never authoritatively changes the
+  server state.
+- **measured deviation bandwidth**: `FlyweightDeviationBandwidthTests` measures the sparse
+  predicted-deviation replication against the full-replication baseline over real LES loopback
+  with the prediction lifecycle exercised (predicted entity, rollback, convergence), counting
+  the predicted client's received bytes per phase. The measured finding is honest: the sparse
+  shape beats the full-record baseline per deviation round (1.57x at the measured payload
+  scale — framing overhead dilutes the 4x payload ratio, and the advantage grows with record
+  size), the prediction write itself costs no wire (predicted state is client-local), and the
+  fixed-capacity update carrier sends its whole packing per delivered update.
 
 ## Example
 
@@ -177,3 +268,15 @@ server.Update(); // transport pump
 - Loopback/ephemeral transport only; the session binds explicit loopback addresses and the
   connection key is optional (empty accepts — proof-only posture). The authenticated
   handshake and reconnection protocol remain a separate session-design stage (OPEN-NET-04).
+- The static catalog is publication-time static: it is built once from the registry's
+  allow-listed public records (default-deny) and never mutated for a session. The dynamic
+  catalog service (bounded record publication, catalog-miss request, full-catalog/entry
+  resync) and the wire-level sparse predicted-deviation rollback are later stages, not this
+  surface. Only the binding's inline suppression mask (component ordinals 0–63) replicates
+  on this wire; spilled suppression (ordinals 64 and above) is not replicated and would ride
+  a full-state-correction path. The measured bandwidth steady phase captures LES's
+  real-time-rate-driven delta emission (a steady pump duration is required for deltas to
+  emit), so the arm comparison is driven by the initial-spawn and late-join resync baselines
+  where the payload-versus-catalog-reference difference manifests; against the compact-key
+  PrototypeKey baseline the catalog reference costs more (mask + one-time manifest), reported
+  honestly rather than claimed as a saving.

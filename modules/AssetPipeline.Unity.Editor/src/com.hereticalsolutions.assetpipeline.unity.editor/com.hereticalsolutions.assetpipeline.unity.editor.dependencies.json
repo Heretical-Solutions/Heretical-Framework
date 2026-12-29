@@ -1,0 +1,11 @@
+{
+  "packageName": "com.hereticalsolutions.assetpipeline.unity.editor",
+  "nugetDependencies": [
+    "HereticalSolutions.AssetPipeline.Archives",
+    "HereticalSolutions.AssetPipeline.Baking",
+    "HereticalSolutions.AssetPipeline.Interfaces",
+    "HereticalSolutions.AssetPipeline.Processing",
+    "HereticalSolutions.AssetPipeline.Tracking"
+  ],
+  "upmDependencies": []
+}

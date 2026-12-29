@@ -1,0 +1,7 @@
+{
+  "packageName": "com.hereticalsolutions.profiling.deepprofiling.weaver.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Profiling.DeepProfiling.Weaving"
+  ],
+  "upmDependencies": []
+}

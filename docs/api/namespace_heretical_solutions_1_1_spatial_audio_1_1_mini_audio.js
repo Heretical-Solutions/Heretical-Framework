@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_spatial_audio_1_1_mini_audio =
+[
+    [ "SpatialAudioMiniAudioDriver", "class_heretical_solutions_1_1_spatial_audio_1_1_mini_audio_1_1_spatial_audio_mini_audio_driver.html", "class_heretical_solutions_1_1_spatial_audio_1_1_mini_audio_1_1_spatial_audio_mini_audio_driver" ]
+];

@@ -1,14 +1,14 @@
-# FSMV2.Unity — UPM adapter module (Unity 7 CoreCLR profile)
+# FSM.Unity — UPM adapter module (Unity 7 CoreCLR profile)
 
 Port of the complete `FSMV2.Unity` state-machine adapter (states **plus** the animation
 layer) into a Git-installable UPM **source** package, in the standard module layout:
 
 ```text
-modules/FSMV2.Unity/
+modules/FSM.Unity/
 ├── migration.json                 # provenance: source pin, hashes, authored files
 ├── README.md                      # this file
 └── src/
-    └── com.hereticalsolutions.fsmv2.unity.coreclr/   # the actual UPM package root
+    └── com.hereticalsolutions.fsm.unity.coreclr/   # the actual UPM package root
         ├── package.json
         ├── LICENSE.md, README.md
         ├── Runtime.meta

@@ -1,0 +1,14 @@
+{
+  "packageName": "com.hereticalsolutions.dearimgui.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.DearImGui",
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

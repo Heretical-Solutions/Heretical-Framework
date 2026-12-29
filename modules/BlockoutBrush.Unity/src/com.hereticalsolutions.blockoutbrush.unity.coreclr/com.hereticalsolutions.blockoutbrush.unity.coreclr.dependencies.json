@@ -1,0 +1,15 @@
+{
+  "packageName": "com.hereticalsolutions.blockoutbrush.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.BlockoutBrush",
+    "HereticalSolutions.BlockoutBrush.IO",
+    "HereticalSolutions.BlockoutBrush.Interfaces",
+    "HereticalSolutions.MeshGeneration.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.meshgeneration.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

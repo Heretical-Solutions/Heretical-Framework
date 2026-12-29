@@ -1,0 +1,28 @@
+{
+  "packageName": "com.hereticalsolutions.animationretargeting.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Animation",
+    "HereticalSolutions.Animation.Interfaces",
+    "HereticalSolutions.AnimationRetargeting",
+    "HereticalSolutions.AnimationRetargeting.ImGui",
+    "HereticalSolutions.AnimationRetargeting.Interfaces",
+    "HereticalSolutions.IK",
+    "HereticalSolutions.IK.DI",
+    "HereticalSolutions.IK.Interfaces",
+    "HereticalSolutions.Math"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.animation.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.math.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

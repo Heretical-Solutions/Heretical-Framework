@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.SpatialAudio.MiniAudio</AssemblyName>
+    <RootNamespace>HereticalSolutions.SpatialAudio.MiniAudio</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.SpatialAudio.MiniAudio</PackageId>
+    <Description>Non-Unity miniaudio spatial audio backend for Heretical Framework: the engine-independent spatial audio backend counterpart of the Unity spatial audio adapter. Registers the MiniAudio backend driver through the Framework DriverCatalog, exposes 3D sources (position, velocity, min/max distance, rolloff, cone), engine-listener pose routing (position, direction, up, velocity, speed of sound), and OpenAL-equivalent spatialization (inverse/linear/exponential attenuation and stereo panning) over the existing Audio.Drivers.MiniAudio native binding. The miniaudio native library is the tracked binary under lib/miniaudio (not carried in the package); the driver reports not-initialized when the native library is not loadable, and Initialize falls back to the miniaudio null backend for headless hosts.</Description>
+    <PackageTags>heretical;spatial-audio;miniaudio;audio;3d-audio;backend</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Audio.Interfaces/src/HereticalSolutions.Audio.Interfaces/HereticalSolutions.Audio.Interfaces.csproj" />
+    <ProjectReference Include="../../../Audio.Core/src/HereticalSolutions.Audio.Core/HereticalSolutions.Audio.Core.csproj" />
+    <ProjectReference Include="../../../SpatialAudio/src/HereticalSolutions.SpatialAudio/HereticalSolutions.SpatialAudio.csproj" />
+    <ProjectReference Include="../../../Audio.Drivers.MiniAudio/src/HereticalSolutions.Audio.Drivers.MiniAudio/HereticalSolutions.Audio.Drivers.MiniAudio.csproj" />
+    <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

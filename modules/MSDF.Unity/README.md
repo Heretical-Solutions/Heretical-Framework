@@ -1,14 +1,14 @@
-# MSDFV2.Unity — UPM adapter module (Unity 7 CoreCLR profile)
+# MSDF.Unity — UPM adapter module (Unity 7 CoreCLR profile)
 
 Port of the `MSDFV2.Unity` text-rendering adapter into a Git-installable UPM **source**
 package, in the standard module layout:
 
 ```text
-modules/MSDFV2.Unity/
+modules/MSDF.Unity/
 ├── migration.json                 # provenance: source pin, hashes, authored files
 ├── README.md                      # this file
 └── src/
-    └── com.hereticalsolutions.msdfv2.unity.coreclr/   # the actual UPM package root
+    └── com.hereticalsolutions.msdf.unity.coreclr/   # the actual UPM package root
         ├── package.json
         ├── LICENSE.md, README.md
         ├── Runtime.meta

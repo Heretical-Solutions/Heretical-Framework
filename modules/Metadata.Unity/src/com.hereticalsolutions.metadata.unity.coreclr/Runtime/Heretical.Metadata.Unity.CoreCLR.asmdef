@@ -1,0 +1,17 @@
+{
+    "name": "Heretical.Metadata.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Metadata.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Metadata.Interfaces.dll",
+        "HereticalSolutions.Metadata.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

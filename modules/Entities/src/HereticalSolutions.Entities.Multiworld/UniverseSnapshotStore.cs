@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+using HereticalSolutions.Entities.Flyweight;
 using HereticalSolutions.Entities.Snapshots;
 
 namespace HereticalSolutions.Entities.Multiworld
@@ -64,6 +65,21 @@ namespace HereticalSolutions.Entities.Multiworld
 	/// the single-manager copy policy then applies unchanged at universe
 	/// capture and restore.
 	///
+	/// Flyweight participation: attach intrinsic registries through
+	/// <see cref="AttachFlyweightRegistry"/> and binding surfaces through
+	/// <see cref="AttachFlyweightBindingSource"/>. Capture snapshots every
+	/// attached registry's complete semantic state and holds retention leases
+	/// on the snapshot's declared records until that snapshot is overwritten,
+	/// evicted, pruned, or cleared. Restore validates every declared registry
+	/// section (schema, catalog compatibility, pinned content hashes, allocator
+	/// sanity) and every binding declaration before any write, rebuilds each
+	/// registry exactly before applying the canonical state, and after the
+	/// domain reconcile rebuilds the binding surfaces' retention leases and
+	/// re-acquires snapshot retention for every retained tick. Operational
+	/// registry state (live reference counts, outstanding leases, table row
+	/// indices) is never serialized; a restore invalidates every pre-restore
+	/// lease.
+	///
 	/// Single-threaded contract: the universe is not thread-safe; drive
 	/// capture, restore, and replay from one thread.
 	/// </summary>
@@ -82,6 +98,12 @@ namespace HereticalSolutions.Entities.Multiworld
 		private readonly Queue<uint> _evictionOrder = new Queue<uint>();
 		private readonly Dictionary<int, SnapshotRingBuffer> _domainRings = new Dictionary<int, SnapshotRingBuffer>();
 		private readonly List<uint> _pruneScratch = new List<uint>();
+		private readonly List<IFlyweightRegistrySnapshotSource> _flyweightRegistrySources =
+			new List<IFlyweightRegistrySnapshotSource>();
+		private readonly List<(int DomainId, IFlyweightBindingSnapshotSource Source)> _flyweightBindingSources =
+			new List<(int DomainId, IFlyweightBindingSnapshotSource Source)>();
+		private readonly Dictionary<uint, IntrinsicLease[]> _flyweightRetention =
+			new Dictionary<uint, IntrinsicLease[]>();
 
 		public UniverseSnapshotStore(EntityUniverse universe, int capacity = 64)
 		{
@@ -132,6 +154,68 @@ namespace HereticalSolutions.Entities.Multiworld
 		}
 
 		/// <summary>
+		/// Attaches an intrinsic registry as a flyweight snapshot participant:
+		/// every capture snapshots the registry's complete semantic state
+		/// (component catalog, every published record with its pinned content
+		/// hash, and the allocator state), holds retention leases on the
+		/// snapshot's declared records until that snapshot is overwritten,
+		/// evicted, pruned, or cleared, and every restore validates and rebuilds
+		/// the registry before any universe write. A snapshot restores into the
+		/// registry instance that captured it (the registry epoch check), so a
+		/// registry snapshot loaded against a different registry instance fails
+		/// honestly before any write. Attaching the same source twice is a
+		/// programmer error and throws.
+		/// </summary>
+		public void AttachFlyweightRegistry(IFlyweightRegistrySnapshotSource source)
+		{
+			if (source == null)
+				throw new ArgumentNullException(nameof(source));
+
+			foreach (var existing in _flyweightRegistrySources)
+			{
+				if (ReferenceEquals(existing, source))
+					throw new ArgumentException(
+						"The flyweight registry snapshot source is already attached.",
+						nameof(source));
+			}
+
+			_flyweightRegistrySources.Add(source);
+		}
+
+		/// <summary>
+		/// Attaches a flyweight binding snapshot source to a domain: every
+		/// capture declares the domain's resolvable bindings (exact record
+		/// references, binding versions, and suppression state) so the snapshot
+		/// names which registry records it retains and validates; every restore
+		/// rebuilds the source's binding retention leases after the registry
+		/// restore invalidated them. The source must be the domain's flyweight
+		/// binding surface and must share the registry instance attached through
+		/// <see cref="AttachFlyweightRegistry"/>. A source may be attached to
+		/// only one domain, and the same source twice, is a programmer error
+		/// and throws.
+		/// </summary>
+		public void AttachFlyweightBindingSource(int domainId, IFlyweightBindingSnapshotSource source)
+		{
+			if (source == null)
+				throw new ArgumentNullException(nameof(source));
+
+			foreach (var existing in _flyweightBindingSources)
+			{
+				if (ReferenceEquals(existing.Source, source))
+					throw new ArgumentException(
+						"The flyweight binding snapshot source is already attached.",
+						nameof(source));
+
+				if (existing.DomainId == domainId)
+					throw new ArgumentException(
+						$"A flyweight binding snapshot source is already attached to domain {domainId}.",
+						nameof(domainId));
+			}
+
+			_flyweightBindingSources.Add((domainId, source));
+		}
+
+		/// <summary>
 		/// Captures the complete declared universe state at the tick, behind
 		/// the capture barrier: throws when the universe is disposed or the
 		/// universe is not quiescent (a pending structural command, a
@@ -139,6 +223,11 @@ namespace HereticalSolutions.Entities.Multiworld
 		/// Throws when a domain's reference-type component value has no
 		/// declared copy policy — the throw happens before the universe
 		/// snapshot is stored, so the universe ring is left unchanged.
+		/// Flyweight participation: every attached intrinsic registry's
+		/// semantic state is captured with retention leases on its declared
+		/// records, and every attached binding source's resolvable bindings are
+		/// declared; a retention failure releases the leases already acquired
+		/// and propagates before the snapshot is stored.
 		/// </summary>
 		public void Capture(uint tick)
 		{
@@ -182,7 +271,18 @@ namespace HereticalSolutions.Entities.Multiworld
 
 			snapshot.Domains = domains;
 
+			// Flyweight capture: every attached registry's complete semantic
+			// state plus retention leases on its declared records, and every
+			// attached binding source's declarations. The capture runs behind
+			// the same quiescent barrier; a retention failure releases the
+			// leases already acquired and propagates before the snapshot is
+			// stored.
+			var retention = CaptureFlyweightSections(snapshot);
+
 			Store(tick, snapshot);
+
+			if (retention.Length > 0)
+				_flyweightRetention[tick] = retention;
 		}
 
 		/// <summary>
@@ -197,15 +297,20 @@ namespace HereticalSolutions.Entities.Multiworld
 		/// <summary>
 		/// Restore the universe to the snapshot at the given tick: the
 		/// validation phase (schema version, universe id, complete restore
-		/// plan, and per-domain retention) runs before any write, then the
-		/// captured canonical state is applied and every captured domain is
-		/// reconciled through its ring. False when the universe is disposed,
-		/// the tick was evicted, the schema version or universe id does not
-		/// match, the restore plan is invalid, or any reconcile step fails;
-		/// throws when a required domain respawn failed. A failed restore may
-		/// leave partially reconciled state — the universe must not be trusted
-		/// until a subsequent restore succeeds. Restoring the active tick is
-		/// an idempotent rebuild.
+		/// plan, per-domain retention, and the flyweight sections — registry
+		/// catalog compatibility, pinned content hashes, allocator sanity, and
+		/// binding-declaration resolution) runs before any write, then every
+		/// participating registry is rebuilt exactly, the captured canonical
+		/// state is applied, every captured domain is reconciled through its
+		/// ring, and the binding surfaces rebuild their retention leases.
+		/// False when the universe is disposed, the tick was evicted, the
+		/// schema version or universe id does not match, the restore plan is
+		/// invalid, a flyweight section fails validation, a registry restore
+		/// fails, or any reconcile step fails; throws when a required domain
+		/// respawn failed. A flyweight validation or registry-restore failure
+		/// writes nothing; a reconcile failure may leave partially reconciled
+		/// state — the universe must not be trusted until a subsequent restore
+		/// succeeds. Restoring the active tick is an idempotent rebuild.
 		/// </summary>
 		public bool Restore(uint tick)
 		{
@@ -237,6 +342,29 @@ namespace HereticalSolutions.Entities.Multiworld
 					return false;
 
 				if (!ring.TryGet(tick, out _))
+					return false;
+			}
+
+			// Flyweight validation: every declared registry section pairs with
+			// an attached source and validates against it, and every binding
+			// declaration resolves in a declared record set. This runs before
+			// any write, so a missing record, a content-hash mismatch, or a
+			// catalog incompatibility leaves the universe untouched.
+			if (!ValidateFlyweightSections(snapshot))
+				return false;
+
+			// Flyweight registry restore: every participating registry is
+			// rebuilt exactly (records at their captured slots and generations,
+			// allocator state restored so stale references keep failing) before
+			// any universe write. A registry restore failure writes nothing.
+			foreach (var section in snapshot.FlyweightRegistries ?? Array.Empty<IntrinsicRegistrySnapshot>())
+			{
+				var source = FindFlyweightRegistrySource(section.RegistryEpoch);
+
+				if (source == null)
+					return false;
+
+				if (!source.TryRestoreSnapshot(section, out _))
 					return false;
 			}
 
@@ -273,25 +401,35 @@ namespace HereticalSolutions.Entities.Multiworld
 				}
 			}
 
+			// Flyweight lease reconstruction: the registry restore reset the
+			// registries' lease state, so every binding surface rebuilds its
+			// retention leases from the restored bindings, and the store
+			// re-acquires snapshot retention for every retained tick.
+			RebuildFlyweightBindingLeases();
+			ReacquireFlyweightRetention();
+
 			return allOk;
 		}
 
 		/// <summary>
 		/// Restore a loaded snapshot record through the settled restore
 		/// transaction: the record (schema version, universe id, and complete
-		/// restore plan) and the injectability of every captured domain are
-		/// validated before any ring write, and the record's captured domains
-		/// must cover every domain registered on the universe (mirroring the
-		/// capture's all-registered-domains invariant — a forged or truncated
-		/// record naming fewer domains than the universe registers is rejected
-		/// before any ring write). The record and its per-domain world snapshots
-		/// are then retained under the same overwrite/eviction rules as a
-		/// capture, and the captured canonical state is applied and every domain
-		/// is reconciled through the settled restore path — one reconcile engine
-		/// and one copy-policy path as an in-ring restore. Returns false when the
-		/// universe is disposed, the record is rejected, or any reconcile step
-		/// fails; throws when a required domain respawn fails (the settled
-		/// respawn contract). A validation-phase failure writes nothing.
+		/// restore plan), the injectability of every captured domain, and the
+		/// flyweight sections (registry pairing, catalog compatibility, pinned
+		/// content hashes, allocator sanity, and binding-declaration
+		/// resolution) are validated before any ring write, and the record's
+		/// captured domains must cover every domain registered on the universe
+		/// (mirroring the capture's all-registered-domains invariant — a forged
+		/// or truncated record naming fewer domains than the universe registers
+		/// is rejected before any ring write). The record and its per-domain
+		/// world snapshots are then retained under the same overwrite/eviction
+		/// rules as a capture, and the captured canonical state is applied and
+		/// every domain is reconciled through the settled restore path — one
+		/// reconcile engine and one copy-policy path as an in-ring restore.
+		/// Returns false when the universe is disposed, the record is rejected,
+		/// or any reconcile step fails; throws when a required domain respawn
+		/// fails (the settled respawn contract). A validation-phase failure
+		/// writes nothing.
 		/// </summary>
 		internal bool RestoreLoadedSnapshot(UniverseSnapshot snapshot)
 		{
@@ -343,6 +481,13 @@ namespace HereticalSolutions.Entities.Multiworld
 						return false;
 			}
 
+			// Flyweight validation before any ring write: a loaded record whose
+			// registry sections do not pair with attached sources, whose
+			// content hashes do not verify, or whose binding declarations do
+			// not resolve is rejected before the record is retained.
+			if (!ValidateFlyweightSections(snapshot))
+				return false;
+
 			// Retain the loaded record and its per-domain world snapshots under
 			// the same overwrite/eviction rules as a capture.
 			Store(snapshot.Tick, snapshot);
@@ -359,7 +504,8 @@ namespace HereticalSolutions.Entities.Multiworld
 
 		/// <summary>
 		/// Drop all universe snapshots and per-domain world snapshots older
-		/// than <paramref name="oldestKeepTick"/>.
+		/// than <paramref name="oldestKeepTick"/>, releasing their flyweight
+		/// retention leases.
 		/// </summary>
 		public void Prune(uint oldestKeepTick)
 		{
@@ -371,7 +517,10 @@ namespace HereticalSolutions.Entities.Multiworld
 			}
 
 			foreach (var tick in _pruneScratch)
+			{
 				_byTick.Remove(tick);
+				ReleaseRetention(tick);
+			}
 
 			if (_pruneScratch.Count > 0)
 			{
@@ -390,13 +539,14 @@ namespace HereticalSolutions.Entities.Multiworld
 
 		/// <summary>
 		/// Clear every retained universe snapshot and every per-domain world
-		/// snapshot.
+		/// snapshot, releasing all flyweight retention leases.
 		/// </summary>
 		public void Clear()
 		{
 			_byTick.Clear();
 			_evictionOrder.Clear();
 			NewestTick = 0;
+			ReleaseAllRetention();
 
 			foreach (var ring in _domainRings.Values)
 				ring.Clear();
@@ -422,6 +572,7 @@ namespace HereticalSolutions.Entities.Multiworld
 		{
 			if (_byTick.ContainsKey(tick))
 			{
+				ReleaseRetention(tick);
 				_byTick[tick] = snapshot; // re-capture of the same tick overwrites
 			}
 			else
@@ -433,11 +584,284 @@ namespace HereticalSolutions.Entities.Multiworld
 				{
 					var evicted = _evictionOrder.Dequeue();
 					_byTick.Remove(evicted);
+					ReleaseRetention(evicted);
 				}
 			}
 
 			if (tick > NewestTick)
 				NewestTick = tick;
+		}
+
+		private IntrinsicLease[] CaptureFlyweightSections(UniverseSnapshot snapshot)
+		{
+			var retention = new List<IntrinsicLease>();
+
+			try
+			{
+				if (_flyweightRegistrySources.Count > 0)
+				{
+					var registries = new List<IntrinsicRegistrySnapshot>(_flyweightRegistrySources.Count);
+
+					foreach (var source in _flyweightRegistrySources)
+					{
+						var section = source.CaptureSnapshot();
+
+						if (!source.TryAcquireSnapshotLeases(section, out var leases, out var failureReason))
+							throw new InvalidOperationException(
+								$"Flyweight snapshot retention failed for registry epoch {section.RegistryEpoch}: {failureReason}");
+
+						registries.Add(section);
+						retention.AddRange(leases);
+					}
+
+					registries.Sort((left, right) => left.RegistryEpoch.CompareTo(right.RegistryEpoch));
+					snapshot.FlyweightRegistries = registries.ToArray();
+				}
+				else
+				{
+					snapshot.FlyweightRegistries = Array.Empty<IntrinsicRegistrySnapshot>();
+				}
+
+				if (_flyweightBindingSources.Count > 0)
+				{
+					var bindings = new List<IntrinsicDomainBindingSnapshot>(_flyweightBindingSources.Count);
+
+					foreach (var bindingSource in _flyweightBindingSources)
+					{
+						if (!_universe.TryGetRegisteredDomain(bindingSource.DomainId, out _))
+							throw new InvalidOperationException(
+								$"A flyweight binding snapshot source is attached to domain {bindingSource.DomainId}, which is not registered with universe {_universe.UniverseId}.");
+
+						var captured = bindingSource.Source.CaptureBindings();
+						var declarations = new IntrinsicBindingSnapshot[captured.Count];
+
+						for (int i = 0; i < captured.Count; i++)
+							declarations[i] = captured[i];
+
+						bindings.Add(new IntrinsicDomainBindingSnapshot
+						{
+							DomainId = bindingSource.DomainId,
+							Bindings = declarations
+						});
+					}
+
+					bindings.Sort((left, right) => left.DomainId.CompareTo(right.DomainId));
+					snapshot.FlyweightBindings = bindings.ToArray();
+				}
+				else
+				{
+					snapshot.FlyweightBindings = Array.Empty<IntrinsicDomainBindingSnapshot>();
+				}
+			}
+			catch
+			{
+				// Release the retention leases acquired before the failure;
+				// none of them is stale (no registry restore ran).
+				foreach (var lease in retention)
+					lease.Registry.ReleaseLease(lease);
+
+				throw;
+			}
+
+			return retention.ToArray();
+		}
+
+		private bool ValidateFlyweightSections(UniverseSnapshot snapshot)
+		{
+			var sections = snapshot.FlyweightRegistries;
+			var seenEpochs = new HashSet<uint>();
+
+			for (int i = 0; i < (sections?.Length ?? 0); i++)
+			{
+				var section = sections[i];
+
+				if (section == null)
+					return false;
+
+				var source = FindFlyweightRegistrySource(section.RegistryEpoch);
+
+				if (source == null)
+					return false;
+
+				if (!seenEpochs.Add(section.RegistryEpoch))
+					return false;
+
+				if (!source.TryValidateSnapshot(section, out _))
+					return false;
+			}
+
+			var capturedDomains = new HashSet<int>();
+
+			for (int i = 0; i < (snapshot.Domains?.Length ?? 0); i++)
+				capturedDomains.Add(snapshot.Domains[i].DomainId);
+
+			var seenBindings = new HashSet<(long, int, int)>();
+
+			for (int i = 0; i < (snapshot.FlyweightBindings?.Length ?? 0); i++)
+			{
+				var domainSection = snapshot.FlyweightBindings[i];
+
+				if (domainSection == null)
+					return false;
+
+				if (!capturedDomains.Contains(domainSection.DomainId))
+					return false;
+
+				var bindings = domainSection.Bindings;
+
+				for (int j = 0; j < (bindings?.Length ?? 0); j++)
+				{
+					var binding = bindings[j];
+
+					if (binding == null)
+						return false;
+
+					if (!seenBindings.Add((binding.EntityId, binding.EntityGeneration, binding.EntityWorldId)))
+						return false;
+
+					if (!ResolvesInDeclaredRecords(sections, binding))
+						return false;
+				}
+			}
+
+			return true;
+		}
+
+		private static bool ResolvesInDeclaredRecords(
+			IntrinsicRegistrySnapshot[] sections,
+			IntrinsicBindingSnapshot binding)
+		{
+			if (sections == null)
+				return false;
+
+			foreach (var section in sections)
+			{
+				if (section == null || section.RegistryEpoch != binding.RecordRegistryEpoch)
+					continue;
+
+				var records = section.Records;
+
+				for (int i = 0; i < (records?.Length ?? 0); i++)
+				{
+					var record = records[i];
+
+					if (record == null)
+						continue;
+
+					if (record.Slot == binding.RecordSlot
+						&& record.Generation == binding.RecordGeneration
+						&& record.Revision == binding.RecordRevision)
+						return true;
+				}
+			}
+
+			return false;
+		}
+
+		internal IFlyweightRegistrySnapshotSource FindFlyweightRegistrySource(uint registryEpoch)
+		{
+			foreach (var source in _flyweightRegistrySources)
+			{
+				if (source.GetRegistryEpoch() == registryEpoch)
+					return source;
+			}
+
+			return null;
+		}
+
+		private static IntrinsicRegistrySnapshot FindSection(
+			IntrinsicRegistrySnapshot[] sections,
+			uint registryEpoch)
+		{
+			if (sections == null)
+				return null;
+
+			foreach (var section in sections)
+			{
+				if (section != null && section.RegistryEpoch == registryEpoch)
+					return section;
+			}
+
+			return null;
+		}
+
+		private void ReleaseRetention(uint tick)
+		{
+			if (!_flyweightRetention.TryGetValue(tick, out var leases))
+				return;
+
+			_flyweightRetention.Remove(tick);
+
+			foreach (var lease in leases)
+				lease.Registry.ReleaseLease(lease);
+		}
+
+		private void ReleaseAllRetention()
+		{
+			foreach (var leases in _flyweightRetention.Values)
+			{
+				foreach (var lease in leases)
+					lease.Registry.ReleaseLease(lease);
+			}
+
+			_flyweightRetention.Clear();
+		}
+
+		private void RebuildFlyweightBindingLeases()
+		{
+			foreach (var bindingSource in _flyweightBindingSources)
+				bindingSource.Source.RebuildBindingLeases();
+		}
+
+		private void ReacquireFlyweightRetention()
+		{
+			// The registry restore reset the registries' lease state, so every
+			// held retention lease is stale. Drop the held arrays without
+			// releasing (releasing a stale lease is a contract failure) and
+			// re-acquire retention from each retained snapshot's declared
+			// record sets. A tick whose declared records were erased by the
+			// restore holds no retention: its records no longer exist, and its
+			// future restore still works from the snapshot payloads.
+			_flyweightRetention.Clear();
+
+			if (_flyweightRegistrySources.Count == 0)
+				return;
+
+			foreach (var tick in _byTick.Keys)
+			{
+				if (!_byTick.TryGetValue(tick, out var snapshot))
+					continue;
+
+				var scratch = new List<IntrinsicLease>();
+				var acquired = true;
+
+				foreach (var source in _flyweightRegistrySources)
+				{
+					var section = FindSection(snapshot.FlyweightRegistries, source.GetRegistryEpoch());
+
+					if (section == null)
+						continue;
+
+					if (!source.TryAcquireSnapshotLeases(section, out var leases, out _))
+					{
+						acquired = false;
+						break;
+					}
+
+					scratch.AddRange(leases);
+				}
+
+				if (acquired)
+				{
+					if (scratch.Count > 0)
+						_flyweightRetention[tick] = scratch.ToArray();
+				}
+				else
+				{
+					foreach (var lease in scratch)
+						lease.Registry.ReleaseLease(lease);
+				}
+			}
 		}
 	}
 }

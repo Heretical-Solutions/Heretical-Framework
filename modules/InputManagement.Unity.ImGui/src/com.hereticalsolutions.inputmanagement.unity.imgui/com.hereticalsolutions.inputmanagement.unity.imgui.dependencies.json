@@ -1,0 +1,18 @@
+{
+  "packageName": "com.hereticalsolutions.inputmanagement.unity.imgui",
+  "nugetDependencies": [
+    "HereticalSolutions.DearImGui",
+    "HereticalSolutions.InputManagement",
+    "HereticalSolutions.InputManagement.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.inputmanagement.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

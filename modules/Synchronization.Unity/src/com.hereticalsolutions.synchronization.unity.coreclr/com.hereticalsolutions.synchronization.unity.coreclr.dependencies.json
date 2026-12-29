@@ -1,0 +1,15 @@
+{
+  "packageName": "com.hereticalsolutions.synchronization.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.LifetimeManagement.Interfaces",
+    "HereticalSolutions.Synchronization.Interfaces",
+    "HereticalSolutions.Synchronization.Time",
+    "HereticalSolutions.Synchronization.Time.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.synchronization.unity.interfaces.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

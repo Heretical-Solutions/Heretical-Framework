@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <AssemblyName>HereticalSolutions.CharacterAnimation</AssemblyName>
+    <RootNamespace>HereticalSolutions.CharacterAnimation</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+    <PackageId>HereticalSolutions.CharacterAnimation</PackageId>
+    <Description>The unified character-animation implementation for Heretical Framework: the orchestration layer composing skeletal clip playback (an Ozz-backed IAnimationSampler over the ozz_c C API), AnimationRetargeting constraint passes (a per-frame PassPipeline over a shared skeleton), and runtime IK solving (IK solvers against physics-driven CharacterIkTarget goals) into one CharacterAnimator pipeline over one SkeletonModel. The contract package is HereticalSolutions.CharacterAnimation.Interfaces.</Description>
+    <PackageTags>heretical;animation;character;retargeting;ik;ozz;skeletal;unity-compatible</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../CharacterAnimation.Interfaces/src/HereticalSolutions.CharacterAnimation.Interfaces/HereticalSolutions.CharacterAnimation.Interfaces.csproj" />
+    <ProjectReference Include="../../../AnimationRetargeting/src/HereticalSolutions.AnimationRetargeting/HereticalSolutions.AnimationRetargeting.csproj" />
+    <ProjectReference Include="../../../AnimationRetargeting.Interfaces/src/HereticalSolutions.AnimationRetargeting.Interfaces/HereticalSolutions.AnimationRetargeting.Interfaces.csproj" />
+    <ProjectReference Include="../../../IK.Interfaces/src/HereticalSolutions.IK.Interfaces/HereticalSolutions.IK.Interfaces.csproj" />
+    <ProjectReference Include="../../../Ozz/src/HereticalSolutions.Ozz/HereticalSolutions.Ozz.csproj" />
+    <ProjectReference Include="../../../Math/src/HereticalSolutions.Math/HereticalSolutions.Math.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+  </ItemGroup>
+
+</Project>

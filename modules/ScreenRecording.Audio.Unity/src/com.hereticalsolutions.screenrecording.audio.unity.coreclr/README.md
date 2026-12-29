@@ -1,18 +1,18 @@
-# com.hereticalsolutions.screenrecordingv2.audio.unity.coreclr
+# com.hereticalsolutions.screenrecording.audio.unity.coreclr
 
 Unity 7 CoreCLR profile adapter for the Heretical Framework screen recording stack — the
-`ScreenRecordingV2.Audio.Unity` sub-adapter: the `AudioRenderer` (final-mix) `IAudioSource`
+`ScreenRecording.Audio.Unity` sub-adapter: the `AudioRenderer` (final-mix) `IAudioSource`
 capture source over the shared `RecordingClock` and pooled audio buffers.
 
-- Ported from `Assets/Scripts/Framework/ScreenRecordingV2.Audio.Unity/` at source pin
+- Ported from `Assets/Scripts/Framework/ScreenRecording.Audio.Unity/` at source pin
   `e095e8099479b0028f83e968934f43380af4cd0d`. Both `.cs` files land **byte-identical** to
-  the pin (namespace `HereticalSolutions.ScreenRecording.V2.Audio` preserved as authored);
+  the pin (namespace `HereticalSolutions.ScreenRecording.Audio` preserved as authored);
   the retained `.meta` files keep their pinned Unity-generated GUIDs.
-- Runtime assembly: `Heretical.ScreenRecordingV2.Audio.Unity.CoreCLR`
-  (rootNamespace `HereticalSolutions.ScreenRecording.V2.Audio`).
+- Runtime assembly: `Heretical.ScreenRecording.Audio.Unity.CoreCLR`
+  (rootNamespace `HereticalSolutions.ScreenRecording.Audio`).
 - Supported runtime: Unity 7000.0 CoreCLR editor (net10.0 dependency profile). The legacy
   Mono/netstandard profile, when authored, ships separately as
-  `com.hereticalsolutions.screenrecordingv2.audio.unity` and must not be installed together
+  `com.hereticalsolutions.screenrecording.audio.unity` and must not be installed together
   with this one.
 
 ## Dependencies and provenance (Option-C native-NuGet recipe)
@@ -46,23 +46,23 @@ bare references.
 
 ## Scope
 
-The adapter ports the two `ScreenRecordingV2.Audio.Unity` files:
+The adapter ports the two `ScreenRecording.Audio.Unity` files:
 
 - `AudioRendererCaptureSource` — captures the application's final mixed audio (game audio)
   via Unity's `AudioRenderer`, producing timestamped `IAudioBuffer`s on the shared
   `RecordingClock`; main-thread pumped (`PumpMainThread`).
-- `ScreenRecordingV2AudioMarker` — the source folder's assembly marker (module name + stage
+- `ScreenRecordingAudioMarker` — the source folder's assembly marker (module name + stage
   constants), landed byte-identical as authored.
 
 `AudioRenderer` is a main-thread, per-frame API: the source is pumped from the main thread
-by the composition layer (the future `ScreenRecordingV2.Unity` main adapter, blocked on the
+by the composition layer (the future `ScreenRecording.Unity` main adapter, blocked on the
 dropped FFmpeg encoder — see the dossier). In EditMode with no audio running it produces no
 buffers; the source reports `IsAvailable` accordingly.
 
 ## Relationship to the blocked main adapter
 
-`ScreenRecordingV2.Unity` (the main recorder adapter that composes capture + audio +
-encoder) is **blocked**: its encoder dependency (`ScreenRecordingV2.Encoder.FFmpeg`) was
+`ScreenRecording.Unity` (the main recorder adapter that composes capture + audio +
+encoder) is **blocked**: its encoder dependency (`ScreenRecording.Encoder.FFmpeg`) was
 dropped by the owner on 2026-12-18. This audio sub-adapter has no encoder dependency and
 lands independently; the future main adapter will consume it through the
 `HereticalSolutions.ScreenRecording.Interfaces` contracts.

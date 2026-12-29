@@ -153,6 +153,57 @@ namespace HereticalSolutions.Entities.Multiworld
 			return RecordComponentState(entity, typeof(T), EEntityChangeKind.ComponentRemoved, mustHave: false);
 		}
 
+		/// <summary>
+		/// Records that component <paramref name="componentType"/> changed in
+		/// its effective state for <paramref name="entity"/>: the logical
+		/// before/after change of flyweight resolution (binding, deviation, and
+		/// suppression), not the physical component storage. Use it for
+		/// flyweight-bound entities, whose effective component state derives
+		/// from intrinsic records and local deviations rather than from local
+		/// storage alone: a first override of an inherited value is recorded as
+		/// a component change even though the physical operation was an add,
+		/// and reverting a suppression to an inherited value is recorded as a
+		/// component add even though no local component exists.
+		/// <para>
+		/// The entity must be live in this manager's world; component presence
+		/// is deliberately not validated against local storage, because for a
+		/// bound entity physical local presence is not the authority — the
+		/// recording caller owns effective-state validation and records only
+		/// actual effective changes. Value records never advance structural
+		/// versions; structural kinds do.
+		/// </para>
+		/// </summary>
+		public bool RecordEffectiveComponentChange(
+			EntityRef entity,
+			Type componentType,
+			EEntityChangeKind kind)
+		{
+			RequirePolicy(EEntityChangeTrackingPolicy.ExplicitRecording);
+
+			if (componentType == null)
+				throw new ArgumentNullException(nameof(componentType));
+
+			if (kind != EEntityChangeKind.ComponentAdded
+				&& kind != EEntityChangeKind.ComponentRemoved
+				&& kind != EEntityChangeKind.ComponentChanged)
+				throw new ArgumentException(
+					$"Effective component changes must name a component kind; '{kind}' is not one.",
+					nameof(kind));
+
+			if (!MatchesManagerWorld(entity) || !manager.HasEntity(entity))
+				return false;
+
+			if (!manager.TryGetEntity(entity, out _))
+				return false;
+
+			StampAndTrack(entity, componentType, kind);
+
+			if (kind != EEntityChangeKind.ComponentChanged)
+				AdvanceStructuralVersion(entity);
+
+			return true;
+		}
+
 		private bool RecordComponentState(
 			EntityRef entity,
 			Type componentType,

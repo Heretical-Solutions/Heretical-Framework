@@ -1,6 +1,6 @@
 {
-    "name": "Heretical.MSDFV2.Unity.CoreCLR",
-    "rootNamespace": "HereticalSolutions.MSDF.V2.Unity",
+    "name": "Heretical.MSDF.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.MSDF.Unity",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

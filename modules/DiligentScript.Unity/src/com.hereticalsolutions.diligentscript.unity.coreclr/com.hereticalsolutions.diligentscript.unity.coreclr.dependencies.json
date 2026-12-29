@@ -1,0 +1,15 @@
+{
+  "packageName": "com.hereticalsolutions.diligentscript.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.DiligentScript.Bytecode",
+    "HereticalSolutions.DiligentScript.Lang",
+    "HereticalSolutions.DiligentScript.VM",
+    "HereticalSolutions.Logging.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

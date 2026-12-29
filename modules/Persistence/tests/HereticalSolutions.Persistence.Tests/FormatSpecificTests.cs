@@ -12,7 +12,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class FormatSpecificTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Serializable]
 		public class PopulateDTO

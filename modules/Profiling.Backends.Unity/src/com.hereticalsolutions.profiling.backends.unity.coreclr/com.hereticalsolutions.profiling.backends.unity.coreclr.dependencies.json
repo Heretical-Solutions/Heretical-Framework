@@ -1,0 +1,7 @@
+{
+  "packageName": "com.hereticalsolutions.profiling.backends.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Profiling.Interfaces"
+  ],
+  "upmDependencies": []
+}

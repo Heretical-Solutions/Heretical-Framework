@@ -1,0 +1,11 @@
+{
+  "packageName": "com.hereticalsolutions.entities.universe.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Entities",
+    "HereticalSolutions.Entities.ArchECS",
+    "HereticalSolutions.Entities.Interfaces",
+    "HereticalSolutions.Entities.Multiworld",
+    "HereticalSolutions.Entities.Universe.Interfaces"
+  ],
+  "upmDependencies": []
+}

@@ -1,14 +1,14 @@
-# ScreenRecordingV2.Capture.Unity — UPM adapter module (Unity 7 CoreCLR profile)
+# ScreenRecording.Capture.Unity — UPM adapter module (Unity 7 CoreCLR profile)
 
 Port of the `ScreenRecordingV2.Capture.Unity` screen-capture sub-adapter into a
 Git-installable UPM **source** package, in the standard module layout:
 
 ```text
-modules/ScreenRecordingV2.Capture.Unity/
+modules/ScreenRecording.Capture.Unity/
 ├── migration.json                 # provenance: source pin, hashes, authored files
 ├── README.md                      # this file
 └── src/
-    └── com.hereticalsolutions.screenrecordingv2.capture.unity.coreclr/   # the actual UPM package root
+    └── com.hereticalsolutions.screenrecording.capture.unity.coreclr/   # the actual UPM package root
         ├── package.json
         ├── LICENSE.md, README.md
         ├── Runtime.meta

@@ -77,6 +77,31 @@ namespace HereticalSolutions.Networking.LiteEntitySystem
 		public LesInboundPacketFilter InboundDropFilter { get; set; }
 
 		/// <summary>
+		/// Transport observability seam: enables or disables the hosted transport's
+		/// built-in packet and byte counters so a measurement harness can read real
+		/// wire counts. Connection approval, the replication path, and packet
+		/// handling are unchanged; only the counters are toggled.
+		/// </summary>
+		public bool TransportStatisticsEnabled
+		{
+			get => netManager.EnableStatistics;
+			set => netManager.EnableStatistics = value;
+		}
+
+		/// <summary>
+		/// Reads a point-in-time snapshot of the hosted transport's packet and byte
+		/// counters. Counters are only nonzero while
+		/// <see cref="TransportStatisticsEnabled"/> is true.
+		/// </summary>
+		/// <returns>The transport counter snapshot.</returns>
+		public LesTransportStatistics ReadTransportStatistics()
+			=> new LesTransportStatistics(
+				netManager.Statistics.PacketsSent,
+				netManager.Statistics.PacketsReceived,
+				netManager.Statistics.BytesSent,
+				netManager.Statistics.BytesReceived);
+
+		/// <summary>
 		/// Starts the transport on the given addresses and port. Defaults bind both
 		/// loopback families (127.0.0.1 and ::1 — loopback-only posture); port 0
 		/// requests an ephemeral port.

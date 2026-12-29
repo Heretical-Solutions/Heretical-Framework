@@ -12,9 +12,11 @@ var class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_serv
     [ "OnPeerConnected", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#aefcaa80426061591d4301b7ea3aa822e", null ],
     [ "OnPeerDisconnected", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#a770c89911552081c9fed77a16b362155", null ],
     [ "PollTransport", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#a7e2369fade4303d233f39ce4fc927532", null ],
+    [ "ReadTransportStatistics", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#a62deb1610b015dea066d90a4502f1bf2", null ],
     [ "Start", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#a3afad99afe67cda0197aa621183a139a", null ],
     [ "Update", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#ab3e22db1560551576e39506a300de70a", null ],
     [ "EntityManager", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#a70018704dc99304601bb92785b6c95bb", null ],
     [ "InboundDropFilter", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#a1621b82fd2892dc2d4a8a2f066585f8b", null ],
-    [ "ListenPort", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#a1e59df7819fad6060b88919367db9fe5", null ]
+    [ "ListenPort", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#a1e59df7819fad6060b88919367db9fe5", null ],
+    [ "TransportStatisticsEnabled", "class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_server_session.html#adca2a06d44a7627ae2ed2ad7603b2bb7", null ]
 ];

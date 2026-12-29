@@ -5,11 +5,12 @@
     <RootNamespace>HereticalSolutions.Networking.LiteEntitySystem</RootNamespace>
     <Version>0.1.0-alpha.1</Version>
     <PackageId>HereticalSolutions.Networking.LiteEntitySystem</PackageId>
-    <Description>Engine-independent LiteEntitySystem replication adapter over the entity universe: the generation-safe network identity mapping store, the server publication adapter binding canonical entities to replicated network objects and routing change records to declared replication handlers at tick phase boundaries, the client projection adapter spawning and despawning projection-domain entities from replicated network-object lifecycle through the universe's spawn pipeline, the tick-driver composition aligning the replication manager update with the universe's declared tick phases, and the LiteNetLib session composition hosting a server or client session over loopback transport with connection approval and deterministic inbound packet impairment.</Description>
+    <Description>Engine-independent LiteEntitySystem replication adapter over the entity universe: the generation-safe network identity mapping store, the server publication adapter binding canonical entities to replicated network objects and routing change records to declared replication handlers at tick phase boundaries, the client projection adapter spawning and despawning projection-domain entities from replicated network-object lifecycle through the universe's spawn pipeline, the static-catalog network proof surface (server catalog ownership + alias resolution, client catalog-manifest verification + binding-reference resolution with honest failure), the dynamic-catalog network surface (bounded wire-packed runtime catalog updates over a replicated anchor with stale-base-version refusal and full-catalog resync recovery), the sparse deviation replication surface (deviation-state publication where inherited components send state only and overrides send their full value, with idempotent client-side deviation application), the tick-driver composition aligning the replication manager update with the universe's declared tick phases, and the LiteNetLib session composition hosting a server or client session over loopback transport with connection approval and deterministic inbound packet impairment.</Description>
     <PackageTags>heretical;networking;liteentitysystem;replication;entities;universe;netcode;unity-compatible</PackageTags>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
@@ -17,6 +18,11 @@
     <ProjectReference Include="../../../Entities.Interfaces/src/HereticalSolutions.Entities.Interfaces/HereticalSolutions.Entities.Interfaces.csproj" />
     <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Universe.Interfaces/HereticalSolutions.Entities.Universe.Interfaces.csproj" />
     <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Multiworld/HereticalSolutions.Entities.Multiworld.csproj" />
+    <!-- The static-catalog network proof surface consumes the backend-neutral
+         flyweight catalog contracts (catalog shape, definition identity,
+         registry resolution). The catalog contracts stay LES-free; this is the
+         single acyclic LES -> flyweight-contracts edge (design §16/§19). -->
+    <ProjectReference Include="../../../Entities/src/HereticalSolutions.Entities.Flyweight.Interfaces/HereticalSolutions.Entities.Flyweight.Interfaces.csproj" />
     <PackageReference Include="LiteEntitySystem" />
     <!-- The session composition binds the LiteNetLib API directly (transport host,
          listener, packet reader); the direct declaration also applies the repo's

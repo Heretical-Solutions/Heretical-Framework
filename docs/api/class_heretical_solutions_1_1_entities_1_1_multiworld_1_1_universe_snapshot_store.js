@@ -1,6 +1,8 @@
 var class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store =
 [
     [ "AllowSharedComponent", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store.html#aefc4fc985d93e27e86391d44c98f0e23", null ],
+    [ "AttachFlyweightBindingSource", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store.html#a2301445c1b1b9cc6a14964502a0759f8", null ],
+    [ "AttachFlyweightRegistry", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store.html#acc2768c6e0dae6d21a94f634bbfab96b", null ],
     [ "Capture", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store.html#ae365ed4a474ba83c33ffb8e850c5f532", null ],
     [ "Clear", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store.html#a6f5a0718c84945c83ae45304c3a0daee", null ],
     [ "Prune", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_store.html#aa05e521a7850fff82191018e7146291b", null ],

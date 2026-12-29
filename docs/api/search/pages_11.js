@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['sample_20unity_0',['Particles.Sample.Unity',['../module_particles_sample_unity.html',1,'']]],
+  ['sample_20unity_0',['sample unity',['../module_flowpipeline_sample_unity.html',1,'FlowPipeline.Sample.Unity'],['../module_messaging_sample_unity.html',1,'Messaging.Sample.Unity'],['../module_msdf_sample_unity.html',1,'MSDF.Sample.Unity'],['../module_objectpools_sample_unity.html',1,'ObjectPools.Sample.Unity'],['../module_particles_sample_unity.html',1,'Particles.Sample.Unity'],['../module_physics_bepu_sample_unity.html',1,'Physics.Bepu.Sample.Unity'],['../module_physics_jolt_sample_unity.html',1,'Physics.Jolt.Sample.Unity'],['../module_pinger_sample_unity.html',1,'Pinger.Sample.Unity'],['../module_synchronization_sample_unity.html',1,'Synchronization.Sample.Unity'],['../module_worldstreaming_sample_unity.html',1,'WorldStreaming.Sample.Unity']]],
   ['screenrecording_1',['ScreenRecording',['../module_screenrecording.html',1,'']]],
   ['screenrecording_20audio_20unity_2',['ScreenRecording.Audio.Unity',['../module_screenrecording_audio_unity.html',1,'']]],
   ['screenrecording_20capture_20unity_3',['ScreenRecording.Capture.Unity',['../module_screenrecording_capture_unity.html',1,'']]],
@@ -12,11 +12,11 @@ var searchData=
   ['screenrecording_20unity_9',['ScreenRecording.Unity',['../module_screenrecording_unity.html',1,'']]],
   ['sdl2_10',['Audio.Drivers.SDL2',['../module_audio_drivers_sdl2.html',1,'']]],
   ['silk_11',['InputManagement.Silk',['../module_inputmanagement_silk.html',1,'']]],
-  ['silknetextensions_20linux_12',['SilkNETExtensions.Linux',['../module_silknetextensions_linux.html',1,'']]],
-  ['soloud_13',['Audio.Drivers.SoLoud',['../module_audio_drivers_soloud.html',1,'']]],
-  ['spacepartitioning_14',['SpacePartitioning',['../module_spacepartitioning.html',1,'']]],
-  ['spacepartitioning_20interfaces_15',['SpacePartitioning.Interfaces',['../module_spacepartitioning_interfaces.html',1,'']]],
-  ['spatialaudio_16',['SpatialAudio',['../module_spatialaudio.html',1,'']]],
+  ['soloud_12',['Audio.Drivers.SoLoud',['../module_audio_drivers_soloud.html',1,'']]],
+  ['spacepartitioning_13',['SpacePartitioning',['../module_spacepartitioning.html',1,'']]],
+  ['spacepartitioning_20interfaces_14',['SpacePartitioning.Interfaces',['../module_spacepartitioning_interfaces.html',1,'']]],
+  ['spatialaudio_15',['SpatialAudio',['../module_spatialaudio.html',1,'']]],
+  ['spatialaudio_20miniaudio_16',['SpatialAudio.MiniAudio',['../module_spatialaudio_miniaudio.html',1,'']]],
   ['spatialaudio_20unity_17',['SpatialAudio.Unity',['../module_spatialaudio_unity.html',1,'']]],
   ['splines_18',['Splines',['../module_splines.html',1,'']]],
   ['splines_20di_19',['Splines.DI',['../module_splines_di.html',1,'']]],
@@ -27,10 +27,11 @@ var searchData=
   ['synchronization_24',['Synchronization',['../module_synchronization.html',1,'']]],
   ['synchronization_20di_25',['Synchronization.DI',['../module_synchronization_di.html',1,'']]],
   ['synchronization_20interfaces_26',['Synchronization.Interfaces',['../module_synchronization_interfaces.html',1,'']]],
-  ['synchronization_20time_20interfaces_27',['Synchronization.Time.Interfaces',['../module_synchronization_time_interfaces.html',1,'']]],
-  ['synchronization_20time_20timermanagers_20interfaces_28',['Synchronization.Time.TimerManagers.Interfaces',['../module_synchronization_time_timermanagers_interfaces.html',1,'']]],
-  ['synchronization_20time_20timers_20interfaces_29',['Synchronization.Time.Timers.Interfaces',['../module_synchronization_time_timers_interfaces.html',1,'']]],
-  ['synchronization_20unity_30',['Synchronization.Unity',['../module_synchronization_unity.html',1,'']]],
-  ['synchronization_20unity_20interfaces_31',['Synchronization.Unity.Interfaces',['../module_synchronization_unity_interfaces.html',1,'']]],
-  ['systems_32',['Entities.Systems',['../module_entities_systems.html',1,'']]]
+  ['synchronization_20sample_20unity_27',['Synchronization.Sample.Unity',['../module_synchronization_sample_unity.html',1,'']]],
+  ['synchronization_20time_20interfaces_28',['Synchronization.Time.Interfaces',['../module_synchronization_time_interfaces.html',1,'']]],
+  ['synchronization_20time_20timermanagers_20interfaces_29',['Synchronization.Time.TimerManagers.Interfaces',['../module_synchronization_time_timermanagers_interfaces.html',1,'']]],
+  ['synchronization_20time_20timers_20interfaces_30',['Synchronization.Time.Timers.Interfaces',['../module_synchronization_time_timers_interfaces.html',1,'']]],
+  ['synchronization_20unity_31',['Synchronization.Unity',['../module_synchronization_unity.html',1,'']]],
+  ['synchronization_20unity_20interfaces_32',['Synchronization.Unity.Interfaces',['../module_synchronization_unity_interfaces.html',1,'']]],
+  ['systems_33',['Entities.Systems',['../module_entities_systems.html',1,'']]]
 ];

@@ -1,0 +1,12 @@
+{
+  "packageName": "com.hereticalsolutions.culling.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Culling",
+    "HereticalSolutions.Culling.Interfaces",
+    "HereticalSolutions.Frustum",
+    "HereticalSolutions.Frustum.Interfaces",
+    "HereticalSolutions.SpacePartitioning.Interfaces",
+    "HereticalSolutions.Volumes.Interfaces"
+  ],
+  "upmDependencies": []
+}

@@ -1,0 +1,25 @@
+{
+  "packageName": "com.hereticalsolutions.videoplayer.unity.imgui",
+  "nugetDependencies": [
+    "HereticalSolutions.DearImGui",
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.VideoPlayer",
+    "HereticalSolutions.VideoPlayer.ImGui",
+    "HereticalSolutions.VideoPlayer.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.videoplayer.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

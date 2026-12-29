@@ -1,0 +1,22 @@
+{
+  "name": "com.hereticalsolutions.messaging.sample.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "Heretical Solutions Messaging Unity Sample (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR sample package for the Heretical Framework messaging stack: Message Bus sample with DearImGui UI. Demonstrates generic and mailbox message sending, subscription/unsubscription, and real-time statistics. Includes both the standard MessageBus and NonAllocatingMessageBus variants. Drop the component on a GameObject with a camera and press Play. The package co-installs the DearImGui.Unity adapter; the engine-independent Messaging.*, Delegates.*, Repositories.*, ObjectPools.*, Metadata.*, and Logging.* NuGet packages are consumed at project level first (Option-C). No vendored DLLs, no natives.",
+  "unity": "7000.0",
+  "keywords": [
+    "messaging",
+    "message-bus",
+    "pub-sub",
+    "sample",
+    "demo",
+    "imgui",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

@@ -1,0 +1,5 @@
+var class_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s_1_1_arch_local_transform_provider =
+[
+    [ "GetTransformEntities", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s_1_1_arch_local_transform_provider.html#a9481b1ad59800383b8dc2e572eb8e0c1", null ],
+    [ "TryGetLocalTransform", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s_1_1_arch_local_transform_provider.html#a3a556c10f939d3109ee20b04e86e6857", null ]
+];

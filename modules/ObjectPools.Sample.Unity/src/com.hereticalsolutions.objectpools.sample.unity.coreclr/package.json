@@ -1,0 +1,22 @@
+{
+  "name": "com.hereticalsolutions.objectpools.sample.unity.coreclr",
+  "version": "0.1.0-alpha.1",
+  "displayName": "Heretical Solutions Object Pools Unity Sample (Unity 7 CoreCLR)",
+  "description": "Unity 7 CoreCLR sample package for the Heretical Framework object pools stack: Object Pools sample with DearImGui UI. Demonstrates pool pop/push operations with real-time statistics. Drop the component on a GameObject with a camera and press Play. The package co-installs the DearImGui.Unity adapter; the engine-independent ObjectPools.*, Allocations.*, Repositories.*, Metadata.*, and Logging.* NuGet packages are consumed at project level first (Option-C). No vendored DLLs, no natives.",
+  "unity": "7000.0",
+  "keywords": [
+    "object-pools",
+    "pool",
+    "memory-management",
+    "sample",
+    "demo",
+    "imgui",
+    "unity",
+    "coreclr"
+  ],
+  "author": "Heretical Solutions",
+  "license": "MIT: see LICENSE.md",
+  "dependencies": {
+    "com.hereticalsolutions.dearimgui.unity.coreclr": "0.1.0-alpha.1"
+  }
+}

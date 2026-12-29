@@ -18,7 +18,7 @@ namespace HereticalSolutions.Persistence.Tests
 
 	[TestFixture]
 	public class CSVSerializerTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		private CSVPersistenceFactory csvFactory;
 

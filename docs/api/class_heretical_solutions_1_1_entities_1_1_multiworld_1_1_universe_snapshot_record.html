@@ -168,14 +168,20 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a9d20e04080a5efafe0e301d0bb4f054f" id="r_a9d20e04080a5efafe0e301d0bb4f054f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_universe_domain.html">PersistedUniverseDomain</a>[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#a9d20e04080a5efafe0e301d0bb4f054f">Domains</a></td></tr>
 <tr class="memdesc:a9d20e04080a5efafe0e301d0bb4f054f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every registered domain's captured world snapshot.  <br /></td></tr>
 <tr class="separator:a9d20e04080a5efafe0e301d0bb4f054f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b7b2e2cba131446407b8ca691d9fbe3" id="r_a7b7b2e2cba131446407b8ca691d9fbe3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_intrinsic_registry.html">PersistedIntrinsicRegistry</a>[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#a7b7b2e2cba131446407b8ca691d9fbe3">FlyweightRegistries</a></td></tr>
+<tr class="memdesc:a7b7b2e2cba131446407b8ca691d9fbe3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The flyweight registry snapshots (component catalog, every published record's identity and pinned content hash, the versioned encoded component-value payloads, and the registry allocator state), sorted by registry epoch.  <br /></td></tr>
+<tr class="separator:a7b7b2e2cba131446407b8ca691d9fbe3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf1217fa0e22f5f59dcc6c02eda63f25" id="r_adf1217fa0e22f5f59dcc6c02eda63f25"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_intrinsic_domain_binding.html">PersistedIntrinsicDomainBinding</a>[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_universe_snapshot_record.html#adf1217fa0e22f5f59dcc6c02eda63f25">FlyweightBindings</a></td></tr>
+<tr class="memdesc:adf1217fa0e22f5f59dcc6c02eda63f25"><td class="mdescLeft">&#160;</td><td class="mdescRight">The flyweight binding declarations per domain (exact record references, binding versions, and suppression state), sorted by domain id.  <br /></td></tr>
+<tr class="separator:adf1217fa0e22f5f59dcc6c02eda63f25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The versioned persisted representation of a complete declared universe snapshot: the serialized form of the in-memory snapshot record, carrying every declared value as primitives, sorted arrays, and component type names resolved by the consumer at load. </p>
 <p>The envelope is explicitly versioned (SchemaVersion continues the snapshot schema version lineage): a record carrying any other version is rejected before any state is written. </p>
-<p>Declared coverage — the complete declared universe state: the universe id, tick, and schema version; the canonical allocator state (the next canonical id, the generation of every canonical slot ever issued, and the free-slot stack); the canonical entity registry and memberships (reference, retained scope, primary domain, domain references, lifecycle states, and operation tokens); the membership operation token counter; the component-ownership registry and the projected-component definitions; the registered bridge-projection source domains; the queued-attach idempotency ledger; the universe relation edges (source canonical reference, key, and target canonical reference); and every domain's world snapshot (entities, components under the domains' declared copy policies, and declared capture exclusions). </p>
-<p>Outside the persisted contract — the same exclusions as the snapshot contract: RNG state, system-internal state, event queues, network state, view bindings, prototype links, stasis membership, and bridge projection mappings are NOT persisted. </p>
+<p>Declared coverage — the complete declared universe state: the universe id, tick, and schema version; the canonical allocator state (the next canonical id, the generation of every canonical slot ever issued, and the free-slot stack); the canonical entity registry and memberships (reference, retained scope, primary domain, domain references, lifecycle states, and operation tokens); the membership operation token counter; the component-ownership registry and the projected-component definitions; the registered bridge-projection source domains; the queued-attach idempotency ledger; the universe relation edges (source canonical reference, key, and target canonical reference); and every domain's world snapshot (entities, components under the domains' declared copy policies, and declared capture exclusions); and the flyweight sections — every participating intrinsic registry's component catalog, record identities with pinned content hashes, the versioned encoded component-value payloads, and the registry allocator state, plus every domain's flyweight binding declarations. </p>
+<p>Outside the persisted contract — the same exclusions as the snapshot contract: RNG state, system-internal state, event queues, network state, view bindings, prototype links, stasis membership, and bridge projection mappings are NOT persisted. Operational registry state (live reference counts, outstanding leases, table row indices) is NOT persisted either: a restore invalidates every pre-restore lease, and bindings plus snapshot retention re-acquire their leases afterward. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00039">39</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00050">50</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="ad3a0ef29b43d7923a1d6d6d1311f9419" name="ad3a0ef29b43d7923a1d6d6d1311f9419"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad3a0ef29b43d7923a1d6d6d1311f9419">&#9670;&#160;</a></span>AttachLedger</h2>
@@ -191,7 +197,7 @@ Public Attributes</h2></td></tr>
 
 <p>The queued-attach idempotency ledger. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00075">75</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00086">86</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -209,7 +215,7 @@ Public Attributes</h2></td></tr>
 
 <p>The canonical entity registry and memberships. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00057">57</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00068">68</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -227,7 +233,7 @@ Public Attributes</h2></td></tr>
 
 <p>The canonical free-slot stack (LIFO; the top is the last entry). </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00063">63</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00074">74</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -245,7 +251,7 @@ Public Attributes</h2></td></tr>
 
 <p>The generation of every canonical slot ever issued. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00060">60</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00071">71</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -263,7 +269,7 @@ Public Attributes</h2></td></tr>
 
 <p>The component-ownership registry. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00066">66</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00077">77</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -281,7 +287,43 @@ Public Attributes</h2></td></tr>
 
 <p>Every registered domain's captured world snapshot. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00085">85</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00096">96</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+
+</div>
+</div>
+<a id="adf1217fa0e22f5f59dcc6c02eda63f25" name="adf1217fa0e22f5f59dcc6c02eda63f25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf1217fa0e22f5f59dcc6c02eda63f25">&#9670;&#160;</a></span>FlyweightBindings</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_intrinsic_domain_binding.html">PersistedIntrinsicDomainBinding</a> [] HereticalSolutions.Entities.Multiworld.UniverseSnapshotRecord.FlyweightBindings</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The flyweight binding declarations per domain (exact record references, binding versions, and suppression state), sorted by domain id. </p>
+
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00111">111</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+
+</div>
+</div>
+<a id="a7b7b2e2cba131446407b8ca691d9fbe3" name="a7b7b2e2cba131446407b8ca691d9fbe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b7b2e2cba131446407b8ca691d9fbe3">&#9670;&#160;</a></span>FlyweightRegistries</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_persisted_intrinsic_registry.html">PersistedIntrinsicRegistry</a> [] HereticalSolutions.Entities.Multiworld.UniverseSnapshotRecord.FlyweightRegistries</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The flyweight registry snapshots (component catalog, every published record's identity and pinned content hash, the versioned encoded component-value payloads, and the registry allocator state), sorted by registry epoch. </p>
+
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00104">104</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -299,7 +341,7 @@ Public Attributes</h2></td></tr>
 
 <p>The next canonical id the allocator would hand out. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00051">51</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00062">62</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -317,7 +359,7 @@ Public Attributes</h2></td></tr>
 
 <p>The membership operation token counter at capture time. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00054">54</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00065">65</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -335,7 +377,7 @@ Public Attributes</h2></td></tr>
 
 <p>The projected-component definitions. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00069">69</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00080">80</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -353,7 +395,7 @@ Public Attributes</h2></td></tr>
 
 <p>The registered bridge-projection source domains, ascending. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00072">72</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00083">83</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -371,7 +413,7 @@ Public Attributes</h2></td></tr>
 
 <p>The universe relation edges: every directed edge (source canonical reference, key, and target canonical reference), sorted by (source, key). </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00082">82</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00093">93</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -389,7 +431,7 @@ Public Attributes</h2></td></tr>
 
 <p>The snapshot schema version this record is written under. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00042">42</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00053">53</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -407,7 +449,7 @@ Public Attributes</h2></td></tr>
 
 <p>The tick the captured state belongs to. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00045">45</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00056">56</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>
@@ -425,7 +467,7 @@ Public Attributes</h2></td></tr>
 
 <p>The universe id the captured state belongs to. </p>
 
-<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00048">48</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_universe_snapshot_persistence_8cs_source.html#l00059">59</a> of file <a class="el" href="_universe_snapshot_persistence_8cs_source.html">UniverseSnapshotPersistence.cs</a>.</p>
 
 </div>
 </div>

@@ -1,0 +1,15 @@
+{
+  "packageName": "com.hereticalsolutions.physics.jolt.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Physics.Jolt.Interfaces",
+    "HereticalSolutions.Physics.Jolt.Primitives",
+    "HereticalSolutions.Physics.Jolt.Queries"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

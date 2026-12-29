@@ -1,0 +1,12 @@
+{
+  "packageName": "com.hereticalsolutions.worldstreaming.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.AssetPipeline.Interfaces",
+    "HereticalSolutions.Frustum.Interfaces",
+    "HereticalSolutions.SpacePartitioning.Interfaces",
+    "HereticalSolutions.Volumes",
+    "HereticalSolutions.WorldStreaming",
+    "HereticalSolutions.WorldStreaming.Interfaces"
+  ],
+  "upmDependencies": []
+}

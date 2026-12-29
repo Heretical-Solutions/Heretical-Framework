@@ -1,0 +1,8 @@
+{
+  "packageName": "com.hereticalsolutions.msdf.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.MSDF",
+    "HereticalSolutions.MSDF.Interfaces"
+  ],
+  "upmDependencies": []
+}

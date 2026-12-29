@@ -1,5 +1,7 @@
 using System;
 
+using HereticalSolutions.Handles;
+
 namespace HereticalSolutions.Entities
 {
 	/// <summary>
@@ -9,8 +11,11 @@ namespace HereticalSolutions.Entities
 	/// <see cref="WorldId"/> identifies the authoritative home world (-1 = world-agnostic).
 	/// Boundary representations (network entity ids, persistence keys, opt-in Guid
 	/// identifiers) are translated at the edges, not here.
+	/// Implements <see cref="IHandle"/> so entity references flow through the
+	/// framework's generic handle surface; validity follows the entity slot id
+	/// (Id >= 0), not the generation-only rule of standalone resource handles.
 	/// </summary>
-	public readonly struct EntityRef : IEquatable<EntityRef>
+	public readonly struct EntityRef : IEquatable<EntityRef>, IHandle
 	{
 		/// <summary>Backend-assigned or pre-allocated slot identity. -1 = invalid.</summary>
 		public readonly long Id;
@@ -29,6 +34,9 @@ namespace HereticalSolutions.Entities
 		}
 
 		public bool IsValid => Id >= 0;
+
+		/// <summary>The slot's staleness counter, exposed through the shared handle contract.</summary>
+		int IHandle.Generation => Generation;
 
 		public static readonly EntityRef None = new EntityRef(-1, 0, -1);
 

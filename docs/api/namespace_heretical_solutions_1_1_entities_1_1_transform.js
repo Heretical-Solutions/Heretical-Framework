@@ -1,0 +1,11 @@
+var namespace_heretical_solutions_1_1_entities_1_1_transform =
+[
+    [ "ArchECS", "namespace_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s.html", "namespace_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s" ],
+    [ "IEcsWorldTransformResolver", "interface_heretical_solutions_1_1_entities_1_1_transform_1_1_i_ecs_world_transform_resolver.html", "interface_heretical_solutions_1_1_entities_1_1_transform_1_1_i_ecs_world_transform_resolver" ],
+    [ "ILocalTransformProvider", "interface_heretical_solutions_1_1_entities_1_1_transform_1_1_i_local_transform_provider.html", "interface_heretical_solutions_1_1_entities_1_1_transform_1_1_i_local_transform_provider" ],
+    [ "LocalTransform", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_local_transform.html", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_local_transform" ],
+    [ "LocalTransformComponent", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_local_transform_component.html", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_local_transform_component" ],
+    [ "WorldTransformResolver", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_resolver.html", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_resolver" ],
+    [ "WorldTransformSnapshot", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_snapshot.html", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_snapshot" ],
+    [ "WorldTransformSnapshotComponent", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_snapshot_component.html", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_snapshot_component" ]
+];

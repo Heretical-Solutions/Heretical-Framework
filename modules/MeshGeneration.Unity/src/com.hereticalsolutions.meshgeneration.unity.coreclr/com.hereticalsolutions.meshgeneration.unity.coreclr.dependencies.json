@@ -1,0 +1,19 @@
+{
+  "packageName": "com.hereticalsolutions.meshgeneration.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Math",
+    "HereticalSolutions.MeshGeneration",
+    "HereticalSolutions.MeshGeneration.Interfaces",
+    "HereticalSolutions.Splines.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.math.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "name": "com.hereticalsolutions.splines.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

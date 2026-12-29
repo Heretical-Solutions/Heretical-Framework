@@ -13,7 +13,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class EmbeddingTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Serializable]
 		public class EmbeddedDTO

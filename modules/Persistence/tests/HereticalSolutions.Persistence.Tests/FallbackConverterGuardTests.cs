@@ -100,7 +100,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class FallbackConverterGuardTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		/// <summary>
 		/// Minimal <see cref="ITypeConverter{TTarget}"/> stand-in: the guard only

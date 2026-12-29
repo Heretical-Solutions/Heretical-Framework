@@ -1,0 +1,14 @@
+{
+  "packageName": "com.hereticalsolutions.videoplayer.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.VideoPlayer",
+    "HereticalSolutions.VideoPlayer.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.logging.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

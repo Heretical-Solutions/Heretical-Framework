@@ -1,0 +1,5 @@
+var interface_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_i_flyweight_dynamic_catalog_anchor =
+[
+    [ "TryReadCatalogUpdate", "interface_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_i_flyweight_dynamic_catalog_anchor.html#aa4359168c164cdf2e6ab7f89dfa815fe", null ],
+    [ "WriteCatalogUpdate", "interface_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_i_flyweight_dynamic_catalog_anchor.html#a62a888bb3add3c2905edbe6a14468997", null ]
+];

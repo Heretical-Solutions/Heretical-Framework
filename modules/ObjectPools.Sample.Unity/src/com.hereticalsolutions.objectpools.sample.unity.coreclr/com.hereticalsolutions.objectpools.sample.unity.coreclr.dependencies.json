@@ -1,0 +1,24 @@
+{
+  "packageName": "com.hereticalsolutions.objectpools.sample.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Allocations",
+    "HereticalSolutions.Allocations.Interfaces",
+    "HereticalSolutions.Logging",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Logging.Unity",
+    "HereticalSolutions.Metadata",
+    "HereticalSolutions.Metadata.Interfaces",
+    "HereticalSolutions.ObjectPools",
+    "HereticalSolutions.ObjectPools.Decorators.Unity",
+    "HereticalSolutions.ObjectPools.Interfaces",
+    "HereticalSolutions.ObjectPools.Managed",
+    "HereticalSolutions.Repositories",
+    "HereticalSolutions.Repositories.Interfaces"
+  ],
+  "upmDependencies": [
+    {
+      "name": "com.hereticalsolutions.dearimgui.unity.coreclr",
+      "version": "0.1.0-alpha.1"
+    }
+  ]
+}

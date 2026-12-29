@@ -13,7 +13,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class ArbitrationTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Test]
 		public void Dictionary_WholeVsSequential_BothPaths_Correct()

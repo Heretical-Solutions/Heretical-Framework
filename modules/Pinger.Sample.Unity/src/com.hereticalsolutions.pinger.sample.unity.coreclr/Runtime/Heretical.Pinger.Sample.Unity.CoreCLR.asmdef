@@ -1,0 +1,29 @@
+{
+    "name": "Heretical.Pinger.Sample.Unity.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Samples.Pinger",
+    "references": [
+        "Heretical.DearImGui.Unity.CoreCLR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.Delegates.dll",
+        "HereticalSolutions.Delegates.Interfaces.dll",
+        "HereticalSolutions.Repositories.dll",
+        "HereticalSolutions.Repositories.Interfaces.dll",
+        "HereticalSolutions.ObjectPools.dll",
+        "HereticalSolutions.ObjectPools.Interfaces.dll",
+        "HereticalSolutions.ObjectPools.Configurable.dll",
+        "HereticalSolutions.Metadata.dll",
+        "HereticalSolutions.Metadata.Interfaces.dll",
+        "HereticalSolutions.Logging.dll",
+        "HereticalSolutions.Logging.Interfaces.dll",
+        "HereticalSolutions.Logging.Unity.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

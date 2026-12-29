@@ -5,6 +5,7 @@ var class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_trac
     [ "RecordComponentAdded< T >", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html#a1be1f4aedce1c6133ab3ee9abcf35591", null ],
     [ "RecordComponentChanged< T >", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html#aed124f8b60f7aa1b3b1b25300096da21", null ],
     [ "RecordComponentRemoved< T >", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html#aa3c4ad4106e3967affd4efe6d89a0766", null ],
+    [ "RecordEffectiveComponentChange", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html#a39bf4567da43717c2b98fc38f72b4399", null ],
     [ "RecordEntityDespawned", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html#ade04dfaf6e98f4bd0c1bc7e34cf76826", null ],
     [ "RecordEntitySpawned", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html#a03087d6237ed297c5c82a8c2f6bc5bbb", null ],
     [ "Reset", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html#aec80001c0f7e5620e510b1e9c901af57", null ],

@@ -1,0 +1,9 @@
+{
+  "packageName": "com.hereticalsolutions.volumes.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.SpacePartitioning.Interfaces",
+    "HereticalSolutions.Volumes",
+    "HereticalSolutions.Volumes.Interfaces"
+  ],
+  "upmDependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "packageName": "com.hereticalsolutions.fsm.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Asynchronous",
+    "HereticalSolutions.FSM",
+    "HereticalSolutions.FSM.Interfaces",
+    "HereticalSolutions.Logging.Interfaces"
+  ],
+  "upmDependencies": []
+}

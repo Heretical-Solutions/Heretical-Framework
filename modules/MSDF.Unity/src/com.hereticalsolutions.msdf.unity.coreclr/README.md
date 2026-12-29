@@ -1,19 +1,19 @@
-# com.hereticalsolutions.msdfv2.unity.coreclr
+# com.hereticalsolutions.msdf.unity.coreclr
 
 Unity 7 CoreCLR profile adapter for the Heretical Framework MSDF text stack — the
-`MSDFV2.Unity` integration layer: the font/sprite-atlas ScriptableObject assets, the
+`MSDF.Unity` integration layer: the font/sprite-atlas ScriptableObject assets, the
 world-space text component and its factory, the pooled mesh writer, the material caches,
 and the shared material/shader resources.
 
-- Ported from `Assets/Scripts/Framework/MSDFV2.Unity/` at source pin
+- Ported from `Assets/Scripts/Framework/MSDF.Unity/` at source pin
   `e095e8099479b0028f83e968934f43380af4cd0d`. All ten `.cs` files land **byte-identical**
-  to the pin (namespace `HereticalSolutions.MSDF.V2.Unity` preserved as authored); the
+  to the pin (namespace `HereticalSolutions.MSDF.Unity` preserved as authored); the
   retained `.meta` files keep their pinned Unity-generated GUIDs.
-- Runtime assembly: `Heretical.MSDFV2.Unity.CoreCLR`
-  (rootNamespace `HereticalSolutions.MSDF.V2.Unity`).
+- Runtime assembly: `Heretical.MSDF.Unity.CoreCLR`
+  (rootNamespace `HereticalSolutions.MSDF.Unity`).
 - Supported runtime: Unity 7000.0 CoreCLR editor (net10.0 dependency profile). The
   legacy Mono/netstandard profile, when authored, ships separately as
-  `com.hereticalsolutions.msdfv2.unity` and must not be installed together with this one.
+  `com.hereticalsolutions.msdf.unity` and must not be installed together with this one.
 
 ## Dependencies and provenance (Option-C native-NuGet recipe)
 
@@ -40,7 +40,7 @@ converter then resolves the bare references.
 
 ## Scope
 
-The adapter ports the ten `MSDFV2.Unity` files:
+The adapter ports the ten `MSDF.Unity` files:
 
 - `ETextUpdateMode` — when the component rebuilds its mesh (on-change vs every frame).
 - `GlyphEntryDTO` — Unity-serializable mirror of the readonly `GlyphEntry` core struct.
@@ -57,9 +57,9 @@ The adapter ports the ten `MSDFV2.Unity` files:
 ## Shaders (excluded from this landing)
 
 The source folder also carries two shader assets
-(`Resources/HereticalSolutions_MSDFV2_Text.shader`,
-`Resources/HereticalSolutions_MSDFV2_Sprite.shader`, found by `MSDFTextResources` via
-`Shader.Find("HereticalSolutions/MSDFV2/Text")` / `…/Sprite`). They are **not landed** in
+(`Resources/HereticalSolutions_MSDF_Text.shader`,
+`Resources/HereticalSolutions_MSDF_Sprite.shader`, found by `MSDFTextResources` via
+`Shader.Find("HereticalSolutions/MSDF/Text")` / `…/Sprite`). They are **not landed** in
 this package: the migration provenance tooling records only `.cs`/`.md` snapshots
 (`eng/import-module.py`), and every landed UPM adapter is code-only. `MSDFTextResources`
 degrades gracefully — the shared materials stay null and components render nothing until

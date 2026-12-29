@@ -130,6 +130,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a59e25afae852218d3b87dd5f6fc11630" id="r_a59e25afae852218d3b87dd5f6fc11630"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_client_session.html#a59e25afae852218d3b87dd5f6fc11630">LesClientSession</a> (EntityTypesMap typesMap, byte headerByte, string connectionKey=null, MaxHistorySize maxHistorySize=MaxHistorySize.Size32)</td></tr>
 <tr class="memdesc:a59e25afae852218d3b87dd5f6fc11630"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a client session.  <br /></td></tr>
 <tr class="separator:a59e25afae852218d3b87dd5f6fc11630"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05cee65a33b76fc30e25ae2fe75df679" id="r_a05cee65a33b76fc30e25ae2fe75df679"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_transport_statistics.html">LesTransportStatistics</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_client_session.html#a05cee65a33b76fc30e25ae2fe75df679">ReadTransportStatistics</a> ()</td></tr>
+<tr class="memdesc:a05cee65a33b76fc30e25ae2fe75df679"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a point-in-time snapshot of the hosted transport's packet and byte counters, or a zero snapshot when no transport is hosted yet.  <br /></td></tr>
+<tr class="separator:a05cee65a33b76fc30e25ae2fe75df679"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeb9a17bf407f80b8c3b7e9f6bac2e676" id="r_aeb9a17bf407f80b8c3b7e9f6bac2e676"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_client_session.html#aeb9a17bf407f80b8c3b7e9f6bac2e676">Connect</a> (string address, int port)</td></tr>
 <tr class="memdesc:aeb9a17bf407f80b8c3b7e9f6bac2e676"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the transport and connects to the server.  <br /></td></tr>
 <tr class="separator:aeb9a17bf407f80b8c3b7e9f6bac2e676"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -172,6 +175,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a916e983913e06c5c16a240a27d07e5f5" id="r_a916e983913e06c5c16a240a27d07e5f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_heretical_solutions_1_1_networking_1_1_lite_entity_system.html#a89200304e8bbf3026108a725d0616b19">LesInboundPacketFilter</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_client_session.html#a916e983913e06c5c16a240a27d07e5f5">InboundDropFilter</a><code> [get, set]</code></td></tr>
 <tr class="memdesc:a916e983913e06c5c16a240a27d07e5f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inbound packet drop filter: return true to drop the packet before header inspection and deserialization (deterministic impairment seam).  <br /></td></tr>
 <tr class="separator:a916e983913e06c5c16a240a27d07e5f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e4699af2c48c3183a24932c787df0ec" id="r_a2e4699af2c48c3183a24932c787df0ec"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_client_session.html#a2e4699af2c48c3183a24932c787df0ec">TransportStatisticsEnabled</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a2e4699af2c48c3183a24932c787df0ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transport observability seam: enables or disables the hosted transport's built-in packet and byte counters so a measurement harness can read real wire counts.  <br /></td></tr>
+<tr class="separator:a2e4699af2c48c3183a24932c787df0ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Client session composition: connects a LiteNetLib transport to a server session, creates the replication-library client manager on connection, routes received packets through the manager's deserialization, and pumps the transport and the manager in one update. </p>
@@ -242,7 +248,7 @@ Properties</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00042">42</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00043">43</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -297,7 +303,7 @@ Properties</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00082">82</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00120">120</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -326,7 +332,7 @@ Properties</h2></td></tr>
 
 <p>Stops the transport. </p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00119">119</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00158">158</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -356,7 +362,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00159">159</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00198">198</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -396,7 +402,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00192">192</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00231">231</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -436,7 +442,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00165">165</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00204">204</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -476,7 +482,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00180">180</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00219">219</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -522,7 +528,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00142">142</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00181">181</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -568,7 +574,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00171">171</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00210">210</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -608,7 +614,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00186">186</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00225">225</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -638,7 +644,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00128">128</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00167">167</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -678,7 +684,7 @@ Properties</h2></td></tr>
 
 <p></p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00134">134</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00173">173</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -708,7 +714,38 @@ Properties</h2></td></tr>
 <p>Polls the transport events: flushes queued sends and processes receives. </p>
 <p>Compose this with a tick driver that owns the manager update. </p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00104">104</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00143">143</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+
+</div>
+</div>
+<a id="a05cee65a33b76fc30e25ae2fe75df679" name="a05cee65a33b76fc30e25ae2fe75df679"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05cee65a33b76fc30e25ae2fe75df679">&#9670;&#160;</a></span>ReadTransportStatistics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_heretical_solutions_1_1_networking_1_1_lite_entity_system_1_1_les_transport_statistics.html">LesTransportStatistics</a> HereticalSolutions.Networking.LiteEntitySystem.LesClientSession.ReadTransportStatistics </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads a point-in-time snapshot of the hosted transport's packet and byte counters, or a zero snapshot when no transport is hosted yet. </p>
+<p>Counters are only nonzero while TransportStatisticsEnabled is true.</p>
+<dl class="section return"><dt>Returns</dt><dd>The transport counter snapshot.</dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00101">101</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -737,7 +774,7 @@ Properties</h2></td></tr>
 
 <p>Pumps the transport events and updates the client manager in one step. </p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00112">112</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00151">151</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -765,7 +802,7 @@ Properties</h2></td></tr>
 <p>The hosted client manager; present from the connection attempt until the connection ends. </p>
 <p>The manager is created eagerly because the server may send the initial baseline as soon as the connection is accepted, which can precede the connected event being polled; data packets themselves only arrive once the connection is established. </p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00064">64</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00065">65</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -791,7 +828,7 @@ Properties</h2></td></tr>
 
 <p>Inbound packet drop filter: return true to drop the packet before header inspection and deserialization (deterministic impairment seam). </p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00073">73</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00074">74</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>
@@ -817,7 +854,34 @@ Properties</h2></td></tr>
 
 <p>Whether the connection is established and live. </p>
 
-<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00067">67</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00068">68</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
+
+</div>
+</div>
+<a id="a2e4699af2c48c3183a24932c787df0ec" name="a2e4699af2c48c3183a24932c787df0ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e4699af2c48c3183a24932c787df0ec">&#9670;&#160;</a></span>TransportStatisticsEnabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool HereticalSolutions.Networking.LiteEntitySystem.LesClientSession.TransportStatisticsEnabled</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">get</span><span class="mlabel">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transport observability seam: enables or disables the hosted transport's built-in packet and byte counters so a measurement harness can read real wire counts. </p>
+<p>Connection approval, the replication path, and packet handling are unchanged; only the counters are toggled. Setting this before Connect is retained and applied when the transport is created. </p>
+
+<p class="definition">Definition at line <a class="el" href="_les_client_session_8cs_source.html#l00084">84</a> of file <a class="el" href="_les_client_session_8cs_source.html">LesClientSession.cs</a>.</p>
 
 </div>
 </div>

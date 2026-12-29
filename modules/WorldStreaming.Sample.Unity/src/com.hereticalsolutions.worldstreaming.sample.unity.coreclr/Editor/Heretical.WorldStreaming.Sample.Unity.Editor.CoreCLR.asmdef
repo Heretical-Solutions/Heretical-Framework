@@ -1,0 +1,21 @@
+{
+    "name": "Heretical.WorldStreaming.Sample.Unity.Editor.CoreCLR",
+    "rootNamespace": "HereticalSolutions.Samples.WorldStreamingMonorail.Editor",
+    "references": [
+        "Heretical.WorldStreaming.Sample.Unity.CoreCLR"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "HereticalSolutions.AssetPipeline.Baking.dll",
+        "HereticalSolutions.AssetPipeline.Tracking.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

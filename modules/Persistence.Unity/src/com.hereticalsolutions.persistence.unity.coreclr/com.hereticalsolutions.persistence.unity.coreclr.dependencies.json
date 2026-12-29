@@ -1,0 +1,11 @@
+{
+  "packageName": "com.hereticalsolutions.persistence.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Builders",
+    "HereticalSolutions.ExtensionsHelpers",
+    "HereticalSolutions.Logging.Interfaces",
+    "HereticalSolutions.Persistence",
+    "HereticalSolutions.Persistence.Interfaces"
+  ],
+  "upmDependencies": []
+}

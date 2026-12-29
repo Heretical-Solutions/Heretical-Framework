@@ -1,0 +1,10 @@
+{
+  "packageName": "com.hereticalsolutions.profiling.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Profiling",
+    "HereticalSolutions.Profiling.Backends.Tracy",
+    "HereticalSolutions.Profiling.DeepProfiling",
+    "HereticalSolutions.Profiling.Interfaces"
+  ],
+  "upmDependencies": []
+}

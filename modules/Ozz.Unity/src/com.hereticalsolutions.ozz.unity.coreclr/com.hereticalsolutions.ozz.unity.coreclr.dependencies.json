@@ -1,0 +1,7 @@
+{
+  "packageName": "com.hereticalsolutions.ozz.unity.coreclr",
+  "nugetDependencies": [
+    "HereticalSolutions.Ozz"
+  ],
+  "upmDependencies": []
+}

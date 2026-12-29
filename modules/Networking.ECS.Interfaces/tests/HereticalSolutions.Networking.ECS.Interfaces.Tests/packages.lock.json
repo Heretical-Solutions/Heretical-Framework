@@ -60,6 +60,12 @@
         }
       },
       "hereticalsolutions.entities.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Handles.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.handles.interfaces": {
         "type": "Project"
       },
       "hereticalsolutions.networking.ecs.interfaces": {

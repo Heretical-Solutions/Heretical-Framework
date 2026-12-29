@@ -16,7 +16,7 @@ namespace HereticalSolutions.Persistence.Tests
 	/// </summary>
 	[TestFixture]
 	public class ArgumentKeyingRegressionTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		[Test]
 		public void TextFile_WithPath_WithAppend_SerializeRoundTrip_BothRecordsPresent()

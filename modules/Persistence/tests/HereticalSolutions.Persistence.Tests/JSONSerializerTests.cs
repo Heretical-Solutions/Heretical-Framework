@@ -67,7 +67,7 @@ namespace HereticalSolutions.Persistence.Tests
 
 	[TestFixture]
 	public class JSONSerializerTests
-		: APersistenceV3TestFixture
+		: APersistenceTestFixture
 	{
 		private JSONPersistenceFactory jsonFactory;
 
