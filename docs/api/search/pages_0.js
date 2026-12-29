@@ -14,7 +14,7 @@ var searchData=
   ['animationretargeting_20interfaces_11',['AnimationRetargeting.Interfaces',['../module_animationretargeting_interfaces.html',1,'']]],
   ['animationretargeting_20unity_12',['AnimationRetargeting.Unity',['../module_animationretargeting_unity.html',1,'']]],
   ['api_13',['Heretical Framework API',['../index.html',1,'']]],
-  ['archecs_14',['Entities.ArchECS',['../module_entities_archecs.html',1,'']]],
+  ['archecs_14',['archecs',['../module_entities_archecs.html',1,'Entities.ArchECS'],['../module_entities_transform_archecs.html',1,'Entities.Transform.ArchECS']]],
   ['archives_15',['AssetPipeline.Archives',['../module_assetpipeline_archives.html',1,'']]],
   ['assetpipeline_20archives_16',['AssetPipeline.Archives',['../module_assetpipeline_archives.html',1,'']]],
   ['assetpipeline_20baking_17',['AssetPipeline.Baking',['../module_assetpipeline_baking.html',1,'']]],

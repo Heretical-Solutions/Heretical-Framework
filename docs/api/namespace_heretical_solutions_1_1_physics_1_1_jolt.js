@@ -17,6 +17,7 @@ var namespace_heretical_solutions_1_1_physics_1_1_jolt =
     [ "JoltRigidBody", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_rigid_body.html", null ],
     [ "JoltShapeDef", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_shape_def.html", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_shape_def" ],
     [ "JoltSphereShape", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_sphere_shape.html", null ],
+    [ "JoltWorld", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_world.html", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_world" ],
     [ "JoltShapeKind", "namespace_heretical_solutions_1_1_physics_1_1_jolt.html#a06ecf72086bff57c9ba45da96a45c98b", [
       [ "Box", "namespace_heretical_solutions_1_1_physics_1_1_jolt.html#a06ecf72086bff57c9ba45da96a45c98ba3cfce651e667ab85486dd42a8185f98a", null ],
       [ "Sphere", "namespace_heretical_solutions_1_1_physics_1_1_jolt.html#a06ecf72086bff57c9ba45da96a45c98bab7095f057db3fefa7325ad93a04e14fd", null ],

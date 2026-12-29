@@ -793,6 +793,13 @@ var annotated_dup =
       [ "Builders", "namespace_heretical_solutions_1_1_builders.html", [
         [ "ABuilder", "class_heretical_solutions_1_1_builders_1_1_a_builder.html", null ]
       ] ],
+      [ "CharacterAnimation", "namespace_heretical_solutions_1_1_character_animation.html", [
+        [ "CharacterAnimator", "class_heretical_solutions_1_1_character_animation_1_1_character_animator.html", "class_heretical_solutions_1_1_character_animation_1_1_character_animator" ],
+        [ "CharacterIkTarget", "class_heretical_solutions_1_1_character_animation_1_1_character_ik_target.html", "class_heretical_solutions_1_1_character_animation_1_1_character_ik_target" ],
+        [ "ICharacterAnimator", "interface_heretical_solutions_1_1_character_animation_1_1_i_character_animator.html", "interface_heretical_solutions_1_1_character_animation_1_1_i_character_animator" ],
+        [ "OzzClipSampler", "class_heretical_solutions_1_1_character_animation_1_1_ozz_clip_sampler.html", "class_heretical_solutions_1_1_character_animation_1_1_ozz_clip_sampler" ],
+        [ "OzzSkeletonBridge", "class_heretical_solutions_1_1_character_animation_1_1_ozz_skeleton_bridge.html", "class_heretical_solutions_1_1_character_animation_1_1_ozz_skeleton_bridge" ]
+      ] ],
       [ "Codegen", "namespace_heretical_solutions_1_1_codegen.html", [
         [ "ClassData", "class_heretical_solutions_1_1_codegen_1_1_class_data.html", null ],
         [ "CodegenDataAttribute", "class_heretical_solutions_1_1_codegen_1_1_codegen_data_attribute.html", null ],
@@ -1254,6 +1261,10 @@ var annotated_dup =
           [ "IntrinsicRegistry", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_registry.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_registry" ],
           [ "IntrinsicRegistrySnapshot", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_registry_snapshot.html", "class_heretical_solutions_1_1_entities_1_1_flyweight_1_1_intrinsic_registry_snapshot" ]
         ] ],
+        [ "Hierarchy", "namespace_heretical_solutions_1_1_entities_1_1_hierarchy.html", [
+          [ "EcsHierarchy", "class_heretical_solutions_1_1_entities_1_1_hierarchy_1_1_ecs_hierarchy.html", "class_heretical_solutions_1_1_entities_1_1_hierarchy_1_1_ecs_hierarchy" ],
+          [ "IEcsHierarchy", "interface_heretical_solutions_1_1_entities_1_1_hierarchy_1_1_i_ecs_hierarchy.html", "interface_heretical_solutions_1_1_entities_1_1_hierarchy_1_1_i_ecs_hierarchy" ]
+        ] ],
         [ "Multiworld", "namespace_heretical_solutions_1_1_entities_1_1_multiworld.html", [
           [ "EntityChangeTracker", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_change_tracker" ],
           [ "EntityUniverse", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_universe.html", "class_heretical_solutions_1_1_entities_1_1_multiworld_1_1_entity_universe" ],
@@ -1320,6 +1331,18 @@ var annotated_dup =
           [ "FrameLoop", "class_heretical_solutions_1_1_entities_1_1_systems_1_1_frame_loop.html", null ],
           [ "ISystem", "interface_heretical_solutions_1_1_entities_1_1_systems_1_1_i_system.html", null ],
           [ "SystemsComposer", "class_heretical_solutions_1_1_entities_1_1_systems_1_1_systems_composer.html", "class_heretical_solutions_1_1_entities_1_1_systems_1_1_systems_composer" ]
+        ] ],
+        [ "Transform", "namespace_heretical_solutions_1_1_entities_1_1_transform.html", [
+          [ "ArchECS", "namespace_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s.html", [
+            [ "ArchLocalTransformProvider", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s_1_1_arch_local_transform_provider.html", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s_1_1_arch_local_transform_provider" ]
+          ] ],
+          [ "IEcsWorldTransformResolver", "interface_heretical_solutions_1_1_entities_1_1_transform_1_1_i_ecs_world_transform_resolver.html", "interface_heretical_solutions_1_1_entities_1_1_transform_1_1_i_ecs_world_transform_resolver" ],
+          [ "ILocalTransformProvider", "interface_heretical_solutions_1_1_entities_1_1_transform_1_1_i_local_transform_provider.html", "interface_heretical_solutions_1_1_entities_1_1_transform_1_1_i_local_transform_provider" ],
+          [ "LocalTransform", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_local_transform.html", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_local_transform" ],
+          [ "LocalTransformComponent", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_local_transform_component.html", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_local_transform_component" ],
+          [ "WorldTransformResolver", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_resolver.html", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_resolver" ],
+          [ "WorldTransformSnapshot", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_snapshot.html", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_snapshot" ],
+          [ "WorldTransformSnapshotComponent", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_snapshot_component.html", "struct_heretical_solutions_1_1_entities_1_1_transform_1_1_world_transform_snapshot_component" ]
         ] ],
         [ "Universe", "namespace_heretical_solutions_1_1_entities_1_1_universe.html", [
           [ "Unity", "namespace_heretical_solutions_1_1_entities_1_1_universe_1_1_unity.html", [
@@ -1471,6 +1494,11 @@ var annotated_dup =
         [ "IGridWorldStreamer", "interface_heretical_solutions_1_1_grid_1_1_i_grid_world_streamer.html", "interface_heretical_solutions_1_1_grid_1_1_i_grid_world_streamer" ],
         [ "ISparseGridMap", "interface_heretical_solutions_1_1_grid_1_1_i_sparse_grid_map.html", null ],
         [ "SparseGridMap", "class_heretical_solutions_1_1_grid_1_1_sparse_grid_map.html", null ]
+      ] ],
+      [ "Handles", "namespace_heretical_solutions_1_1_handles.html", [
+        [ "Handle", "struct_heretical_solutions_1_1_handles_1_1_handle.html", "struct_heretical_solutions_1_1_handles_1_1_handle" ],
+        [ "HandleRegistry", "class_heretical_solutions_1_1_handles_1_1_handle_registry.html", "class_heretical_solutions_1_1_handles_1_1_handle_registry" ],
+        [ "IHandle", "interface_heretical_solutions_1_1_handles_1_1_i_handle.html", "interface_heretical_solutions_1_1_handles_1_1_i_handle" ]
       ] ],
       [ "Hierarchy", "namespace_heretical_solutions_1_1_hierarchy.html", [
         [ "Associative", "namespace_heretical_solutions_1_1_hierarchy_1_1_associative.html", [
@@ -2557,7 +2585,8 @@ var annotated_dup =
           [ "JoltRaycastHit", "struct_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_raycast_hit.html", null ],
           [ "JoltRigidBody", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_rigid_body.html", null ],
           [ "JoltShapeDef", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_shape_def.html", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_shape_def" ],
-          [ "JoltSphereShape", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_sphere_shape.html", null ]
+          [ "JoltSphereShape", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_sphere_shape.html", null ],
+          [ "JoltWorld", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_world.html", "class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_world" ]
         ] ]
       ] ],
       [ "ProceduralEnums", "namespace_heretical_solutions_1_1_procedural_enums.html", [
@@ -2914,6 +2943,9 @@ var annotated_dup =
         [ "UniformGrid3D", "class_heretical_solutions_1_1_space_partitioning_1_1_uniform_grid3_d.html", null ]
       ] ],
       [ "SpatialAudio", "namespace_heretical_solutions_1_1_spatial_audio.html", [
+        [ "MiniAudio", "namespace_heretical_solutions_1_1_spatial_audio_1_1_mini_audio.html", [
+          [ "SpatialAudioMiniAudioDriver", "class_heretical_solutions_1_1_spatial_audio_1_1_mini_audio_1_1_spatial_audio_mini_audio_driver.html", "class_heretical_solutions_1_1_spatial_audio_1_1_mini_audio_1_1_spatial_audio_mini_audio_driver" ]
+        ] ],
         [ "Unity", "namespace_heretical_solutions_1_1_spatial_audio_1_1_unity.html", [
           [ "SpatialAudioListenerUnity", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_listener_unity.html", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_listener_unity" ],
           [ "SpatialAudioSourceUnity", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_source_unity.html", "class_heretical_solutions_1_1_spatial_audio_1_1_unity_1_1_spatial_audio_source_unity" ],
@@ -3009,6 +3041,11 @@ var annotated_dup =
         [ "ISynchronizationProvider", "interface_heretical_solutions_1_1_synchronization_1_1_i_synchronization_provider.html", null ],
         [ "ISynchronizationSubscriber", "interface_heretical_solutions_1_1_synchronization_1_1_i_synchronization_subscriber.html", null ],
         [ "ISynchronizationWithDeltaProvider", "interface_heretical_solutions_1_1_synchronization_1_1_i_synchronization_with_delta_provider.html", null ]
+      ] ],
+      [ "TextureGeneration", "namespace_heretical_solutions_1_1_texture_generation.html", [
+        [ "ITextureFactory", "interface_heretical_solutions_1_1_texture_generation_1_1_i_texture_factory.html", "interface_heretical_solutions_1_1_texture_generation_1_1_i_texture_factory" ],
+        [ "TextureData", "class_heretical_solutions_1_1_texture_generation_1_1_texture_data.html", "class_heretical_solutions_1_1_texture_generation_1_1_texture_data" ],
+        [ "TextureFactory", "class_heretical_solutions_1_1_texture_generation_1_1_texture_factory.html", "class_heretical_solutions_1_1_texture_generation_1_1_texture_factory" ]
       ] ],
       [ "TypeConversion", "namespace_heretical_solutions_1_1_type_conversion.html", [
         [ "JSON", "namespace_heretical_solutions_1_1_type_conversion_1_1_j_s_o_n.html", [

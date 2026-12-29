@@ -18,7 +18,7 @@ var searchData=
   ['metadata_20interfaces_15',['Metadata.Interfaces',['../module_metadata_interfaces.html',1,'']]],
   ['metadata_20unity_16',['Metadata.Unity',['../module_metadata_unity.html',1,'']]],
   ['microsoft_17',['DI.Microsoft',['../module_di_microsoft.html',1,'']]],
-  ['miniaudio_18',['Audio.Drivers.MiniAudio',['../module_audio_drivers_miniaudio.html',1,'']]],
+  ['miniaudio_18',['miniaudio',['../module_audio_drivers_miniaudio.html',1,'Audio.Drivers.MiniAudio'],['../module_spatialaudio_miniaudio.html',1,'SpatialAudio.MiniAudio']]],
   ['msbuild_19',['Profiling.DeepProfiling.Weaver.MSBuild',['../module_profiling_deepprofiling_weaver_msbuild.html',1,'']]],
   ['msdf_20',['MSDF',['../module_msdf.html',1,'']]],
   ['msdf_20baking_20msdfsharp_21',['MSDF.Baking.MsdfSharp',['../module_msdf_baking_msdfsharp.html',1,'']]],

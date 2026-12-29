@@ -170,13 +170,18 @@ Static Public Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
 <tr class="memitem:af10444599c8082dbd5019ed70368a9ce" id="r_af10444599c8082dbd5019ed70368a9ce"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_heretical_solutions_1_1_entities_1_1_entity_ref.html#af10444599c8082dbd5019ed70368a9ce">IsValid</a><code> [get]</code></td></tr>
+<tr class="memdesc:af10444599c8082dbd5019ed70368a9ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this handle currently identifies a live resource.  <br /></td></tr>
 <tr class="separator:af10444599c8082dbd5019ed70368a9ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42663e8cbf9b51464d773fa1b581e0ca" id="r_a42663e8cbf9b51464d773fa1b581e0ca"><td class="memItemLeft" align="right" valign="top">int IHandle.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_heretical_solutions_1_1_entities_1_1_entity_ref.html#a42663e8cbf9b51464d773fa1b581e0ca">Generation</a><code> [get]</code></td></tr>
+<tr class="memdesc:a42663e8cbf9b51464d773fa1b581e0ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot's staleness counter, exposed through the shared handle contract.  <br /></td></tr>
+<tr class="separator:a42663e8cbf9b51464d773fa1b581e0ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header properties_interface_heretical_solutions_1_1_handles_1_1_i_handle"><td colspan="2" onclick="javascript:toggleInherit('properties_interface_heretical_solutions_1_1_handles_1_1_i_handle')"><img src="closed.png" alt="-"/>&#160;Properties inherited from <a class="el" href="interface_heretical_solutions_1_1_handles_1_1_i_handle.html">HereticalSolutions.Handles.IHandle</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Canonical entity identity across all backends and worlds. </p>
-<p>Id identifies the slot (backend-assigned or pre-allocated), Generation distinguishes lifetimes of a recycled slot (ABA-safe), WorldId identifies the authoritative home world (-1 = world-agnostic). Boundary representations (network entity ids, persistence keys, opt-in Guid identifiers) are translated at the edges, not here. </p>
+<p>Id identifies the slot (backend-assigned or pre-allocated), Generation distinguishes lifetimes of a recycled slot (ABA-safe), WorldId identifies the authoritative home world (-1 = world-agnostic). Boundary representations (network entity ids, persistence keys, opt-in Guid identifiers) are translated at the edges, not here. Implements IHandle so entity references flow through the framework's generic handle surface; validity follows the entity slot id (Id &gt;= 0), not the generation-only rule of standalone resource handles. </p>
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00013">13</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00018">18</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa15eed179aa7b6f5d9a7f14e8f6884d1" name="aa15eed179aa7b6f5d9a7f14e8f6884d1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa15eed179aa7b6f5d9a7f14e8f6884d1">&#9670;&#160;</a></span>EntityRef()</h2>
@@ -218,7 +223,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00024">24</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00029">29</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
@@ -247,7 +252,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00035">35</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00043">43</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
@@ -275,7 +280,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00042">42</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00050">50</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
@@ -302,7 +307,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00047">47</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00055">55</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
@@ -329,7 +334,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00062">62</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00070">70</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
@@ -348,7 +353,7 @@ Properties</h2></td></tr>
 
 <p>Staleness guard: incremented every time a slot is recycled. </p>
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00019">19</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00024">24</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
@@ -366,7 +371,7 @@ Properties</h2></td></tr>
 
 <p>Backend-assigned or pre-allocated slot identity. -1 = invalid. </p>
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00016">16</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00021">21</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
@@ -390,7 +395,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00033">33</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00041">41</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
@@ -408,11 +413,39 @@ Properties</h2></td></tr>
 
 <p>Authoritative home world. -1 = world-agnostic. </p>
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00022">22</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00027">27</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Property Documentation</h2>
+<a id="a42663e8cbf9b51464d773fa1b581e0ca" name="a42663e8cbf9b51464d773fa1b581e0ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42663e8cbf9b51464d773fa1b581e0ca">&#9670;&#160;</a></span>Generation</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int IHandle. HereticalSolutions.Entities.EntityRef.Generation</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The slot's staleness counter, exposed through the shared handle contract. </p>
+
+<p>Implements <a class="el" href="interface_heretical_solutions_1_1_handles_1_1_i_handle.html#ac5a7dbca7aea3338c037a04a044bb9cf">HereticalSolutions.Handles.IHandle</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00039">39</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+
+</div>
+</div>
 <a id="af10444599c8082dbd5019ed70368a9ce" name="af10444599c8082dbd5019ed70368a9ce"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af10444599c8082dbd5019ed70368a9ce">&#9670;&#160;</a></span>IsValid</h2>
 
@@ -433,7 +466,11 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00031">31</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
+<p>Whether this handle currently identifies a live resource. </p>
+
+<p>Implements <a class="el" href="interface_heretical_solutions_1_1_handles_1_1_i_handle.html#ae2cd9013baf309ffe3032552fe1642e9">HereticalSolutions.Handles.IHandle</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_entity_ref_8cs_source.html#l00036">36</a> of file <a class="el" href="_entity_ref_8cs_source.html">EntityRef.cs</a>.</p>
 
 </div>
 </div>

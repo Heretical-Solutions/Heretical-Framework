@@ -7,7 +7,9 @@ Engine-independent entity contracts for Heretical Framework.
 - Package ID: `HereticalSolutions.Entities.Interfaces`
 - Package version: `0.1.0-alpha.1` (initial pre-release; unpublished)
 - Target frameworks: `net10.0`
-- Runtime dependencies: none (BCL only)
+- Runtime dependencies: `HereticalSolutions.Handles.Interfaces` (the `IHandle`
+  contract `EntityRef` implements — interface-only, no implementation
+  dependency)
 - License: MIT
 
 Contains the entity contract surface: the canonical identity contracts (`EntityRef`,
@@ -83,6 +85,7 @@ python3 eng/verify-module.py modules/Entities.Interfaces
 ```
 
 Builds the package on `net10.0`, runs the authored contract tests, inspects package/provenance, and
-compiles an interface-only consumer with the exact declared closure (the package itself).
+compiles an interface-only consumer with the exact declared closure (the package plus
+`HereticalSolutions.Handles.Interfaces`).
 
 See the [module dossier](../../docs/migration/modules/entities-interfaces.md).

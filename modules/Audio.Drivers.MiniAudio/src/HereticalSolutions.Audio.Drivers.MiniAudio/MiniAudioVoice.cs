@@ -307,5 +307,13 @@ namespace HereticalSolutions.Audio.Drivers.MiniAudio
 			if (!driver.IsInitialized || soundPtr == IntPtr.Zero) return;
 			MiniAudioNative.ma_sound_set_looping((void*)soundPtr, looping);
 		}
+
+		/// <summary>
+		/// The native ma_sound pointer for this voice, or <see cref="IntPtr.Zero"/>
+		/// when the voice has not been started. Exposed internally so the
+		/// spatial audio backend can route additional miniaudio spatial setters
+		/// (attenuation model, rolloff, cone, doppler) through the same sound.
+		/// </summary>
+		internal IntPtr SoundPtr => soundPtr;
 	}
 }

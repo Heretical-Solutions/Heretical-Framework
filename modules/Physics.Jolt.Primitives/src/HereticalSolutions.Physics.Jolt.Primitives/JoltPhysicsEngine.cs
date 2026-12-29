@@ -10,6 +10,7 @@ namespace HereticalSolutions.Physics.Jolt
         private ILogger logger;
         private PhysicsSystem physicsSystem;
         private JobSystem jobSystem;
+        private TempAllocator tempAllocator;
         private BodyInterface bodyInterface;
         private BodyInterface bodyInterfaceNoLock;
 
@@ -33,6 +34,7 @@ namespace HereticalSolutions.Physics.Jolt
         public BodyInterface BodyInterface => bodyInterface;
         public BodyInterface BodyInterfaceNoLock => bodyInterfaceNoLock;
         public BodyLockInterface? BodyLockInterface => physicsSystem?.BodyLockInterface;
+        public TempAllocator TempAllocator => tempAllocator;
         public JoltLayerConfiguration LayerConfiguration => layerConfiguration;
 
         public void Initialize(ILogger logger = null)
@@ -106,6 +108,7 @@ namespace HereticalSolutions.Physics.Jolt
             }
 
             jobSystem = new JobSystemThreadPool();
+            tempAllocator = TempAllocator.CreateDefault();
 
             var settings = new PhysicsSystemSettings
             {
@@ -139,7 +142,7 @@ namespace HereticalSolutions.Physics.Jolt
 
                 while (accumulatedTime >= fixedDeltaTime)
                 {
-                    var error = physicsSystem.Update(fixedDeltaTime, collisionSteps, jobSystem);
+                    var error = physicsSystem.Update(fixedDeltaTime, collisionSteps, tempAllocator, jobSystem);
                     if (error != PhysicsUpdateError.None)
                     {
                         logger?.LogWarning($"[JoltPhysicsEngine] Physics update error: {error}");
@@ -154,7 +157,7 @@ namespace HereticalSolutions.Physics.Jolt
             if (!IsRunning)
                 return;
 
-            var error = physicsSystem.Update(deltaTime, collisionSteps, jobSystem);
+            var error = physicsSystem.Update(deltaTime, collisionSteps, tempAllocator, jobSystem);
             if (error != PhysicsUpdateError.None)
             {
                 logger?.LogWarning($"[JoltPhysicsEngine] Manual step error: {error}");
@@ -182,6 +185,9 @@ namespace HereticalSolutions.Physics.Jolt
 
             jobSystem?.Dispose();
             jobSystem = null;
+
+            tempAllocator?.Dispose();
+            tempAllocator = null;
 
             objectLayerPairFilter?.Dispose();
             objectLayerPairFilter = null;

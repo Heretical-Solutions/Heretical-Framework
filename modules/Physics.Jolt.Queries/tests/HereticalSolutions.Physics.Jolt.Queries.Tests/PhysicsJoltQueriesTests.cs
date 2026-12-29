@@ -215,6 +215,7 @@ namespace HereticalSolutions.Physics.Jolt.Queries.Tests
     public class JoltQueriesNativeTests
     {
         private JobSystemThreadPool jobs;
+        private TempAllocator tempAllocator;
         private PhysicsSystem system;
         private List<Shape> shapes;
 
@@ -239,6 +240,7 @@ namespace HereticalSolutions.Physics.Jolt.Queries.Tests
         public void CreateScene()
         {
             jobs = new JobSystemThreadPool();
+            tempAllocator = TempAllocator.CreateDefault();
 
             var pairFilter = new ObjectLayerPairFilterTable(1);
             pairFilter.EnableCollision(new ObjectLayer(0), new ObjectLayer(0));
@@ -267,7 +269,7 @@ namespace HereticalSolutions.Physics.Jolt.Queries.Tests
             // Static sphere off the query paths: x 1.5..2.5, y 2.5..3.5, z 1.5..2.5.
             sphereId = AddSphere(0.5f, new Vector3(2f, 3f, 2f));
 
-            system.Update(1f / 60f, 1, jobs);
+            system.Update(1f / 60f, 1, tempAllocator, jobs);
         }
 
         [TearDown]
@@ -277,6 +279,8 @@ namespace HereticalSolutions.Physics.Jolt.Queries.Tests
             system = null;
             jobs?.Dispose();
             jobs = null;
+            tempAllocator?.Dispose();
+            tempAllocator = null;
 
             foreach (var shape in shapes)
                 shape?.Dispose();
@@ -534,7 +538,7 @@ namespace HereticalSolutions.Physics.Jolt.Queries.Tests
             var creation = new BodyCreationSettings(shape, new Vector3(20f, 0f, 0f), Quaternion.Identity, MotionType.Static, new ObjectLayer(0));
             var bodyId = system.BodyInterface.CreateAndAddBody(creation, Activation.Activate);
             creation.Dispose();
-            system.Update(1f / 60f, 1, jobs);
+            system.Update(1f / 60f, 1, tempAllocator, jobs);
 
             // Scaled box: half-extents (1,1,1) at (20,0,0) -> top at y = 1. Ray from (20,1.5,0) down, max 3 -> travel 0.5.
             var found = JoltQueries.Raycast(system, new Vector3(20f, 1.5f, 0f), Vector3.UnitY * -1f, 3f, out var hit);

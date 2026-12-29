@@ -125,11 +125,19 @@ Readline.Interfaces, Readline, and Readline.DI contain no third-party runtime de
   (verified by the 0-warning build and the passing test suite). The 33.0.1-vs-33.1.0
   discrepancy is recorded here and in `docs/migration/third-party-ledger.md`.
 
-### Persistence.YAML — YamlDotNet 18.1.1
+### Persistence.YAML — YamlDotNet 18.1.2
 
+- **Security version bump (2026-12-29):** the central exact pin moved `[18.1.1]` → `[18.1.2]`
+  for CVE-2026-142212 / GHSA-r5w3-c3gf-w53h (uncontrolled recursion in
+  `YamlSequenceNode`/`YamlMappingNode.GetHashCode` → an uncatchable `StackOverflowException`
+  via `YamlStream.Load`; high severity). 18.1.2 is the only patched version and a drop-in
+  patch (no API or dependency changes); every consumer `packages.lock.json` was re-locked, and
+  the animation-unified rework's `HereticalSolutions.CharacterAnimation` was added as a fourth
+  (transitive, via AnimationRetargeting) consumer. The MIT license text is unchanged — the
+  license captured below (filed under the 18.1.1 name) is byte-identical for 18.1.2.
 - `HereticalSolutions.Persistence.YAML` (landed 2026-12-13, owner-approved routine scope,
   five-module parallel batch) introduces the product's **third runtime third-party package
-  dependency**: YamlDotNet, exact-pinned `[18.1.1]` (exact-only) in the root
+  dependency**: YamlDotNet, exact-pinned `[18.1.2]` (exact-only) in the root
   `Directory.Packages.props` and, within the Persistence module, declared **only** in
   `modules/Persistence/src/HereticalSolutions.Persistence.YAML` — the smallest project that
   consumes it. No contracts package or other format package carries it.
@@ -138,7 +146,7 @@ Readline.Interfaces, Readline, and Readline.DI contain no third-party runtime de
   `modules/Animation/src/HereticalSolutions.Animation` for the animation clip/timeline YAML
   wire format (`AnimationSerializer`'s `SerializerBuilder`/`DeserializerBuilder` pipeline and
   `RoundTripFloatYamlTypeConverter`). The pin, license text, and transitive inventory are
-  unchanged — the committed Animation `packages.lock.json` records `YamlDotNet 18.1.1` with
+  unchanged — the committed Animation `packages.lock.json` records `YamlDotNet 18.1.2` with
   an empty dependency map for `net10.0` — and the Animation package conveys only first-party
   assemblies/XML documentation, the product MIT license, and the module README; the YamlDotNet
   package itself remains a declared dependency, not a conveyed payload.
@@ -149,12 +157,12 @@ Readline.Interfaces, Readline, and Readline.DI contain no third-party runtime de
   `SerializerBuilder`/`DeserializerBuilder` pipeline registering the Animation family's shared
   `RoundTripFloatYamlTypeConverter`, plus the `YamlDotNet.Core.YamlException` catch in its
   strict-parse paths). The pin, license text, and transitive inventory are unchanged — the
-  committed AnimationRetargeting `packages.lock.json` records `YamlDotNet 18.1.1` with an empty
+  committed AnimationRetargeting `packages.lock.json` records `YamlDotNet 18.1.2` with an empty
   dependency map for `net10.0` — and the package conveys only first-party assemblies/XML
   documentation, the product MIT license, and the module README; the YamlDotNet package itself
   remains a declared dependency, not a conveyed payload.
 - Source: <https://github.com/aaubry/YamlDotNet> (nuspec `projectUrl`/`repository`; NuGet
-  package `YamlDotNet` 18.1.1). Dependency form: NuGet package reference, runtime (not
+  package `YamlDotNet` 18.1.2). Dependency form: NuGet package reference, runtime (not
   build-only, not vendored — consumers resolve the package from the configured feed).
 - License: **MIT** (nuspec `<license type="expression">MIT</license>`), copyright
   "Copyright (c) Antoine Aubry and contributors" (nuspec); the exact upstream
@@ -162,9 +170,9 @@ Readline.Interfaces, Readline, and Readline.DI contain no third-party runtime de
   `2ed3325a9869c5b7109b7dda0cb17fe4294abbaa` is captured at
   [licenses/YamlDotNet-18.1.1-LICENSE.txt](licenses/YamlDotNet-18.1.1-LICENSE.txt)
   (indexed in [licenses/README.md](licenses/README.md)).
-- Transitive inventory: **none** — every 18.1.1 nuspec dependency group (including the
+- Transitive inventory: **none** — every 18.1.2 nuspec dependency group (including the
   native `net10.0` group) is empty (verified from the package), and the committed
-  `packages.lock.json` records `YamlDotNet 18.1.1` with no transitive dependencies for
+  `packages.lock.json` records `YamlDotNet 18.1.2` with no transitive dependencies for
   `net10.0`.
 - Local modifications: none. Distributed files: the `HereticalSolutions.Persistence.YAML`
   package conveys only first-party assemblies/XML documentation, the product MIT license,
@@ -605,6 +613,50 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
   consumers. The package conveys only the first-party assembly and XML documentation, the
   product MIT license, and the module README; every third-party package is a
   declared/resolved dependency, not a conveyed payload.
+
+### Physics.Jolt family — JoltPhysicsSharp 2.30.0 pin bump (supersedes the 2.26.0 entries above)
+
+- The coordinated `JoltPhysicsSharp` pin in `Directory.Packages.props` was bumped
+  `[2.26.0]` → `[2.30.0]` on 2026-12-28 with the `Physics.Jolt` non-Unity backend landing
+  (owner-directed task: pin 2.30.0 exact). `Physics.Jolt.Primitives` and
+  `Physics.Jolt.Queries` ride the same coordinated pin; the new
+  `HereticalSolutions.Physics.Jolt` backend module declares the same exact pin.
+  - `JoltPhysicsSharp` 2.30.0 (MIT; upstream
+    [amerkoleci/JoltPhysicsSharp](https://github.com/amerkoleci/JoltPhysicsSharp), nuspec
+    records repository commit `61c9435e9ba0f047c98a803d34b18db420474276` on `main`; the nuspec
+    carries only the SPDX `MIT` expression, so the MIT text was captured from the upstream
+    repository at that commit:
+    [licenses/JoltPhysicsSharp-2.30.0-LICENSE.txt](licenses/JoltPhysicsSharp-2.30.0-LICENSE.txt),
+    "Copyright (c) Amer Koleci and Contributors"; byte-identical to the superseded 2.26.0/2.21.0
+    captures, retained as historical evidence). NuGet SHA-256
+    `45642df298cc59a9bf1dc74061662c99e5651d174498ece47373d517072feb63` (downloaded from the
+    nuget.org flat container and hashed 2026-12-28). Ships `lib/net10.0` + `lib/net11.0`
+    managed assemblies (+ no license file of its own).
+  - `JoltPhysics.Native` 1.4.0 (transitive via `JoltPhysicsSharp` 2.30.0's declared
+    `JoltPhysics.Native [1.4.0]` dependency — confirmed from the 2.30.0 nuspec; MIT; the
+    official native package of the Jolt Physics engine,
+    [amerkoleci/joltc](https://github.com/amerkoleci/joltc)). License text is the official
+    package's bundled `LICENSE.MIT.txt`
+    ([licenses/JoltPhysics.Native-1.4.0-LICENSE.MIT.txt](licenses/JoltPhysics.Native-1.4.0-LICENSE.MIT.txt),
+    "Copyright 2021 Jorrit Rouwe"; byte-identical to the superseded 1.3.0/1.0.10 captures,
+    retained). NuGet SHA-256
+    `fe87beb08bb36f43260703bd092f63f2a7a36133b175c0e67f400d29ae795312` (downloaded and hashed
+    2026-12-28). Native `joltc`/Jolt binaries per RID arrive only as the package's
+    `runtimes` assets resolved by consumers; no hand-copied binaries, no tracked `lib/`
+    payload (the AGENTS.md §6.4 NuGet route). The exact native source revision for 1.4.0
+    remains a recorded provenance gap of the same class as the 1.3.0 entry above.
+  - API-compatibility verification (2026-12-28, compiled against the package-resolved
+    `lib/net10.0/JoltPhysicsSharp.dll`): the binding changed `PhysicsSystem.Update` to
+    `Update(float, int, TempAllocator, JobSystem)` — the new mandatory `TempAllocator`
+    parameter (factory methods `TempAllocator.CreateDefault`/`CreateImpl(uint)`/
+    `CreateImplWithMallocFallback(uint)`/`CreateMalloc`). `Physics.Jolt.Primitives`
+    (`JoltPhysicsEngine` now owns a `TempAllocator.CreateDefault()` instance for the
+    simulation lifetime, disposed in `Shutdown`) and the `Physics.Jolt.Queries` native test
+    fixture were adapted accordingly; both native suites then passed unchanged against the
+    package-resolved 1.4.0 `libjoltc.so` on linux-x64 (Queries 21/21, Primitives 11/11,
+    Interfaces 12/12). The broadphase `BodyID*` collector defect documented in the
+    Physics.Jolt.Primitives section above was NOT re-verified against 2.30.0; the
+    in-module true-ABI workaround stays in place.
 
 ### Audio.Core — MathNet.Numerics 5.0.0, NLayer 1.16.0, NVorbis 0.10.5
 
@@ -1199,15 +1251,18 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
   this family in the migration ledger (the latest release at inspection was 2026.3.1, published
   2026-08-02; the pin follows the recorded observation and the source API compiles and tests
   pass against it). See `docs/migration/third-party-ledger.md` and the module dossier.
-### Entities.ArchECS / Entities.Events — Arch 2.1.0 (+ measured transitive closure)
+### Entities.ArchECS / Entities.Events / Entities.Transform.ArchECS — Arch 2.1.0 (+ measured transitive closure)
 
 - `HereticalSolutions.Entities.ArchECS` and `HereticalSolutions.Entities.Events` (landed
   2026-12-17, owner-approved 2026-12-17 batch 7; decision ID assigned at integration)
   introduce the runtime third-party package dependency `Arch` — the maintained upstream Arch
   ECS library — exact-pinned (`[2.1.0]`, exact-only) in the root `Directory.Packages.props`
-  and declared **only** in the two consuming source projects:
-  `modules/Entities.ArchECS/src/HereticalSolutions.Entities.ArchECS` and
-  `modules/Entities.Events/src/HereticalSolutions.Entities.Events`. The sibling
+  and declared **only** in the three consuming source projects:
+  `modules/Entities.ArchECS/src/HereticalSolutions.Entities.ArchECS`,
+  `modules/Entities.Events/src/HereticalSolutions.Entities.Events`, and
+  `modules/Entities.Transform.ArchECS/src/HereticalSolutions.Entities.Transform.ArchECS`
+  (the last landed 2026-12-27 with the ECS hierarchy/transform decomposition; it reuses the
+  landed pin, electing no new version). The sibling
   `HereticalSolutions.Entities.Systems` carries **no** third-party dependency (FlowPipeline
   only). The Unity source project consumed Arch through NuGetForUnity (its `.gitignore`
   excludes `Assets/Plugins/NuGet/`, so no DLL is tracked at the pin); the migration ledger's
@@ -1258,7 +1313,7 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
   inbox on `net10.0` and filtered from the restore graph (contributes no assets — the same
   pattern as `Silk.NET.OpenAL`'s `System.Buffers` edge); its bundled `LICENSE.TXT` is
   content-identical to the already-evidenced Microsoft .NET Libraries text regardless.
-- Local modifications: none. Distributed files: the two packages convey only
+- Local modifications: none. Distributed files: the three packages convey only
   first-party assemblies/XML documentation, the product MIT license, and the module README;
   every Arch-family package is a declared/resolved dependency, not a conveyed payload. No
   NOTICE file in any package. No corresponding-source obligation beyond the published NuGet
@@ -1266,6 +1321,29 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
 - Version resolution record: `Arch` 2.1.0 is the version the Unity source project resolved
   (ledger observation; the source's inline notes reference "Arch 2.1"); the exact pin
   replaces the source's untracked NuGetForUnity copy. See
+### Entities.Transform.ArchECS — Arch 2.1.0 (third consumer; no new dependency)
+
+- Third-wave consumer (2026-12-27) —
+  `modules/Entities.Transform.ArchECS/src/HereticalSolutions.Entities.Transform.ArchECS`:
+  the Arch-backed local-transform provider (`ArchLocalTransformProvider`) moved out of the
+  backend-agnostic hierarchy module into a backend-named module per the repository convention
+  that `Entities.*` modules are backend-agnostic unless the backend is named at the end. It
+  declares the already-landed `Arch` pin (`[2.1.0]`, exact-only) — no new version elected. The
+  measured `net10.0` transitive closure from the committed lock is the identical six-package
+  Arch closure measured above (`Arch` 2.1.0, `Arch.LowLevel` 1.1.5, `Collections.Pooled`
+  2.0.0-preview.27, `CommunityToolkit.HighPerformance` 8.2.2,
+  `Microsoft.Extensions.ObjectPool` 7.0.0, `ZeroAllocJobScheduler` 1.1.2); no new third-party
+  node.
+- The four sibling modules of the decomposition (`HereticalSolutions.Entities.Hierarchy`,
+  `HereticalSolutions.Entities.Hierarchy.Interfaces`, `HereticalSolutions.Entities.Transform`,
+  `HereticalSolutions.Entities.Transform.Interfaces`) carry **no** third-party dependency —
+  the pure-hierarchy domain and the backend-agnostic transform domain are engine-backend
+  agnostic.
+- Local modifications: none. Distributed files: the package conveys only its first-party
+  assembly/XML documentation, the product MIT license, and the module README; every Arch-family
+  package is a declared/resolved dependency, not a conveyed payload. No NOTICE file. No
+  corresponding-source obligation beyond the published NuGet packages. No native binaries
+  (all-managed closure).
 ### AssetPipeline.Archives — K4os.Compression.LZ4 1.3.8 (optional LZ4_SUPPORT-gated codec)
 
 - `HereticalSolutions.AssetPipeline.Archives` (landed 2026-12-17, owner-approved batch 7 re-run;
@@ -1990,6 +2068,13 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
   `lib/<dependency>/<version>/manifest.json` rules; runtime; linux-x64 only for now. Other
   platform natives (win-x64 `miniaudio.dll`, macOS `libminiaudio.dylib`, mobile) are
   follow-up candidates that must satisfy the same manifest rules before distribution.
+- Secondary consumer: `HereticalSolutions.SpatialAudio.MiniAudio` (authored 2026-12-28,
+  `feat/spatial-audio-backend`) consumes the **same tracked binary and P/Invoke integration
+  approach** through its composed base driver plus its own spatial P/Invoke bindings
+  (`MiniAudioSpatialNative`: attenuation model, rolloff, min/max distance, direction, cone,
+  pan, spatialization enable, doppler factor — all present in the 1179-export surface). It
+  introduces **no new native dependency** and carries no native in its package payload; the
+  same deploy-not-initialized behavior applies.
 
 ### Audio.Drivers.ResonanceAudio.Frozen — Resonance Audio fork build (tracked `libresonanceaudio.so`, linux-x64)
 
@@ -2063,6 +2148,13 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
   package declares no NuGet dependencies (BCL only) and carries **no native files** — the
   repository package-content policy forbids `.so`/`runtimes` entries in package payloads —
   so consumers deploy the platform-appropriate native where the host loads it.
+- Consumer: `HereticalSolutions.CharacterAnimation` (animation-unified rework, 2026-12-29)
+  — its `OzzClipSampler` skeletal leg P/Invokes the same `ozz_c` sampling API
+  (`ozzc_sampling_job` / `ozzc_sampling_context_create`) through the `Ozz` module's
+  `OzzC` bindings to sample ozz animations into the unified character pipeline. Like
+  `Ozz`, the `CharacterAnimation` package declares no native NuGet dependency and carries
+  **no native files**; consumers deploy the platform-appropriate ozz native where the host
+  loads it. The headless module tests exercise the managed composition without the native.
 - Tracked binaries: `lib/ozz/0.16.0/runtimes/linux-x64/native/` — sha256 and sizes
   recorded per file. Provenance manifest: `lib/ozz/0.16.0/manifest.json` (dependency
   name/version, source repositories and exact commits, build command and toolchain, RID,

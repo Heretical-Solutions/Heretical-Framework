@@ -14,6 +14,9 @@
     <IsPackable>true</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../../Handles.Interfaces/src/HereticalSolutions.Handles.Interfaces/HereticalSolutions.Handles.Interfaces.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="../../../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
     <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
   </ItemGroup>

@@ -6,13 +6,19 @@
         "type": "Project"
       },
       "hereticalsolutions.entities.interfaces": {
-        "type": "Project"
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Handles.Interfaces": "[0.1.0-alpha.1, )"
+        }
       },
       "hereticalsolutions.entities.universe.interfaces": {
         "type": "Project",
         "dependencies": {
           "HereticalSolutions.Entities.Interfaces": "[0.1.0-alpha.1, )"
         }
+      },
+      "hereticalsolutions.handles.interfaces": {
+        "type": "Project"
       }
     }
   }

@@ -1,0 +1,4 @@
+var namespace_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s =
+[
+    [ "ArchLocalTransformProvider", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s_1_1_arch_local_transform_provider.html", "class_heretical_solutions_1_1_entities_1_1_transform_1_1_arch_e_c_s_1_1_arch_local_transform_provider" ]
+];

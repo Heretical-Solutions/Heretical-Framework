@@ -39,10 +39,12 @@ var searchData=
   ['ozzc_5fskeleton_36',['ozzc_Skeleton',['../struct_ozz_c_1_1ozzc___skeleton.html',1,'OzzC']]],
   ['ozzc_5ftrack_37',['ozzc_Track',['../struct_ozz_c_1_1ozzc___track.html',1,'OzzC']]],
   ['ozzc_5ftransform_38',['ozzc_Transform',['../struct_ozz_c_1_1ozzc___transform.html',1,'OzzC']]],
-  ['ozzexception_39',['OzzException',['../class_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_exception.html',1,'HereticalSolutions::Ozz::Runtime']]],
-  ['ozzplaybacklayer_40',['OzzPlaybackLayer',['../class_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_playback_layer.html',1,'HereticalSolutions::Ozz::Runtime']]],
-  ['ozzsamplingcontexthandle_41',['OzzSamplingContextHandle',['../struct_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_sampling_context_handle.html',1,'HereticalSolutions::Ozz::Runtime']]],
-  ['ozzskeletonasset_42',['OzzSkeletonAsset',['../class_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_skeleton_asset.html',1,'HereticalSolutions::Ozz::Runtime']]],
-  ['ozzskeletonhandle_43',['OzzSkeletonHandle',['../struct_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_skeleton_handle.html',1,'HereticalSolutions::Ozz::Runtime']]],
-  ['ozztrackhandle_44',['OzzTrackHandle',['../struct_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_track_handle.html',1,'HereticalSolutions::Ozz::Runtime']]]
+  ['ozzclipsampler_39',['OzzClipSampler',['../class_heretical_solutions_1_1_character_animation_1_1_ozz_clip_sampler.html',1,'HereticalSolutions::CharacterAnimation']]],
+  ['ozzexception_40',['OzzException',['../class_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_exception.html',1,'HereticalSolutions::Ozz::Runtime']]],
+  ['ozzplaybacklayer_41',['OzzPlaybackLayer',['../class_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_playback_layer.html',1,'HereticalSolutions::Ozz::Runtime']]],
+  ['ozzsamplingcontexthandle_42',['OzzSamplingContextHandle',['../struct_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_sampling_context_handle.html',1,'HereticalSolutions::Ozz::Runtime']]],
+  ['ozzskeletonasset_43',['OzzSkeletonAsset',['../class_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_skeleton_asset.html',1,'HereticalSolutions::Ozz::Runtime']]],
+  ['ozzskeletonbridge_44',['OzzSkeletonBridge',['../class_heretical_solutions_1_1_character_animation_1_1_ozz_skeleton_bridge.html',1,'HereticalSolutions::CharacterAnimation']]],
+  ['ozzskeletonhandle_45',['OzzSkeletonHandle',['../struct_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_skeleton_handle.html',1,'HereticalSolutions::Ozz::Runtime']]],
+  ['ozztrackhandle_46',['OzzTrackHandle',['../struct_heretical_solutions_1_1_ozz_1_1_runtime_1_1_ozz_track_handle.html',1,'HereticalSolutions::Ozz::Runtime']]]
 ];

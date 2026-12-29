@@ -20,5 +20,5 @@ var dir_e62a0220cf8d6e422f5728869facc6f6 =
     [ "Physics.Jolt.Sample.Unity/src/com.hereticalsolutions.physics.jolt.sample.unity.coreclr/Runtime/JoltSwingTwistJoint.cs", "_physics_8_jolt_8_sample_8_unity_2src_2com_8hereticalsolutions_8physics_8jolt_8sample_8unity_8cob8eb45605e8ed20e1523cb9a1dcdb935_source.html", null ],
     [ "JoltTestHelpers.cs", "_jolt_test_helpers_8cs_source.html", null ],
     [ "JoltTestShooter.cs", "_jolt_test_shooter_8cs_source.html", null ],
-    [ "JoltWorld.cs", "_jolt_world_8cs_source.html", null ]
+    [ "Physics.Jolt.Sample.Unity/src/com.hereticalsolutions.physics.jolt.sample.unity.coreclr/Runtime/JoltWorld.cs", "_physics_8_jolt_8_sample_8_unity_2src_2com_8hereticalsolutions_8physics_8jolt_8sample_8unity_8co64247ffaa217344295cdd2003a4a162d_source.html", null ]
 ];
