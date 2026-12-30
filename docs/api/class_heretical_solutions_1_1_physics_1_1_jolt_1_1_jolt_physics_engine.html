@@ -117,6 +117,7 @@ $(document).ready(function(){initNavTree('class_heretical_solutions_1_1_physics_
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#properties">Properties</a> &#124;
+<a href="#events">Events</a> &#124;
 <a href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_physics_engine-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">HereticalSolutions.Physics.Jolt.JoltPhysicsEngine Class Reference</div></div>
 </div><!--header-->
@@ -147,6 +148,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>SetGravity</b> (Syste
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
+<tr class="memitem:a467d6012e643ffb3649731c5b3aeea35" id="r_a467d6012e643ffb3649731c5b3aeea35"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_physics_engine.html#a467d6012e643ffb3649731c5b3aeea35">JobSystemThreads</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a467d6012e643ffb3649731c5b3aeea35"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of job-system threads the engine runs (the owner's constraint: at least 4).  <br /></td></tr>
+<tr class="separator:a467d6012e643ffb3649731c5b3aeea35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d2a75c47b0d0260d22590db0588f88a" id="r_a8d2a75c47b0d0260d22590db0588f88a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_physics_engine.html#a8d2a75c47b0d0260d22590db0588f88a">IsInitialized</a><code> [get]</code></td></tr>
 <tr class="separator:a8d2a75c47b0d0260d22590db0588f88a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ada74dcd5c2380f4bdbf1575bc9d5b07a" id="r_ada74dcd5c2380f4bdbf1575bc9d5b07a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_physics_engine.html#ada74dcd5c2380f4bdbf1575bc9d5b07a">IsRunning</a><code> [get]</code></td></tr>
@@ -166,10 +170,19 @@ Properties</h2></td></tr>
 <tr class="memitem:a5912bf190e38accf00579daa99f37dad" id="r_a5912bf190e38accf00579daa99f37dad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_layer_configuration.html">JoltLayerConfiguration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_physics_engine.html#a5912bf190e38accf00579daa99f37dad">LayerConfiguration</a><code> [get]</code></td></tr>
 <tr class="separator:a5912bf190e38accf00579daa99f37dad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header properties_interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine"><td colspan="2" onclick="javascript:toggleInherit('properties_interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine')"><img src="closed.png" alt="-"/>&#160;Properties inherited from <a class="el" href="interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine.html">HereticalSolutions.Physics.Jolt.IJoltPhysicsEngine</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="events" name="events"></a>
+Events</h2></td></tr>
+<tr class="memitem:aae7913f86402218e241f8a3a111de003" id="r_aae7913f86402218e241f8a3a111de003"><td class="memItemLeft" align="right" valign="top">Action&lt; uint, uint &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_physics_engine.html#aae7913f86402218e241f8a3a111de003">SensorContactEntered</a></td></tr>
+<tr class="memdesc:aae7913f86402218e241f8a3a111de003"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raised on the main thread after each step for every sensor contact that began this step (the worker-thread contact-event handler produced it into the ring buffer; the drain delivers it here).  <br /></td></tr>
+<tr class="separator:aae7913f86402218e241f8a3a111de003"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad93209dc11b2abf65baaa09a5f7c4db9" id="r_ad93209dc11b2abf65baaa09a5f7c4db9"><td class="memItemLeft" align="right" valign="top">Action&lt; uint, uint &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_physics_engine.html#ad93209dc11b2abf65baaa09a5f7c4db9">SensorContactExited</a></td></tr>
+<tr class="memdesc:ad93209dc11b2abf65baaa09a5f7c4db9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raised on the main thread after each step for every sensor contact that ended this step.  <br /></td></tr>
+<tr class="separator:ad93209dc11b2abf65baaa09a5f7c4db9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00008">8</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00009">9</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ab3c113ed51f59547960e53b44d9869ff" name="ab3c113ed51f59547960e53b44d9869ff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab3c113ed51f59547960e53b44d9869ff">&#9670;&#160;</a></span>GetGravity()</h2>
@@ -196,7 +209,7 @@ Properties</h2></td></tr>
 
 <p>Implements <a class="el" href="interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine.html">HereticalSolutions.Physics.Jolt.IJoltPhysicsEngine</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00173">173</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00270">270</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -226,7 +239,7 @@ Properties</h2></td></tr>
 
 <p>Implements <a class="el" href="interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine.html">HereticalSolutions.Physics.Jolt.IJoltPhysicsEngine</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00040">40</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00078">78</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -264,7 +277,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00155">155</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00248">248</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -292,7 +305,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00167">167</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00264">264</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -320,7 +333,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00060">60</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00098">98</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -349,7 +362,7 @@ Properties</h2></td></tr>
 
 <p>Implements <a class="el" href="interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine.html">HereticalSolutions.Physics.Jolt.IJoltPhysicsEngine</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00178">178</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00275">275</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -393,7 +406,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00090">90</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00128">128</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -433,7 +446,7 @@ Properties</h2></td></tr>
 
 <p>Implements <a class="el" href="interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine.html">HereticalSolutions.Physics.Jolt.IJoltPhysicsEngine</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00133">133</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00222">222</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -458,7 +471,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00027">27</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00065">65</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -482,7 +495,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00034">34</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00072">72</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -506,7 +519,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00035">35</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00073">73</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -530,7 +543,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00036">36</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00074">74</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -556,7 +569,7 @@ Properties</h2></td></tr>
 
 <p>Implements <a class="el" href="interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine.html">HereticalSolutions.Physics.Jolt.IJoltPhysicsEngine</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00025">25</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00063">63</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -582,7 +595,34 @@ Properties</h2></td></tr>
 
 <p>Implements <a class="el" href="interface_heretical_solutions_1_1_physics_1_1_jolt_1_1_i_jolt_physics_engine.html">HereticalSolutions.Physics.Jolt.IJoltPhysicsEngine</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00026">26</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00064">64</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+
+</div>
+</div>
+<a id="a467d6012e643ffb3649731c5b3aeea35" name="a467d6012e643ffb3649731c5b3aeea35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a467d6012e643ffb3649731c5b3aeea35">&#9670;&#160;</a></span>JobSystemThreads</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int HereticalSolutions.Physics.Jolt.JoltPhysicsEngine.JobSystemThreads</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">get</span><span class="mlabel">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The number of job-system threads the engine runs (the owner's constraint: at least 4). </p>
+<p>Set before <code>StartSimulation</code>; the worker-thread contact callbacks are exercised across these threads. </p>
+
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00057">57</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -606,7 +646,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00038">38</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00076">76</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -630,7 +670,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00033">33</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00071">71</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>
@@ -654,7 +694,46 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00037">37</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00075">75</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Event Documentation</h2>
+<a id="aae7913f86402218e241f8a3a111de003" name="aae7913f86402218e241f8a3a111de003"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae7913f86402218e241f8a3a111de003">&#9670;&#160;</a></span>SensorContactEntered</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Action&lt;uint, uint&gt; HereticalSolutions.Physics.Jolt.JoltPhysicsEngine.SensorContactEntered</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Raised on the main thread after each step for every sensor contact that began this step (the worker-thread contact-event handler produced it into the ring buffer; the drain delivers it here). </p>
+<p>The arguments are the two bodies' Jolt body ids. </p>
+
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00043">43</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
+
+</div>
+</div>
+<a id="ad93209dc11b2abf65baaa09a5f7c4db9" name="ad93209dc11b2abf65baaa09a5f7c4db9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad93209dc11b2abf65baaa09a5f7c4db9">&#9670;&#160;</a></span>SensorContactExited</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Action&lt;uint, uint&gt; HereticalSolutions.Physics.Jolt.JoltPhysicsEngine.SensorContactExited</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Raised on the main thread after each step for every sensor contact that ended this step. </p>
+<p>The arguments are the body ids from the native sub-shape pair. </p>
+
+<p class="definition">Definition at line <a class="el" href="_jolt_physics_engine_8cs_source.html#l00050">50</a> of file <a class="el" href="_jolt_physics_engine_8cs_source.html">JoltPhysicsEngine.cs</a>.</p>
 
 </div>
 </div>

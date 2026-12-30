@@ -1,3 +1,4 @@
+using System;
 using System.Numerics;
 using HereticalSolutions.Logging;
 using JoltPhysicsSharp;
@@ -21,6 +22,43 @@ namespace HereticalSolutions.Physics.Jolt
         private JoltLayerConfiguration layerConfiguration;
         private bool autoStep = true;
         private float accumulatedTime;
+
+        // The sensor contact-event transport (feature addition to the merged
+        // Physics.Jolt module, a behavior change to already-merged code). The
+        // managed contact-event bridge produces JoltContactEvent values on Jolt
+        // job worker threads into the MPMC ring buffer; this engine drains the
+        // buffer on the main thread after each step and raises the managed
+        // sensor enter/exit events there. The job system runs numThreads
+        // job-system threads (the owner's constraint: at least 4) so the
+        // worker-thread event handlers are exercised across threads.
+        private JoltContactEventBridge contactEventBridge;
+        private int jobSystemThreads = 4;
+
+        /// <summary>
+        /// Raised on the main thread after each step for every sensor contact
+        /// that began this step (the worker-thread contact-event handler produced
+        /// it into the ring buffer; the drain delivers it here). The arguments
+        /// are the two bodies' Jolt body ids.
+        /// </summary>
+        public event Action<uint, uint> SensorContactEntered;
+
+        /// <summary>
+        /// Raised on the main thread after each step for every sensor contact
+        /// that ended this step. The arguments are the body ids from the native
+        /// sub-shape pair.
+        /// </summary>
+        public event Action<uint, uint> SensorContactExited;
+
+        /// <summary>
+        /// The number of job-system threads the engine runs (the owner's
+        /// constraint: at least 4). Set before <c>StartSimulation</c>; the
+        /// worker-thread contact callbacks are exercised across these threads.
+        /// </summary>
+        public int JobSystemThreads
+        {
+            get => jobSystemThreads;
+            set => jobSystemThreads = value < 1 ? 1 : value;
+        }
 
         public bool IsInitialized { get; private set; }
         public bool IsRunning { get; private set; }
@@ -107,7 +145,12 @@ namespace HereticalSolutions.Physics.Jolt
                 return;
             }
 
-            jobSystem = new JobSystemThreadPool();
+            jobSystem = new JobSystemThreadPool(new JobSystemThreadPoolConfig
+            {
+                // The owner's constraint: at least 4 job-system threads so the
+                // worker-thread contact callbacks are exercised across threads.
+                numThreads = jobSystemThreads,
+            });
             tempAllocator = TempAllocator.CreateDefault();
 
             var settings = new PhysicsSystemSettings
@@ -124,10 +167,56 @@ namespace HereticalSolutions.Physics.Jolt
             bodyInterface = physicsSystem.BodyInterface;
             bodyInterfaceNoLock = physicsSystem.BodyInterfaceNoLock;
 
+            // Bridge the managed sensor contact events over the MPMC ring
+            // buffer (feature addition to the merged Physics.Jolt module, a
+            // behavior change to already-merged code). JoltPhysicsSharp raises
+            // OnContactAdded/OnContactRemoved from its own [UnmanagedCallersOnly]
+            // callbacks on the job-system worker threads; the bridge subscribes
+            // to those managed events (keeping JoltPhysicsSharp's single native
+            // contact listener intact — no listener replacement) and produces
+            // JoltContactEvent values into the buffer. The engine drains the
+            // buffer on the main thread after each step. Instance-scoped so
+            // multiple engines coexist.
+            contactEventBridge = new JoltContactEventBridge(
+                physicsSystem);
+
             accumulatedTime = 0f;
             IsRunning = true;
 
-            logger?.Log($"[JoltPhysicsEngine] Simulation started. MaxBodies={maxBodies}");
+            logger?.Log($"[JoltPhysicsEngine] Simulation started. MaxBodies={maxBodies}, JobThreads={jobSystemThreads}");
+        }
+
+        /// <summary>
+        /// Drains the sensor contact ring buffer on the main thread + raises the
+        /// managed sensor enter/exit events. Called after each physics step
+        /// (the worker-thread native callbacks produced the events into the
+        /// buffer during the step).
+        /// </summary>
+        private void DrainContactEvents()
+        {
+            if (contactEventBridge == null)
+            {
+                return;
+            }
+
+            var ringBuffer = contactEventBridge.RingBuffer;
+
+            while (ringBuffer.TryConsume(out var contactEvent))
+            {
+                // Only sensor contacts raise the events (the demo's pickup
+                // trigger consumes sensors only).
+                if (!contactEvent.IsSensor)
+                    continue;
+
+                if (contactEvent.Kind == JoltContactEventKind.Added)
+                    SensorContactEntered?.Invoke(
+                        contactEvent.BodyId1,
+                        contactEvent.BodyId2);
+                else
+                    SensorContactExited?.Invoke(
+                        contactEvent.BodyId1,
+                        contactEvent.BodyId2);
+            }
         }
 
         public void Update(float deltaTime, int collisionSteps = 1)
@@ -150,6 +239,10 @@ namespace HereticalSolutions.Physics.Jolt
                     accumulatedTime -= fixedDeltaTime;
                 }
             }
+
+            // Drain the sensor contact events the worker-thread event handlers
+            // produced during the step (the main-thread event surface).
+            DrainContactEvents();
         }
 
         public void ManualStep(float deltaTime, int collisionSteps = 1)
@@ -162,6 +255,10 @@ namespace HereticalSolutions.Physics.Jolt
             {
                 logger?.LogWarning($"[JoltPhysicsEngine] Manual step error: {error}");
             }
+
+            // Drain the sensor contact events the worker-thread event handlers
+            // produced during the step (the main-thread event surface).
+            DrainContactEvents();
         }
 
         public void SetGravity(Vector3 gravity)
@@ -177,6 +274,12 @@ namespace HereticalSolutions.Physics.Jolt
 
         public void Shutdown()
         {
+            // Dispose the contact-event bridge before the physics system is
+            // disposed (it unsubscribes from the system's managed contact
+            // events).
+            contactEventBridge?.Dispose();
+            contactEventBridge = null;
+
             if (physicsSystem != null)
             {
                 physicsSystem.Dispose();

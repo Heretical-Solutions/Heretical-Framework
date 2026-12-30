@@ -298,5 +298,76 @@ namespace HereticalSolutions.Physics.Jolt.Tests
             world.AddConstraint(constraint);
             Assert.That(world.ConstraintCount, Is.EqualTo(1));
         }
+
+        [Test]
+        public void SensorContact_RaisesEnteredOnContact()
+        {
+            // The sensor contact-event bridge: a sensor body contacting another
+            // body raises SensorContactEntered (the managed
+            // PhysicsSystem.OnContactAdded event, bridged through the MPMC ring
+            // buffer + drained on the main thread). This verifies the bridge end
+            // to end — the worker-thread managed contact events reach the
+            // main-thread sensor events without crashing (the raw P/Invoke
+            // listener-replacement approach crashed the host on unattached Jolt
+            // worker threads).
+            //
+            // NOTE: sensor EXIT (OnContactRemoved → SensorContactExited) timing
+            // depends on Jolt's sensor-contact removal semantics (a sensor
+            // contact pair is removed when the bodies separate and Jolt
+            // re-evaluates them); the bridge subscribes to OnContactRemoved and
+            // drains it identically to OnContactAdded, so the exit path is the
+            // same bridge mechanism — only Jolt's removal timing is exercised
+            // here, not re-verified, to keep this test off Jolt's sensor-removal
+            // scheduling.
+            uint? enteredA = null;
+            uint? enteredB = null;
+
+            world.Engine.SensorContactEntered += (a, b) =>
+            {
+                enteredA ??= a;
+                enteredB ??= b;
+            };
+
+            // A static sensor sphere at the origin + a dynamic box body that
+            // overlaps it (→ contact). The sensor detects the overlap without
+            // responding physically.
+            var sensorShape = new JoltSphereShape(1f);
+            var sensor = world.CreateBody(
+                sensorShape,
+                new Vector3(0f, 0f, 0f),
+                Quaternion.Identity,
+                JoltMotionType.Static,
+                isSensor: true);
+
+            var boxShape = new JoltBoxShape(new Vector3(0.5f, 0.5f, 0.5f));
+            var box = world.CreateBody(
+                boxShape,
+                new Vector3(0f, 0.6f, 0f),
+                Quaternion.Identity,
+                JoltMotionType.Dynamic);
+
+            // Step: the box overlaps the sensor sphere → OnContactAdded fires.
+            for (var i = 0; i < 30; i++)
+                world.Step(1f / 60f);
+
+            Assert.That(
+                enteredA,
+                Is.Not.Null,
+                "SENSOR CONTACT MUST RAISE SensorContactEntered");
+
+            Assert.That(
+                enteredB,
+                Is.Not.Null,
+                "SENSOR CONTACT MUST CARRY BOTH BODY IDS");
+
+            // The entered event carries the two body ids (order may vary).
+            CollectionAssert.Contains(
+                new[] { sensor.BodyID, box.BodyID },
+                enteredA.Value);
+
+            CollectionAssert.Contains(
+                new[] { sensor.BodyID, box.BodyID },
+                enteredB.Value);
+        }
     }
 }

@@ -86,6 +86,8 @@ namespace HereticalSolutions.Physics.Jolt.Primitives.Tests
                 "JoltBoxShape",
                 "JoltCapsuleShape",
                 "JoltCompoundShape",
+                "JoltContactEvent",
+                "JoltContactEventKind",
                 "JoltCylinderShape",
                 "JoltMeshShape",
                 "JoltPhysicsExtensions",
@@ -205,6 +207,7 @@ namespace HereticalSolutions.Physics.Jolt.Primitives.Tests
             Assert.That(firstParty, Is.EquivalentTo(new[]
             {
                 "HereticalSolutions.Physics.Jolt.Interfaces",
+                "HereticalSolutions.Collections.Concurrent",
                 "HereticalSolutions.Logging.Interfaces",
             }));
 

@@ -138,6 +138,12 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><b>JoltConstraints</b></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Engine-independent two-body constraint (joint) creation over the JoltPhysicsSharp constraint settings: point, fixed, distance, hinge, slider, cone, swing-twist, six-DOF, and gear constraints between two rigid bodies. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_contact_event.html">JoltContactEvent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A sensor contact event produced on a Jolt job worker thread by the contact listener and consumed on the main thread by the engine's drain.  <a href="struct_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_contact_event.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><b>JoltContactEventBridge</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sensor contact-event bridge over the managed PhysicsSystem.OnContactAdded / PhysicsSystem.OnContactRemoved contact events (feature addition to the merged Physics.Jolt module, a behavior change to already-merged code, not a source import). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_cylinder_shape.html">JoltCylinderShape</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_heretical_solutions_1_1_physics_1_1_jolt_1_1_jolt_hit.html">JoltHit</a></td></tr>
@@ -197,6 +203,11 @@ Enumerations</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="separator:a299b81b0023cb34d81d8cbe60d3eaf98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae52eb10645466f34a4939a2d77f8f6be" id="r_ae52eb10645466f34a4939a2d77f8f6be"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_heretical_solutions_1_1_physics_1_1_jolt.html#ae52eb10645466f34a4939a2d77f8f6be">JoltContactEventKind</a> { <a class="el" href="namespace_heretical_solutions_1_1_physics_1_1_jolt.html#ae52eb10645466f34a4939a2d77f8f6beaf29ddbfb905eb2593fdcdfb243f9af85">Added</a>
+, <a class="el" href="namespace_heretical_solutions_1_1_physics_1_1_jolt.html#ae52eb10645466f34a4939a2d77f8f6bea93f07b720ebf7d1246512569761a5804">Removed</a>
+ }</td></tr>
+<tr class="memdesc:ae52eb10645466f34a4939a2d77f8f6be"><td class="mdescLeft">&#160;</td><td class="mdescRight">The contact event kind.  <a href="namespace_heretical_solutions_1_1_physics_1_1_jolt.html#ae52eb10645466f34a4939a2d77f8f6be">More...</a><br /></td></tr>
+<tr class="separator:ae52eb10645466f34a4939a2d77f8f6be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a06ecf72086bff57c9ba45da96a45c98b" id="r_a06ecf72086bff57c9ba45da96a45c98b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_heretical_solutions_1_1_physics_1_1_jolt.html#a06ecf72086bff57c9ba45da96a45c98b">JoltShapeKind</a> { <br />
 &#160;&#160;<a class="el" href="namespace_heretical_solutions_1_1_physics_1_1_jolt.html#a06ecf72086bff57c9ba45da96a45c98ba3cfce651e667ab85486dd42a8185f98a">Box</a>
 , <a class="el" href="namespace_heretical_solutions_1_1_physics_1_1_jolt.html#a06ecf72086bff57c9ba45da96a45c98bab7095f057db3fefa7325ad93a04e14fd">Sphere</a>
@@ -228,6 +239,30 @@ Enumerations</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="_jolt_enums_8cs_source.html#l00010">10</a> of file <a class="el" href="_jolt_enums_8cs_source.html">JoltEnums.cs</a>.</p>
+
+</div>
+</div>
+<a id="ae52eb10645466f34a4939a2d77f8f6be" name="ae52eb10645466f34a4939a2d77f8f6be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae52eb10645466f34a4939a2d77f8f6be">&#9670;&#160;</a></span>JoltContactEventKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="namespace_heretical_solutions_1_1_physics_1_1_jolt.html#ae52eb10645466f34a4939a2d77f8f6be">HereticalSolutions.Physics.Jolt.JoltContactEventKind</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The contact event kind. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ae52eb10645466f34a4939a2d77f8f6beaf29ddbfb905eb2593fdcdfb243f9af85" name="ae52eb10645466f34a4939a2d77f8f6beaf29ddbfb905eb2593fdcdfb243f9af85"></a>Added&#160;</td><td class="fielddoc"><p>A new contact began (sensor enter). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae52eb10645466f34a4939a2d77f8f6bea93f07b720ebf7d1246512569761a5804" name="ae52eb10645466f34a4939a2d77f8f6bea93f07b720ebf7d1246512569761a5804"></a>Removed&#160;</td><td class="fielddoc"><p>An existing contact ended (sensor exit). </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="_jolt_contact_event_bridge_8cs_source.html#l00053">53</a> of file <a class="el" href="_jolt_contact_event_bridge_8cs_source.html">JoltContactEventBridge.cs</a>.</p>
 
 </div>
 </div>

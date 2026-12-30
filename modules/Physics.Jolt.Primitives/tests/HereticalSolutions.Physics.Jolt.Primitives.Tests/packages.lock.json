@@ -64,6 +64,28 @@
           "Microsoft.NETCore.Platforms": "1.1.0"
         }
       },
+      "hereticalsolutions.collections.concurrent": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Collections.Interfaces": "[0.1.0-alpha.1, )",
+          "HereticalSolutions.Logging": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.collections.interfaces": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.LifetimeManagement.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
+      "hereticalsolutions.lifetimemanagement.interfaces": {
+        "type": "Project"
+      },
+      "hereticalsolutions.logging": {
+        "type": "Project",
+        "dependencies": {
+          "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )"
+        }
+      },
       "hereticalsolutions.logging.interfaces": {
         "type": "Project"
       },
@@ -76,16 +98,17 @@
       "hereticalsolutions.physics.jolt.primitives": {
         "type": "Project",
         "dependencies": {
+          "HereticalSolutions.Collections.Concurrent": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Logging.Interfaces": "[0.1.0-alpha.1, )",
           "HereticalSolutions.Physics.Jolt.Interfaces": "[0.1.0-alpha.1, )",
-          "JoltPhysicsSharp": "[2.30.0, 2.30.0]"
+          "JoltPhysicsSharp": "[2.30.0-heretical.1, 2.30.0-heretical.1]"
         }
       },
       "JoltPhysicsSharp": {
         "type": "CentralTransitive",
-        "requested": "[2.30.0, 2.30.0]",
-        "resolved": "2.30.0",
-        "contentHash": "KWj3opCCixaAXMlBgi6eXo9RD9G8PYs7LFWEGQVaD78WMgW6WIxweDOSZWLi5cr+ugWpbctVGrXiFIVqdAIV1A==",
+        "requested": "[2.30.0-heretical.1, 2.30.0-heretical.1]",
+        "resolved": "2.30.0-heretical.1",
+        "contentHash": "JULkk1HtBjmMyllMDhxxm1IDuepML4oRz1YWtlyV6AnNhcAVXl5wzKC931gntjZ8ME4e96oq3fI3mYE69kTLtQ==",
         "dependencies": {
           "JoltPhysics.Native": "1.4.0"
         }
