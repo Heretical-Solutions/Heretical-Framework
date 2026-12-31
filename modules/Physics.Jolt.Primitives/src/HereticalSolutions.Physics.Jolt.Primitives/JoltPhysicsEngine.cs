@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using HereticalSolutions.Logging;
 using JoltPhysicsSharp;
@@ -33,6 +34,15 @@ namespace HereticalSolutions.Physics.Jolt
         // worker-thread event handlers are exercised across threads.
         private JoltContactEventBridge contactEventBridge;
         private int jobSystemThreads = 4;
+
+        // The set of sensor contact pairs currently active, keyed by an
+        // order-insensitive body-id pair. The managed contact-event bridge emits
+        // removal events without the sensor flag (Jolt does not expose it on the
+        // removal callback), so the drain cannot filter removals by IsSensor; it
+        // matches removals against this set (the pairs whose enter event was
+        // observed) to raise the exit events. The drain runs only on the main
+        // thread, so the set needs no lock.
+        private readonly HashSet<ulong> activeSensorContacts = new HashSet<ulong>();
 
         /// <summary>
         /// Raised on the main thread after each step for every sensor contact
@@ -180,6 +190,11 @@ namespace HereticalSolutions.Physics.Jolt
             contactEventBridge = new JoltContactEventBridge(
                 physicsSystem);
 
+            // Reset the active sensor-contact tracking set for the fresh run
+            // (body ids may be reused across runs; a stale pair would otherwise
+            // raise a spurious exit).
+            activeSensorContacts.Clear();
+
             accumulatedTime = 0f;
             IsRunning = true;
 
@@ -203,20 +218,59 @@ namespace HereticalSolutions.Physics.Jolt
 
             while (ringBuffer.TryConsume(out var contactEvent))
             {
-                // Only sensor contacts raise the events (the demo's pickup
-                // trigger consumes sensors only).
-                if (!contactEvent.IsSensor)
-                    continue;
-
                 if (contactEvent.Kind == JoltContactEventKind.Added)
+                {
+                    // Only sensor contacts raise the events (the demo's pickup
+                    // trigger consumes sensors only). The enter event carries the
+                    // sensor flag, so a non-sensor contact is skipped here.
+                    if (!contactEvent.IsSensor)
+                        continue;
+
+                    // Track the pair as active (idempotent — a duplicate enter
+                    // from a re-added contact does not double-add).
+                    activeSensorContacts.Add(
+                        MakeSensorContactKey(
+                            contactEvent.BodyId1,
+                            contactEvent.BodyId2));
+
                     SensorContactEntered?.Invoke(
                         contactEvent.BodyId1,
                         contactEvent.BodyId2);
+                }
                 else
-                    SensorContactExited?.Invoke(
+                {
+                    // The removal event carries no sensor flag (Jolt does not
+                    // expose it on the removal callback), so a removal is a sensor
+                    // exit only when its pair was previously observed as a sensor
+                    // enter — i.e. it is in the active set. Non-sensor removals
+                    // (the pair was never a sensor enter) are skipped.
+                    var key = MakeSensorContactKey(
                         contactEvent.BodyId1,
                         contactEvent.BodyId2);
+
+                    if (activeSensorContacts.Remove(key))
+                    {
+                        SensorContactExited?.Invoke(
+                            contactEvent.BodyId1,
+                            contactEvent.BodyId2);
+                    }
+                }
             }
+        }
+
+        /// <summary>
+        /// Builds an order-insensitive key for a sensor contact pair (the two body
+        /// ids), so the enter/exit match does not depend on Jolt's body ordering
+        /// across the two callbacks.
+        /// </summary>
+        private static ulong MakeSensorContactKey(
+            uint bodyId1,
+            uint bodyId2)
+        {
+            var low = Math.Min(bodyId1, bodyId2);
+            var high = Math.Max(bodyId1, bodyId2);
+
+            return ((ulong)low << 32) | high;
         }
 
         public void Update(float deltaTime, int collisionSteps = 1)
@@ -279,6 +333,8 @@ namespace HereticalSolutions.Physics.Jolt
             // events).
             contactEventBridge?.Dispose();
             contactEventBridge = null;
+
+            activeSensorContacts.Clear();
 
             if (physicsSystem != null)
             {

@@ -369,5 +369,76 @@ namespace HereticalSolutions.Physics.Jolt.Tests
                 new[] { sensor.BodyID, box.BodyID },
                 enteredB.Value);
         }
+
+        [Test]
+        public void SensorContact_RaisesExitedOnSeparation()
+        {
+            // The sensor contact-event bridge's EXIT path: a sensor body contacting
+            // another body raises SensorContactEntered, and when the bodies
+            // separate the contact is removed → SensorContactExited. This is the
+            // regression for the drain's IsSensor-filter bug: the managed removal
+            // callback carries no sensor flag (Jolt does not expose it on
+            // OnContactRemoved), so the drain matches removals against the set of
+            // active sensor contact pairs (tracked from the enter events) to raise
+            // the exit events. Before the fix the drain filtered removals by
+            // IsSensor=false, so SensorContactExited never fired.
+            //
+            // A static sensor sphere at the origin + a dynamic box that starts
+            // overlapping it (→ enter), then is teleported away (→ removal → exit).
+            uint? exitedA = null;
+            uint? exitedB = null;
+
+            world.Engine.SensorContactExited += (a, b) =>
+            {
+                exitedA ??= a;
+                exitedB ??= b;
+            };
+
+            var sensorShape = new JoltSphereShape(1f);
+            var sensor = world.CreateBody(
+                sensorShape,
+                new Vector3(0f, 0f, 0f),
+                Quaternion.Identity,
+                JoltMotionType.Static,
+                isSensor: true);
+
+            var boxShape = new JoltBoxShape(new Vector3(0.5f, 0.5f, 0.5f));
+            var box = world.CreateBody(
+                boxShape,
+                new Vector3(0f, 0.6f, 0f),
+                Quaternion.Identity,
+                JoltMotionType.Dynamic,
+                gravityFactor: 0f);
+
+            // Step: the box overlaps the sensor sphere → OnContactAdded fires.
+            for (var i = 0; i < 30; i++)
+                world.Step(1f / 60f);
+
+            // Teleport the box away (the sensor sphere has radius 1, so 5 units is
+            // clearly outside) → Jolt removes the contact → OnContactRemoved fires.
+            box.SetPosition(new Vector3(0f, 5f, 0f));
+
+            for (var i = 0; i < 30; i++)
+                world.Step(1f / 60f);
+
+            Assert.That(
+                exitedA,
+                Is.Not.Null,
+                "SENSOR CONTACT SEPARATION MUST RAISE SensorContactExited");
+
+            Assert.That(
+                exitedB,
+                Is.Not.Null,
+                "SENSOR CONTACT EXIT MUST CARRY BOTH BODY IDS");
+
+            // The exited event carries the two body ids (order may vary).
+            CollectionAssert.Contains(
+                new[] { sensor.BodyID, box.BodyID },
+                exitedA.Value);
+
+            CollectionAssert.Contains(
+                new[] { sensor.BodyID, box.BodyID },
+                exitedB.Value);
+        }
     }
 }
