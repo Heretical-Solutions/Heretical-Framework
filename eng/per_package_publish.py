@@ -104,6 +104,7 @@ class PublishPlan:
                     "latestPublishedVersion": a.latest_published or None,
                     "previousProjectVersion": a.current_project_version,
                     "targetVersion": a.target_version if a.selected else (a.current_project_version or None),
+                    "bumpRequested": bool(a.selected),
                     "baselineCommit": a.baseline_commit or None,
                     "reasons": list(a.reasons or [r for r in [a.skipped_reason] if r]),
                 }
@@ -1324,6 +1325,13 @@ def parts_safe(p: PurePosixPath) -> bool:
     return bool(p.parts) and all(part not in ("", ".") and not part.startswith(":") for part in p.parts)
 
 
+def resolved_github_api_base(explicit_base: str | None = None) -> str:
+    """Resolve REST API base: optional env override (`PUBLISH_GITHUB_API_BASE` / `GITHUB_API_URL`) else explicit."""
+    env_base = (os.environ.get("PUBLISH_GITHUB_API_BASE") or os.environ.get("GITHUB_API_URL") or "").strip()
+    chosen = env_base or (explicit_base or rs.DEFAULT_GITHUB_API)
+    return chosen.rstrip("/")
+
+
 def _github_json_request(url: str, token: str, method: str = "POST", body_obj: dict | None = None):
     body = json.dumps(body_obj).encode("utf-8") if body_obj is not None else None
     headers = {
@@ -1370,7 +1378,7 @@ def open_bookkeeping_pull_request(
     except PlanError:
         owner, name = (env_repo.split("/", 1) if env_repo and "/" in env_repo else ("Heretical-Solutions", "Heretical-Engine-Modules-Dev"))
 
-    url = f"{api_base.rstrip('/')}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/pulls"
+    url = f"{resolved_github_api_base(api_base)}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/pulls"
     compare_url = (
         f"https://github.com/{owner}/{name}/compare/"
         f"{urllib.parse.quote(base_branch, safe='')}...{urllib.parse.quote(branch_name, safe='')}?expand=1"
@@ -1417,7 +1425,7 @@ def create_package_github_releases(
     else:
         owner, name = resolve_remote_owner_repo(repo_root, "origin")
     created_urls = []
-    endpoint = f"{api_base.rstrip('/')}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/releases"
+    endpoint = f"{resolved_github_api_base(api_base)}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/releases"
     for action in plan.selected_actions:
         tag = f"{action.spec.package_id}/{action.target_version}"
         notes = action.changelog.markdown() if action.changelog is not None else f"Package {action.spec.package_id} {action.target_version}"
@@ -1524,6 +1532,8 @@ def add_publish_cli_arguments(parser) -> None:
     )
     rs.add_semver_policy_arguments(parser, packages_flag=True)
     parser.add_argument("--force-all", action="store_true", help="Publish every manifest package (independent of diff).")
+    parser.add_argument("--mark-all", dest="force_all", action="store_true", default=None, help="Alias for --force-all: mark ALL manifest packages as needing a version bump on this run (ignore source diff).")
+    parser.add_argument("--ignore-bump-request", action="store_true", help="Ignore packaging/bump-request.json mark request and never consume it.")
     parser.add_argument("--changed-only", dest="force_all", action="store_false", help="Select only packages with substantive changes (default for multi-package publishers; overrides an outer wrapper default --force-all).")
     parser.add_argument(
         "--propagate", action="store_true",
@@ -1576,6 +1586,12 @@ def collect_bookkeeping_files(repo_root: Path, plan: PublishPlan) -> list[str]:
     for candidate in ("packaging/feed-state.json", "packaging/release-manifest.json"):
         if (root / candidate).is_file() and candidate not in allowed:
             allowed.append(candidate)
+    # When a tracked bump-request marker was consumed (deleted) or otherwise tracked-changed, include it for bookkeeping:
+    intent_file_rel = "packaging/bump-request.json"
+    if intent_file_rel not in allowed:
+        clean_status = rs.run_git(root, ["status", "--porcelain", "--", intent_file_rel], check=False).strip()
+        if clean_status:
+            allowed.append(intent_file_rel)
     changelogs_dir = root / "packaging" / "changelogs"
     if changelogs_dir.is_dir():
         for p in sorted(changelogs_dir.rglob("*.md")):
@@ -1654,7 +1670,20 @@ def run_publish_pipeline(
     elif (env.get("PUBLISH_PACKAGES") or "").strip():
         requested = [env["PUBLISH_PACKAGES"]]
 
-    level_explicit = (args.bump is not None) or bool((env.get("PUBLISH_BUMP") or "").strip())
+    import publish_intent as _publish_intent_module
+    try:
+        (
+            bump_intent_marker_for_run,
+            policy,
+            requested_after_intent_marker,
+            force_all_for_plan,
+            _intent_marker_runtime_active,
+        ) = _publish_intent_module.apply_bump_request_to_run(root, args, env, policy, requested)
+    except _publish_intent_module.BumpRequestError as intent_error:
+        raise PlanError(str(intent_error)) from intent_error
+    requested = requested_after_intent_marker
+
+    level_explicit = (args.bump is not None) or (args.bump is not None) or bool((env.get("PUBLISH_BUMP") or "").strip()) or (bump_intent_marker_for_run is not None and bump_intent_marker_for_run.get("bumpLevel") is not None)
 
     with rs.temporary_git_token_token_environment(
         token,
@@ -1676,7 +1705,7 @@ def run_publish_pipeline(
             policy=policy,
             mode=mode,
             requested_ids=requested,
-            force_all=bool(args.force_all),
+            force_all=force_all_for_plan,
             propagate_dependents=bool(args.propagate),
             allowed_branches=allowed_branches,
             feed_state=load_feed_state(root),
@@ -1734,6 +1763,15 @@ def run_publish_pipeline(
         feed_source_url=feed_source_url,
     )
     result_doc["mode"] = "publish"
+    if bump_intent_marker_for_run is not None and result_doc.get("published"):
+        # Consume-once on real publish only: remove marker file so bookkeeping commit can record its deletion.
+        # Guard deletion by matching bytes vs parsed marker version so only deletes identical intent content.
+        marker_file_to_consume = root / _publish_intent_module.BUMP_REQUEST_PATH
+        if marker_file_to_consume.is_file():
+            marker_serial_now = marker_file_to_consume.read_text(encoding="utf-8")
+            if marker_serial_now == _publish_intent_module.serialize_bump_request(bump_intent_marker_for_run):
+                marker_file_to_consume.unlink()
+                result_doc["bumpRequestConsumedPath"] = _publish_intent_module.BUMP_REQUEST_PATH
 
     if args.github_releases:
         release_page_urls = create_package_github_releases(repo_root=root, plan=plan, token=token or "")
@@ -1870,8 +1908,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 
-if __name__ == "__main__":
-    sys.exit(main())
 
 
 def write_msbuild_notes_props_file(props_path: Path, notes_markdown: str) -> None:
@@ -1896,3 +1932,7 @@ def write_msbuild_notes_props_file(props_path: Path, notes_markdown: str) -> Non
 def sanitize_filename_token(package_id: str) -> str:
     clean = re.sub(r"[^A-Za-z0-9_.-]", "_", str(package_id))
     return clean[:80] or "package"
+
+
+if __name__ == "__main__":
+    sys.exit(main())
