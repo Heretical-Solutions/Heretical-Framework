@@ -1,99 +1,50 @@
 #!/usr/bin/env python3
-"""Rebuild feed-state.json by downloading published packages via curl and computing source hashes."""
-import hashlib
-import io
-import json
-import os
-import subprocess
-import sys
-import tempfile
-import urllib.request
-import zipfile
+"""Rebuild package versions on packaging/feed-state.json from the live Packages feed.
+
+- Highest SemVer precedence version per package (never index [0] API list order).
+- Preserves previous `commit` baselines per package so diff windows stay continuous
+  unless explicitly accompanied by known tags; no token passed to `curl` argv.
+- Atomic write at end of full successful run / per-item state never clobbers old commits.
+"""
 from pathlib import Path
+import sys
 
+sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "packaging" / "release-manifest.json"
-FEED_STATE = ROOT / "packaging" / "feed-state.json"
+sys.path.insert(0, str(ROOT / "eng"))
+import release_semver as rs
+import per_package_publish as pp
 
-def get_latest_version(owner, package_id):
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("HERETICAL_GITHUB_TOKEN")
-    if not token:
-        return None
-    url = f"https://api.github.com/orgs/{owner}/packages/nuget/{package_id}/versions"
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            versions = json.loads(response.read().decode())
-            if versions:
-                return versions[0].get("name")
-    except Exception:
-        pass
-    return None
 
-def download_package_curl(owner, package_id, version):
-    """Download .nupkg using curl (more reliable than urllib for GitHub Packages)."""
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("HERETICAL_GITHUB_TOKEN")
-    if not token:
-        return None
-    
-    pkg_lower = package_id.lower()
-    url = f"https://nuget.pkg.github.com/{owner}/download/{pkg_lower}/{version}/{pkg_lower}.{version}.nupkg"
-    
-    with tempfile.NamedTemporaryFile(delete=False, suffix='.nupkg') as tmp:
-        result = subprocess.run(
-            ["curl", "-sL", "-o", tmp.name, "-H", f"Authorization: Bearer {token}", url],
-            capture_output=True, text=True
-        )
-        
-        if result.returncode != 0:
-            os.unlink(tmp.name)
-            return None
-        
-        # Check if file was actually downloaded (not an error page)
-        size = os.path.getsize(tmp.name)
-        if size < 100:  # Too small to be a real nupkg
-            os.unlink(tmp.name)
-            return None
-        
-        with open(tmp.name, 'rb') as f:
-            data = f.read()
-        os.unlink(tmp.name)
-        return data
+def main() -> int:
+    state = pp.load_feed_state(ROOT)
+    feed = rs.GitHubPackagesFeed(token=rs.load_token(required=True))
+    manifest = pp.json.loads((ROOT / "packaging/release-manifest.json").read_text(encoding="utf-8"))
+    packages = manifest.get("packages", [])
+    print(f"Refreshing versions for {len(packages)} manifest package(s)...", flush=True)
+    updated_count = 0
+    for idx, item in enumerate(packages, 1):
+        package_id = item["id"]
+        existing = state.get(package_id) if isinstance(state.get(package_id), dict) else {}
+        versions = feed.versions_for(package_id)
+        latest = versions[0] if versions else None
+        if latest:
+            # Keep a previous clean-record `commit` if any, otherwise preserve prior and let resolver select tag/git commit unless shaped.
+            record = {
+                "version": latest,
+            }
+            prior_commit = pp.state_commit(existing)
+            if prior_commit:
+                record["commit"] = prior_commit
+            state[package_id] = record
+            updated_count += 1
+            print(f"  [{idx}/{len(packages)}] {package_id}: {latest}", flush=True)
+        else:
+            print(f"  [{idx}/{len(packages)}] {package_id}: not on feed (preserved previous record if any)", flush=True)
+    pp.save_feed_state(ROOT, state)
+    print(f"Wrote {updated_count} live entries to packaging/feed-state.json (atomic; prior commit baselines retained).")
+    return 0
 
-def compute_source_hash(nupkg_bytes):
-    h = hashlib.sha256()
-    with zipfile.ZipFile(io.BytesIO(nupkg_bytes)) as zf:
-        for name in sorted(zf.namelist()):
-            if any(name.endswith(ext) for ext in ['.cs', '.asmdef', '.json', '.props', '.targets', '.md']):
-                h.update(zf.read(name))
-    return h.hexdigest()
-
-def main():
-    manifest = json.loads(MANIFEST.read_text())
-    packages = manifest["packages"]
-    print(f"Rebuilding feed-state for {len(packages)} packages...")
-    
-    state = {}
-    for i, pkg in enumerate(packages, 1):
-        pkg_id = pkg["id"]
-        print(f"[{i}/{len(packages)}] {pkg_id}...", end=" ", flush=True)
-        
-        latest_ver = get_latest_version("Heretical-Solutions", pkg_id)
-        if not latest_ver:
-            print("not on feed")
-            continue
-        
-        nupkg_bytes = download_package_curl("Heretical-Solutions", pkg_id, latest_ver)
-        if not nupkg_bytes:
-            print(f"download failed for {latest_ver}")
-            continue
-        
-        src_hash = compute_source_hash(nupkg_bytes)
-        state[pkg_id] = {"version": latest_ver, "hash": src_hash}
-        print(f"{latest_ver} OK")
-    
-    FEED_STATE.write_text(json.dumps(state, indent=2) + "\n")
-    print(f"\nWrote {len(state)} entries to {FEED_STATE}")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
