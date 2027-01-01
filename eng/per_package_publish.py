@@ -527,6 +527,258 @@ class TemporaryProjectVersions:
         return False
 
 
+def _xml_local_tag(elem) -> str:
+    tag = getattr(elem, "tag", "")
+    if not isinstance(tag, str):
+        return ""
+    return tag.rsplit("}", 1)[-1]
+
+
+def _element_text_or_attr(elem, name: str) -> str:
+    attr_val = (elem.attrib.get(name) or "").strip()
+    if attr_val:
+        return attr_val
+    for child in list(elem):
+        if _xml_local_tag(child) == name:
+            txt = (child.text or "").strip()
+            if txt:
+                return txt
+    return ""
+
+
+def _is_prerelease_version_string(version_text: str) -> bool:
+    head = (version_text or "").split("+", 1)[0].strip()
+    dash = head.find("-")
+    return dash >= 0 and bool(head[dash + 1:].strip())
+
+
+def _version_spec_has_prerelease(spec_text: str) -> bool:
+    raw = (spec_text or "").strip()
+    if not raw:
+        return False
+    candidates = [raw]
+    if raw.startswith("[") and raw.endswith("]"):
+        inner = raw[1:-1]
+        parts = [p.strip() for p in inner.split(",") if p.strip()]
+        candidates = parts or [inner]
+    return any(_is_prerelease_version_string(cand) for cand in candidates)
+
+
+def _split_nowarn_values(text: str) -> set[str]:
+    out: set[str] = set()
+    for chunk in (text or "").replace(",", ";").split(";"):
+        token = chunk.strip()
+        if token:
+            out.add(token.upper())
+    return out
+
+
+def _collect_nowarn_tokens(root: Path, project_root_elem) -> set[str]:
+    tokens = set()
+    props_path = root / "Directory.Build.props"
+    canvases = []
+    if props_path.is_file():
+        try:
+            canvases.append(ET.fromstring(props_path.read_text(encoding="utf-8")))
+        except ET.ParseError:
+            pass
+    canvases.append(project_root_elem)
+    for doc in canvases:
+        for el in doc.iter():
+            if _xml_local_tag(el) == "NoWarn":
+                tokens |= _split_nowarn_values("".join(el.itertext()))
+    tokens.discard("$(NOWARN)")
+    tokens = {t for t in tokens if t and t != "$(NOWARN)"}
+    return tokens
+
+
+def _load_cpm_package_versions(root: Path) -> dict[str, list[str]]:
+    props_path = root / "Directory.Packages.props"
+    result: dict[str, list[str]] = {}
+    if not props_path.is_file():
+        return result
+    try:
+        doc = ET.fromstring(props_path.read_text(encoding="utf-8"))
+    except ET.ParseError as error:
+        raise PlanError(f"Invalid XML in Directory.Packages.props: {error}") from error
+    for el in doc.iter():
+        if _xml_local_tag(el) != "PackageVersion":
+            continue
+        pid = (el.attrib.get("Include") or el.attrib.get("Update") or "").strip()
+        ver = (el.attrib.get("Version") or "").strip()
+        if pid and ver:
+            result.setdefault(pid.lower(), []).append(ver)
+    return result
+
+
+def _predicted_csproj_pack_versions(plan: PublishPlan, root: Path) -> dict[str, str]:
+    """Return normalized project path -> `<Version>` visible during `dotnet pack` for this plan.
+
+    Matches `TemporaryProjectVersions` + packing writes: selected packages get their
+    plan target; non-selected feed packages get their latest published version during
+    packing; unlisted projects keep the current `<Version>` read from the project file.
+    """
+    norm_map = {_norm_project_rel(a.spec.project): a for a in plan.actions}
+    overrides: dict[str, str] = {}
+    for norm_rel, action in norm_map.items():
+        if action.selected and action.target_version:
+            overrides[norm_rel] = action.target_version
+        elif not action.selected and action.on_feed and action.latest_published:
+            overrides[norm_rel] = action.latest_published
+
+    versions: dict[str, str] = {}
+    candidates_norm = set(norm_map.keys())
+
+    referenced_norms: set[str] = set()
+    for action in plan.selected_actions:
+        p_cs = (root / action.spec.project).resolve()
+        try:
+            doc = ET.fromstring(p_cs.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for el in doc.iter():
+            if _xml_local_tag(el) != "ProjectReference":
+                continue
+            inc = (el.attrib.get("Include") or "").strip()
+            if not inc:
+                continue
+            ref_abs = (Path(os.path.normpath(str(p_cs.parent / inc)))).resolve()
+            candidates_norm.add(_norm_project_rel(ref_abs.relative_to(root).as_posix()))
+
+    for norm_rel in sorted(candidates_norm):
+        if norm_rel in overrides:
+            versions[norm_rel] = overrides[norm_rel]
+            continue
+        p_file = root / norm_rel
+        if p_file.is_file():
+            try:
+                doc = ET.fromstring(p_file.read_text(encoding="utf-8"))
+                for el in doc.iter():
+                    if _xml_local_tag(el) == "Version" and (el.text or "").strip():
+                        versions[norm_rel] = (el.text or "").strip()
+                        break
+            except Exception:
+                continue
+    return versions
+
+
+def validate_prerelease_dependency_safety(repo_root: Path, plan: PublishPlan) -> None:
+    """Fail fast (before packing or uploading anything) on guaranteed NuGet `NU5104` failures.
+
+    NuGet treats a stable target package (`X.Y.Z`, no prerelease label) carrying any
+    prerelease dependency version in its nuspec as `NU5104`, which this repository
+    promotes to an error via `<TreatWarningsAsErrors>`. Predicting the packed nuspec
+    dependency floors from the exact project `<Version>` overlay used for packing
+    catches that mismatch at plan start rather than after minutes of restore/pack.
+
+    Prerelease targets never trigger NU5104. Explicit `NU5104` `<NoWarn>` on a project
+    (or `Directory.Build.props`) opts that project out deliberately.
+    """
+    root = Path(repo_root).resolve()
+    stable_actions = [
+        a for a in plan.selected_actions
+        if not _is_prerelease_version_string(a.target_version.split("+", 1)[0])
+    ]
+    if not stable_actions:
+        return
+
+    projected_versions = _predicted_csproj_pack_versions(plan, root)
+    cpm_versions = _load_cpm_package_versions(root)
+    package_name_by_norm: dict[str, str] = { _norm_project_rel(a.spec.project): a.spec.package_id for a in plan.actions }
+    failures: list[str] = []
+
+    for action in stable_actions:
+        csproj_abs = (root / action.spec.project).resolve()
+        try:
+            doc = ET.fromstring(csproj_abs.read_text(encoding="utf-8"))
+        except (OSError, ET.ParseError) as error:
+            raise PlanError(f"Cannot parse project XML for {action.spec.project}: {error}") from error
+        nowarn_tokens = _collect_nowarn_tokens(root, doc)
+        ignore_nu5104 = "NU5104" in nowarn_tokens
+        offenders: list[str] = []
+        seen_offenders: set[str] = set()
+
+        for el in doc.iter():
+            tag_local = _xml_local_tag(el)
+            if tag_local not in ("ProjectReference", "PackageReference"):
+                continue
+            private_assets = _element_text_or_attr(el, "PrivateAssets").strip().lower()
+            if private_assets == "all":
+                continue
+            inc = (el.attrib.get("Include") or "").strip()
+            if not inc:
+                continue
+            if tag_local == "ProjectReference":
+                ref_abs = Path(os.path.normpath(str(csproj_abs.parent / inc))).resolve()
+                try:
+                    ref_norm = _norm_project_rel(str(ref_abs.relative_to(root)))
+                except ValueError:
+                    continue
+                dep_ver = projected_versions.get(ref_norm, "")
+                if not dep_ver:
+                    ref_file = root / ref_norm
+                    if ref_file.is_file():
+                        try:
+                            ref_doc = ET.fromstring(ref_file.read_text(encoding="utf-8"))
+                            for child in ref_doc.iter():
+                                if _xml_local_tag(child) == "Version" and (child.text or "").strip():
+                                    dep_ver = (child.text or "").strip()
+                                    break
+                        except Exception:
+                            pass
+                if dep_ver and _version_spec_has_prerelease(dep_ver):
+                    ref_pkg_name = package_name_by_norm.get(ref_norm, Path(ref_norm).stem)
+                    detail = f"ProjectReference {ref_pkg_name} resolves to prerelease version `{dep_ver}` (this package stays at `{dep_ver}` during pack because it is not at a new non-prerelease target here)"
+                    label = f"ref:{ref_norm}"
+                else:
+                    detail = ""
+                    label = ""
+            else:
+                spec_vs = _element_text_or_attr(el, "VersionOverride") or _element_text_or_attr(el, "Version")
+                candidates: list[str] = []
+                if spec_vs:
+                    candidates.append(spec_vs)
+                else:
+                    candidates.extend(cpm_versions.get(inc.lower(), []))
+                pre_candidates = [v for v in candidates if _version_spec_has_prerelease(v)]
+                if pre_candidates:
+                    detail = f"PackageReference {inc} pinned at prerelease {pre_candidates[0]}"
+                    label = f"pkg:{inc.lower()}"
+                else:
+                    detail = ""
+                    label = ""
+            if detail and label not in seen_offenders:
+                seen_offenders.add(label)
+                offenders.append(detail)
+
+        if offenders and not ignore_nu5104:
+            lines = "\n".join(f"      - {item}" for item in offenders)
+            failures.append(
+                f"  - {action.spec.package_id} (target {action.target_version}) in {action.spec.project}:\n{lines}"
+            )
+
+    if not failures:
+        return
+
+    detail_text = "\n".join(failures)
+    raise PlanError(
+        "NU5104 preflight: refusing to start packing because selected stable (prerelease-free) target versions "
+        "would depend on prerelease package versions (`<TreatWarningsAsErrors>` makes NuGet NU5104 fail during pack):\n"
+        f"{detail_text}\n"
+        "Choose one remedy before running publish:\n"
+        "  1. Publish a coherent intra-repo wave together (no uncommitted partial-suffix floor gaps): run `mark-all-for-bump` "
+        "and merge its bump-request PR into `master` before running `publish`, or pass `PUBLISH_ARGS=\"--mark-all\"` and "
+        "agree on suffix/targets for the wave so intra-repo dependencies get new non-prerelease target `<Version>`s that "
+        "dependents reference.\n"
+        "  2. Pack prerelease target versions (e.g. `PUBLISH_SUFFIX=alpha`, or `--suffix alpha` via `PUBLISH_ARGS`, or "
+        "re-run `mark-all-for-bump` with `PUBLISH_SUFFIX=alpha` and merge that bump-request PR when a suffix-bearing marker "
+        "is desired — note a merged `bump-request.json` with non-null `suffix` takes precedence over `PUBLISH_SUFFIX`).\n"
+        "  3. Only for an intentional direct third-party upstream dependency that publishes no non-prerelease release "
+        "(`ManifoldNET`/`BepuPhysics` style pins, never for intra-repo Framework packages), explicitly list `NU5104` in "
+        "that specific project's `<NoWarn>` with a comment recording the upstream pin."
+    )
+
+
 def _current_project_version(root: Path, spec: PackageSpec) -> str:
     xml_text = (root / spec.project).read_text(encoding="utf-8")
     return rc.extract_csproj_property(xml_text, "Version").strip()
@@ -1054,6 +1306,13 @@ def execute_publish_plan(
         if not action.selected and action.on_feed and action.latest_published:
             non_selected_overlay[action.spec.project] = action.latest_published
 
+    all_pack_overrides = dict(non_selected_overlay)
+    all_pack_overrides.update(selected_version_to_proj)
+
+    # Reject guaranteed stable-target + prerelease-dependency `NU5104` plans up front,
+    # before any NuGet config, restore graph generation, or pack CPU work suffers.
+    validate_prerelease_dependency_safety(root, plan)
+
     inspector_script = Path(inspector_script or (root / "eng" / "inspect-package.py"))
     pack_out_dir = root / "artifacts" / "packages"
     inspector_source_text = inspector_script.read_text(encoding="utf-8") if inspector_script.is_file() else ""
@@ -1074,15 +1333,16 @@ def execute_publish_plan(
         run_env["GITHUB_TOKEN"] = token
 
         packed_paths: dict[str, Path] = {}
-        with TemporaryProjectVersions(root, non_selected_overlay):
+        # Apply every target `<Version>` up front for the pack context so ProjectReference
+        # nuspec floors resolve against exact target versions regardless of pack timing or
+        # offline restore cache ordering, and restore all originals cleanly on any exception.
+        with TemporaryProjectVersions(root, all_pack_overrides):
             notes_tmp_dir = Path(tempfile.mkdtemp(prefix="heretical-release-notes-props-"))
             os.chmod(notes_tmp_dir, 0o700)
             try:
                 for idx_run, action in enumerate(ordered_actions):
                     spec = action.spec
                     csproj_abs = root / spec.project
-                    current_xml = csproj_abs.read_text(encoding="utf-8")
-                    csproj_abs.write_text(rc.set_csproj_version_text(current_xml, action.target_version), encoding="utf-8")
 
                     version_plain = action.target_version.split("+", 1)[0]
                     expected_file = pack_out_dir / f"{spec.package_id}.{version_plain}.nupkg"
@@ -1143,6 +1403,16 @@ def execute_publish_plan(
                         _invoke_runner(actual_runner, inspect_cmd, run_env, token)
             finally:
                 shutil.rmtree(notes_tmp_dir, ignore_errors=True)
+
+        # Succeeded pack + inspect: persist selected target `<Version>`s into csprojs for
+        # `release-manifest.json` mirroring and the explicit bookkeeping PR branch. Non-selected
+        # csprojs keep exact original committed `<Version>`s.
+        for action in ordered_actions:
+            csproj_abs = root / action.spec.project
+            csproj_abs.write_text(
+                rc.set_csproj_version_text(csproj_abs.read_text(encoding="utf-8"), action.target_version),
+                encoding="utf-8",
+            )
 
         sync_persisted_manifest(root, manifest_data or {}, selected_version_to_proj)
         state_now = load_feed_state(root)

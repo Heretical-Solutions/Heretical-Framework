@@ -61,6 +61,7 @@ steps:
     commands:
       - python3 -B eng/check-woodpecker-substitution.py
       - python3 -B eng/tests/test_woodpecker_substitution.py
+      - python3 -B eng/tests/test_release_manifest.py
       - python3 -B eng/tests/test_release_semver.py
       - python3 -B eng/tests/test_publish_intent_mark.py
       - python3 -B eng/tests/test_trim_versions.py

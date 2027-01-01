@@ -160,3 +160,22 @@ Full inventory and cleanup safeguards are documented in the operator runbook in 
 - [NuGet dependency resolution and floating versions](https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution)
 - [GitHub package visibility and access control](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)
 - [Deleting and restoring packages](https://docs.github.com/en/packages/learn-github-packages/deleting-and-restoring-a-package)
+
+## Stable publishing preflight (`NU5104`)
+
+`Directory.Build.props` enables `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`, making NuGet warning `NU5104`
+("a stable release of a package should not have a prerelease dependency") a pack error on any package targeting a
+bare `X.Y.Z` version whose packed nuspec dependencies reference prerelease versions. `eng/per_package_publish.py`
+runs `validate_prerelease_dependency_safety` before packing so this fails in seconds at preflight rather than inside
+`dotnet pack`. Remedies:
+
+- Publish all manifest packages in one clean wave (`mark-all-for-bump` PR to `master` merged before `publish`, or
+  `PUBLISH_ARGS="--mark-all"` directly on `publish`) so intra-repo ProjectReferences resolve to the new target
+  `<Version>`s being published together. When a merged `packaging/bump-request.json` carries an explicit `suffix`
+  string (including `""`), that marker `suffix` overrides `PUBLISH_SUFFIX`; use a matching marker suffix or
+  `--ignore-bump-request` if intentionally bypassing a marker.
+- Or publish prerelease targets with `PUBLISH_SUFFIX=alpha` (or matching marker `suffix: "alpha"`).
+- Only `HereticalSolutions.BlockoutBrush` (upstream `ManifoldNET [1.0.7-alpha]`, prerelease-only upstream) and
+  `HereticalSolutions.Physics.Bepu` (`BepuPhysics`/`BepuUtilities [2.5.0-beta.33]`, prerelease-only upstream) carry
+  specific `<NoWarn>` `NU5104` exceptions in their `.csproj` for direct external prerelease pins; all intra-repo
+  Framework project dependencies are still verified against target `<Version>`s by preflight and inspection.
