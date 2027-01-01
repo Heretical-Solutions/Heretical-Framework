@@ -34,6 +34,8 @@ steps:
       PYTHONDONTWRITEBYTECODE: "1"
     commands:
       - python3 -B eng/tests/test_release_semver.py
+      - python3 -B eng/tests/test_publish_intent_mark.py
+      - python3 -B eng/tests/test_trim_versions.py
       - python3 -B eng/tests/test_release_changelogs.py
       - python3 -B eng/tests/test_per_package_publish.py
 

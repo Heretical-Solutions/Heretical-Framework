@@ -1,0 +1,99 @@
+# Trim published versions of Heretical Framework NuGet packages on GitHub Packages.
+#
+# Scope and keep rule:
+#   - Scope is ONLY packages owned in this repository's release manifest (`packaging/release-manifest.json`,
+#     or a `--package` subset of those manifest IDs). Unrelated organization packages on GitHub Packages are NEVER
+#     touched (an unknown package ID in input fails closed before calling any mutation).
+#   - Keep rule (`--keep`, default 1): for each package on the feed, keep ONLY the single highest version by
+#     SemVer PRECEDENCE ("latest version" per package: `0.10.0 > 0.2.0`, clean release `0.1.1` > prerelease
+#     `0.1.0-alpha...`). All other published versions of that package are deleted permanently via GitHub Packages
+#     version IDs. Set manual variable `TRIM_KEEP=N` (N >= 1) to keep N latest versions per package instead.
+#
+# Safety layers built into pipeline and tool:
+#   1. `verify-release-tooling` runs unit tests covering keep>=1, IDs/name disjoint sets, scopes preflight, fresh
+#      snapshots and permissions routing.
+#   2. `plan-package-version-trim` runs a DRY RUN first and prints exact KEEP and DELETE version names per package
+#      (write report in `artifacts/package-cleanup/trim-plan.json` under workspace). It sends ZERO DELETE calls.
+#   3. `execute-package-version-trim` runs only after the plan step passes. It requires token scope `delete:packages`
+#      (verifiable up front via `X-OAuth-Scopes` header for classic PATs), re-snapshots each package right before
+#      pruning that package (any version uploaded AFTER this package's snapshot is not in its deletion list and
+#      cannot be deleted), aborts immediately on 401/403 token rejections, and alerts with non-zero exit if specific
+#      versions (protected by feed policy, etc.) fail pruning while preserving full report JSON.
+#
+# IMPORTANT:
+#   - Deletion via the GitHub Packages API is irreversible (do not delete consumer-pinned `[version]` releases that
+#     still have release downloads — plan review is your point to inspect exact Keep/Delete names).
+#   - If packages currently only have broken `.alpha.1.1...` versions on feed or prereleases are higher than older
+#     stable builds, the tool prints a loud WARNING that the retained "latest" is a pre-release. Recommended order:
+#     bump + publish a clean version first (run `mark-all-for-bump` pipeline -> publish, or `publish` with
+#     `PUBLISH_ARGS="--mark-all"`), confirm `0.x.y` solid higher versions are on feed, THEN run this `trim` pipeline.
+#
+# Secrets (manual event ONLY — configure Woodpecker secret to allow `manual` events):
+#   GITHUB_TOKEN (from_secret `GITHUB_TOKEN`): classic PAT with `read:packages`, `delete:packages` scopes (and `write:packages`
+#     / `repo` as applicable to GitHub Packages scope; classic PATs' scopes header is checked before first DELETE).
+#   GITHUB_ACTOR (from_secret `GITHUB_ACTOR`): account associated with the PAT (audit locality).
+#
+# Manual workflow variables (passed as environment variables):
+#   TRIM_KEEP=1          -> keep latest 1 version per package (`--keep`), or N >= 1
+#   TRIM_PACKAGES=A,B    -> only those manifest IDs (comma-separated), default all manifest package IDs
+#   TRIM_DRY_RUN=1       -> force final step to stay in dry-run preview (even though CI also passes explicit confirm flag;
+#                           Python strictly enforces `TRIM_DRY_RUN` overrides.)
+
+when:
+  - event: manual
+
+labels:
+  platform: linux/amd64
+  backend: docker
+  zone: local-checks
+
+steps:
+  verify-release-tooling:
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    commands:
+      - python3 -B eng/tests/test_release_semver.py
+      - python3 -B eng/tests/test_publish_intent_mark.py
+      - python3 -B eng/tests/test_trim_versions.py
+
+  plan-package-version-trim:
+    depends_on: [verify-release-tooling]
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    environment:
+      GITHUB_TOKEN:
+        from_secret: GITHUB_TOKEN
+      GITHUB_ACTOR:
+        from_secret: GITHUB_ACTOR
+      PYTHONDONTWRITEBYTECODE: "1"
+    commands:
+      - |
+        set -euo pipefail
+        ARGS=(--dry-run --keep "${TRIM_KEEP:-1}")
+        if [[ -n "${TRIM_PACKAGES:-}" ]]; then
+          ARGS+=(--package "$TRIM_PACKAGES")
+        fi
+        exec ./eng/trim-package-versions.sh "${ARGS[@]}"
+
+  execute-package-version-trim:
+    depends_on: [plan-package-version-trim]
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    environment:
+      GITHUB_TOKEN:
+        from_secret: GITHUB_TOKEN
+      GITHUB_ACTOR:
+        from_secret: GITHUB_ACTOR
+      PYTHONDONTWRITEBYTECODE: "1"
+    commands:
+      - |
+        set -euo pipefail
+        ARGS=(--confirm-delete-versions --keep "${TRIM_KEEP:-1}")
+        if [[ -n "${TRIM_PACKAGES:-}" ]]; then
+          ARGS+=(--package "$TRIM_PACKAGES")
+        fi
+        # `TRIM_DRY_RUN` (and `PUBLISH_DRY_RUN` via local env override policy) suppresses real deletion inside Python,
+        # producing a completed dry-run preview instead on the final step if the operator gave TRIM_DRY_RUN=1.
+        exec ./eng/trim-package-versions.sh "${ARGS[@]}"

@@ -443,7 +443,8 @@ class GitHubPackagesFeed:
         self._token = token if isinstance(token, str) and token else None
         if self._token:
             self._token = self._token.strip("\r\n")
-        self.api_base = api_base.rstrip("/")
+        env_api_base = (os.environ.get("PUBLISH_GITHUB_API_BASE") or "").strip()
+        self.api_base = (env_api_base or api_base).rstrip("/")
         self.timeout = timeout
         self.max_retries = max(1, int(max_retries))
         self.max_pages = 200
