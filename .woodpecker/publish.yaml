@@ -33,6 +33,8 @@ steps:
     environment:
       PYTHONDONTWRITEBYTECODE: "1"
     commands:
+      - python3 -B eng/check-woodpecker-substitution.py
+      - python3 -B eng/tests/test_woodpecker_substitution.py
       - python3 -B eng/tests/test_release_semver.py
       - python3 -B eng/tests/test_publish_intent_mark.py
       - python3 -B eng/tests/test_trim_versions.py
@@ -54,12 +56,12 @@ steps:
         printf 'Framework SemVer publish pipeline: event=manual branch=%s commit=%s\n' "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
       - |
         set -euo pipefail
-        ARGS=(--confirm-publish)
+        set -- --confirm-publish
         if [[ "${PUBLISH_NO_BOOKKEEP:-}" != "1" && "${PUBLISH_NO_BOOKKEEP:-}" != "true" ]]; then
           BK="${PUBLISH_BOOKKEEPING_BRANCH:-}"
           if [[ -z "$BK" ]]; then
             BK="automation/framework-publish-$(date -u +%Y%m%dT%H%M%SZ)"
           fi
-          ARGS+=(--bookkeeping-branch "$BK")
+          set -- "$@" --bookkeeping-branch "$BK"
         fi
-        exec ./eng/publish-changed-packages.sh "${ARGS[@]}"
+        exec ./eng/publish-changed-packages.sh "$@"
