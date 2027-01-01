@@ -54,6 +54,8 @@ steps:
     environment:
       PYTHONDONTWRITEBYTECODE: "1"
     commands:
+      - python3 -B eng/check-woodpecker-substitution.py
+      - python3 -B eng/tests/test_woodpecker_substitution.py
       - python3 -B eng/tests/test_release_semver.py
       - python3 -B eng/tests/test_publish_intent_mark.py
       - python3 -B eng/tests/test_trim_versions.py
@@ -71,11 +73,11 @@ steps:
     commands:
       - |
         set -euo pipefail
-        ARGS=(--dry-run --keep "${TRIM_KEEP:-1}")
+        set -- --dry-run --keep "${TRIM_KEEP:-1}"
         if [[ -n "${TRIM_PACKAGES:-}" ]]; then
-          ARGS+=(--package "$TRIM_PACKAGES")
+          set -- "$@" --package "$TRIM_PACKAGES"
         fi
-        exec ./eng/trim-package-versions.sh "${ARGS[@]}"
+        exec ./eng/trim-package-versions.sh "$@"
 
   execute-package-version-trim:
     depends_on: [plan-package-version-trim]
@@ -90,10 +92,10 @@ steps:
     commands:
       - |
         set -euo pipefail
-        ARGS=(--confirm-delete-versions --keep "${TRIM_KEEP:-1}")
+        set -- --confirm-delete-versions --keep "${TRIM_KEEP:-1}"
         if [[ -n "${TRIM_PACKAGES:-}" ]]; then
-          ARGS+=(--package "$TRIM_PACKAGES")
+          set -- "$@" --package "$TRIM_PACKAGES"
         fi
         # `TRIM_DRY_RUN` (and `PUBLISH_DRY_RUN` via local env override policy) suppresses real deletion inside Python,
         # producing a completed dry-run preview instead on the final step if the operator gave TRIM_DRY_RUN=1.
-        exec ./eng/trim-package-versions.sh "${ARGS[@]}"
+        exec ./eng/trim-package-versions.sh "$@"
