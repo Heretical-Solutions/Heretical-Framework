@@ -1,5 +1,46 @@
 # Framework CI and Package Publication Quickstart
 
+## Canonical SemVer & changelog rules (current per-package publish workflow)
+
+Current `publish` workflows (`publish-framework` on public `Heretical-Framework`) execute
+`eng/publish-changed-packages.sh`, which uses the shared Python engine in `eng/per_package_publish.py`:
+
+- **SemVer core**: `Major.Minor.Patch`. Default bump level is **patch** (`patch+1`); `--minor` bumps minor
+  and sets patch to 0; `--major` bumps major and sets minor & patch to 0. Flags are mutually exclusive.
+  Legacy `0.1.0-alpha.1.1.1` strings in feed listings are read for ranking only and normalized to clean SemVer on bump.
+- **Suffix**: pre-release labels pass exclusively via `--suffix LABEL` (e.g. `--suffix alpha`); no suffix argument produces
+  the plain numeric core (`0.2.0`). Dots and `+` inside `--suffix` are rejected. CLI flags win over default level;
+  environment arguments are available via `PUBLISH_BUMP` (`patch`/`minor`/`major`), `PUBLISH_SUFFIX`, `PUBLISH_PACKAGES`,
+  `PUBLISH_ARGS` (tokenized via Python `shlex`, never executed by a shell), and `PUBLISH_DRY_RUN=1`.
+- **Changelogs**: published inside each `.nupkg`'s NuSpec `<releaseNotes>` field AND archived into
+  `packaging/changelogs/<PackageId>/<Version>.md` with master list `packaging/changelogs/CHANGELOG.md`. Each changelog is
+  computed from the package `<Description>` XML element diff between baseline and target, plus non-bookkeeping commits
+  and in-scope file diffs. No package uploads if any selected package fails pack or inspection.
+- **Exact versions and dependencies**: intra-repo `<Version>` is set on the project element itself (never `-p:Version`),
+  so ProjectReference nuspec dependencies reflect actual referenced package versions; packages upload in topological
+  `ProjectReference` order. Only manifest-published intra-repo IDs appear as local tar aligned dependencies.
+- **Safety and credentials**: `--confirm-publish` requires clean working tree and allowed branch (`master` by default);
+  dry run never touches tracked project/state files. NuGet pushes pass `--configfile` private credentials (`--api-key`
+  never receives tokens, `$HOME/.nuget` is not overwritten). Bookkeeping commits land in an `automation/...` PR branch
+  when `--bookkeeping-branch` option or CI enables it (never direct force-pushes to `master` or automatic tag push).
+- **Public promotion**: promoting Dev → public preserves public package `<Version>` values on public csprojs, preserves
+  `packaging/feed-state.json` (public commit baseline SHAs, pruned to new manifest package set) and
+  `packaging/changelogs/`, and leaves `docs/api` and `.woodpecker/` intact. It never resets public versions to Dev's
+  coordinated base text.
+
+Common commands:
+```sh
+eng/publish-changed-packages.sh --dry-run                           # plan + draft changelogs (no uploads, no tracked edits)
+eng/publish-changed-packages.sh --dry-run --minor --suffix alpha
+eng/publish-changed-packages.sh --confirm-publish --major
+eng/publish-changed-packages.sh --confirm-publish --package Namespace.PackageA --version 2.4.0 --suffix beta
+```
+
+> Note on historical sections: older paragraphs in this document describe earlier coordinated-train milestones
+> (`RELEASE_VERSION` with coordinated `eng/publish-github-packages.sh` and fixed `0.1.0-alpha.1` package counts). The
+> sections above and packaging/changelog behaviour from `eng/publish-changed-packages.sh` govern the current CI workflows.
+
+
 This is the consolidated operator guide for the current Framework CI and NuGet publication setup. It records the actual working flow, the reason for the custom CI image, and the mistakes corrected along the way. It is intended to prevent repeating those mistakes when provisioning a new agent or publishing another coordinated release.
 
 For deeper detail, see [CI image and toolchain](ci-image.md), [GitHub Packages publication](github-packages.md), [package versioning and visibility](package-versioning.md). Package inventory and cleanup are covered by the operator runbook in the development repository.

@@ -4,9 +4,12 @@ Heretical Framework is a suite of independently packaged C# modules: engine-agno
 libraries plus separate Unity (UPM) integration packages. Modules target **`net10.0`**.
 
 **Status:** this repository is the **public package-publication home** for Heretical
-Framework. The coordinated pre-release is **`0.1.0-alpha.1`** across the module suites. It is
-generated from the private development repository by a reviewed, repeatable promotion step,
-so every published package's `RepositoryCommit` names a commit that exists here. Package
+Framework. Packages use independent SemVer versions (`Major.Minor.Patch` with optional
+`--suffix` pre-release labels — per-package version bumps do not require all packages to
+share one version). Packages' metadata points to this repository, and release notes are
+embedded in each package's `<releaseNotes>` metadata and archived in `packaging/changelogs/`.
+Source content is generated from the private development repository by a reviewed,
+repeatable promotion step (promotion preserves per-package `<Version>`s). Package
 publication is a separate, manually authorized operation and is never a side effect of a
 successful build.
 

@@ -46,51 +46,53 @@ Edit the smallest consuming project/package that owns the dependency. Do not add
 4. Run the module's build/tests and its package consumer with the intended exact package closure.
 5. Update the third-party license inventory and compatibility record if the dependency or version changed.
 
-## 2. How the next version is chosen
+## 2. How the next version is chosen (canonical SemVer)
 
-There is **no automatic next-version calculation**. You choose the next coordinated SemVer deliberately and then review it before publishing.
+Package version cores follow `Major.Minor.Patch` (`X.Y.Z`). Pre-release suffixes are optional
+and live on `--suffix LABEL` (`--suffix alpha` → `X.Y.Z-alpha`, `--suffix rc1` → `X.Y.Z-rc1`).
+Dots inside `--suffix` (`alpha.1`) and `+` build metadata are rejected so versions never grow
+`.1.1.1.1` chains or leave Patch stuck at `0`.
 
-Current version:
+| Bump choice | Effect on `Major.Minor.Patch` | Example from legacy `0.1.0-alpha.1.1` (`--suffix alpha` for second row) |
+|---|---|---|
+| `--patch` (default when no bump flag supplied) | increments Patch by 1 | `0.1.1` (`0.1.1-alpha` with `--suffix alpha`) |
+| `--minor` | increments Minor, Patch → 0 | `0.2.0` (`0.2.0-alpha` with `--suffix alpha`) |
+| `--major` | increments Major, Minor → 0, Patch → 0 | `1.0.0` (`1.0.0-alpha` with `--suffix alpha`) |
+| `--suffix LABEL` only modifier | appends `-LABEL` to the bumped set core | omitted `--suffix` yields bare `Major.Minor.Patch` |
+| Explicit (`--version X.Y.Z` or positional in set-release) | exactly that target (strict SemVer) | `--version 1.2.3 --suffix alpha` → `1.2.3-alpha` |
 
-```text
-0.1.0-alpha.1
-```
+Conflict rules (operator-visible errors, exit code 2):
+- `--patch`, `--minor`, `--major` are mutually exclusive argparse flags.
+- `--version` cannot coexist with bump levels (`--minor`, `--major`, `--patch`) or `PUBLISH_BUMP`.
+- Pairing `--version X.Y.Z` that already contains a pre-release tag with `--suffix` fails with an
+  explanation: pass either tagged `--version 1.2.3-alpha` alone, or `--version 1.2.3 --suffix alpha`.
+- Suffixes must be a single label (1–32 chars starting with a letter, alphanumeric/hyphen).
 
-Suggested progression:
+Feed state source for bumps:
+- Per-package publish (`eng/publish-changed-packages.sh`) queries highest SemVer precedence version currently on GitHub Packages
+  (numeric `0.1.10` > `0.1.2`; release `X.Y.Z` > `X.Y.Z-alpha` of same core), never index `[0]` upload order.
+  New packages on first publication use clean `<Version>` core `Major.Minor.Patch` unless `--suffix` or explicit bump flags are supplied.
+- Dry runs (`--dry-run`, or Woodpecker `PUBLISH_DRY_RUN=1`, or offline `--offline` from `feed-state.json`) do not touch tracked project/manifest/state files or upload packages.
 
-| Situation | Candidate next version |
-|---|---|
-| Continue early pre-release | `0.1.0-alpha.2` |
-| First accepted stable baseline | `0.1.0` |
-| Breaking pre-release API/design change | `0.2.0-alpha.1`, then `0.2.0` when accepted |
-| Stable public compatibility baseline | `1.0.0` after an explicit stability decision |
+Migration generation suffixes (`V2`, `V3`) are historical source provenance identifiers, never package versions.
 
-Migration generation suffixes (`V2`, `V3`) are source-history identifiers, **not package versions**. Package versions follow SemVer `Major.Minor.Patch[-prerelease]`.
-
-### Preview or apply a coordinated bump
-
-From the Framework repository root:
+### Coordinated `--version` / flag bumps (single train when explicitly wanted)
 
 ```sh
-# Preview only; does not modify files:
-python3 eng/set-release-version.py 0.1.0-alpha.2
+# Preview only (no file writes):
+python3 eng/set-release-version.py --minor --suffix alpha
+python3 eng/set-release-version.py 1.2.3              # legacy positional explicit SemVer
 
-# Apply the reviewed coordinated bump:
-python3 eng/set-release-version.py 0.1.0-alpha.2 --write
+# Apply coordinated `<Version>` updates, updating matching manifest entry versions and regenerating manifest:
+python3 eng/set-release-version.py --patch --suffix "" --write
 ```
 
-The helper updates every package project's `<Version>`, the release manifest, and first-party dependency versions in each module's `migration.json`. It verifies the regenerated manifest. It does not commit, tag, publish, or choose a version for you.
-
-After applying a bump:
-
-1. Review the version and dependency diff.
-2. Run `eng/release-preflight.sh`.
-3. Run Woodpecker `validate` on the reviewed `master` revision.
-4. Commit/review the release change before publication.
-5. Run `publish` with `RELEASE_VERSION=<new-version>`.
-6. Run `consumer` with the same new version and a `read:packages` token.
-
-The publication script rejects a requested version that differs from the coordinated manifest. This prevents accidentally packaging old source with a new label.
+For Module projects the helper updates `<Version>` inner XML content without touching `<PackageId>` or version numbers inside
+`<Description>` strings, aligns central `PackageVersion` pins ONLY for manifest-listed intra-repo package IDs (preserving
+`[exact]` bracketing), never rewriting cross-repo Framework package pins. In private Framework-Dev, per-item
+`version` fields in module `migration.json` metadata are aligned too. If central `PackageVersion` pins changed,
+regenerate and review affected `packages.lock.json` lock files (`dotnet restore <module.csproj> --force-evaluate`)
+before running locked-mode verification.
 
 ## 3. Public versus private packages
 
@@ -160,3 +162,16 @@ Full inventory and cleanup safeguards are documented in the operator runbook in 
 - [NuGet dependency resolution and floating versions](https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution)
 - [GitHub package visibility and access control](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)
 - [Deleting and restoring packages](https://docs.github.com/en/packages/learn-github-packages/deleting-and-restoring-a-package)
+
+
+## Release pipeline audit notes (naming, dependencies, secrets, promotion)
+
+Findings surfaced while unifying promote and publish scripts:
+
+- Root `split('.')` naming defect: versions split on dots turned `0.1.0-alpha.1` into fields like `'0-alpha'` (not `isdigit()`), triggering append `'.1'` (hence `0.1.0-alpha.1.1.1...` where Core Patch never increased and trailing label chains grew). Bumping now always parses numeric `Major.Minor.Patch` and appends pre-release labels only from explicit `--suffix`.
+- Global version override dependency corruption: passing `dotnet pack A -p:Version=<V>` or even `-p:PackageVersion=<V>` propagated that value into sibling `ProjectReference` packages and also replaced their `<dependency version=` in A's generated `.nuspec`. Verified live under `dotnet` SDK 10. Publisher now writes `<Version>` tags per csproj (or overlays non-published refs to current time on feed versions temporarily) and never passes global version flags.
+- Self-tautology version/id metadata checks in public inspector: `expected` compared nuspec `<version>`/`<id>` against values read from the same nuspec itself rather than `.csproj`. Inspectors now assert `<id> == <Project PackageId>`, `<version> == project <Version>`, and filename `{id}.{version}.nupkg`, while intra-project first-party dependency versions match the **referenced** project's `<Version>` rather than requiring every package to share identical global version.
+- MSBuild multiline release-notes switch trap: passing multiline Markdown via `-p:PackageReleaseNotes=...` made MSBuild treat the second line as another switch (`MSB1006: Property is not valid`), and `%0A` unescaping corrupted embedded `"` quotes. Publisher now writes a private `0600` `.props` file (`<PackageReleaseNotes>` element inside XML parser serialization) and imports it via `-p:CustomAfterMicrosoftCommonProps=<props-file-path>` (no newlines on switch args); nuspec text post-pack equality is verified.
+- Embedded garbage outputs: old `feed-state.json` in public `Framework` inside item counts diverged from manifest entries (`248` recorded state entries vs `263` manifest packages on master) and lacked baseline commit SHAs; the new state is written atomically with per-package `version`, packed source `commit`, and `timestamp` entries, never overwritten by Dev's non-public commit SHAs during promotion.
+- Feeds logging / plaintext credentials cleaned: HTTP errors 401/403/500 no longer interpreted as unpublished packages, tokens omitted from `.git/config` URLs/remote URLs and process arguments, no `git config --global --add`, no token-length logging, NuGet plaintext temp files born mode `0600` inside fresh `0700` directories and cleaned on normal and error exit. `curl` headers carrying tokens on argv removed.
+- PR check for dependents with old exact pins: Intra-project nuspec dependencies generated from `ProjectReference` here are minimum version constraints (`version="X.Y.Z"` = `>= X.Y.Z`); if consuming repos use **exact range brackets** `[X.Y.Z]` in downstream code, updating a dependency requires bumping or rebuilding dependent consumers even when no source diff is present. Use `--propagate` to include transitive dependencies on demand.
