@@ -46,6 +46,8 @@ steps:
     environment:
       PYTHONDONTWRITEBYTECODE: "1"
     commands:
+      - python3 -B eng/check-woodpecker-substitution.py
+      - python3 -B eng/tests/test_woodpecker_substitution.py
       - python3 -B eng/tests/test_release_semver.py
       - python3 -B eng/tests/test_publish_intent_mark.py
       - python3 -B eng/tests/test_trim_versions.py
@@ -59,20 +61,20 @@ steps:
     commands:
       - |
         set -euo pipefail
-        ARGS=(--dry-run)
+        set -- --dry-run
         case "${PUBLISH_BUMP:-patch}" in
-          patch) ARGS+=(--patch) ;;
-          minor) ARGS+=(--minor) ;;
-          major) ARGS+=(--major) ;;
-          *) echo "Invalid PUBLISH_BUMP='${PUBLISH_BUMP:-}' (expected patch, minor, or major)" >&2; exit 2 ;;
+          patch) set -- "$@" --patch ;;
+          minor) set -- "$@" --minor ;;
+          major) set -- "$@" --major ;;
+          *) echo "Invalid PUBLISH_BUMP value (expected patch, minor, or major)" >&2; exit 2 ;;
         esac
-        if [[ "${PUBLISH_SUFFIX+x}" == "x" ]]; then
-          ARGS+=(--suffix "$PUBLISH_SUFFIX")
+        if [[ -v PUBLISH_SUFFIX ]]; then
+          set -- "$@" --suffix "$PUBLISH_SUFFIX"
         fi
         if [[ -n "${PUBLISH_PACKAGES:-}" ]]; then
-          ARGS+=(--package "$PUBLISH_PACKAGES")
+          set -- "$@" --package "$PUBLISH_PACKAGES"
         fi
-        exec ./eng/mark-all-for-bump.sh "${ARGS[@]}"
+        exec ./eng/mark-all-for-bump.sh "$@"
 
   create-bump-request-pr:
     depends_on: [plan-mark-all-for-bump]
@@ -87,28 +89,28 @@ steps:
     commands:
       - |
         set -euo pipefail
-        ARGS=(--open-pr)
+        set -- --open-pr
         # PUBLISH_DRY_RUN=1 overrides to safe preview inside script; explicit `--dry-run` is mutually exclusive with
         # --open-pr at parser level so replace open-pr flag cleanly when dry-run env is true.
         if [[ "${PUBLISH_DRY_RUN:-}" == "1" || "${PUBLISH_DRY_RUN:-}" == "true" || "${PUBLISH_DRY_RUN:-}" == "yes" ]]; then
-          ARGS=(--dry-run)
+          set -- --dry-run
         fi
         case "${PUBLISH_BUMP:-patch}" in
-          patch) ARGS+=(--patch) ;;
-          minor) ARGS+=(--minor) ;;
-          major) ARGS+=(--major) ;;
-          *) echo "Invalid PUBLISH_BUMP='${PUBLISH_BUMP:-}' (expected patch, minor, or major)" >&2; exit 2 ;;
+          patch) set -- "$@" --patch ;;
+          minor) set -- "$@" --minor ;;
+          major) set -- "$@" --major ;;
+          *) echo "Invalid PUBLISH_BUMP value (expected patch, minor, or major)" >&2; exit 2 ;;
         esac
-        if [[ "${PUBLISH_SUFFIX+x}" == "x" ]]; then
-          ARGS+=(--suffix "$PUBLISH_SUFFIX")
+        if [[ -v PUBLISH_SUFFIX ]]; then
+          set -- "$@" --suffix "$PUBLISH_SUFFIX"
         fi
         if [[ -n "${PUBLISH_PACKAGES:-}" ]]; then
-          ARGS+=(--package "$PUBLISH_PACKAGES")
+          set -- "$@" --package "$PUBLISH_PACKAGES"
         fi
         if [[ -n "${MARK_BRANCH_NAME:-}" ]]; then
-          ARGS+=(--branch-name "$MARK_BRANCH_NAME")
+          set -- "$@" --branch-name "$MARK_BRANCH_NAME"
         fi
         if [[ "${BUMP_OPEN_PR_SKIP_CLEAN_GUARD:-}" == "1" ]]; then
-          ARGS+=(--allow-dirty)
+          set -- "$@" --allow-dirty
         fi
-        exec ./eng/mark-all-for-bump.sh "${ARGS[@]}"
+        exec ./eng/mark-all-for-bump.sh "$@"
