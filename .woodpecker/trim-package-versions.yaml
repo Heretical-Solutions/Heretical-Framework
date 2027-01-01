@@ -11,7 +11,7 @@
 #
 # Safety layers built into pipeline and tool:
 #   1. `verify-release-tooling` runs unit tests covering keep>=1, IDs/name disjoint sets, scopes preflight, fresh
-#      snapshots and permissions routing.
+#      snapshots and permissions routing (plus workflow envsubst and POSIX `/bin/sh` shell compatibility checks).
 #   2. `plan-package-version-trim` runs a DRY RUN first and prints exact KEEP and DELETE version names per package
 #      (write report in `artifacts/package-cleanup/trim-plan.json` under workspace). It sends ZERO DELETE calls.
 #   3. `execute-package-version-trim` runs only after the plan step passes. It requires token scope `delete:packages`
@@ -34,10 +34,15 @@
 #   GITHUB_ACTOR (from_secret `GITHUB_ACTOR`): account associated with the PAT (audit locality).
 #
 # Manual workflow variables (passed as environment variables):
-#   TRIM_KEEP=1          -> keep latest 1 version per package (`--keep`), or N >= 1
+#   TRIM_KEEP=1          -> keep latest 1 version per package (`--keep`), or N >= 1 (default 1 via Python when omitted)
 #   TRIM_PACKAGES=A,B    -> only those manifest IDs (comma-separated), default all manifest package IDs
 #   TRIM_DRY_RUN=1       -> force final step to stay in dry-run preview (even though CI also passes explicit confirm flag;
 #                           Python strictly enforces `TRIM_DRY_RUN` overrides.)
+#
+# Shell & envsubst rules (enforced by eng/tests/test_woodpecker_substitution.py):
+#   Woodpecker executes step commands with `/bin/sh -e` (dash, not bash): never use `pipefail`, `[[ ... ]]`,
+#   or bash arrays. Reference manual variables via unbraced `$VAR` so Drone compile-time envsubst leaves them
+#   for the runtime shell to expand from the container environment.
 
 when:
   - event: manual
@@ -72,9 +77,12 @@ steps:
       PYTHONDONTWRITEBYTECODE: "1"
     commands:
       - |
-        set -euo pipefail
-        set -- --dry-run --keep "${TRIM_KEEP:-1}"
-        if [[ -n "${TRIM_PACKAGES:-}" ]]; then
+        set -e
+        set -- --dry-run
+        if [ -n "$TRIM_KEEP" ]; then
+          set -- "$@" --keep "$TRIM_KEEP"
+        fi
+        if [ -n "$TRIM_PACKAGES" ]; then
           set -- "$@" --package "$TRIM_PACKAGES"
         fi
         exec ./eng/trim-package-versions.sh "$@"
@@ -91,11 +99,14 @@ steps:
       PYTHONDONTWRITEBYTECODE: "1"
     commands:
       - |
-        set -euo pipefail
-        set -- --confirm-delete-versions --keep "${TRIM_KEEP:-1}"
-        if [[ -n "${TRIM_PACKAGES:-}" ]]; then
+        set -e
+        set -- --confirm-delete-versions
+        if [ -n "$TRIM_KEEP" ]; then
+          set -- "$@" --keep "$TRIM_KEEP"
+        fi
+        if [ -n "$TRIM_PACKAGES" ]; then
           set -- "$@" --package "$TRIM_PACKAGES"
         fi
-        # `TRIM_DRY_RUN` (and `PUBLISH_DRY_RUN` via local env override policy) suppresses real deletion inside Python,
-        # producing a completed dry-run preview instead on the final step if the operator gave TRIM_DRY_RUN=1.
+        # `TRIM_DRY_RUN` suppresses real deletion inside Python (checked case-insensitively for 1/true/yes),
+        # producing a completed dry-run preview instead on the final step when the operator sets TRIM_DRY_RUN=1.
         exec ./eng/trim-package-versions.sh "$@"

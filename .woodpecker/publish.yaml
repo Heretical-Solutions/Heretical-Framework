@@ -17,7 +17,11 @@
 # Secrets (manual event only, existing public repo secret names):
 #   GITHUB_TOKEN: PAT with read:packages + write:packages (and `repo` scope for bookkeeping PR).
 #   GITHUB_ACTOR: account associated with that token.
-# Optional manual variables: PUBLISH_BUMP, PUBLISH_SUFFIX, PUBLISH_PACKAGES, PUBLISH_DRY_RUN, PUBLISH_NO_BOOKKEEP.
+# Optional manual variables: PUBLISH_BUMP, PUBLISH_SUFFIX, PUBLISH_PACKAGES, PUBLISH_DRY_RUN, PUBLISH_NO_BOOKKEEP,
+#   PUBLISH_BOOKKEEPING_BRANCH, PUBLISH_ARGS (read by `per_package_publish.py` from the environment; `PUBLISH_PACKAGES`
+#   also forwarded explicitly below). Use POSIX `/bin/sh` syntax and unbraced `$VAR` (Drone compile-time envsubst
+#   leaves `$VAR` alone; Woodpecker runs step shells with `/bin/sh -e`, which is dash on Ubuntu, not bash).
+
 when:
   - event: manual
 
@@ -53,14 +57,18 @@ steps:
       PYTHONDONTWRITEBYTECODE: "1"
     commands:
       - |
-        printf 'Framework SemVer publish pipeline: event=manual branch=%s commit=%s\n' "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
+        printf 'Framework SemVer publish pipeline: event=manual branch=%s commit=%s\n' "$CI_COMMIT_BRANCH" "$CI_COMMIT_SHA"
       - |
-        set -euo pipefail
+        set -e
         set -- --confirm-publish
-        if [[ "${PUBLISH_NO_BOOKKEEP:-}" != "1" && "${PUBLISH_NO_BOOKKEEP:-}" != "true" ]]; then
-          BK="${PUBLISH_BOOKKEEPING_BRANCH:-}"
-          if [[ -z "$BK" ]]; then
+        if [ -n "$PUBLISH_PACKAGES" ]; then
+          set -- "$@" --package "$PUBLISH_PACKAGES"
+        fi
+        if [ "$PUBLISH_NO_BOOKKEEP" != "1" ] && [ "$PUBLISH_NO_BOOKKEEP" != "true" ]; then
+          if [ -z "$PUBLISH_BOOKKEEPING_BRANCH" ]; then
             BK="automation/framework-publish-$(date -u +%Y%m%dT%H%M%SZ)"
+          else
+            BK="$PUBLISH_BOOKKEEPING_BRANCH"
           fi
           set -- "$@" --bookkeeping-branch "$BK"
         fi
