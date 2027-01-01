@@ -4,9 +4,9 @@
     "net10.0": {
       "JoltPhysicsSharp": {
         "type": "Direct",
-        "requested": "[2.30.0-heretical.1, 2.30.0-heretical.1]",
-        "resolved": "2.30.0-heretical.1",
-        "contentHash": "JULkk1HtBjmMyllMDhxxm1IDuepML4oRz1YWtlyV6AnNhcAVXl5wzKC931gntjZ8ME4e96oq3fI3mYE69kTLtQ==",
+        "requested": "[2.30.0, 2.30.0]",
+        "resolved": "2.30.0",
+        "contentHash": "KWj3opCCixaAXMlBgi6eXo9RD9G8PYs7LFWEGQVaD78WMgW6WIxweDOSZWLi5cr+ugWpbctVGrXiFIVqdAIV1A==",
         "dependencies": {
           "JoltPhysics.Native": "1.4.0"
         }

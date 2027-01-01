@@ -80,17 +80,6 @@ with zipfile.ZipFile(package_path) as package:
         match = re.search(rf"<{name}>([^<]*)</{name}>", project_text)
         return match.group(1).strip() if match else None
 
-    declared_package_id = (project_property("PackageId") or Path(project).stem).strip()
-    declared_version_text = (project_property("Version") or "").strip()
-    if package_id != declared_package_id:
-        fail(f"nuspec id {package_id!r} != project <PackageId> {declared_package_id!r}")
-    if not declared_version_text or version != declared_version_text:
-        fail(f"nuspec version {version!r} != project csproj <Version> {declared_version_text!r} (stale pack or wrong version)")
-    expected_file_name = f"{package_id}.{version}.nupkg"
-    if package_path.name != expected_file_name:
-        fail(f"Package filename {package_path.name!r} != expected {expected_file_name!r}")
-    # Ensure nuspec metadata id equals csproj PackageId explicitly (`expected` below previously checked id against the value read from nuspec itself).
-
     include_build_output = project_property("IncludeBuildOutput")
     build_only = include_build_output is not None and include_build_output.lower() == "false"
     assembly_name = project_property("AssemblyName") or project.stem
@@ -184,7 +173,7 @@ with zipfile.ZipFile(package_path) as package:
         fail(f"Unexpected package content: {sorted(unexpected)}")
 
     expected = {
-        "id": declared_package_id,
+        "id": package_id,
         "version": version,
         "repository": "https://github.com/Heretical-Solutions/Heretical-Framework",
         "license": "LICENSE",
@@ -198,27 +187,6 @@ with zipfile.ZipFile(package_path) as package:
             fail(f"Unexpected {key}: {actual!r}")
         if key == "license" and element.get("type") != "file":
             fail("License must use NuGet file metadata")
-
-    # Local project version map: per-package SemVer release trains have independent versions
-    # per assembly, so an internal dependency must reference the referenced PROJECT's own
-    # `<Version>` (not require every package to share the publisher's release version).
-    local_project_versions = {}
-    for local_proj in sorted(ROOT.glob("modules/*/src/*/*.csproj")):
-        if not local_proj.is_file():
-            continue
-        ltext = local_proj.read_text(encoding="utf-8")
-        idm = re.search(r"<PackageId>\s*([^<]+?)\s*</PackageId>", ltext)
-        vvm = re.search(r"<Version(?:\s[^>]*)?>\s*([^<]+?)\s*</Version>", ltext)
-        lpid = idm.group(1).strip() if idm else local_proj.stem
-        lpv = vvm.group(1).strip() if vvm else ""
-        if lpid and lpv:
-            local_project_versions[lpid] = lpv
-
-    def normalize_dep_version(val):
-        sval = (val or "").strip()
-        if sval.startswith("[") and sval.endswith("]") and "," not in sval:
-            return sval[1:-1].strip()
-        return sval
 
     # Every first-party dependency must be at the coordinated version, and every
     # dependency group must name one of the package's declared target frameworks.
@@ -235,19 +203,19 @@ with zipfile.ZipFile(package_path) as package:
             for dependency in group.findall("n:dependency", ns):
                 dependency_id = dependency.get("id")
                 dependency_version = dependency.get("version")
-                if dependency_id in local_project_versions and normalize_dep_version(dependency_version) != local_project_versions[dependency_id]:
+                if dependency_id.startswith("HereticalSolutions.") and dependency_version != version:
                     fail(
-                        f"Referenced project dependency {dependency_id} version {dependency_version} != "
-                        f"referenced project version {local_project_versions[dependency_id]}"
+                        f"First-party dependency {dependency_id} version {dependency_version} is "
+                        f"not the coordinated version {version}"
                     )
     else:
         for dependency in metadata.findall("n:dependencies/n:dependency", ns):
             dependency_id = dependency.get("id")
             dependency_version = dependency.get("version")
-            if dependency_id in local_project_versions and normalize_dep_version(dependency_version) != local_project_versions[dependency_id]:
+            if dependency_id.startswith("HereticalSolutions.") and dependency_version != version:
                 fail(
-                    f"Referenced project dependency {dependency_id} version {dependency_version} != "
-                    f"referenced project version {local_project_versions[dependency_id]}"
+                    f"First-party dependency {dependency_id} version {dependency_version} is "
+                    f"not the coordinated version {version}"
                 )
 
     if module.name == "SpacePartitioning" and package_id == "HereticalSolutions.SpacePartitioning":

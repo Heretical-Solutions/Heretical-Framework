@@ -22,7 +22,6 @@
   <ItemGroup>
     <ProjectReference Include="../../../Physics.Jolt.Interfaces/src/HereticalSolutions.Physics.Jolt.Interfaces/HereticalSolutions.Physics.Jolt.Interfaces.csproj" />
     <ProjectReference Include="../../../Logging.Interfaces/src/HereticalSolutions.Logging.Interfaces/HereticalSolutions.Logging.Interfaces.csproj" />
-    <ProjectReference Include="../../../Collections/src/HereticalSolutions.Collections.Concurrent/HereticalSolutions.Collections.Concurrent.csproj" />
     <PackageReference Include="JoltPhysicsSharp" />
   </ItemGroup>
   <ItemGroup>

@@ -1,6 +1,5 @@
 var NAVTREEINDEX7 =
 {
-"_les_flyweight_catalog_sync_8cs_source.html":[296,0,0,166,0,0,7],
 "_les_flyweight_deviation_sync_8cs_source.html":[296,0,0,166,0,0,8],
 "_les_flyweight_dynamic_catalog_server_8cs_source.html":[296,0,0,166,0,0,9],
 "_les_flyweight_dynamic_catalog_sync_8cs_source.html":[296,0,0,166,0,0,10],
@@ -249,5 +248,6 @@ var NAVTREEINDEX7 =
 "_navmesh_polygon_8cs_source.html":[296,0,0,158,0,0,7],
 "_navmesh_settings_8cs_source.html":[296,0,0,157,0,0,3],
 "_navmesh_settings_surrogate_8cs_source.html":[296,0,0,159,0,0,1,6],
-"_navmesh_space_8cs_source.html":[296,0,0,159,0,0,1,7]
+"_navmesh_space_8cs_source.html":[296,0,0,159,0,0,1,7],
+"_navmesh_surface_8cs_source.html":[296,0,0,159,0,0,1,8]
 };
