@@ -658,6 +658,45 @@ records cover it). See `docs/migration/modules/animationretargeting-imgui.md`.
     Physics.Jolt.Primitives section above was NOT re-verified against 2.30.0; the
     in-module true-ABI workaround stays in place.
 
+### Physics.Jolt family — JoltPhysicsSharp 2.30.0-heretical.1 fork pin (supersedes the 2.30.0 entry above)
+
+- The coordinated `JoltPhysicsSharp` pin in `Directory.Packages.props` was bumped
+  `[2.30.0]` → `[2.30.0-heretical.1]` on 2026-12-30 (owner-directed: the trigger-collider work
+  for the engine-showcase demo needs the managed `PhysicsSystem.OnContactAdded` /
+  `OnContactRemoved` / `OnContactPersisted` / `OnContactValidate` contact events, which the
+  published nuget.org 2.30.0 lacks — those events exist only on upstream `main`, added after
+  2.30.0 was published without a version bump). `Physics.Jolt.Primitives` rides the pin;
+  `Physics.Jolt.Queries` and the `HereticalSolutions.Physics.Jolt` backend module continue to
+  resolve the same `JoltPhysicsSharp` package (the fork is API-compatible with 2.30.0 plus the
+  managed contact events). The Heretical-Solutions feed is added to `NuGet.config` mapped to
+  `JoltPhysicsSharp`.
+  - `JoltPhysicsSharp` 2.30.0-heretical.1 (MIT; the Heretical fork
+    [Heretical-Solutions/Fork-JoltPhysicsSharp](https://github.com/Heretical-Solutions/Fork-JoltPhysicsSharp),
+    reset to upstream [amerkoleci/JoltPhysicsSharp](https://github.com/amerkoleci/JoltPhysicsSharp)
+    `main` commit `61c9435e9ba0f047c98a803d34b18db420474276` — the commit carrying the managed
+    contact events; the fork's netstandard2.1 port commit was dropped, owner-approved). The
+    package was built `net10.0` (SDK 10.0.301; the fork's `global.json` pinned 11.0.100, relaxed
+    for the net10.0 build) and published to the Heretical-Solutions GitHub Packages feed; the
+    nuspec carries the SPDX `MIT` expression + records the upstream repository commit. The MIT
+    text is byte-identical to the superseded 2.30.0/2.26.0/2.21.0 captures
+    ([licenses/JoltPhysicsSharp-2.30.0-LICENSE.txt](licenses/JoltPhysicsSharp-2.30.0-LICENSE.txt),
+    "Copyright (c) Amer Koleci and Contributors"; retained). Ships `lib/net10.0` (the package
+    depends on `JoltPhysics.Native [1.4.0]`, resolved from nuget.org — its linux-x64
+    `libjoltc.so` exports the contact-listener symbols `JPH_ContactListener_Create` /
+    `JPH_ContactListener_SetProcs` / `JPH_PhysicsSystem_SetContactListener` / `JPH_Body_IsSensor`).
+  - `JoltPhysics.Native` 1.4.0 (transitive via the fork's declared dependency — unchanged from
+    the 2.30.0 entry above; MIT; "Copyright 2021 Jorrit Rouwe"; the official nuget.org native
+    package, no fork). No new native provenance — the fork consumes the same official native.
+  - Behavior addition (2026-12-30, owner-authorized): `JoltPhysicsEngine` gains a sensor
+    contact-event bridge (`JoltContactEventBridge`) subscribing to the managed
+    `PhysicsSystem.OnContactAdded` / `OnContactRemoved` events (keeping JoltPhysicsSharp's
+    single native contact listener intact — no listener replacement), bridging them through an
+    `MPMCCircularBuffer<JoltContactEvent>` (D-085) and draining on the main thread after each
+    step to raise `SensorContactEntered` / `SensorContactExited`. The job system runs
+    `numThreads = 4` (owner constraint: at least 4). New public types: `JoltContactEvent`,
+    `JoltContactEventKind`. Full evidence in
+    [docs/migration/modules/physics-jolt-primitives.md](docs/migration/modules/physics-jolt-primitives.md).
+
 ### Audio.Core — MathNet.Numerics 5.0.0, NLayer 1.16.0, NVorbis 0.10.5
 
 - `HereticalSolutions.Audio.Core` (landed 2026-12-14, owner-approved third-party batch;

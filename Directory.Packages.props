@@ -11,7 +11,14 @@
     <PackageVersion Include="DotRecast.Recast" Version="[2026.1.3]" />
     <PackageVersion Include="FreeTypeSharp" Version="[3.0.1]" />
     <PackageVersion Include="ImGui.NET" Version="[1.91.6.1]" />
-    <PackageVersion Include="JoltPhysicsSharp" Version="[2.30.0]" />
+    <!-- The Heretical fork of JoltPhysicsSharp (Heretical-Solutions/Fork-JoltPhysicsSharp,
+         upstream main 61c9435) carries the managed PhysicsSystem.OnContactAdded /
+         OnContactRemoved / OnContactPersisted / OnContactValidate contact events the
+         published nuget.org 2.30.0 lacks (those events exist only on upstream main,
+         never published). The fork is republished as 2.30.0-heretical.1 on the
+         Heretical-Solutions feed (see NuGet.config); the published nuget.org 2.30.0
+         is otherwise identical. Consumed by the Physics.Jolt sensor/trigger work. -->
+    <PackageVersion Include="JoltPhysicsSharp" Version="[2.30.0-heretical.1]" />
     <PackageVersion Include="K4os.Compression.LZ4" Version="[1.3.8]" />
     <PackageVersion Include="LibVLCSharp" Version="[3.9.7.1]" />
     <PackageVersion Include="LiteEntitySystem" Version="[1.3.0]" />

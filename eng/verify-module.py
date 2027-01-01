@@ -8,6 +8,7 @@ and a self-contained package inspection. It does not read any per-module provena
 record, because those remain in the private development repository.
 """
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -76,12 +77,8 @@ def main():
              if "<PackageId>" in line),
             project.stem,
         )
-        version = next(
-            (line.split(">")[1].split("<")[0]
-             for line in project.read_text(encoding="utf-8").splitlines()
-             if "<Version" in line and "</Version>" in line),
-            None,
-        )
+        version_match = re.search(r"<Version(?:\s[^>]*)?>([^<\n]+)</Version>", project.read_text(encoding="utf-8"))
+        version = version_match.group(1).strip() if version_match else None
         package = ARTIFACTS / "packages" / f"{package_id}.{version}.nupkg"
         run([sys.executable, str(ROOT / "eng" / "inspect-package.py"), str(package), str(module)])
 
