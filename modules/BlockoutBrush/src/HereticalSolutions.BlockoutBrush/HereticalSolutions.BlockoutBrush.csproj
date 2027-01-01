@@ -17,7 +17,12 @@
          Audio.Drivers.SDL2 / Navmesh / BlockoutBrush.Interfaces precedent),
          so the missing-documentation diagnostic is suppressed. See the module
          dossier for the record. -->
-    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- NU5104 is suppressed ONLY here for the upstream `ManifoldNET` explicit-only native CSG
+         pin: upstream `ManifoldNET` (`1.0.7-alpha` exact pin) publishes exclusively prerelease
+         `-alpha` versions on NuGet.org, so shipping this package requires referencing that
+         upstream prerelease pin. Intra-repo Framework dependency versions remain verified by
+         the publisher preflight/inspector to align with selected target `<Version>`s. -->
+    <NoWarn>$(NoWarn);CS1591;NU5104</NoWarn>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
 

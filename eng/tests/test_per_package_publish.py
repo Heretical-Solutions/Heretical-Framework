@@ -377,6 +377,117 @@ class ExecutionAndPackIntegrityTests(_TempGitEnvironmentMixin):
         tmp_credit_paths = [x for x in credit_left if str(x).startswith("heretical-ci-nuget-") or str(x).startswith("heretical-ci-gitcred-")]
         self.assertEqual(tmp_credit_paths, [], f"Temporary credential directories remained on failure: {tmp_credit_paths}")
 
+    def test_nu5104_preflight_blocks_partial_stable_subset_before_any_pack(self):
+        before_a = self.cs_a.read_bytes()
+        before_b = self.cs_b.read_bytes()
+        invoked = []
+
+        def recorder(cmd, env, token):
+            invoked.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+
+        # Beta depends on Alpha via ProjectReference. Packing Beta only leaves Alpha at feed prerelease `0.1.0-alpha.1`,
+        # which NuGet NU5104 would reject on Beta's stable `0.1.1` target.
+        feed = FakeSemVerFeed({"Pkg.Alpha": ["0.1.0-alpha.1"], "Pkg.Beta": ["0.1.0-alpha.1"]})
+        with self.assertRaises(pp.PlanError) as ctx:
+            pp.run_publish_pipeline(
+                self.root,
+                self.args(["--confirm-publish", "--package", "Pkg.Beta"]),
+                environ={"GITHUB_TOKEN": "fake-token"}, feed_client=feed,
+                command_runner=recorder,
+            )
+        msg = str(ctx.exception)
+        self.assertIn("NU5104", msg)
+        self.assertIn("Pkg.Beta", msg)
+        self.assertIn("Pkg.Alpha", msg)
+        self.assertEqual(invoked, [], "Preflight must reject before any pack/inspect/push command is spawned")
+        self.assertEqual(self.cs_a.read_bytes(), before_a)
+        self.assertEqual(self.cs_b.read_bytes(), before_b)
+
+    def test_nu5104_preflight_allows_closed_wave_and_sets_all_selected_csproj_versions_before_pack(self):
+        self._install_fake_executor()
+        orig_runner = self.runner
+        proj_a_target_checked = []
+
+        def checking_runner(cmd, env, token):
+            if cmd[0] == "dotnet" and len(cmd) > 1 and cmd[1] == "pack":
+                cs_file = Path(cmd[2])
+                doc = ET.fromstring(cs_file.read_text(encoding="utf-8"))
+                cur_version = next((el.text for el in doc.iter() if el.tag.endswith("Version")), None)
+                for el in doc.iter():
+                    if el.tag.endswith("ProjectReference"):
+                        ref_path = (cs_file.parent / el.attrib["Include"]).resolve()
+                        rt = ET.fromstring(ref_path.read_text(encoding="utf-8"))
+                        ref_ver = next((x.text for x in rt.iter() if x.tag.endswith("Version")), None)
+                        # When packing the dependent, prerequisite selected dependency version must already be new target:
+                        self.assertEqual(ref_ver, "0.1.1", f"{ref_path.name} Version must already be target 0.1.1 during pack")
+                        proj_a_target_checked.append(str(ref_path))
+                self.assertIn(cur_version, ("0.1.1",))
+            return orig_runner(cmd, env, token)
+
+        feed = FakeSemVerFeed({"Pkg.Alpha": ["0.1.0-alpha.1"], "Pkg.Beta": ["0.1.0-alpha.1"]})
+        summary = pp.run_publish_pipeline(
+            self.root,
+            self.args(["--confirm-publish", "--mark-all"]),
+            environ={"GITHUB_TOKEN": "fake-token"}, feed_client=feed,
+            command_runner=checking_runner,
+        )
+        self.assertEqual(set(summary["published"]), {"Pkg.Alpha", "Pkg.Beta"})
+        self.assertTrue(proj_a_target_checked, "Expected at least one ProjectReference version assertion to run")
+        # Packed target csprojs persist `<Version>` on disk for manifest synchronization after successful pack:
+        self.assertIn("<Version>0.1.1</Version>", self.cs_a.read_text(encoding="utf-8"))
+        self.assertIn("<Version>0.1.1</Version>", self.cs_b.read_text(encoding="utf-8"))
+
+    def test_nu5104_preflight_external_prerelease_package_nu5104_optout_is_project_scoped(self):
+        self._install_fake_executor()
+        (self.root / "Directory.Packages.props").write_text(
+            '<Project>\n  <ItemGroup>\n    <PackageVersion Include="ManifoldNET" Version="[1.0.7-alpha]" />\n'
+            '  </ItemGroup>\n</Project>\n',
+            encoding="utf-8",
+        )
+        self._write_cs(
+            self.cs_a, "Pkg.Alpha", "0.1.0-alpha.1.1", "Alpha tooling for objects.",
+            '<ItemGroup><PackageReference Include="ManifoldNET" /></ItemGroup>',
+        )
+        self._make_git("add", ".")
+        self._make_git("commit", "-q", "-m", "add external prerelease pin for preflight test")
+        feed = FakeSemVerFeed({"Pkg.Alpha": ["0.1.0-alpha.1.1"]})
+        with self.assertRaises(pp.PlanError) as ctx:
+            pp.run_publish_pipeline(
+                self.root, self.args(["--confirm-publish", "--package", "Pkg.Alpha"]),
+                environ={"GITHUB_TOKEN": "fake-token"}, feed_client=feed,
+                command_runner=self.runner,
+            )
+        self.assertIn("ManifoldNET", str(ctx.exception))
+        self.assertIn("1.0.7-alpha", str(ctx.exception))
+        self.assertEqual(self.events, [])
+
+        # Explicit project-scoped NU5104 NoWarn (as used for upstream prerelease-only pins) opts out cleanly:
+        txt = self.cs_a.read_text(encoding="utf-8").replace(
+            "<Description>", "<NoWarn>$(NoWarn);nu5104</NoWarn>\n    <Description>", 1
+        )
+        self.cs_a.write_text(txt, encoding="utf-8")
+        self._make_git("add", ".")
+        self._make_git("commit", "-q", "-m", "suppress NU5104 for intentional project pin")
+        summary = pp.run_publish_pipeline(
+            self.root, self.args(["--confirm-publish", "--package", "Pkg.Alpha"]),
+            environ={"GITHUB_TOKEN": "fake-token"}, feed_client=feed,
+            command_runner=self.runner,
+        )
+        self.assertEqual(summary["published"], ["Pkg.Alpha"])
+
+    def test_nu5104_preflight_prerelease_targets_bypass_stable_only_restriction(self):
+        self._install_fake_executor()
+        feed = FakeSemVerFeed({"Pkg.Alpha": ["0.1.0-alpha.1"], "Pkg.Beta": ["0.1.0-alpha.1"]})
+        summary = pp.run_publish_pipeline(
+            self.root,
+            self.args(["--confirm-publish", "--package", "Pkg.Beta", "--suffix", "alpha"]),
+            environ={"GITHUB_TOKEN": "fake-token"}, feed_client=feed,
+            command_runner=self.runner,
+        )
+        self.assertEqual(summary["published"], ["Pkg.Beta"])
+        self.assertTrue(summary["publishedVersions"]["Pkg.Beta"].endswith("-alpha"), summary["publishedVersions"])
+
 
 if __name__ == "__main__":
     unittest.main()

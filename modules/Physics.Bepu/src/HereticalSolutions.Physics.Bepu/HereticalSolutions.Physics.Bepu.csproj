@@ -16,7 +16,12 @@
          verbatim (the Physics.Jolt.Primitives precedent). The third extracted type
          (BepuMaterial) now lives in the HereticalSolutions.Physics.Bepu.Interfaces
          contracts package. See the module dossier for the record. -->
-    <NoWarn>$(NoWarn);CS1591;CS0414</NoWarn>
+    <!-- NU5104 is suppressed ONLY here for upstream Bepu references: `BepuPhysics` and
+         `BepuUtilities` (`2.5.0-beta.33` exact pins) publish prerelease versions on NuGet.org
+         with no stable 2.5.0+ release line matching them. Packing this package necessarily
+         references those external prerelease pins; intra-repo ProjectReference alignment is
+         still enforced by publisher preflight/inspect checks. -->
+    <NoWarn>$(NoWarn);CS1591;CS0414;NU5104</NoWarn>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
   <ItemGroup>
