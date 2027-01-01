@@ -1,0 +1,114 @@
+# Mark packages in Heretical Framework as needing a SemVer version bump on their next publish.
+#
+# What this pipeline does (default):
+#   1. Verifies SemVer and trim/mark maintenance unit tests (non-privileged — no secrets).
+#   2. Runs an unprivileged dry-run print/manifest selection preview (no secrets, writes nothing in repo).
+#   3. Writes `packaging/bump-request.json` (`markAllForBump: true` over all manifest packages, or chosen
+#      selected IDs and target bump level/suffix) onto an isolated GIT_INDEX_FILE commit on a new
+#      `automation/mark-all-bump-...` branch and opens a Pull Request to `master`.
+#      This pipeline NEVER publishes packages, NEVER deletes package versions, NEVER pushes to master
+#      directly, and NEVER force-pushes branches. It only creates/moves a Bump Request review PR.
+#
+# How marked packages get bumped afterwards:
+#   - Review and merge the `packaging/bump-request.json` PR into `master`.
+#   - Run the normal manual `publish` workflow (without contradictory `--package` subset flags when
+#     markAllForBump=true). The publish pipeline reads `packaging/bump-request.json`, selects all marked packages,
+#     bumps capacity to clean SemVer (from live highest-SemVer feed version per package, keeping your suffix
+#     or plain core when requested), packs and inspects ALL selected packages before ANY upload, and uploads in
+#     ProjectReference topological order.
+#   - After at least one marked package publishes successfully, the publisher removes/consumes
+#     `packaging/bump-request.json` inside its own `automation/framework-publish-...` bookkeeping PR branch
+#     so ordinary future publish runs don't re-bump everything.
+#
+# Alternative shortcut for instant bump without review marker:
+#   Run the ordinary `publish` pipeline directly with manual variable `PUBLISH_ARGS="--mark-all"` (same flags as
+#   `--force-all`, optional `PUBLISH_BUMP` via `--minor`/`--major` in PUBLISH_ARGS e.g. `--mark-all --minor --suffix alpha`).
+#   That bumps & publishes all manifest packages immediately through the existing clean-gated pipeline.
+#
+# Secrets (manual-only event):
+#   GITHUB_TOKEN (from_secret `GITHUB_TOKEN`): classic PAT with `repo` scope (to push branch & open PR into this repo).
+#              `GITHUB_ACTOR` (from_secret `GITHUB_ACTOR`): matching account username.
+# Note on secrets and `when: event: manual`: configure these secrets in Woodpecker so they are allowed for
+# `manual` events (same as `.woodpecker/publish.yaml`).
+
+when:
+  - event: manual
+
+labels:
+  platform: linux/amd64
+  backend: docker
+  zone: local-checks
+
+steps:
+  verify-release-tooling:
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    commands:
+      - python3 -B eng/tests/test_release_semver.py
+      - python3 -B eng/tests/test_publish_intent_mark.py
+      - python3 -B eng/tests/test_trim_versions.py
+
+  plan-mark-all-for-bump:
+    depends_on: [verify-release-tooling]
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    commands:
+      - |
+        set -euo pipefail
+        ARGS=(--dry-run)
+        case "${PUBLISH_BUMP:-patch}" in
+          patch) ARGS+=(--patch) ;;
+          minor) ARGS+=(--minor) ;;
+          major) ARGS+=(--major) ;;
+          *) echo "Invalid PUBLISH_BUMP='${PUBLISH_BUMP:-}' (expected patch, minor, or major)" >&2; exit 2 ;;
+        esac
+        if [[ "${PUBLISH_SUFFIX+x}" == "x" ]]; then
+          ARGS+=(--suffix "$PUBLISH_SUFFIX")
+        fi
+        if [[ -n "${PUBLISH_PACKAGES:-}" ]]; then
+          ARGS+=(--package "$PUBLISH_PACKAGES")
+        fi
+        exec ./eng/mark-all-for-bump.sh "${ARGS[@]}"
+
+  create-bump-request-pr:
+    depends_on: [plan-mark-all-for-bump]
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    environment:
+      GITHUB_TOKEN:
+        from_secret: GITHUB_TOKEN
+      GITHUB_ACTOR:
+        from_secret: GITHUB_ACTOR
+      PYTHONDONTWRITEBYTECODE: "1"
+    commands:
+      - |
+        set -euo pipefail
+        ARGS=(--open-pr)
+        # PUBLISH_DRY_RUN=1 overrides to safe preview inside script; explicit `--dry-run` is mutually exclusive with
+        # --open-pr at parser level so replace open-pr flag cleanly when dry-run env is true.
+        if [[ "${PUBLISH_DRY_RUN:-}" == "1" || "${PUBLISH_DRY_RUN:-}" == "true" || "${PUBLISH_DRY_RUN:-}" == "yes" ]]; then
+          ARGS=(--dry-run)
+        fi
+        case "${PUBLISH_BUMP:-patch}" in
+          patch) ARGS+=(--patch) ;;
+          minor) ARGS+=(--minor) ;;
+          major) ARGS+=(--major) ;;
+          *) echo "Invalid PUBLISH_BUMP='${PUBLISH_BUMP:-}' (expected patch, minor, or major)" >&2; exit 2 ;;
+        esac
+        if [[ "${PUBLISH_SUFFIX+x}" == "x" ]]; then
+          ARGS+=(--suffix "$PUBLISH_SUFFIX")
+        fi
+        if [[ -n "${PUBLISH_PACKAGES:-}" ]]; then
+          ARGS+=(--package "$PUBLISH_PACKAGES")
+        fi
+        if [[ -n "${MARK_BRANCH_NAME:-}" ]]; then
+          ARGS+=(--branch-name "$MARK_BRANCH_NAME")
+        fi
+        if [[ "${BUMP_OPEN_PR_SKIP_CLEAN_GUARD:-}" == "1" ]]; then
+          ARGS+=(--allow-dirty)
+        fi
+        exec ./eng/mark-all-for-bump.sh "${ARGS[@]}"

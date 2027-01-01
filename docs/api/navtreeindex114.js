@@ -1,5 +1,12 @@
 var NAVTREEINDEX114 =
 {
+"md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#github-actions-example":[1,6,0],
+"md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#install-mingw-w64":[1,1],
+"md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#library-linking":[1,4],
+"md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#option-1-use-import-libraries-lib":[1,4,0],
+"md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#option-2-create-a-from-dll":[1,4,1],
+"md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#osxcross-linux--macos":[1,8,0],
+"md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#platform-matrix":[1,9],
 "md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#test-cross-compiled-dll":[1,5,2],
 "md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#troubleshooting":[1,5],
 "md_modules_2_screen_recording_8_encoder_8_f_fmpeg_2native_2ffmpeg__wrapper_2_c_r_o_s_s___c_o_m_p_i_l_e.html#ubuntudebian":[1,1,0],
@@ -242,12 +249,5 @@ var NAVTREEINDEX114 =
 "module_screenrecording_audio_unity.html":[235],
 "module_screenrecording_capture_unity.html":[236],
 "module_screenrecording_editor.html":[237],
-"module_screenrecording_encoder_ffmpeg.html":[238],
-"module_screenrecording_encoder_raw.html":[239],
-"module_screenrecording_interfaces.html":[240],
-"module_screenrecording_ui.html":[241],
-"module_screenrecording_unity.html":[242],
-"module_spacepartitioning.html":[243],
-"module_spacepartitioning_interfaces.html":[244],
-"module_spatialaudio.html":[245]
+"module_screenrecording_encoder_ffmpeg.html":[238]
 };

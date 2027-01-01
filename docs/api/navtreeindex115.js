@@ -1,5 +1,12 @@
 var NAVTREEINDEX115 =
 {
+"module_screenrecording_encoder_raw.html":[239],
+"module_screenrecording_interfaces.html":[240],
+"module_screenrecording_ui.html":[241],
+"module_screenrecording_unity.html":[242],
+"module_spacepartitioning.html":[243],
+"module_spacepartitioning_interfaces.html":[244],
+"module_spatialaudio.html":[245],
 "module_spatialaudio_miniaudio.html":[246],
 "module_spatialaudio_unity.html":[247],
 "module_splines.html":[248],
@@ -242,12 +249,5 @@ var NAVTREEINDEX115 =
 "namespace_heretical_solutions_1_1_audio.html#a3ff2217903801924b07b1e87c482f539ac9dbb2b7c84159b632d71e512eba8428":[294,0,1,5,53,1],
 "namespace_heretical_solutions_1_1_audio.html#a3ff2217903801924b07b1e87c482f539ae99180abf47a8b3a856e0bcb2656990a":[294,0,1,5,53,2],
 "namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72":[294,0,1,5,50],
-"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72a2aafd1a0e4855714070193649bbdfcbb":[294,0,1,5,50,5],
-"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72a2d1c1a8b7cde58108b998cacd3f9bdbb":[294,0,1,5,50,4],
-"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72a55767c324e6c6b8623aee7c64aba32ea":[294,0,1,5,50,2],
-"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72a6df4de75e13236c13a15bb488359995b":[294,0,1,5,50,6],
-"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72a88183b946cc5f0e8c96b2e66e1c74a7e":[294,0,1,5,50,0],
-"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72aacaa1cbacc11a08e542055c104d1aab7":[294,0,1,5,50,7],
-"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72aeef90d8c2ca7716f3d3a0622e03fe5f2":[294,0,1,5,50,1],
-"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72af05c58eeb4c508d209b83d2bf0052ff0":[294,0,1,5,50,3]
+"namespace_heretical_solutions_1_1_audio.html#a57d157bcefcc4e198548d4945f1b3a72a2aafd1a0e4855714070193649bbdfcbb":[294,0,1,5,50,5]
 };

@@ -1,20 +1,46 @@
-# Manually authorized publication to GitHub Packages.
-# This workflow is never a consequence of validation, pushes, or PRs.
-# Create repository-scoped secrets restricted to the manual event.
+# Manually authorized publication of Framework NuGet packages to GitHub Packages.
+# Never triggered by pushes, pull requests, or validation runs.
 #
-# Per-package versioning: only packages whose source files changed since the
-# last git tag are rebuilt and published, each with its own version bump.
-# Unchanged packages stay at their previous versions on the feed.
+# SemVer + changelogs policy (same canonical rules as Framework-Dev / Engine-Modules):
+#   - Core is Major.Minor.Patch. Default / --patch bumps Patch. --minor bumps Minor
+#     and resets Patch=0. --major bumps Major and resets Minor/Patch to 0.
+#   - Suffix labels (alpha, beta, rc1...) are passed via `--suffix` or env `PUBLISH_SUFFIX`
+#     (omitted = plain Major.Minor.Patch; legacy `.alpha.1.1` chains are never emitted).
+#   - Changelogs are produced from each package `<Description>` diff + scope commits/diff,
+#     embedded in NuSpec `<releaseNotes>` AND archived in `packaging/changelogs/`.
+#   - `<Version>` is written into csproj files so ProjectReference intra-package versions match;
+#     cross-repo dependency pins & `<PackageId>` strings are never rewritten by scripts.
+#     Subsequent promotions preserve per-package `<Version>`s instead of resetting them.
+#   - All selected packages are packed and inspected before any upload. Uploads use private
+#     0600 `<ClearTextPassword>` NuGet.Config via `--configfile` — no token in argv or `~/.nuget`.
 #
-# Version-aware and idempotent: --skip-duplicate prevents re-uploading versions
-# that are already on the feed (GitHub Packages versions are immutable).
-#
-# The step always runs on a manual trigger.
+# Secrets (manual event only, existing public repo secret names):
+#   GITHUB_TOKEN: PAT with read:packages + write:packages (and `repo` scope for bookkeeping PR).
+#   GITHUB_ACTOR: account associated with that token.
+# Optional manual variables: PUBLISH_BUMP, PUBLISH_SUFFIX, PUBLISH_PACKAGES, PUBLISH_DRY_RUN, PUBLISH_NO_BOOKKEEP.
 when:
   - event: manual
 
+labels:
+  platform: linux/amd64
+  backend: docker
+  zone: local-checks
+
 steps:
+  verify-release-tooling:
+    image: heretical-framework-ci:0.2.0
+    pull: false
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    commands:
+      - python3 -B eng/tests/test_release_semver.py
+      - python3 -B eng/tests/test_publish_intent_mark.py
+      - python3 -B eng/tests/test_trim_versions.py
+      - python3 -B eng/tests/test_release_changelogs.py
+      - python3 -B eng/tests/test_per_package_publish.py
+
   publish-framework:
+    depends_on: [verify-release-tooling]
     image: heretical-framework-ci:0.2.0
     pull: false
     environment:
@@ -22,14 +48,18 @@ steps:
         from_secret: GITHUB_TOKEN
       GITHUB_ACTOR:
         from_secret: GITHUB_ACTOR
+      PYTHONDONTWRITEBYTECODE: "1"
     commands:
       - |
-        printf 'Publish pipeline: event=manual branch=%s commit=%s\n' \
-          "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
-      - eng/configure-github-nuget-ci.sh
-      - eng/publish-changed-packages.sh
-
-labels:
-  platform: linux/amd64
-  backend: docker
-  zone: local-checks
+        printf 'Framework SemVer publish pipeline: event=manual branch=%s commit=%s\n' "${CI_COMMIT_BRANCH:-<detached>}" "${CI_COMMIT_SHA:-<unknown>}"
+      - |
+        set -euo pipefail
+        ARGS=(--confirm-publish)
+        if [[ "${PUBLISH_NO_BOOKKEEP:-}" != "1" && "${PUBLISH_NO_BOOKKEEP:-}" != "true" ]]; then
+          BK="${PUBLISH_BOOKKEEPING_BRANCH:-}"
+          if [[ -z "$BK" ]]; then
+            BK="automation/framework-publish-$(date -u +%Y%m%dT%H%M%SZ)"
+          fi
+          ARGS+=(--bookkeeping-branch "$BK")
+        fi
+        exec ./eng/publish-changed-packages.sh "${ARGS[@]}"
