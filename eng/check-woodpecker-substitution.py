@@ -397,7 +397,7 @@ def main(argv: list[str] | None = None) -> int:
     import argparse
 
     parser = argparse.ArgumentParser(
-        description="Validate `.woodpecker` workflow raw YAML against Drone `envsubst` compile-time syntax (the lexer run before bash executes)."
+        description="Validate `.woodpecker` workflow raw YAML against Drone `envsubst` compile-time syntax (the lexer run before Woodpecker's POSIX `/bin/sh` executes)."
     )
     parser.add_argument("files", nargs="*", help="Optional explicit .yaml/.yml files (default scans .woodpecker/**/*.yaml and *.yml).")
     args = parser.parse_args(argv)
@@ -423,7 +423,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL: {msg}", file=sys.stderr)
         print(
             "error: one or more Woodpecker workflow files use expressions rejected by compile-time `drone/envsubst` "
-            "before Bash runs. Remove Bash array `${NAME[@]}` / `${NAME+x}` forms (prefer `set -- \"$@\" ...` positional args and `\"$@\"` execution, or simple `$VAR`).",
+            "before `/bin/sh` runs. Remove array `${NAME[@]}` / non-colon `${NAME+x}` forms and prefer unbraced `$VAR` "
+            "or `set -- \"$@\" ...` positional args and `\"$@\"` execution (also run commands under POSIX `/bin/sh`, never bashisms).",
             file=sys.stderr,
         )
         return 1
