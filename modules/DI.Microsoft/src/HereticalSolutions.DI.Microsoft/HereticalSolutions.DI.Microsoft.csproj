@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DI.Microsoft</AssemblyName>
     <RootNamespace>HereticalSolutions.DI</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.DI.Microsoft</PackageId>
     <Description>Microsoft.Extensions.DependencyInjection backend for the Heretical Framework DI contracts.</Description>
     <PackageTags>heretical;dependency-injection;microsoft;backend;unity-compatible</PackageTags>

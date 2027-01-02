@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Hierarchy</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Hierarchy</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.Entities.Hierarchy</PackageId>
     <Description>Engine-independent ECS hierarchy for Heretical Framework: a dictionary-backed parent/child service over canonical entity references with cycle-rejecting reparenting, child re-parenting on entity removal, and change events. Pure hierarchy: parent/child structure only, with no world-position math and no entity backend — hierarchy exists without them and works standalone; sibling domains depend on these contracts, never the reverse. Depends on HereticalSolutions.Entities.Hierarchy.Interfaces and HereticalSolutions.Entities.Interfaces.</Description>
     <PackageTags>heretical;entities;ecs;hierarchy</PackageTags>

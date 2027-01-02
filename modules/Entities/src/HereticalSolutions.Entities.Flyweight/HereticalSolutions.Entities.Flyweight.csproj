@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Flyweight</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Flyweight</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.Entities.Flyweight</PackageId>
     <Description>Domain-scoped typed registry of immutable intrinsic records: generation-safe intrinsic references, stable definition identities with retained revisions, SHA-256 content hashes over canonical component encoding, typed per-component tables with unboxed read-only reads, component registration with deep-freeze/canonicalization policies for reference payloads, lifetime leases with contract-failure detection, and generation-bumping retirement. Engine-independent: no ECS backend, no networking, no Unity dependencies. Depends on HereticalSolutions.Entities.Flyweight.Interfaces, HereticalSolutions.Entities.Interfaces, and HereticalSolutions.Entities.Universe.Interfaces.</Description>
     <PackageTags>heretical;entities;flyweight;intrinsics;registry;unity-compatible</PackageTags>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.TextureGeneration.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.TextureGeneration</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.TextureGeneration.Interfaces</PackageId>
     <Description>Engine-independent texture generation contracts for Heretical Framework: the TextureData interchange currency (width, height, channels, row-major pixel buffer) and the texture factory contract for the solid, checker, value-noise, and gradient primitives.</Description>
     <PackageTags>heretical;texture-generation;contracts;unity-compatible</PackageTags>

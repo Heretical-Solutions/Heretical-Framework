@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Transform.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Transform</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.Entities.Transform.Interfaces</PackageId>
     <Description>Engine-independent ECS transform contracts for Heretical Framework: the local-transform value (position/rotation/scale with row-vector TRS composition), the change-versioned resolved world-transform snapshot, the local-transform provider seam, and the world-transform resolution contract that composes local matrices down an entity hierarchy — transforms have hierarchy, hierarchy exists without transforms. Depends on HereticalSolutions.Entities.Hierarchy.Interfaces and HereticalSolutions.Entities.Interfaces.</Description>
     <PackageTags>heretical;entities;ecs;transform;contracts</PackageTags>

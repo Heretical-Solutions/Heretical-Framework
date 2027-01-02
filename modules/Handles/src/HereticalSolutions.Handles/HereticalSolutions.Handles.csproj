@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Handles</AssemblyName>
     <RootNamespace>HereticalSolutions.Handles</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.Handles</PackageId>
     <Description>Engine-independent resource handles for Heretical Framework: the generation-stamped Handle&lt;T&gt; value type and the slot-recycling HandleRegistry&lt;T&gt; with per-slot generation counters, so stale handles fail resolution instead of aliasing recycled slots.</Description>
     <PackageTags>heretical;handles;registry;generation-stamped;unity-compatible</PackageTags>

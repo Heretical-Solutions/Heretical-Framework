@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Transform</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Transform</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.Entities.Transform</PackageId>
     <Description>Engine-independent ECS transform service for Heretical Framework: per-frame world-transform resolution (memoized local-to-world composition with change-versioned snapshots and a defensive cycle guard) over the entity hierarchy and a pluggable local-transform provider, plus the transform component shapes (local transform, versioned world-transform snapshot) as plain backend-neutral structs. Backend-agnostic — backend-specific local-transform providers ship in separate backend-named modules. Depends on HereticalSolutions.Entities.Transform.Interfaces, HereticalSolutions.Entities.Hierarchy.Interfaces, and HereticalSolutions.Entities.Interfaces.</Description>
     <PackageTags>heretical;entities;ecs;transform</PackageTags>

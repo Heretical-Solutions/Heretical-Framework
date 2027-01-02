@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Transform.ArchECS</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Transform.ArchECS</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.Entities.Transform.ArchECS</PackageId>
     <Description>Arch ECS backend for Heretical Framework entity transforms: the Arch-backed local-transform provider that reads local-transform components from an Arch world and maps canonical entity references to native entities through the entity manager's registration, feeding the backend-agnostic world-transform resolver. Depends on HereticalSolutions.Entities.Transform, HereticalSolutions.Entities.Transform.Interfaces, HereticalSolutions.Entities.Interfaces, and Arch 2.1.0 (exact).</Description>
     <PackageTags>heretical;entities;ecs;transform;arch;backend</PackageTags>

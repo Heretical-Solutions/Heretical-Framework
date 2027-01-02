@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Physics.Jolt</AssemblyName>
     <RootNamespace>HereticalSolutions.Physics.Jolt</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.Physics.Jolt</PackageId>
     <Description>Engine-independent Jolt Physics backend for the Heretical Framework: the non-Unity counterpart of Physics.Jolt.Unity — a JoltWorld composition over the landed Physics.Jolt.Primitives engine lifecycle and the Physics.Jolt.Queries narrow-phase query surface, rigid-body and constraint (joint) creation with mass overrides, and an explicit Step/Update simulation loop. Implements the Physics.Jolt.Interfaces contracts over the official JoltPhysicsSharp bindings; no Unity dependencies.</Description>
     <PackageTags>heretical physics jolt joltphysics backend engine-independent</PackageTags>
