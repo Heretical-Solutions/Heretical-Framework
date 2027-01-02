@@ -351,6 +351,70 @@ class WoodpeckerPosixShellTests(unittest.TestCase):
         policy_plain = rs.resolve_version_policy(ns_publish, {"PUBLISH_BUMP": "patch", "PUBLISH_SUFFIX": ""})
         self.assertEqual((policy_plain.level, policy_plain.suffix), ("patch", ""))
 
+    def test_trim_uses_dedicated_delete_secret_isolated_from_publish_token(self):
+        """Secret `from_secret` source isolation (stdlib extraction, PyYAML not in the CI image):
+
+        Trim steps read `from_secret` `GITHUB_TRIM_TOKEN` into runtime env var `GITHUB_TOKEN` so Woodpecker supplies
+        no delete:packages token to publish/mark/build jobs and vice-versa.
+        """
+        wdir = ENG.parent / ".woodpecker"
+
+        def extract_step_environment_map(fn: str) -> dict[str, dict[str, str]]:
+            lines = (wdir / fn).read_text(encoding="utf-8").splitlines()
+            out: dict[str, dict[str, str]] = {}
+            in_steps = False
+            cur_step = None
+            in_env = False
+            for line in lines:
+                stripped = line.strip()
+                indent = len(line) - len(line.lstrip(" "))
+                if line == "steps:" or line.startswith("steps: "):
+                    in_steps = True
+                    continue
+                if in_steps and indent == 0 and stripped and not stripped.startswith("#"):
+                    in_steps = False
+                if not in_steps:
+                    continue
+                if indent == 2 and re.match(r"^[A-Za-z0-9_-]+:\s*$", stripped):
+                    cur_step = stripped[:-1]
+                    in_env = False
+                elif cur_step is not None and indent == 4 and stripped.startswith("environment:"):
+                    out[cur_step] = {}
+                    in_env = True
+                elif cur_step is not None and in_env and indent == 6 and re.match(r"^      [A-Za-z_][A-Za-z0-9_]*:", line):
+                    k, _, val = line.partition(":")
+                    out[cur_step][k.strip()] = val.strip()
+                elif cur_step is not None and in_env and indent == 8 and stripped.startswith("from_secret:") and out[cur_step]:
+                    last_k = list(out[cur_step].keys())[-1]
+                    out[cur_step][last_k] = "from_secret:" + stripped.split(":", 1)[1].strip()
+                elif cur_step is not None and in_env and indent <= 4 and stripped:
+                    in_env = False
+            return out
+
+        trim_raw = (wdir / "trim-package-versions.yaml").read_text(encoding="utf-8")
+        trim_envs = extract_step_environment_map("trim-package-versions.yaml")
+        self.assertIn("plan-package-version-trim", trim_envs, "publish env extractor must find trim execution steps")
+
+        for step_name in ("plan-package-version-trim", "execute-package-version-trim"):
+            self.assertEqual(
+                trim_envs[step_name].get("GITHUB_TOKEN"),
+                "from_secret:GITHUB_TRIM_TOKEN",
+                f"{step_name} must source the dedicated GITHUB_TRIM_TOKEN secret into container GITHUB_TOKEN",
+            )
+        self.assertEqual(trim_raw.count("from_secret: GITHUB_TRIM_TOKEN"), 2)
+        # Steps must NOT also source the shared publish token secret via `from_secret` (header prose mentions no such directive):
+        self.assertNotIn("from_secret: GITHUB_TOKEN\n", trim_raw + "\n")
+        self.assertNotIn("from_secret: GITHUB_TOKEN\r\n", trim_raw)
+
+        for non_trim_file in ("publish.yaml", "mark-all-for-bump.yaml", "consumer.yaml"):
+            non_trim_text = (wdir / non_trim_file).read_text(encoding="utf-8")
+            self.assertNotIn("GITHUB_TRIM_TOKEN", non_trim_text, f"{non_trim_file} must never reference the delete-capable secret")
+
+        pub_envs = extract_step_environment_map("publish.yaml")
+        self.assertEqual(pub_envs["publish-framework"].get("GITHUB_TOKEN"), "from_secret:GITHUB_TOKEN")
+        mark_envs = extract_step_environment_map("mark-all-for-bump.yaml")
+        self.assertEqual(mark_envs["create-bump-request-pr"].get("GITHUB_TOKEN"), "from_secret:GITHUB_TOKEN")
+
 
 if __name__ == "__main__":
     unittest.main()
