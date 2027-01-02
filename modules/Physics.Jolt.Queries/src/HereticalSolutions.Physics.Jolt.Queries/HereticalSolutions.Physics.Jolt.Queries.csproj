@@ -10,6 +10,10 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- NU5104 is suppressed ONLY here for the `JoltPhysicsSharp` fork pin `[2.30.0-heretical.1]`
+         (Heretical fork with contact events published as a prerelease-labelled version on the
+         Heretical-Solutions Packages feed; upstream nuget.org `2.30.0` lacks those events). -->
+    <NoWarn>$(NoWarn);NU5104</NoWarn>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
   <ItemGroup>

@@ -97,13 +97,18 @@ aborts **at plan/preflight time before any pack or upload** and names each offen
 2. **Pack with a prerelease suffix** (e.g. `PUBLISH_SUFFIX=alpha` when no conflicting bump-request suffix overrides it,
    or re-run `mark-all-for-bump` with `PUBLISH_SUFFIX=alpha` to regenerate and merge a marker carrying that suffix):
    prerelease targets (`X.Y.Z-alpha`) may reference prerelease dependencies under NuGet rules.
-3. **Intentional direct upstream prerelease-only dependencies** (never an excuse for unversioned intra-repo Framework
-   dependencies): only where an upstream pin publishes no non-prerelease release on NuGet.org, the owning `.csproj`
-   explicitly lists `NU5104` in its own `<NoWarn>` with a comment naming the exact upstream dependency. Today that
-   applies ONLY to `HereticalSolutions.BlockoutBrush` (`ManifoldNET` `[1.0.7-alpha]`, upstream publishes exclusively
-   prerelease `-alpha` versions) and `HereticalSolutions.Physics.Bepu` (`BepuPhysics`/`BepuUtilities` `[2.5.0-beta.33]`,
-   no matching stable upstream release). These individual projects still record exact dependency metadata in their
-   `.nuspec` and pass normal package-content/version inspection.
+3. **Intentional third-party pins carrying a prerelease label with no non-prerelease spelling consumed by this product**
+   (never an excuse for unversioned intra-repo Framework dependencies): only where an exact third-party package pin has a
+   prerelease label and NuGet.org supplies no matching non-prerelease version with the required contents, the owning `.csproj`
+   explicitly lists `NU5104` in its own `<NoWarn>` with a comment naming the exact dependency pin. Across all 263 manifest packages
+   those are exactly **5 projects** (covering all four prerelease-labelled `PackageVersion` entries in `Directory.Packages.props`):
+   - `HereticalSolutions.BlockoutBrush` (upstream `ManifoldNET` `[1.0.7-alpha]`, upstream publishes exclusively prerelease `-alpha` versions);
+   - `HereticalSolutions.Physics.Bepu` (upstream `BepuPhysics` and `BepuUtilities` `[2.5.0-beta.33]`, no matching stable upstream release);
+   - `HereticalSolutions.Physics.Jolt`, `HereticalSolutions.Physics.Jolt.Primitives`, and `HereticalSolutions.Physics.Jolt.Queries`
+     (`JoltPhysicsSharp` `[2.30.0-heretical.1]`, the Heretical fork containing managed `PhysicsSystem` contact events, published as a
+     prerelease-labelled version on the `Heretical-Solutions` GitHub Packages feed — nuget.org `2.30.0` lacks those contact events).
+
+   These individual projects still record exact pinned dependency metadata in their `.nuspec` and pass normal package-content/version inspection.
 
 Note when a `packaging/bump-request.json` marker from `mark-all-for-bump` is present on the publish branch: its JSON
 `suffix` (even `""`, which `build_mark_request` serializes as an explicit string rather than `null`) takes precedence
