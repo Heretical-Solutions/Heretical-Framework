@@ -15,7 +15,11 @@
          product-wide Nullable-disabled policy (Directory.Build.props). The
          unused-field diagnostics cover the source's placeholder JoltRigidBody
          logger/engine fields. See the module dossier for the full record. -->
-    <NoWarn>$(NoWarn);CS1591;CS8632;CS0169;CS0414</NoWarn>
+    <!-- NU5104 is suppressed ONLY here for the `JoltPhysicsSharp` fork pin: `2.30.0-heretical.1`
+         carries a prerelease label intentionally because it is the Heretical fork build published
+         on the Heretical-Solutions Packages feed (upstream nuget.org `2.30.0` lacks the contact
+         events used by this module; exact pin has no non-prerelease spelling on NuGet.org). -->
+    <NoWarn>$(NoWarn);CS1591;CS8632;CS0169;CS0414;NU5104</NoWarn>
     <IsPackable>true</IsPackable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
