@@ -28,10 +28,22 @@
 #     bump + publish a clean version first (run `mark-all-for-bump` pipeline -> publish, or `publish` with
 #     `PUBLISH_ARGS="--mark-all"`), confirm `0.x.y` solid higher versions are on feed, THEN run this `trim` pipeline.
 #
-# Secrets (manual event ONLY — configure Woodpecker secret to allow `manual` events):
-#   GITHUB_TOKEN (from_secret `GITHUB_TOKEN`): classic PAT with `read:packages`, `delete:packages` scopes (and `write:packages`
-#     / `repo` as applicable to GitHub Packages scope; classic PATs' scopes header is checked before first DELETE).
-#   GITHUB_ACTOR (from_secret `GITHUB_ACTOR`): account associated with the PAT (audit locality).
+# Secrets (dedicated least-privilege delete token isolated from publish/mark tokens):
+#   Both trim steps (`plan-package-version-trim` and `execute-package-version-trim`) read ONLY the repository secret named
+#   `GITHUB_TRIM_TOKEN` (Woodpecker stores names lowercase internally), mapped into the runtime environment variable
+#   `GITHUB_TOKEN` that Python reads. If `GITHUB_TRIM_TOKEN` has not been created (or is not authorized for `manual` events),
+#   Woodpecker aborts step container startup before contacting the feed or sending any DELETE request.
+#
+#   Create this secret in Woodpecker Repository `Heretical-Framework` -> Settings -> Secrets with these settings:
+#     - Name:   `GITHUB_TRIM_TOKEN`
+#     - Value:  a dedicated Personal access token (classic) with ONLY `read:packages` and `delete:packages` scopes (GitHub REST
+#               docs for listing and deleting an organization package version require classic scopes `read:packages` and
+#               `delete:packages`; no `repo` or `write:packages` scope is needed on this deletion-only token). Authorize SSO for
+#               `Heretical-Solutions` if prompted. Python checks `delete:packages` in `X-OAuth-Scopes` before sending DELETE #1.
+#     - Events: check ONLY `Manual` (`manual`) — `Secret.Validate()` requires at least one valid event, and restricting to
+#               `manual` prevents `push`/`pull_request` runs from ever receiving this token. Leave image filter empty.
+#   The separate secret `GITHUB_TOKEN` (`write:packages` only, never `delete:packages`) remains used by `publish` and
+#   `mark-all-for-bump` and is never referenced in this trim workflow. `GITHUB_ACTOR` supplies the audit label.
 #
 # Manual workflow variables (passed as environment variables):
 #   TRIM_KEEP=1          -> keep latest 1 version per package (`--keep`), or N >= 1 (default 1 via Python when omitted)
@@ -72,7 +84,7 @@ steps:
     pull: false
     environment:
       GITHUB_TOKEN:
-        from_secret: GITHUB_TOKEN
+        from_secret: GITHUB_TRIM_TOKEN
       GITHUB_ACTOR:
         from_secret: GITHUB_ACTOR
       PYTHONDONTWRITEBYTECODE: "1"
@@ -94,7 +106,7 @@ steps:
     pull: false
     environment:
       GITHUB_TOKEN:
-        from_secret: GITHUB_TOKEN
+        from_secret: GITHUB_TRIM_TOKEN
       GITHUB_ACTOR:
         from_secret: GITHUB_ACTOR
       PYTHONDONTWRITEBYTECODE: "1"
