@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.DI.Autofac</AssemblyName>
     <RootNamespace>HereticalSolutions.DI</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.DI.Autofac</PackageId>
     <Description>Autofac backend for the Heretical Framework DI contracts.</Description>
     <PackageTags>heretical;dependency-injection;autofac;backend;unity-compatible</PackageTags>

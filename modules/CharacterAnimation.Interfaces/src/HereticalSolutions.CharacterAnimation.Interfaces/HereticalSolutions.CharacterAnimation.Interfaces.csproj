@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.CharacterAnimation.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.CharacterAnimation</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.CharacterAnimation.Interfaces</PackageId>
     <Description>The unified character-animation contract for Heretical Framework: the ICharacterAnimator per-frame seam that composes skeletal clip playback (Ozz-backed or any IAnimationSampler), constraint/retargeting passes (AnimationRetargeting), and runtime IK solving (IK solvers against physics-driven targets) into one coherent pipeline, plus the CharacterIkTarget runtime target carrier. The implementation package (HereticalSolutions.CharacterAnimation) references this package.</Description>
     <PackageTags>heretical;animation;character;retargeting;ik;contracts;unity-compatible</PackageTags>

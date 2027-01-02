@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.TextureGeneration</AssemblyName>
     <RootNamespace>HereticalSolutions.TextureGeneration</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.TextureGeneration</PackageId>
     <Description>Engine-independent procedural texture generation for Heretical Framework: the TextureFactory facade (ITextureFactory) and the primitive generators — solid color, checkerboard, seeded deterministic value noise, and linear/radial gradients — all producing the TextureData interchange currency.</Description>
     <PackageTags>heretical;texturegeneration;primitives;procedural-textures;unity-compatible</PackageTags>

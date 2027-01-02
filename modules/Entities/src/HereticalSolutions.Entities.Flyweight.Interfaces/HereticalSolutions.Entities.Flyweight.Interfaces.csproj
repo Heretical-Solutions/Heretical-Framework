@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <AssemblyName>HereticalSolutions.Entities.Flyweight.Interfaces</AssemblyName>
     <RootNamespace>HereticalSolutions.Entities.Flyweight</RootNamespace>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.1</Version>
     <PackageId>HereticalSolutions.Entities.Flyweight.Interfaces</PackageId>
     <Description>Engine-independent contracts for shared intrinsic content: the stable intrinsic definition identity, the generation-safe intrinsic record reference, resolved record metadata, the publication component entry, the domain-scoped typed registry contract with immutable record publication, retained revisions, unboxed typed reads, lifetime leases, and generation-bumping retirement, and the reference-payload deep-freeze/canonicalization policy. BCL-only; no framework or backend dependencies.</Description>
     <PackageTags>entities;flyweight;intrinsics;contracts;heretical</PackageTags>
